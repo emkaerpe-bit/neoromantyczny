@@ -531,8 +531,8 @@
     const compArchText = N.COMPOSITE_ARCHETYPES[dos.compSun.idx];
 
     const marriageResonance = dos.ebertinMarriageDelta <= 4.5
-      ? 'Osie małżeńskie na tarczy schodzą się tu bardzo blisko, co daje naturalne poczucie przynależności i łatwiejsze dogrywanie zwykłych spraw domowych.'
-      : 'Różne nachylenie obu osi pokazuje, że Wasza jedność powstaje przez świadome docieranie domowych rytmów, a nie z samego automatu.';
+      ? 'Macie niemal ten sam kąt łączący wolę z potrzebą domu na tarczy kosmobiologicznej, dlatego szybko łapiecie wspólny rytm w zwykłych sprawach.'
+      : 'Wasze osie leżą w różnych punktach tarczy kosmobiologicznej, więc wspólny rytm domu i zaufania budujecie przez rozmowę oraz kompromis, a nie z samego automatu.';
 
     const T = N.renderTooltipCard;
     const M = N.buildMidpointCardDef;
@@ -689,32 +689,32 @@
           <div class="syn-chapter-num">ROZDZIAŁ III • HOROSKOP KOMPOZYTOWY &amp; DAVISON</div>
           <h4 class="syn-chapter-title">Kim jesteście jako „My”? Analiza Punktów Środkowych Krótkiego Łuku</h4>
           <p style="font-size:0.92rem;line-height:1.68;color:rgba(250,248,245,0.88);margin-bottom:1rem;">
-            ${compArchText} Całości przewodzi tutaj <strong>${dos.compSun.ruler}</strong>.
+            ${compArchText} Główny ton Waszej relacji nadaje Słońce kompozytowe w znaku <strong>${dos.compSun.gen}</strong>.
           </p>
           <div class="syn-pill-grid">
             ${T(
               'SŁOŃCE KOMPOZYTOWE (CEL ZWIĄZKU)',
               `<div style="font-size:1.1rem;font-family:'Playfair Display',serif;color:#FAF8F5;font-weight:700;"><span class="syn-glyph">${dos.compSun.glyph}</span> ${dos.compSun.name} (${dos.compSun.formatted})</div>
-               <div style="font-size:0.78rem;opacity:0.75;margin-top:0.35rem;">Żywioł: ${dos.compSun.element} &bull; Jakość: ${dos.compSun.modality.toLowerCase()} &mdash; główna misja i tożsamość Waszej pary.</div>`,
-              M('Midpoint Słońc obu osób — wspólny kierunek i kręgosłup Waszego związku. Pokazuje, kim stajecie się razem i jaką energię wnosicie na zewnątrz.', dos.compSun, 'compSun')
+               <div style="font-size:0.78rem;opacity:0.75;margin-top:0.35rem;">Wspólny kierunek pary i to, co pokazujecie na zewnątrz (${dos.compSun.element}).</div>`,
+              M('Midpoint Słońc obu osób — kierunek Waszej relacji i to, kim stajecie się razem.', dos.compSun, 'compSun')
             )}
             ${T(
               'KSIĘŻYC KOMPOZYTOWY (EMOCJE PARY)',
               `<div style="font-size:1.1rem;font-family:'Playfair Display',serif;color:#FAF8F5;font-weight:700;"><span class="syn-glyph">${dos.compMoon.glyph}</span> ${dos.compMoon.name} (${dos.compMoon.formatted})</div>
-               <div style="font-size:0.78rem;opacity:0.75;margin-top:0.35rem;">Wewnętrzny klimat domu i sposób regeneracji po kryzysie (${dos.compMoon.element}).</div>`,
-              M('Midpoint Księżyców obu osób — emocjonalne serce Waszego domu. Określa intymny klimat relacji, to, jak czujecie się razem w czterech ścianach i jak wspólnie odpoczywacie po stresie.', dos.compMoon, 'compMoon')
+               <div style="font-size:0.78rem;opacity:0.75;margin-top:0.35rem;">Domowy klimat pary i sposób odpoczynku po stresie (${dos.compMoon.element}).</div>`,
+              M('Midpoint Księżyców obu osób — to, jak czujecie się razem w domu i jak wracacie do spokoju.', dos.compMoon, 'compMoon')
             )}
             ${T(
               'WENUS KOMPOZYTOWA (KOD MIŁOŚCI)',
               `<div style="font-size:1.1rem;font-family:'Playfair Display',serif;color:#FAF8F5;font-weight:700;"><span class="syn-glyph">${dos.compVen.glyph}</span> ${dos.compVen.name} (${dos.compVen.formatted})</div>
-               <div style="font-size:0.78rem;opacity:0.75;margin-top:0.35rem;">Język czułości, estetyki, wspólnych przyjemności i randek w znaku ${dos.compVen.gen}.</div>`,
-              M('Midpoint Wenus obu osób — wspólny kod miłości, estetyki i przyjemności. Wskazuje styl Waszych randek, sposób obdarowywania się i to, czym wspólnie się zachwycacie.', dos.compVen, 'compVenus')
+               <div style="font-size:0.78rem;opacity:0.75;margin-top:0.35rem;">Styl randek, czułości i wspólnych przyjemności w znaku ${dos.compVen.gen}.</div>`,
+              M('Midpoint Wenus obu osób — wspólny język bliskości, gustu oraz gestów wobec siebie.', dos.compVen, 'compVenus')
             )}
             ${T(
               'MARS KOMPOZYTOWY (SIŁA I EROTYKA)',
               `<div style="font-size:1.1rem;font-family:'Playfair Display',serif;color:#FAF8F5;font-weight:700;"><span class="syn-glyph">${dos.compMar.glyph}</span> ${dos.compMar.name} (${dos.compMar.formatted})</div>
-               <div style="font-size:0.78rem;opacity:0.75;margin-top:0.35rem;">Temperatura sypialni, inicjatywa i sposób rozładowywania gniewu w znaku ${dos.compMar.gen}.</div>`,
-              M('Midpoint Marsów obu osób — motor napędowy i temperatura pożądania. Pokazuje, jak podejmujecie wspólne decyzje, jak radzicie sobie ze sporami i jaka dynamika panuje w Waszej sypialni.', dos.compMar, 'compMars')
+               <div style="font-size:0.78rem;opacity:0.75;margin-top:0.35rem;">Inicjatywa, pożądanie i sposób rozwiązywania sporów w znaku ${dos.compMar.gen}.</div>`,
+              M('Midpoint Marsów obu osób — napęd w działaniu, temperatura sypialni i sposób reagowania w kłótni.', dos.compMar, 'compMars')
             )}
           </div>
         </div>
@@ -723,32 +723,32 @@
           <div class="syn-chapter-num">ROZDZIAŁ IV • KOSMOBIOLOGIA EBERTINA (TARCZA 90° • OŚ MAŁŻEŃSTWA I POŻĄDANIA)</div>
           <h4 class="syn-chapter-title">Punkty Czułe Słońce/Księżyc (☉/☽) oraz Wenus/Mars (♀/♂)</h4>
           <p style="font-size:0.9rem;line-height:1.68;color:rgba(250,248,245,0.86);margin-bottom:1rem;">
-            W ujęciu szkoły hamburskiej kluczowe są punkty środkowe Słońca z Księżycem oraz Wenus z Marsem. ${marriageResonance}
+            W szkole hamburskiej kluczowe są punkty środkowe Słońca z Księżycem oraz Wenus z Marsem. ${marriageResonance}
           </p>
           <div class="syn-pill-grid">
             ${T(
               `OŚ MAŁŻEŃSTWA ☉/☽ (${d.nameA})`,
               `<div style="font-size:1rem;color:#C9A96E;font-weight:600;"><span class="syn-glyph">${dos.mpSunMoonA.glyph}</span> ${dos.mpSunMoonA.name} ${dos.mpSunMoonA.formatted} <span style="opacity:0.65;font-size:0.8rem;">(Mod 90°: ${(dos.mpSunMoonA.lon % 90).toFixed(1)}°)</span></div>
-               <div style="font-size:0.76rem;opacity:0.7;margin-top:0.3rem;">Wzorzec stałego partnerstwa i zaufania ${atA}.</div>`,
-              M(`Punkt spotkania woli z potrzebą bezpiecznego domu. Odsłania cichy wzorzec miłości ${atA} oraz warunek, bez którego w tym związku zaczyna brakować tlenu.`, dos.mpSunMoonA, 'marriage')
+               <div style="font-size:0.76rem;opacity:0.7;margin-top:0.3rem;">Stałe partnerstwo i zaufanie ${atA}.</div>`,
+              M(`Punkt między Słońcem a Księżycem ${atA} — pokazuje, co daje poczucie trwałego oparcia w związku.`, dos.mpSunMoonA, 'marriage')
             )}
             ${T(
               `OŚ MAŁŻEŃSTWA ☉/☽ (${d.nameB})`,
               `<div style="font-size:1rem;color:#C9A96E;font-weight:600;"><span class="syn-glyph">${dos.mpSunMoonB.glyph}</span> ${dos.mpSunMoonB.name} ${dos.mpSunMoonB.formatted} <span style="opacity:0.65;font-size:0.8rem;">(Mod 90°: ${(dos.mpSunMoonB.lon % 90).toFixed(1)}°)</span></div>
-               <div style="font-size:0.76rem;opacity:0.7;margin-top:0.3rem;">Punkt czuły więzi i długoterminowego zaufania ${atB}.</div>`,
-              M(`Punkt spotkania świadomego wyboru z potrzebą czułości. Pokazuje cichy wzorzec więzi ${atB} i to, przy kim da się odłożyć ostrożność na lata.`, dos.mpSunMoonB, 'marriage')
+               <div style="font-size:0.76rem;opacity:0.7;margin-top:0.3rem;">Stałe partnerstwo i zaufanie ${atB}.</div>`,
+              M(`Punkt między Słońcem a Księżycem ${atB} — wskazuje, przy kim łatwiej o spokojną wierność na lata.`, dos.mpSunMoonB, 'marriage')
             )}
             ${T(
               `OŚ POŻĄDANIA ♀/♂ (${d.nameA})`,
               `<div style="font-size:1rem;color:#FAF8F5;font-weight:600;"><span class="syn-glyph">${dos.mpVenMarA.glyph}</span> ${dos.mpVenMarA.name} ${dos.mpVenMarA.formatted} <span style="opacity:0.65;font-size:0.8rem;">(Mod 90°: ${(dos.mpVenMarA.lon % 90).toFixed(1)}°)</span></div>
-               <div style="font-size:0.76rem;opacity:0.7;margin-top:0.3rem;">Kod pasji, uwodzenia i temperamentu (${dos.mpVenMarA.element}).</div>`,
-              M(`Punkt napięcia między pragnieniem bliskości a sposobem działania (midpoint Wenus i Marsa). Wskazuje bodziec, który najszybciej przełamuje rezerwę ${atA} i uruchamia fizyczne przyciąganie.`, dos.mpVenMarA, 'desire')
+               <div style="font-size:0.76rem;opacity:0.7;margin-top:0.3rem;">Temperament i przyciąganie (${dos.mpVenMarA.element}).</div>`,
+              M(`Punkt między Wenus a Marsem ${atA} — pokazuje, jaki dotyk, rytm i postawa najszybciej przełamują rezerwę.`, dos.mpVenMarA, 'desire')
             )}
             ${T(
               `OŚ POŻĄDANIA ♀/♂ (${d.nameB})`,
               `<div style="font-size:1rem;color:#FAF8F5;font-weight:600;"><span class="syn-glyph">${dos.mpVenMarB.glyph}</span> ${dos.mpVenMarB.name} ${dos.mpVenMarB.formatted} <span style="opacity:0.65;font-size:0.8rem;">(Mod 90°: ${(dos.mpVenMarB.lon % 90).toFixed(1)}°)</span></div>
-               <div style="font-size:0.76rem;opacity:0.7;margin-top:0.3rem;">Punkt zapłonu erotycznego i ekspresji uczuć (${dos.mpVenMarB.element}, Δ90°: ${dos.ebertinDesireDelta.toFixed(1)}°).</div>`,
-              M(`Bezpośredni klucz temperamentu seksualnego (punkt środkowy Wenus i Marsa). Określa styl inicjatywy, tempa i dotyku, na który ${d.nameB} reaguje najmocniej.`, dos.mpVenMarB, 'desire')
+               <div style="font-size:0.76rem;opacity:0.7;margin-top:0.3rem;">Temperament i dynamika zbliżeń (${dos.mpVenMarB.element}, Δ90°: ${dos.ebertinDesireDelta.toFixed(1)}°).</div>`,
+              M(`Punkt między Wenus a Marsem ${atB} — określa styl inicjatywy i bliskości, na który ${(d.nameB === 'Ona' || d.nameB === 'On') ? (d.genderB === 'f' ? 'partnerka' : 'partner') : d.nameB} reaguje najmocniej.`, dos.mpVenMarB, 'desire')
             )}
           </div>
         </div>

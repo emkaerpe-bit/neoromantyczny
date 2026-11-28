@@ -221,6 +221,7 @@
       box.className = 'syn-exp-revealed';
       box.innerHTML = signBox ? signBox.outerHTML : `<div style="font-size:0.81rem;line-height:1.58;color:rgba(250,248,245,0.88);margin-top:0.55rem;padding-top:0.5rem;border-top:1px solid rgba(255,255,255,0.08);">${def.innerHTML}</div>`;
       card.appendChild(box);
+      if (signBox) signBox.style.display = 'none';
     });
   }
 
@@ -313,7 +314,7 @@
       const dLat = Math.asin(Math.max(-1, Math.min(1, sz / len))) * 180 / Math.PI, dLon = Math.atan2(sy, sx) * 180 / Math.PI;
       const davDt = new Date((utcA.getTime() + utcB.getTime()) / 2);
       const dSun = U.formatPos(getLon('Sun', davDt)), dMoon = U.formatPos(getLon('Moon', davDt)), dVen = U.formatPos(getLon('Venus', davDt));
-      const davDesc = `Wspólny środek czasu łączy Słońce w znaku ${dSun.gen} oraz Księżyc w znaku ${dMoon.gen}. W praktyce daje to klimat związku, w którym na zewnątrz pokazujecie siłę żywiołu ${M ? M.elemGen(dSun.element) : dSun.element}, a w domu ładujecie baterie przez żywioł ${M ? M.elemGen(dMoon.element) : dMoon.element}.`;
+      const davDesc = `Wspólny środek czasu łączy Słońce w znaku ${dSun.gen} oraz Księżyc w znaku ${dMoon.gen}. W praktyce daje to klimat związku, w którym na zewnątrz pokazujecie siłę żywiołu ${M ? M.elemGen(dSun.element) : dSun.element}, a w domu odpoczywacie w rytmie żywiołu ${M ? M.elemGen(dMoon.element) : dMoon.element}.`;
       chaps[1].insertAdjacentHTML('beforeend', `<div class="syn-grid-2" style="margin-top:1rem;margin-bottom:0;"><div class="syn-stat-box"><div class="syn-card-tag">♄ SATURN KOMPOZYTOWY (${compSat.name} ${compSat.formatted})</div><p style="font-size:0.84rem;line-height:1.6;margin:0.35rem 0 0;">${ED.COMP_SATURN[compSat.element] || ''}</p></div><div class="syn-stat-box"><div class="syn-card-tag">HOROSKOP DAVISONA 3D (${Math.abs(dLat).toFixed(1)}&deg;${dLat >= 0 ? 'N' : 'S'}, ${Math.abs(dLon).toFixed(1)}&deg;${dLon >= 0 ? 'E' : 'W'})</div><div class="syn-mono-meta" style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:#C9A96E;margin-top:0.35rem;">Środek czasu (${dos.davisonDate}): ☉ ${dSun.name} (${dSun.formatted}) &bull; ☽ ${dMoon.name} (${dMoon.formatted}) &bull; ♀ ${dVen.name} (${dVen.formatted})</div><p style="font-size:0.84rem;line-height:1.6;margin:0.45rem 0 0;">${davDesc}</p></div></div>`);
     }
 
