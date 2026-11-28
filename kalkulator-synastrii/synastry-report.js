@@ -642,23 +642,6 @@
             <div><strong>Kiedy przyjdzie próba — i jak rozpalić bliskość na nowo? <span class="syn-loss-planet">(Kalendarz 12M i Wenus ♀)</span></strong><p>Osobista mapa napięć i przełomów na najbliższe 12 miesięcy, tajny kod zmysłów Wenus oraz 5 pytań na noc szczerej rozmowy we dwoje.</p></div>
           </div>
         </div>
-        <div class="syn-live-preview-grid" aria-label="Podgląd gotowych wyliczeń dla Waszej pary">
-          <div class="syn-live-preview-card">
-            <div class="syn-live-preview-label">✦ Asymetria zaangażowania</div>
-            <div class="syn-live-preview-val">
-              <strong>${d.nameA}</strong> <span class="syn-live-mask" aria-hidden="true">██%</span>
-              <span style="opacity:0.55;">vs</span>
-              <strong>${d.nameB}</strong> <span class="syn-live-mask" aria-hidden="true">██%</span>
-            </div>
-          </div>
-          <div class="syn-live-preview-card">
-            <div class="syn-live-preview-label">✦ Najtrudniejszy miesiąc (12M)</div>
-            <div class="syn-live-preview-val">
-              <span>Okno próby dla ${d.nameA} i ${d.nameB}:</span>
-              <span class="syn-live-mask" aria-hidden="true">████ 2027</span>
-            </div>
-          </div>
-        </div>
         <div style="margin-top:1.2rem;text-align:center;">
           <div style="font-family:'Inter',sans-serif;font-size:0.82rem;color:#F5E4A0;font-weight:500;margin-bottom:0.65rem;">
             ✦ Black Weekend — cena promocyjna tylko do poniedziałku (30.11) do 23:59
