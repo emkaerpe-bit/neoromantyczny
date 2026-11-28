@@ -329,24 +329,34 @@ function buildMoonCollision(chartA, chartB, rawNameA, rawNameB, syn, gAIn, gBIn)
   const gA = M ? M.inferGender(rawNameA, gAIn || 'f') : (gAIn || 'f');
   const gB = M ? M.inferGender(rawNameB, gBIn || 'm') : (gBIn || 'm');
   const both = M ? M.pairBoth(gA, gB) : 'oboje';
-  const nameA = escapeHtmlSyn(rawNameA), nameB = escapeHtmlSyn(rawNameB);
+  const proseName = (raw, g, isSecondAnon) => {
+    const t = String(raw || '').trim();
+    if (!t || t === 'Ona' || t === 'On') {
+      if (isSecondAnon) return g === 'f' ? 'partnerka' : 'partner';
+      return 'pierwsza osoba';
+    }
+    return escapeHtmlSyn(t);
+  };
+  const bothAnonSame = (!rawNameA || rawNameA === 'Ona' || rawNameA === 'On') && (!rawNameB || rawNameB === 'Ona' || rawNameB === 'On') && gA === gB;
+  const nameA = proseName(rawNameA, gA, !bothAnonSame), nameB = proseName(rawNameB, gB, true);
   const mA = chartA && chartA.moon ? chartA.moon : { name: 'Baran' };
   const mB = chartB && chartB.moon ? chartB.moon : { name: 'Byk' };
   const infoA = getMoonElementAndModality(mA.name), infoB = getMoonElementAndModality(mB.name);
   const pairKey = [infoA.el, infoB.el].sort().join('+');
   const friction = syn && typeof syn.friction === 'number' ? syn.friction : 50;
   const dativeBoth = M ? M.pairDative(gA, gB) : 'obojgu';
+  const capF = (s) => s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
   let loopDesc = '';
   if (pairKey === 'Ogień+Woda') {
     const fN = infoA.el === 'Ogień' ? nameA : nameB, wN = infoA.el === 'Woda' ? nameA : nameB;
     const wG = infoA.el === 'Woda' ? gA : gB;
     const silent = wG === 'f' ? 'milknie i odsuwa zaufanie' : 'milknie i wycofuje się w ciszę';
-    loopDesc = `${fN} podnosi głos i oczekuje odpowiedzi od razu, przez co ${wN} odbiera nacisk w formie ostrego zarzutu, ${silent}. Krótki kwadrans spokojnej przerwy zatrzymuje tę spiralę, zanim narosną zbędne urazy.`;
+    loopDesc = `${capF(fN)} podnosi głos i oczekuje odpowiedzi od razu, przez co ${wN} odbiera nacisk w formie ostrego zarzutu, ${silent}. Krótki kwadrans spokojnej przerwy zatrzymuje tę spiralę, zanim narosną zbędne urazy.`;
   } else if (pairKey === 'Powietrze+Ziemia') {
     const eN = infoA.el === 'Ziemia' ? nameA : nameB, aN = infoA.el === 'Powietrze' ? nameA : nameB;
     const aG = infoA.el === 'Powietrze' ? gA : gB;
     const grilled = aG === 'f' ? 'czuje się przyciśnięta do ściany' : 'czuje się przyciśnięty do ściany';
-    loopDesc = `${eN} oczekuje jasnych ustaleń oraz konkretnych faktów na stole, podczas gdy ${aN} potrzebuje najpierw omówić kontekst i ${grilled} przy twardych pytaniach. Oddzielenie rozmowy o uczuciach od spraw z kalendarza przynosi ulgę.`;
+    loopDesc = `${capF(eN)} oczekuje jasnych ustaleń oraz konkretnych faktów na stole, podczas gdy ${aN} potrzebuje najpierw omówić kontekst i ${grilled} przy twardych pytaniach. Oddzielenie rozmowy o uczuciach od spraw z kalendarza przynosi ulgę.`;
   } else if (pairKey === 'Ogień+Ziemia') {
     loopDesc = 'Jedna osoba naciska na szybką zmianę kursu pod wpływem chwili, natomiast partner z ostrożności wstrzymuje ruch i brzmi wtedy zbyt chłodno. Spokojny podział ról przed ważną decyzją pozwala wykorzystać oba talenty bez tarcia.';
   } else if (pairKey === 'Powietrze+Woda') {

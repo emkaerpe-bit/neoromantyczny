@@ -3,51 +3,63 @@
 (function () {
   window.__SYN_PAIR_TEXTS__ = window.__SYN_PAIR_TEXTS__ || {};
   const P = window.__SYN_PAIR_TEXTS__;
-  const u = (ctx) => ctx.reactor.nom ? `u ${ctx.reactor.gen}` : 'po drugiej stronie';
-  const aN = (ctx) => ctx.actor.nom || 'Pierwsza osoba';
-  const rN = (ctx) => ctx.reactor.nom || 'druga osoba';
+  const isAnon = (nom) => !nom || nom === 'Ona' || nom === 'On';
+  const roleWord = (person) => (person && person.gender === 'f') ? 'partnerka' : 'partner';
+  const capW = (s) => s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+  const u = (ctx) => {
+    if (!ctx.reactor.nom) return 'po drugiej stronie';
+    if (isAnon(ctx.reactor.nom)) return ctx.reactor.gender === 'f' ? 'u partnerki' : 'u partnera';
+    return `u ${ctx.reactor.gen}`;
+  };
+  const aN = (ctx) => isAnon(ctx.actor.nom) ? roleWord(ctx.actor) : ctx.actor.nom;
+  const rN = (ctx) => isAnon(ctx.reactor.nom) ? roleWord(ctx.reactor) : ctx.reactor.nom;
+  const aGen = (ctx) => isAnon(ctx.actor.nom) ? (ctx.actor.gender === 'f' ? 'partnerki' : 'partnera') : ctx.actor.gen;
+  const aAcc = (ctx) => isAnon(ctx.actor.nom) ? (ctx.actor.gender === 'f' ? 'partnerkę' : 'partnera') : ctx.actor.acc;
+  const aIns = (ctx) => isAnon(ctx.actor.nom) ? (ctx.actor.gender === 'f' ? 'partnerką' : 'partnerem') : ctx.actor.ins;
+  const aLoc = (ctx) => isAnon(ctx.actor.nom) ? (ctx.actor.gender === 'f' ? 'partnerce' : 'partnerze') : (ctx.actor.loc || ctx.actor.nom);
+  const rDat = (ctx) => isAnon(ctx.reactor.nom) ? (ctx.reactor.gender === 'f' ? 'partnerce' : 'partnerowi') : ctx.reactor.dat;
   P['sun-sun'] = (ctx, h) => h
-    ? `Dobrze dogadujecie się w ważnych decyzjach, bo pewność siebie ${ctx.actor.gen} naturalnie dodaje odwagi ${u(ctx)}.`
+    ? `Dobrze dogadujecie się w ważnych decyzjach, bo pewność siebie ${aGen(ctx)} naturalnie dodaje odwagi ${u(ctx)}.`
     : `Kiedy brakuje jasnego podziału ról, ${aN(ctx)} i ${rN(ctx)} zaczynają rywalizować o wpływ na wspólne decyzje.`;
   P['moon-sun'] = (ctx, h) => h
-    ? `Zdecydowanie ${ctx.actor.gen} daje ciepłe poczucie bezpieczeństwa i spokoju wrażliwości ${u(ctx)}.`
+    ? `Zdecydowanie ${aGen(ctx)} daje ciepłe poczucie bezpieczeństwa i spokoju wrażliwości ${u(ctx)}.`
     : `Gdy ${aN(ctx)} działa zbyt stanowczo bez krótkiego wyjaśnienia, ${rN(ctx)} zamyka się w sobie z poczucia chłodu.`;
   P['mercury-sun'] = (ctx, h) => h
-    ? `Rozmawiacie bardzo lekko i rzeczowo, a słowa ${ctx.actor.gen} pomagają uporządkować wątpliwości ${u(ctx)}.`
+    ? `Rozmawiacie bardzo lekko i rzeczowo, a słowa ${aGen(ctx)} pomagają uporządkować wątpliwości ${u(ctx)}.`
     : `Łatwo wciągacie się w spór o rację, w którym jedna wypowiedź brzmi pouczająco, a partner czuje się lekceważony.`;
   P['sun-venus'] = (ctx, h) => h
     ? `Od pierwszego spotkania czujecie naturalną sympatię i potraficie cieszyć się nawet zwykłym wspólnym wieczorem.`
     : `Próbujecie utrzymać miłą atmosferę kosztem przemilczanej zadry, dopóki drobna uwaga nie wywoła nagłego żalu.`;
   P['mars-sun'] = (ctx, h) => h
-    ? `Wzajemnie mobilizujecie się do działania, a energia ${ctx.actor.gen} wyraźnie budzi śmiałość i zapał ${u(ctx)}.`
+    ? `Wzajemnie mobilizujecie się do działania, a energia ${aGen(ctx)} wyraźnie budzi śmiałość i zapał ${u(ctx)}.`
     : `Silne przyciąganie szybko miesza się tu ze sporem o to, kto ma narzucać tempo w trudniejszym dniu.`;
   P['jupiter-sun'] = (ctx, h) => h
-    ? `Przy ${ctx.actor.loc || ctx.actor.nom} rośnie poczucie humoru, swoboda oraz odwaga do podejmowania wspólnych, śmielszych planów.`
+    ? `Przy ${aLoc(ctx)} rośnie poczucie humoru, swoboda oraz odwaga do podejmowania wspólnych, śmielszych planów.`
     : `Łatwo składacie sobie wielkie obietnice w dobrym nastroju, po których w zwykły wtorek brakuje pilnowania konkretów.`;
   P['saturn-sun'] = (ctx, h) => h
-    ? `Możecie na sobie polegać w trudniejszym momencie, bo słowo dane przez ${ctx.actor.acc} zachowuje swoją wagę.`
-    : `${rN(ctx)} potrafi odbierać powagę ${ctx.actor.gen} zbyt osobiście, co studzi spontaniczną radość oraz czułość.`;
+    ? `Możecie na sobie polegać w trudniejszym momencie, bo słowo dane przez ${aAcc(ctx)} zachowuje swoją wagę.`
+    : `${capW(rN(ctx))} potrafi odbierać powagę ${aGen(ctx)} zbyt osobiście, co studzi spontaniczną radość oraz czułość.`;
   P['node-sun'] = (ctx, h) => h
-    ? `Obecność ${ctx.actor.gen} wyraźnie porusza ważne decyzje ${u(ctx)} i skłania do poważniejszego spojrzenia w przyszłość.`
-    : `Kontakt z ${ctx.actor.ins} szybko wybija z wygodnych przyzwyczajeń, dlatego na starcie pojawia się wewnętrzny opór.`;
+    ? `Obecność ${aGen(ctx)} wyraźnie porusza ważne decyzje ${u(ctx)} i skłania do poważniejszego spojrzenia w przyszłość.`
+    : `Kontakt z ${aIns(ctx)} szybko wybija z wygodnych przyzwyczajeń, dlatego na starcie pojawia się wewnętrzny opór.`;
   P['moon-moon'] = (ctx, h) => h
     ? `Macie podobny rytm odpoczynku w domu i bez długich tłumaczeń czujecie, kiedy potrzeba ciszy albo rozmowy.`
     : `W stresie reagujecie zupełnie inaczej, ponieważ to, co ${aN(ctx)} chce od razu przegadać, ${rN(ctx)} woli przeczekać osobno.`;
   P['mercury-moon'] = (ctx, h) => h
-    ? `${aN(ctx)} potrafi łagodnie nazwać emocje i tęsknoty ${u(ctx)}, nie raniąc przy tym wrażliwej natury.`
-    : `Chłodna logika ${ctx.actor.gen} dotyka czułego miejsca ${u(ctx)}, gdy w trudnej chwili bardziej potrzeba ciepła niż argumentów.`;
+    ? `${capW(aN(ctx))} potrafi łagodnie nazwać emocje i tęsknoty ${u(ctx)}, nie raniąc przy tym wrażliwej natury.`
+    : `Chłodna logika ${aGen(ctx)} dotyka czułego miejsca ${u(ctx)}, gdy w trudnej chwili bardziej potrzeba ciepła niż argumentów.`;
   P['moon-venus'] = (ctx, h) => h
     ? `Wspólne mieszkanie szybko daje Wam poczucie ukojenia, czułości oraz spokojnego odpoczynku po długim dniu.`
     : `Różnicie się w potrzebie bliskości, ponieważ jedno z Was szuka przytulenia od razu, a partner potrzebuje odrobiny dystansu.`;
   P['mars-moon'] = (ctx, h) => h
-    ? `Silna potrzeba opieki oraz namiętność ${ctx.actor.gen} dają ${ctx.reactor.dat} poczucie ważności i wyraźnego zaangażowania.`
-    : `Ostre słowo rzucone w nerwach przez ${ctx.actor.acc} trafia w czuły punkt ${u(ctx)}, zanim opadną pierwsze emocje.`;
+    ? `Silna potrzeba opieki oraz namiętność ${aGen(ctx)} dają ${rDat(ctx)} poczucie ważności i wyraźnego zaangażowania.`
+    : `Ostre słowo rzucone w nerwach przez ${aAcc(ctx)} trafia w czuły punkt ${u(ctx)}, zanim opadną pierwsze emocje.`;
   P['jupiter-moon'] = (ctx, h) => h
     ? `Dajecie sobie dużo wyrozumiałości oraz przestrzeni, nie wypominając drobnych błędów przy zwykłym zmęczeniu.`
     : `Przesadna serdeczność lub brak umiaru w wydatkach i planach potrafią wprowadzić pod koniec tygodnia zbędny zamęt.`;
   P['moon-saturn'] = (ctx, h) => h
-    ? `Lojalność i spokój ${ctx.actor.gen} dają Wam trwałe oparcie wtedy, gdy wokół pojawia się gorszy nastrój.`
-    : `Obowiązki biorą górę nad czułością, przez co potrzeba bliskości odbija się nieraz od chłodnego opanowania ${ctx.actor.gen}.`;
+    ? `Lojalność i spokój ${aGen(ctx)} dają Wam trwałe oparcie wtedy, gdy wokół pojawia się gorszy nastrój.`
+    : `Obowiązki biorą górę nad czułością, przez co potrzeba bliskości odbija się nieraz od chłodnego opanowania ${aGen(ctx)}.`;
   P['moon-node'] = (ctx, h) => h
     ? `Od pierwszego spotkania pojawia się między Wami ciche poczucie swojskości i łatwe zrozumienie emocji.`
     : `Dawne nawyki wyniesione z rodzinnych domów zmuszają Was do szukania własnego, bardziej świadomego sposobu na bliskość.`;
@@ -59,21 +71,21 @@
     : `Owijacie trudne sprawy w nadmierną grzeczność, żeby nie zepsuć wieczoru, przez co ważne pytania zostają bez odpowiedzi.`;
   P['mars-mercury'] = (ctx, h) => h
     ? `Szybko przechodzicie od rozmowy do wspólnego działania, a żywy dowcip łatwo rozładowuje drobne napięcia.`
-    : `Ostra ironia ${ctx.actor.gen} potrafi w złości zranić głębiej niż krzyk i trudno potem cofnąć zdanie rzucone z uśmiechem.`;
+    : `Ostra ironia ${aGen(ctx)} potrafi w złości zranić głębiej niż krzyk i trudno potem cofnąć zdanie rzucone z uśmiechem.`;
   P['jupiter-mercury'] = (ctx, h) => h
     ? `Wspólne dyskusje otwierają głowy na nowe pomysły oraz uczą patrzeć na życiowe wybory bez lęku.`
     : `Przeskakujecie konkretne fakty w obronie wielkich tez, spierając się o rację zamiast spokojnie się wysłuchać.`;
   P['mercury-saturn'] = (ctx, h) => h
     ? `Rozmawiacie poważnie i rzetelnie, dlatego dane obietnice oraz wspólne plany mają realne pokrycie w czynach.`
-    : `Krytyczny ton ${ctx.actor.gen} wytykający drobne pomyłki szybko studzi zapał i zamyka chęć rozmowy ${u(ctx)}.`;
+    : `Krytyczny ton ${aGen(ctx)} wytykający drobne pomyłki szybko studzi zapał i zamyka chęć rozmowy ${u(ctx)}.`;
   P['mercury-node'] = (ctx, h) => h
-    ? `Jedno trafne spostrzeżenie ${ctx.actor.gen} potrafi uporządkować ważne plany i podsunąć mądre wyjście z kłopotu.`
-    : `Słowa ${ctx.actor.gen} budzą na początku opór, ponieważ zmuszają do porzucenia starych wymówek i nawyków.`;
+    ? `Jedno trafne spostrzeżenie ${aGen(ctx)} potrafi uporządkować ważne plany i podsunąć mądre wyjście z kłopotu.`
+    : `Słowa ${aGen(ctx)} budzą na początku opór, ponieważ zmuszają do porzucenia starych wymówek i nawyków.`;
   P['venus-venus'] = (ctx, h) => h
     ? `Macie zbliżone wyczucie estetyki oraz czułości, dzięki czemu łatwo tworzycie przyjemną atmosferę we dwoje.`
     : `Różnicie się oceną tego, w jakim geście widać uważność, co bywa powodem cichych porównań o drobne przywileje.`;
   P['mars-venus'] = (ctx, h) => h
-    ? `Inicjatywa ${ctx.actor.gen} oraz zmysłowość ${u(ctx)} natychmiast się uzupełniają, tworząc żywe przyciąganie fizyczne.`
+    ? `Inicjatywa ${aGen(ctx)} oraz zmysłowość ${u(ctx)} natychmiast się uzupełniają, tworząc żywe przyciąganie fizyczne.`
     : `Silne pragnienie w sypialni miesza się z zazdrością oraz napięciem o to, kto ma wyznaczać tempo zbliżenia.`;
   P['jupiter-venus'] = (ctx, h) => h
     ? `Chętnie celebrujecie wspólny czas, okazujecie sobie hojność i wnosicie do związku dużo szczerej radości.`
@@ -82,7 +94,7 @@
     ? `Uczucia dojrzewają tu spokojnie i nabierają trwałej wierności, która nie słabnie przy gorszym tygodniu.`
     : `Obawa przed zranieniem chowa się za chłodną rezerwą, przez co ${aN(ctx)} długo czeka na dowody zaangażowania.`;
   P['node-venus'] = (ctx, h) => h
-    ? `Spotkanie z ${ctx.actor.ins} otwiera serce na czułość po długiej ostrożności i uczy zaufania w relacji.`
+    ? `Spotkanie z ${aIns(ctx)} otwiera serce na czułość po długiej ostrożności i uczy zaufania w relacji.`
     : `Bliskość uczy Was odróżniać dawny głód miłości od dojrzałego wyboru i realnych możliwości partnera.`;
   P['mars-mars'] = (ctx, h) => h
     ? `Macie podobny temperament działania i apetyt na bliskość, dzięki czemu zgodnie ruszacie po wspólne cele.`
@@ -92,7 +104,7 @@
     : `W gniewie lub ryzyku podbijacie stawkę zbyt wysoko, zapominając o rozsądnych granicach oraz konsekwencjach.`;
   P['mars-saturn'] = (ctx, h) => h
     ? `Zapał zyskuje tu cierpliwość oraz plan, więc potraficie wspólnie przetrwać trudniejszy okres bez pęknięcia.`
-    : `Zapał ${ctx.actor.gen} zderza się z twardą ostrożnością ${u(ctx)}, co bywa odbierane jako celowe blokowanie ruchu.`;
+    : `Zapał ${aGen(ctx)} zderza się z twardą ostrożnością ${u(ctx)}, co bywa odbierane jako celowe blokowanie ruchu.`;
   P['mars-node'] = (ctx, h) => h
     ? `Kontakt daje Wam odwagę do zrobienia kroku naprzód dokładnie tam, gdzie od dawna brakowało decyzji.`
     : `Gorące spięcie uczy stawiać granice otwarcie i mówić nie bez chowania żalu pod uprzejmością.`;
@@ -103,7 +115,7 @@
     ? `Optymizm i rozmach jednej osoby spotykają się z trzeźwym planem partnera, dając rzadką równowagę w decyzjach.`
     : `Przeciągacie linę między śmiałym pomysłem a lękiem o jutro, dopóki obu osobom nie zabraknie cierpliwości.`;
   P['jupiter-node'] = (ctx, h) => h
-    ? `Obecność ${ctx.actor.gen} wnosi sprzyjające okazje, poszerza grono życzliwych ludzi i dodaje wiary we własne siły.`
+    ? `Obecność ${aGen(ctx)} wnosi sprzyjające okazje, poszerza grono życzliwych ludzi i dodaje wiary we własne siły.`
     : `Łatwo uwierzyć tu w sam szczęśliwy traf zamiast dopilnować zwykłej konsekwencji oraz pracowitości.`;
   P['saturn-saturn'] = (ctx, h) => h
     ? `Podobnie szanujecie czas, rzetelną pracę i dotrzymane słowo, budując bardzo przewidywalne, spokojne oparcie.`
@@ -122,10 +134,10 @@
     : `Starcie dwóch bardzo silnych woli zamienia namiętność w cichą walkę o przewagę, gdy brakuje pełnej szczerości.`;
   P['moon-pluto'] = (ctx, h) => h
     ? `Błyskawicznie czytacie swoje nastroje jeszcze przed rozmową i potraficie przyjąć swoje najczulsze lęki.`
-    : `Lęk o pełne zaufanie skłania ${ctx.actor.acc} do nadmiernej kontroli zamiast spokojnego pytania o potrzeby.`;
+    : `Lęk o pełne zaufanie skłania ${aAcc(ctx)} do nadmiernej kontroli zamiast spokojnego pytania o potrzeby.`;
   P['pluto-sun'] = (ctx, h) => h
-    ? `Przy ${ctx.actor.loc || ctx.actor.nom} łatwiej odrzucić udawane role, odkryć własną siłę i stanąć w pełni otwartej relacji.`
-    : `Duma podpowiada twardy opór przed silnym wpływem ${ctx.actor.gen}, co rodzi niepotrzebne napięcie o niezależność.`;
+    ? `Przy ${aLoc(ctx)} łatwiej odrzucić udawane role, odkryć własną siłę i stanąć w pełni otwartej relacji.`
+    : `Duma podpowiada twardy opór przed silnym wpływem ${aGen(ctx)}, co rodzi niepotrzebne napięcie o niezależność.`;
   P['lilith-venus'] = (ctx, h) => h
     ? `Za zamkniętymi drzwiami opadają wszelkie zahamowania, budząc odważną zmysłowość oraz swobodę dotyku.`
     : `Powstaje napięcie między grzecznym wizerunkiem na zewnątrz a silnym pragnieniem bliskości bez ograniczeń.`;
@@ -672,46 +684,98 @@
     return window.__SYNASTRY_FREE_TEXTS__ ? window.__SYNASTRY_FREE_TEXTS__.buildMaturityLesson(d, dos) : { title: '', body: '', meta: '' };
   }
 
-  function buildLifeDomains(d, dos, houseHits) {
-    const M = typeof window !== 'undefined' ? window.SynPlMorphology : null;
+  function resolveLifePair(d, M) {
     const gA = M ? M.inferGender(d.nameA, d.genderA) : (d.genderA || 'f');
     const gB = M ? M.inferGender(d.nameB, d.genderB) : (d.genderB || 'm');
+    const isAnon = (n) => !n || n === 'Ona' || n === 'On';
+    const anonA = isAnon(d.nameA), anonB = isAnon(d.nameB);
+    const role = (g, isFirstSame) => {
+      if (isFirstSame) return { nom: 'pierwsza osoba', gen: 'pierwszej osoby', ins: 'pierwszą osobą' };
+      return g === 'f' ? { nom: 'partnerka', gen: 'partnerki', ins: 'partnerką' } : { nom: 'partner', gen: 'partnera', ins: 'partnerem' };
+    };
+    const a = anonA ? role(gA, anonB && gA === gB) : (M ? M.inflectName(d.nameA, gA) : { nom: d.nameA, gen: d.nameA, ins: d.nameA });
+    const b = anonB ? role(gB, false) : (M ? M.inflectName(d.nameB, gB) : { nom: d.nameB, gen: d.nameB, ins: d.nameB });
     const both = M ? M.pairBoth(gA, gB) : 'oboje';
+    const cap = (s) => s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+    const pick = (elA, elB) => {
+      const key = [elA, elB].sort().join('+');
+      const aFirst = key.startsWith(elA + '+');
+      return { key, lead: aFirst ? a : b, follow: aFirst ? b : a, both, bothCap: cap(both), cap };
+    };
+    return { a, b, both, bothCap: cap(both), cap, pick };
+  }
+
+  const LIFE_MONEY_PROSE = {
+    'Ogień+Ogień': (p) => `${p.bothCap} traktujecie pieniądze jako paliwo dla żywych przeżyć i śmiałych gestów, szybko nudząc się samą księgowością. Najwięcej spokoju daje Wam podział na żelazne koszty domu oraz osobne kieszenie na własne zachcianki bez rozliczania.`,
+    'Ziemia+Ziemia': () => `Poczucie oparcia budujecie przez solidną jakość, własny dach nad głową i niechęć do ryzykownych długów. Gdy odłożycie bezpieczną rezerwę, nie żałujcie sobie raz na miesiąc wspólnej przyjemności ponad zwykły plan.`,
+    'Powietrze+Powietrze': () => `Pieniądze krążą u Was lekko między wyjazdami, książkami, spotkaniami i nagłymi pomysłami rzuconymi przy kawie. Zamiast sztywnej kontroli paragonów lepiej działa krótka rozmowa raz w miesiącu o tym, na co teraz zbieracie.`,
+    'Woda+Woda': () => `Wydatki splatają się u Was z nastrojem i potrzebą oparcia, dlatego cichy niepokój o jutro potrafi szybko zepsuć wspólną kolację. Najłatwiej uniknąć napięcia, ustalając wspólną poduszkę finansową oraz prawo do drobnych gestów z serca.`,
+    'Ogień+Powietrze': (p) => `${p.cap(p.lead.nom)} wydaje pod wpływem pierwszego impulsu i chce od razu zobaczyć efekt, podczas gdy ${p.follow.nom} łatwo ulega pokusie nowości, biletów i kolejnych planów. Wspólna pula na mieszkanie oraz oddzielne środki na własne pasje zdejmą z Was cichą presję.`,
+    'Ogień+Woda': (p) => `${p.cap(p.lead.nom)} chętnie ryzykuje większy wydatek dla mocnego wrażenia, natomiast ${p.follow.nom} czyta w takich ruchach sygnał zagrożenia domowego spokoju. Uspokaja Was jasna granica między żelazną rezerwą a budżetem na spontaniczne wyjścia.`,
+    'Ogień+Ziemia': (p) => `${p.cap(p.lead.nom)} najchętniej płaci za gest i doświadczenie chwili, gdy ${p.follow.nom} woli mieć policzony koszt i trwałość na lata. Zamiast sporu między odwagą a oszczędnością pomaga wspólna kasa na dom i pełna swoboda przy własnych wydatkach.`,
+    'Powietrze+Woda': (p) => `Dla ${p.lead.gen} pieniądze służą głównie swobodzie i zmianie otoczenia, a u ${p.follow.gen} dają poczucie bezpiecznego zaplecza dla bliskich. Kiedy oddzielicie stałe opłaty od wolnych środków, przestaniecie czytać w cudzych zakupach braku troski.`,
+    'Powietrze+Ziemia': (p) => `${p.cap(p.lead.nom)} podchodzi do portfela lekko i chętnie płaci za wygodę w biegu, podczas gdy ${p.follow.nom} pamięta o terminach, ratach i przyszłych remontach. Wystarczy jedno proste ustalenie limitu wspólnych zakupów, by uniknąć zrzędliwej kontroli.`,
+    'Woda+Ziemia': (p) => `${p.bothCap} cenicie przewidywalny grunt i rzadko podejmujecie nieprzemyślane ruchy bez rezerwy w tle. Uważajcie jedynie, by ostrożność nie zamieniła wspólnych wieczorów w ciągłe odkładanie radości na później.`
+  };
+
+  const LIFE_HOME_PROSE = {
+    'Ogień+Ogień': () => `W Waszym mieszkaniu trudno o senną ciszę: emocje wybuchają głośno, ale równie szybko gasną przy dobrym humorze. Po długim tygodniu bardziej służy Wam ruch i wspólne wyjście niż siedzenie w czterech ścianach bez zajęcia.`,
+    'Ziemia+Ziemia': () => `Dom działa u Was najlepiej wtedy, gdy w pokojach panuje ład, a zapach dobrego jedzenia i spokojny wieczór wyciszają cały tydzień. Pilnujcie tylko, by wygoda własnej kanapy nie zamknęła Was całkowicie przed znajomymi.`,
+    'Powietrze+Powietrze': () => `Lubicie przestrzeń do rozmów, otwarte okna i gości wpadających bez wielodniowego planowania. Żeby nie rozminąć się w samym biegu wiadomości, wyznaczcie jeden wieczór w tygodniu wolny od telefonów i obcych spraw.`,
+    'Woda+Woda': () => `Nastroje przenoszą się między Wami bez słów od razu po wejściu do domu, przez co cudze zmęczenie potrafi szybko osiąść w całym mieszkaniu. Pomaga jasne mówienie od progu, kiedy potrzebujesz przytulenia, a kiedy pół godziny spokoju.`,
+    'Ogień+Powietrze': (p) => `${p.cap(p.lead.nom)} wnosi do domu nagłą energię i ochotę na działanie od razu, a ${p.follow.nom} podchwytuje rozmowę do późna w nocy. Dwie żywe natury potrzebują czasem osobnego pokoju na wyciszenie, zanim zmęczenie przejdzie w nerwowy żart.`,
+    'Ogień+Woda': (p) => `${p.cap(p.lead.nom)} oczyszcza głowę otwartą wymianą zdań i głośnym ruchem, podczas gdy ${p.follow.nom} leczy stres cichą obecnością bez krzyku. Kwadrans oddechu zaraz po powrocie z pracy chroni mieszkanie przed zderzeniem dwóch temperatur.`,
+    'Ogień+Ziemia': (p) => `${p.cap(p.lead.nom)} szybko nudzi się przewidywalnym schematem wieczoru, gdy ${p.follow.nom} regeneruje siły w uporządkowanym, cichym kącie. Szacunek do własnego rytmu odpoczynku sprawia, że wspólne wyjścia smakują znacznie lepiej niż wymuszona obecność.`,
+    'Powietrze+Woda': (p) => `Po powrocie do domu ${p.lead.nom} szuka żywej rozmowy o wrażeniach z całego dnia, a ${p.follow.nom} najpierw potrzebuje cichego odpoczynku bez trudnych pytań. Krótka pauza na progu uwalnia Was od wrażenia, że partner nie słucha.`,
+    'Powietrze+Ziemia': (p) => `${p.cap(p.lead.nom)} chce zmieniać wystrój, zapraszać ludzi i przegadywać pomysły, natomiast ${p.follow.nom} odpoczywa dopiero przy porządku w kuchni i jasnym grafiku. Kiedy nie narzucacie sobie tego samego tempa weekendu, dom przestaje być polem sporu.`,
+    'Woda+Ziemia': (p) => `${p.bothCap} najbardziej cenicie prywatny azyl za zamkniętymi drzwiami i ciepło budowane z dala od miejskiego zgiełku. Pamiętajcie jedynie, by nie zamykać uczuć w milczącym domyśle zamiast prostej prośby przed snem.`
+  };
+
+  const LIFE_WORK_PROSE = {
+    'Ogień+Ogień': (p) => `${p.bothCap} ruszacie do działania w pierwszej minucie, ale bez podziału zadań dwa mocne charaktery szybko zaczynają walczyć o ster. Wyznaczcie przed startem, kto prowadzi konkretny etap, a energię wyładujecie wspólnie zamiast na siebie.`,
+    'Ziemia+Ziemia': () => `Macie cierpliwość do remontów, dokumentów i dopinania spraw od początku do końca bez zbędnego zamieszania. Uważajcie jedynie, by twardy upór przy własnej metodzie nie zamienił zwykłego wyboru w wielodniowe przeciąganie liny.`,
+    'Powietrze+Powietrze': () => `Pomysłów na wyjazdy i wspólne projekty nie brakuje Wam nigdy, trudniej bywa z pilnowaniem terminu w środku tygodnia. Najlepiej działa spisanie trzech kroków na kartce i oddanie realizacji tej osobie, która ma akurat więcej czasu.`,
+    'Woda+Woda': () => `Tempo wspólnych zadań zależy u Was od klimatu między Wami: w zgodzie przenosicie góry, przy cichym żalu wszystko staje w miejscu. Zanim zabierzecie się za trudny temat, wyczyśćcie drobne napięcie krótką, życzliwą rozmową.`,
+    'Ogień+Powietrze': (p) => `${p.cap(p.lead.nom)} rzuca się od razu w działanie, podczas gdy ${p.follow.nom} najpierw szuka wariantów, pyta i zmienia zdanie po drodze. Krótkie ustalenie kierunku przed wyjściem z domu chroni przed irytacją o zbędne poprawki.`,
+    'Ogień+Woda': (p) => `${p.cap(p.lead.nom)} naciska na szybkie tempo i ostro się niecierpliwi, gdy ${p.follow.nom} potrzebuje chwili namysłu przed decyzją. Kiedy przestaniecie poganiać się tonem głosu, odwaga i wyczucie chwili zaczną świetnie się uzupełniać.`,
+    'Ogień+Ziemia': (p) => `${p.cap(p.lead.nom)} nadaje rozpęd i odważnie otwiera nowe sprawy, natomiast ${p.follow.nom} pilnuje kosztów, jakości oraz dopięcia finału. Ten duet robi najwięcej wtedy, gdy nikt nie podważa roli drugiego w połowie drogi.`,
+    'Powietrze+Woda': (p) => `${p.cap(p.lead.nom)} układa plan z perspektywy faktów i szybkiej wymiany zdań, a ${p.follow.nom} kieruje się przeczuciem i nastrojem chwili. Zamiast spierać się o sam sposób pracy, podzielcie zadania na część organizacyjną i wykonawczą.`,
+    'Powietrze+Ziemia': (p) => `${p.cap(p.lead.nom)} sypie świeżymi pomysłami i szybko się nudzi szczegółami, gdy ${p.follow.nom} metodycznie układa terminy, narzędzia i wykonanie. Jeśli podzielicie projekt na etap pomysłu i etap realizacji, zyskacie bardzo sprawny zespół.`,
+    'Woda+Ziemia': () => `Działacie po cichu i bez zbędnych fajerwerków, dowożąc wspólne cele krok po kroku własnym, spokojnym tempem. Zaufanie do tej niezawodności rośnie z każdym zamkniętym planem, jeśli tylko doceniacie włożony wysiłek na głos.`
+  };
+
+  function buildLifeDomains(d, dos, houseHits) {
+    const M = typeof window !== 'undefined' ? window.SynPlMorphology : null;
+    const lp = resolveLifePair(d, M);
     const has = (h) => Boolean(houseHits && houseHits.has(h));
-    const vA = dos.posA.venus.element, vB = dos.posB.venus.element;
-    const fA = M ? M.inflectName(d.nameA, gA) : { nom: d.nameA, gen: d.nameA };
-    const fB = M ? M.inflectName(d.nameB, gB) : { nom: d.nameB, gen: d.nameB };
-    const isImp = (e) => e === 'Ogień' || e === 'Powietrze';
+    const pVen = lp.pick(dos.posA.venus.element, dos.posB.venus.element);
+    const pMoon = lp.pick(dos.posA.moon.element, dos.posB.moon.element);
+    const pMars = lp.pick(dos.posA.mars.element, dos.posB.mars.element);
 
-    let money = `${fA.nom} i ${fB.nom} patrzą na wygodę oraz wydatki przez inny pryzmat, więc prosty podział na wspólne rachunki oraz własną pulę chroni przed wyrzutami.`;
-    if ((vA === 'Ziemia' && isImp(vB)) || (vB === 'Ziemia' && isImp(vA))) {
-      const earthN = vA === 'Ziemia' ? fA.nom : fB.nom, impN = vA === 'Ziemia' ? fB.nom : fA.nom;
-      money = `${earthN} pilnuje rezerw i trwałości zakupu, podczas gdy ${impN} wydaje pod wpływem chwili, więc pomaga jasny limit wspólnych decyzji.`;
-    } else if (!isImp(vA) && !isImp(vB)) {
-      money = `${both.charAt(0).toUpperCase() + both.slice(1)} cenicie finansowy spokój, więc rzadko grożą Wam nieprzemyślane zakupy, dopóki nie odmawiacie sobie przyjemności ze wspólnych wyjazdów.`;
-    } else if (isImp(vA) && isImp(vB)) {
-      money = `${both.charAt(0).toUpperCase() + both.slice(1)} lubicie wydawać na wrażenia oraz spontaniczne wyjścia, dlatego warto automatycznie odkładać stałą kwotę jeszcze przed startem miesiąca.`;
-    }
-    if (has(2)) money += ' Finanse mocno łączą się tu z poczuciem bezpieczeństwa.';
+    const money = (LIFE_MONEY_PROSE[pVen.key] || LIFE_MONEY_PROSE['Ogień+Ziemia'])(pVen);
+    const home = (LIFE_HOME_PROSE[pMoon.key] || LIFE_HOME_PROSE['Woda+Ziemia'])(pMoon);
+    const work = (LIFE_WORK_PROSE[pMars.key] || LIFE_WORK_PROSE['Powietrze+Ziemia'])(pMars);
 
-    const mA = dos.posA.moon.element, mB = dos.posB.moon.element;
-    const quiet = (e) => e === 'Ziemia' || e === 'Woda';
-    let home = '';
-    if (quiet(mA) && quiet(mB)) home = `${both.charAt(0).toUpperCase() + both.slice(1)} najlepiej odpoczywacie za zamkniętymi drzwiami z dala od nadmiaru gości, budując spokojną przystań, jeśli pamiętacie o wspólnych wyjściach.`;
-    else if (!quiet(mA) && !quiet(mB)) home = `${both.charAt(0).toUpperCase() + both.slice(1)} lubicie ruch, rozmowy do późna i otwarty dom, więc dla złapania oddechu warto pilnować jednego spokojnego wieczoru tylko we dwoje.`;
-    else home = `${quiet(mA) ? fA.nom : fB.nom} odpoczywa w ciszy domu, natomiast ${quiet(mA) ? fB.nom : fA.nom} po pracy potrzebuje rozmowy lub wyjścia, dlatego pomaga godzina spokoju na start.`;
-    if (has(4) || has(6)) home += ' Ład w mieszkaniu wpływa tu wprost na klimat.';
-
-    const rA = dos.posA.mars.element, rB = dos.posB.mars.element;
-    let work = `${fA.nom} i ${fB.nom} inaczej rozkładają tempo wspólnych zadań, więc najmniej spięć daje prosty podział ról już na samym początku.`;
-    if (rA === rB) work = `${both.charAt(0).toUpperCase() + both.slice(1)} macie podobny styl działania w remoncie lub podróży, trzeba tylko uważać w sporze, by oba upory nie walczyły o ster.`;
-    else if ((rA === 'Ogień' && rB === 'Ziemia') || (rB === 'Ogień' && rA === 'Ziemia')) work = `${rA === 'Ogień' ? fA.nom : fB.nom} nadaje rozpęd, a ${rA === 'Ziemia' ? fA.nom : fB.nom} pilnuje terminów oraz kosztów, tworząc skuteczny tandem bez niepotrzebnych tarć.`;
-    if (has(10)) work += ' Sprzyja Wam także wspólny cel zawodowy.';
-
+    const homeH = [has(4) ? '4.' : '', has(6) ? '6.' : ''].filter(Boolean).join('/');
     return [
-      { title: 'Budżet i styl wydawania', tag: 'WENUS • SATURN' + (has(2) ? ' • 2. DOM' : ''), body: money },
-      { title: 'Rytm mieszkania i odpoczynku', tag: 'KSIĘŻYCE' + (has(4) || has(6) ? ' • 4./6. DOM' : ''), body: home },
-      { title: 'Wspólne działanie i projekty', tag: 'MARS • MERKURY' + (has(10) ? ' • 10. DOM' : ''), body: work }
+      {
+        title: 'Budżet i styl wydawania',
+        tag: 'WENUS • SATURN' + (has(2) ? ' • 2. DOM' : has(8) ? ' • 8. DOM' : ''),
+        meta: `♀ ${d.nameA}: ${dos.posA.venus.name} (♄ ${dos.posA.saturn.name}) • ♀ ${d.nameB}: ${dos.posB.venus.name} (♄ ${dos.posB.saturn.name})`,
+        body: money
+      },
+      {
+        title: 'Rytm mieszkania i odpoczynku',
+        tag: 'KSIĘŻYCE' + (homeH ? ` • ${homeH} DOM` : ''),
+        meta: `☽ ${d.nameA}: ${dos.posA.moon.name} • ☽ ${d.nameB}: ${dos.posB.moon.name}`,
+        body: home
+      },
+      {
+        title: 'Wspólne działanie i projekty',
+        tag: 'MARS • MERKURY' + (has(10) ? ' • 10. DOM' : has(3) ? ' • 3. DOM' : ''),
+        meta: `♂ ${d.nameA}: ${dos.posA.mars.name} (☿ ${dos.posA.mercury.name}) • ♂ ${d.nameB}: ${dos.posB.mars.name} (☿ ${dos.posB.mercury.name})`,
+        body: work
+      }
     ];
   }
 

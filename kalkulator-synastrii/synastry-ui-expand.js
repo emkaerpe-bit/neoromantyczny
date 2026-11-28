@@ -174,7 +174,8 @@
       const cards = LD.buildLifeDomains(d, dos, houseHits).map((c) => `
         <div class="syn-stat-box">
           <div class="syn-card-tag">${esc(c.tag)}</div>
-          <div style="font-family:'Playfair Display',Georgia,serif;font-size:1.05rem;font-weight:700;color:#FAF8F5;margin-bottom:0.35rem;">${esc(c.title)}</div>
+          <div style="font-family:'Playfair Display',Georgia,serif;font-size:1.05rem;font-weight:700;color:#FAF8F5;margin-bottom:0.3rem;">${esc(c.title)}</div>
+          ${c.meta ? `<div style="font-family:'JetBrains Mono',monospace;font-size:0.71rem;color:#C9A96E;opacity:0.9;margin-bottom:0.45rem;">${esc(c.meta)}</div>` : ''}
           <p style="font-size:0.83rem;line-height:1.58;color:rgba(250,248,245,0.86);margin:0;">${esc(c.body)}</p>
         </div>`).join('');
       chaps[5].insertAdjacentHTML('afterend', `<div class="syn-report-chapter syn-exp-life-chapter"><div class="syn-chapter-num">ROZDZIAŁ V-B &bull; CODZIENNOŚĆ, PIENIĄDZE I WSPÓLNY DOM</div><h4 class="syn-chapter-title">Trzy strefy wspólnego życia po pierwszym zauroczeniu</h4><div class="syn-life-grid-3">${cards}</div></div>`);
@@ -330,7 +331,12 @@
       let pA = 50, pB = 50;
       dos.fullAspects.forEach((a) => { if (['moon', 'venus'].includes(a.bB.key) && ['sun', 'mars', 'saturn', 'pluto'].includes(a.bA.key)) pA += 4; if (['moon', 'venus'].includes(a.bA.key) && ['sun', 'mars', 'saturn', 'pluto'].includes(a.bB.key)) pB += 4; });
       const pctA = Math.round((pA / (pA + pB)) * 100), pctB = 100 - pctA;
-      const msaTxt = Math.abs(pctA - pctB) <= 8 ? `Równowaga zaangażowania — ${both} wnosicie do tej relacji podobną ilość inicjatywy i uwagi.` : (pctA > pctB ? `${nA} częściej nadaje kierunek zmianom w relacji, a ${nB} głębiej je przeżywa i reaguje na nie emocjonalnie.` : `${nB} częściej nadaje kierunek zmianom w relacji, a ${nA} głębiej je przeżywa i reaguje na nie emocjonalnie.`);
+      const anonA = !d.nameA || d.nameA === 'Ona' || d.nameA === 'On';
+      const anonB = !d.nameB || d.nameB === 'Ona' || d.nameB === 'On';
+      const cap1 = (s) => s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+      const pNameA = anonA ? ((anonB && gA === gB) ? 'pierwsza osoba' : (gA === 'f' ? 'partnerka' : 'partner')) : nA;
+      const pNameB = anonB ? (gB === 'f' ? 'partnerka' : 'partner') : nB;
+      const msaTxt = Math.abs(pctA - pctB) <= 8 ? `Równowaga zaangażowania — ${both} wnosicie do tej relacji podobną ilość inicjatywy i uwagi.` : (pctA > pctB ? `${cap1(pNameA)} częściej nadaje kierunek zmianom w relacji, a ${pNameB} głębiej je przeżywa i reaguje na nie emocjonalnie.` : `${cap1(pNameB)} częściej nadaje kierunek zmianom w relacji, a ${pNameA} głębiej je przeżywa i reaguje na nie emocjonalnie.`);
       chaps[4].insertAdjacentHTML('beforeend', `<div class="syn-stat-box" style="margin-top:1rem;"><div class="syn-card-tag">ASYMETRIA ZAANGAŻOWANIA (MSA): ${nA} ${pctA}% &harr; ${nB} ${pctB}%</div><div style="display:flex;height:8px;border-radius:999px;overflow:hidden;margin:8px 0;background:rgba(255,255,255,0.08);"><div style="width:${pctA}%;background:#C9A96E;"></div><div style="width:${pctB}%;background:rgba(250,248,245,0.45);"></div></div><p style="font-size:0.84rem;line-height:1.58;margin:0;">${msaTxt}</p></div>`);
     }
 
