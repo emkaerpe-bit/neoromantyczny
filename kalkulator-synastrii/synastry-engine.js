@@ -74,7 +74,8 @@
     return String(s || '').toLowerCase().trim()
       .replace(/ł/g, 'l').replace(/ą/g, 'a').replace(/ę/g, 'e')
       .replace(/ś/g, 's').replace(/ć/g, 'c').replace(/ń/g, 'n')
-      .replace(/ó/g, 'o').replace(/ź/g, 'z').replace(/ż/g, 'z');
+      .replace(/ó/g, 'o').replace(/ź/g, 'z').replace(/ż/g, 'z')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   }
 
   function getCityById(rawInput) {
@@ -82,25 +83,29 @@
     if (!clean) {
       return { id: 'default', name: 'Warszawa', lat: 52.05, lon: 20.43, tz: 'Europe/Warsaw', group: 'Polska' };
     }
-    const nk = normCityKey(clean);
+    const baseClean = clean.replace(/\s*\([^)]*\)\s*$/, '').trim() || clean;
+    const nk = normCityKey(baseClean);
 
     // 1. Sprawdź bazę ACG_CITIES_DB jeśli załadowana (240+ miast Polski i świata)
     if (typeof window !== 'undefined' && window.ACG_CITIES_DB && Array.isArray(window.ACG_CITIES_DB.allCities)) {
-      const match = window.ACG_CITIES_DB.allCities.find(c => {
+      const pool = window.ACG_CITIES_DB.allCities;
+      const exactDb = pool.find(c => normCityKey(c.name) === nk);
+      const match = exactDb || (nk.length >= 3 ? pool.find(c => {
         const cn = normCityKey(c.name);
-        return cn === nk || cn.startsWith(nk) || nk.startsWith(cn);
-      });
+        return cn.startsWith(nk) || (cn.length >= 3 && nk.startsWith(cn));
+      }) : null);
       if (match) return { id: nk, name: match.name, lat: match.lat, lon: match.lon, tz: match.tz || 'Europe/Warsaw', group: match.isPL ? 'Polska' : 'Zagranica' };
     }
 
     // 2. Sprawdź wbudowaną listę SYNASTRY_CITIES
-    const exact = SYNASTRY_CITIES.find(c => c.id === nk || normCityKey(c.name) === nk);
+    const stripParen = (s) => normCityKey(String(s || '').replace(/\s*\([^)]*\)\s*$/, ''));
+    const exact = SYNASTRY_CITIES.find(c => c.id === nk || stripParen(c.name) === nk);
     if (exact) return exact;
-    const partial = SYNASTRY_CITIES.find(c => normCityKey(c.name).startsWith(nk) || nk.startsWith(normCityKey(c.name)));
-    if (partial) return { ...partial, name: clean };
+    const partial = nk.length >= 3 ? SYNASTRY_CITIES.find(c => stripParen(c.name).startsWith(nk) || nk.startsWith(stripParen(c.name))) : null;
+    if (partial) return { ...partial, name: baseClean };
 
     // 3. Fallback do standardu centrum Polski (52.05, 20.43 - kalkulator ascendentu)
-    return { id: 'custom', name: clean, lat: 52.05, lon: 20.43, tz: 'Europe/Warsaw', group: 'Polska' };
+    return { id: 'custom', name: baseClean, lat: 52.05, lon: 20.43, tz: 'Europe/Warsaw', group: 'Polska' };
   }
 
   function getTzOffsetHours(y, m, d, hh, mm, tz) {
@@ -1190,8 +1195,9 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
               <div class="syn-field">
                 <label class="syn-label" for="cityA">Miejsce Narodzin</label>
                 <div class="syn-input-relative">
-                  <input class="syn-input syn-input-with-icon" id="cityA" type="text" value="${escapeHtmlSyn(init.cityA || '')}" autocomplete="off" />
+                  <input class="syn-input syn-input-with-icon" id="cityA" type="text" value="${escapeHtmlSyn(init.cityA || '')}" placeholder="Wpisz miasto (np. Warszawa, Żyrardów...)" autocomplete="off" />
                   <svg class="syn-input-pin" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  <div id="cityADropdown" class="syn-autocomplete-list" role="listbox"></div>
                 </div>
               </div>
             </section>
@@ -1227,8 +1233,9 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
               <div class="syn-field">
                 <label class="syn-label" for="cityB">Miejsce Narodzin Partnera</label>
                 <div class="syn-input-relative">
-                  <input class="syn-input syn-input-with-icon" id="cityB" type="text" value="${escapeHtmlSyn(init.cityB || '')}" autocomplete="off" />
+                  <input class="syn-input syn-input-with-icon" id="cityB" type="text" value="${escapeHtmlSyn(init.cityB || '')}" placeholder="Wpisz miasto (np. Kraków, Żyrardów...)" autocomplete="off" />
                   <svg class="syn-input-pin" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  <div id="cityBDropdown" class="syn-autocomplete-list" role="listbox"></div>
                 </div>
               </div>
             </section>
@@ -1269,6 +1276,104 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
 
     bindGenderGroup('gender-group-A', true);
     bindGenderGroup('gender-group-B', false);
+
+    function bindSynCityAutocomplete(inputId, dropdownId) {
+      const inputEl = document.getElementById(inputId);
+      const dropdownEl = document.getElementById(dropdownId);
+      if (!inputEl || !dropdownEl) return;
+      const norm = (s) => String(s || '').toLowerCase().trim()
+        .replace(/ł/g, 'l').replace(/ą/g, 'a').replace(/ę/g, 'e')
+        .replace(/ś/g, 's').replace(/ć/g, 'c').replace(/ń/g, 'n')
+        .replace(/ó/g, 'o').replace(/ź/g, 'z').replace(/ż/g, 'z')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      let matches = [];
+      let activeIdx = -1;
+
+      function getPool() {
+        if (window.ACG_CITIES_DB && Array.isArray(window.ACG_CITIES_DB.allCities) && window.ACG_CITIES_DB.allCities.length) {
+          return window.ACG_CITIES_DB.allCities;
+        }
+        return (window.__SYNASTRY_ASTRO__ && window.__SYNASTRY_ASTRO__.SYNASTRY_CITIES) || [];
+      }
+
+      function renderList(query) {
+        const cleanQ = String(query || '').replace(/\s*\([^)]*\)\s*$/, '').trim();
+        const q = norm(cleanQ);
+        const pool = getPool();
+        if (!q) {
+          matches = pool.slice(0, 15);
+        } else {
+          const starts = [];
+          const contains = [];
+          pool.forEach(c => {
+            const nName = norm(c.name);
+            const nCountry = norm(c.country || c.group || 'Polska');
+            if (nName.startsWith(q)) starts.push(c);
+            else if (nName.includes(q) || nCountry.includes(q)) contains.push(c);
+          });
+          matches = starts.concat(contains).slice(0, 18);
+        }
+        activeIdx = matches.length ? 0 : -1;
+        if (!matches.length) {
+          dropdownEl.innerHTML = `<div class="syn-autocomplete-empty">Nie znaleziono miasta „${escapeHtmlSyn(cleanQ)}”. Wpisz ręcznie lub wybierz najbliższe większe miasto.</div>`;
+          dropdownEl.classList.add('is-open');
+          return;
+        }
+        dropdownEl.innerHTML = matches.map((c, idx) => {
+          const latS = `${Math.abs(c.lat).toFixed(2)}°${c.lat >= 0 ? 'N' : 'S'}`;
+          const lonS = `${Math.abs(c.lon).toFixed(2)}°${c.lon >= 0 ? 'E' : 'W'}`;
+          return `<div class="syn-autocomplete-item ${idx === 0 ? 'is-active' : ''}" data-idx="${idx}" role="option">
+            <div><span class="syn-autocomplete-name">${escapeHtmlSyn(c.name)}</span><span class="syn-autocomplete-country">(${escapeHtmlSyn(c.country || c.group || 'Polska')})</span></div>
+            <span class="syn-autocomplete-coords">${latS}, ${lonS}</span>
+          </div>`;
+        }).join('');
+        dropdownEl.classList.add('is-open');
+        dropdownEl.querySelectorAll('.syn-autocomplete-item').forEach(item => {
+          item.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            const chosen = matches[Number(item.getAttribute('data-idx'))];
+            if (chosen) selectItem(chosen);
+          });
+        });
+      }
+
+      function selectItem(city) {
+        inputEl.value = `${city.name} (${city.shortCountry || city.country || city.group || 'Polska'})`;
+        dropdownEl.classList.remove('is-open');
+        if (hasCalculated) computeAndRender(false);
+      }
+
+      inputEl.addEventListener('focus', () => renderList(inputEl.value));
+      inputEl.addEventListener('input', () => renderList(inputEl.value));
+      inputEl.addEventListener('keydown', (e) => {
+        if (!dropdownEl.classList.contains('is-open')) return;
+        const items = dropdownEl.querySelectorAll('.syn-autocomplete-item');
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          activeIdx = Math.min(matches.length - 1, activeIdx + 1);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          activeIdx = Math.max(0, activeIdx - 1);
+        } else if (e.key === 'Enter' && activeIdx >= 0 && matches[activeIdx]) {
+          e.preventDefault();
+          selectItem(matches[activeIdx]);
+          return;
+        } else if (e.key === 'Escape') {
+          dropdownEl.classList.remove('is-open');
+          return;
+        }
+        items.forEach((el, i) => el.classList.toggle('is-active', i === activeIdx));
+        if (items[activeIdx]) items[activeIdx].scrollIntoView({ block: 'nearest' });
+      });
+      document.addEventListener('mousedown', (e) => {
+        if (!inputEl.contains(e.target) && !dropdownEl.contains(e.target)) {
+          dropdownEl.classList.remove('is-open');
+        }
+      });
+    }
+
+    bindSynCityAutocomplete('cityA', 'cityADropdown');
+    bindSynCityAutocomplete('cityB', 'cityBDropdown');
 
     ['nameA', 'dateA', 'timeA', 'cityA', 'nameB', 'dateB', 'timeB', 'cityB'].forEach(id => {
       const el = document.getElementById(id);
