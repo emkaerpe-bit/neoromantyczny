@@ -738,3 +738,217 @@
     buildFiveQuestions
   };
 })();
+
+// 7. Rozszerzony modul Saturna i Wezlow Ksiezycowych (Rozdzial VI)
+(function () {
+  'use strict';
+  const NODE_AXES_12 = [
+  {
+    "northSign": "Baran",
+    "southSign": "Waga",
+    "southTrap": "Odkładanie własnych potrzeb na bok i zgadzanie się na wszystko z obawy przed sporem.",
+    "northGrowth": "Nauka jasnego mówienia wprost, czego chcesz, zanim narosną w Tobie przemilczane żale."
+  },
+  {
+    "northSign": "Byk",
+    "southSign": "Skorpion",
+    "southTrap": "Wyczuwanie ukrytych podtekstów oraz sprawdzanie lojalności partnera przez napięcie.",
+    "northGrowth": "Budowanie spokojnego oparcia, czułości w dotyku oraz zaufania opartego na prostych faktach."
+  },
+  {
+    "northSign": "Bliźnięta",
+    "southSign": "Strzelec",
+    "southTrap": "Przekonanie o własnej nieomylności i uciekanie w wielkie teorie ponad zwykłą rozmową.",
+    "northGrowth": "Ciekawienie się pytaniami partnera oraz uważne słuchanie drobnych spraw z całego tygodnia."
+  },
+  {
+    "northSign": "Rak",
+    "southSign": "Koziorożec",
+    "southTrap": "Chowanie wzruszeń za chłodnym opanowaniem i branie wszystkiego na własne barki.",
+    "northGrowth": "Pozwolenie sobie na czułość, proszenie o wsparcie oraz budowanie ciepłego azylu w domu."
+  },
+  {
+    "northSign": "Lew",
+    "southSign": "Wodnik",
+    "southTrap": "Chowanie uczuć za chłodnym dystansem obserwatora, gdy robi się zbyt intymnie.",
+    "northGrowth": "Odważne okazywanie ciepła, radości z bycia razem i przyjmowanie uznania bez skrępowania."
+  },
+  {
+    "northSign": "Panna",
+    "southSign": "Ryby",
+    "southTrap": "Uciekanie w marzenia lub uniki wtedy, gdy trzeba ustalić zwykłe zasady tygodnia.",
+    "northGrowth": "Przekładanie uczuć na konkretne, uważne czyny oraz porządek w obietnicach."
+  },
+  {
+    "northSign": "Waga",
+    "southSign": "Baran",
+    "southTrap": "Decydowanie w pojedynkę i niecierpliwość wobec wolniejszego tempa drugiej osoby.",
+    "northGrowth": "Uczenie się wspólnych ustaleń, taktu w sporze oraz dzielenia decyzji na równe części."
+  },
+  {
+    "northSign": "Skorpion",
+    "southSign": "Byk",
+    "southTrap": "Trzymanie się kurczowo wygodnych przyzwyczajeń z obawy przed każdą zmianą.",
+    "northGrowth": "Odwaga wchodzenia w głęboką szczerość, bliskość emocjonalną oraz wspólne przemiany."
+  },
+  {
+    "northSign": "Strzelec",
+    "southSign": "Bliźnięta",
+    "southTrap": "Rozpraszanie uwagi na dziesięć wątków naraz bez dokończenia jednej ważnej rozmowy.",
+    "northGrowth": "Szukanie wspólnego sensu, większego celu oraz zaufania wykraczającego poza drobne plotki."
+  },
+  {
+    "northSign": "Koziorożec",
+    "southSign": "Rak",
+    "southTrap": "Szukanie bezpiecznej opieki ponad braniem dorosłej odpowiedzialności za własne wybory.",
+    "northGrowth": "Stawianie przejrzystych granic, słowność oraz budowanie stabilności odpornej na wahania nastroju."
+  },
+  {
+    "northSign": "Wodnik",
+    "southSign": "Lew",
+    "southTrap": "Potrzeba ciągłego podziwu i branie każdej różnicy zdań zbyt osobiście.",
+    "northGrowth": "Partnerska przyjaźń, szacunek dla odrębności i wspólne plany wykraczające poza samą dumę."
+  },
+  {
+    "northSign": "Ryby",
+    "southSign": "Panna",
+    "southTrap": "Nadmierne wytykanie drobnych potknięć zamiast zobaczenia zmęczenia ukrytego pod spodem.",
+    "northGrowth": "Czuła wyrozumiałość, odpuszczanie niepotrzebnej kontroli oraz wiara w dobrą wolę partnera."
+  }
+];
+  const SATURN_SIGNS_12 = [
+  {
+    "trustStyle": "Lojalność okazuje czynem i odwagą w kryzysie, choć na starcie ostrożnie bada, czy zachowa niezależność.",
+    "fearInLove": "Obawia się utraty inicjatywy oraz zderzenia z kontrolą krępującą jego własne tempo."
+  },
+  {
+    "trustStyle": "Zaufanie buduje wolno, ale raz dane słowo oraz wspólne zobowiązania traktuje niezwykle poważnie.",
+    "fearInLove": "Niepokoi go nagła niestabilność finansowa lub wywracanie ułożonego spokoju bez zapowiedzi."
+  },
+  {
+    "trustStyle": "Wierność sprawdza przez spójność słów z faktami oraz umiejętność spokojnego omawiania trudnych tematów.",
+    "fearInLove": "Męczy go niedopowiedzenie i rozmowa, w której zamiast jasnych ustaleń pojawiają się domysły."
+  },
+  {
+    "trustStyle": "Zobowiązanie rozumie poprzez stworzenie bezpiecznego, chronionego przed światem zaplecza dla bliskich.",
+    "fearInLove": "Pod chłodnym dystansem ukrywa wrażliwość na krytykę oraz obawę przed emocjonalnym odrzuceniem."
+  },
+  {
+    "trustStyle": "Kiedy naprawdę się angażuje, staje za partnerem otwarcie i broni honoru związku przed otoczeniem.",
+    "fearInLove": "Trudno znosi obojętność oraz sytuację, w której czuje się pomijany lub niedoceniany."
+  },
+  {
+    "trustStyle": "Troskę przekłada na rzetelną pomoc, punktualność i branie na siebie konkretnych obowiązków tygodnia.",
+    "fearInLove": "Obawia się chaosu, niesłowności oraz bycia obarczonym całym ciężarem organizacji domu."
+  },
+  {
+    "trustStyle": "Traktuje związek z klasą, szukając równego głosu, uczciwych zasad oraz wzajemnego szacunku w sporze.",
+    "fearInLove": "Wycofuje się wtedy, gdy wyczuje niesprawiedliwy podział wysiłku lub brak taktu w kłótni."
+  },
+  {
+    "trustStyle": "Nie wierzy w powierzchowne układy; gdy zdecyduje o bliskości, oczekuje pełnej dyskrecji i prawdy.",
+    "fearInLove": "Najsilniej boi się nieszczerości za plecami oraz utraty zaufania w intymnej strefie."
+  },
+  {
+    "trustStyle": "Potrzebuje wiary we wspólny kierunek i partnerstwa szanującego przestrzeń do rozwoju bez dusznej kontroli.",
+    "fearInLove": "Zacina się przy sztywnych zakazach oraz poczuciu zamknięcia bez perspektyw na dalszą drogę."
+  },
+  {
+    "trustStyle": "Wnosi naturalną powagę, wytrwałość w gorszym miesiącu i gotowość do budowania relacji na dekady.",
+    "fearInLove": "Chowa miękkość pod obowiązkiem z obawy, że okazana słabość zostanie wykorzystana przeciw niemu."
+  },
+  {
+    "trustStyle": "Wierność opiera na prawdziwej przyjaźni, uczciwości intelektualnej oraz szanowaniu odrębnych pasji.",
+    "fearInLove": "Stawia dystans wtedy, gdy partner próbuje narzucić gotową rolę albo kontrolować jego krąg."
+  },
+  {
+    "trustStyle": "Wytrwałość buduje poprzez cichą wyrozumiałość, empatię i trwanie obok nawet w trudniejszym okresie.",
+    "fearInLove": "Bywa przytłoczony szorstkim pragmatyzmem lub twardą oceną w chwili zwykłego zmęczenia."
+  }
+];
+  function getSaturnPhase(dateStr) {
+  if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return 'Cykl dojrzewania granic i odpowiedzialności';
+  const b = new Date(dateStr + 'T12:00:00Z');
+  const age = (Date.now() - b.getTime()) / (365.2425 * 86400000);
+  if (age < 27.5) return 'Przed pierwszym Powrotem Saturna — czas szukania własnych zasad bez cudzych masek';
+  if (age <= 30.8) return 'Faza pierwszego Powrotu Saturna — mocna weryfikacja priorytetów i trwałości wyborów';
+  if (age < 43.0) return 'Etap budowania własnego zaplecza oraz wyciągania lekcji z wcześniejszych ustaleń';
+  if (age <= 46.0) return 'Opozycja połowy cyklu Saturna — moment rewizji tego, co daje spokój na kolejne dekady';
+  if (age < 57.5) return 'Dojrzałe porządkowanie zobowiązań oraz wyraźniejsze stawianie granic w relacji';
+  if (age <= 60.8) return 'Faza drugiego Powrotu Saturna — podsumowanie lojalności i świadomy wybór spokoju';
+  return 'Dojrzała faza cyklu Saturna — przewaga spokoju, wierności i jasnych zasad ponad grami';
+}
+  function buildExpandedMilestones(d, dos) {
+  const M = typeof window !== 'undefined' ? window.SynPlMorphology : null;
+  const gA = M ? M.inferGender(d.nameA, d.genderA) : (d.genderA || 'f');
+  const gB = M ? M.inferGender(d.nameB, d.genderB) : (d.genderB || 'm');
+  const both = M ? M.pairBoth(gA, gB) : 'oboje';
+  const satA = dos.posA.saturn, satB = dos.posB.saturn;
+  const score = dos.saturnFinal, chem = d.syn.chemistry, sec = d.syn.security;
+  const earthPairs = ['Ziemia', 'Woda'];
+  const stableMix = earthPairs.includes(satA.element) && earthPairs.includes(satB.element);
+
+  const y1 = score >= 68
+    ? `Po opadnięciu pierwszych emocji płynnie przechodzicie do wspólnego rytmu tygodnia bez utraty wzajemnego szacunku. ${chem >= 72 ? 'Wysoka chemia wymaga tu jedynie pilnowania, by w sporze nie mówić pod wpływem chwili.' : 'Naturalne zaufanie daje dobry start bez ciągłego sprawdzania intencji.'}`
+    : `Pierwszy rok szybko odsłania różnicę tempa oraz oczekiwań wobec bliskości. Najwięcej spokoju daje otwarte nazwanie potrzeb już teraz, zanim przemilczane drobiazgi zamienią się w chłodny dystans.`;
+
+  const y3 = stableMix
+    ? `Saturn w znakach ${satA.gen} oraz ${satB.gen} sprzyja porządkowaniu wspólnych finansów, mieszkania i obowiązków bez gwałtownych zwrotów. ${sec >= 68 ? 'Wspólne ustalenia trzymają dom w spokoju nawet przy większym zmęczeniu.' : 'Warto pilnować równego podziału zadań, by żadna z osób nie czuła przeciążenia.'}`
+    : `Zestawienie Saturna w znaku ${satA.gen} z pozycją w znaku ${satB.gen} testuje podział budżetu, czasu wolnego i prywatnych granic. Jeśli ${both} ustalicie przejrzyste reguły zamiast zgadywać, związek wyjdzie z tej próby wyraźnie mocniejszy.`;
+
+  const y7 = dos.karmaHits >= 2
+    ? `Wyraźne aktywacje osi Węzłów pokazują układ, który przez lata potrafi zmieniać podejście do zaufania i dojrzałej bliskości. Zamiast osiadać w samej organizacji domu, dbajcie regularnie o czułość oraz szczere rozmowy we dwoje.`
+    : `Po latach znikają pierwsze złudzenia i zostaje to, czy potraficie dbać o bliskość ponad zwykłym grafikiem obowiązków. Najbardziej spaja Was słowność w małych sprawach oraz pamięć o wspólnym czasie bez ekranów.`;
+
+  return [
+    { tag: 'ROK 1 • PO ZAUROCZENIU', body: y1 },
+    { tag: 'ROK 3 • DOM I ZASADY', body: y3 },
+    { tag: 'ROK 7 • DOJRZAŁY UKŁAD', body: y7 }
+  ];
+}
+  function buildNodeAxisContacts(d, dos, getSignName, getEl) {
+  const M = typeof window !== 'undefined' ? window.SynPlMorphology : null;
+  const norm = (x) => ((x % 360) + 360) % 360;
+  const sep = (a, b) => { const df = Math.abs(norm(a) - norm(b)); return df > 180 ? 360 - df : df; };
+  const bodyKeys = [
+    { k: 'sun', l: 'Słońce', g: '☉' }, { k: 'moon', l: 'Księżyc', g: '☽' },
+    { k: 'mercury', l: 'Merkury', g: '☿' }, { k: 'venus', l: 'Wenus', g: '♀' },
+    { k: 'mars', l: 'Mars', g: '♂' }, { k: 'jupiter', l: 'Jowisz', g: '♃' },
+    { k: 'saturn', l: 'Saturn', g: '♄' }, { k: 'pluto', l: 'Pluton', g: '♇' }, { k: 'lilith', l: 'Lilith', g: '⚸' }
+  ];
+  const hits = [];
+  const scan = (pOwner, nOwner, pPos, nPos) => {
+    const nnLon = nPos.node.lon;
+    bodyKeys.forEach((bk) => {
+      const sp = sep(pPos[bk.k].lon, nnLon);
+      const cand = [
+        { orb: sp, type: 'Koniunkcja ☊', note: 'Bezpośredni impuls do wspólnego rozwoju oraz nowych decyzji wykraczających poza dawne nawyki.' },
+        { orb: Math.abs(sp - 180), type: 'Koniunkcja ☋', note: 'Natychmiastowe poczucie znajomości od pierwszego spotkania; uważajcie jedynie, by nie wracać do starych schematów.' },
+        { orb: Math.abs(sp - 120), type: 'Trygon ☊', note: 'Spokojne wsparcie, dzięki któremu łatwiej iść naprzód w wybranym kierunku bez ciężkiego oporu.' },
+        { orb: Math.abs(sp - 60), type: 'Sekstyl ☊', note: 'Życzliwa zachęta do rozmowy i małych kroków budujących zaufanie w czasie.' },
+        { orb: Math.abs(sp - 90), type: 'Kwadratura ☊☋', note: 'Wyraźny punkt zwrotny wymuszający szczerą decyzję zamiast stania w miejscu.' }
+      ];
+      cand.forEach((c) => {
+        if (c.orb <= 5.5) hits.push({ pOwner, nOwner, glyph: bk.g, pLabel: bk.l, pSign: pPos[bk.k].name, nSign: nPos.node.name, type: c.type, orb: c.orb, note: c.note });
+      });
+    });
+  };
+  scan(d.nameA, d.nameB, dos.posA, dos.posB);
+  scan(d.nameB, d.nameA, dos.posB, dos.posA);
+  hits.sort((a, b) => a.orb - b.orb);
+  const nElA = getEl(dos.posA.node.name), nElB = getEl(dos.posB.node.name);
+  const elGenA = M ? M.elemGen(nElA) : nElA, elGenB = M ? M.elemGen(nElB) : nElB;
+  const fallback = `Brak ścisłych aspektów planet do osi Węzłów poniżej 5.5 stopnia — wspólny kierunek opiera się tu głównie na spotkaniu żywiołu ${elGenA} z żywiołem ${elGenB} oraz świadomych wyborach pary.`;
+  return { hits: hits.slice(0, 6), fallback };
+}
+  function buildSaturnBalanceNote(d, dos) {
+    const satHits = (dos.fullAspects || []).filter((a) => a.bA.key === 'saturn' || a.bB.key === 'saturn');
+    const harm = satHits.filter((a) => a.tone === 'harmony' || a.tone === 'intense').length;
+    const tense = satHits.filter((a) => a.tone === 'friction' || a.tone === 'polar').length;
+    if (harm > 0 && tense === 0) return 'W Waszych aspektach Saturna przeważa spokojne spoiwo — lojalność oraz słowność naturalnie utrzymują więź w trudniejszym tygodniu.';
+    if (tense > harm) return 'W układzie Saturna widać wyraźne napięcia wymagające cierpliwości, dlatego szczególnie warto dbać o ciepły ton zamiast zamykania się w rezerwie.';
+    if (harm > 0 && tense > 0) return 'Aspekty Saturna łączą trwałe oparcie z punktami próby, w których dojrzałe ustalenia szybko obniżają chłód i nieufność.';
+    return 'Brak ścisłych aspektów między Saturnem a planetami osobistymi daje dużo swobody na starcie — o trwałości decyduje więc własna konsekwencja w obietnicach.';
+  }
+  window.__SYN_SATURN_NODES__ = { NODE_AXES_12, SATURN_SIGNS_12, getSaturnPhase, buildExpandedMilestones, buildNodeAxisContacts, buildSaturnBalanceNote };
+})();

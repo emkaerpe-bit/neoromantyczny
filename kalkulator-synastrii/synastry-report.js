@@ -966,7 +966,7 @@
                 ☊ Węzły: ${d.nameA} (${dos.posA.node.name} ${dos.posA.node.formatted}) &bull; ${d.nameB} (${dos.posB.node.name} ${dos.posB.node.formatted}) &nbsp;|&nbsp; ♄ Saturn: ${dos.posA.saturn.name} &times; ${dos.posB.saturn.name} (${dos.saturnFinal}%)
               </div>
               <p style="font-size:0.9rem;line-height:1.68;color:rgba(250,248,245,0.88);">
-                Kierunek spotkania wyznacza Węzeł Północny w znaku <strong>${dos.posA.node.gen}</strong> i w znaku <strong>${dos.posB.node.gen}</strong>. O trwałości i poszanowaniu granic decyduje natomiast układ Saturna, który sprawdza słowność dokładnie wtedy, gdy opadną pierwsze emocje zauroczenia. To jest prawdziwy fundament.
+                Kierunek rozwoju w tej relacji pokazuje Węzeł Północny w znaku <strong>${dos.posA.node.gen}</strong> oraz w znaku <strong>${dos.posB.node.gen}</strong>, natomiast Saturn wyznacza granice, słowność i cierpliwość dokładnie wtedy, gdy opadną pierwsze emocje zauroczenia.
               </p>
             </div>
 
