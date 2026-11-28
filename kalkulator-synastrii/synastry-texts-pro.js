@@ -287,180 +287,180 @@
     {
       sign: 'Baran',
       m: {
-        conflict: 'Reaguje od razu i mówi wprost, co myśli. Zamiast dwóch dni oficjalnej ciszy w domu woli pięć minut szczerej, ostrej wymiany zdań.',
+        conflict: 'Reaguje od razu i mówi wprost, co myśli. Zamiast dwóch dni milczenia woli pięć minut ostrej wymiany zdań.',
         venusGift: 'Lubi gesty śmiałe i bez kalkulacji. Zachowawcze drobiazgi go nudzą; potrzebuje sygnału, że potrafisz spakować torbę wieczorem i ruszyć w drogę bez wahania.',
-        openKey: 'Proste zdanie bez aluzji, brak gierek i szacunek dla jego prawa do pierwszego kroku.',
+        openKey: 'Mów wprost bez aluzji i daj mu prawo do własnej decyzji. Gdy wyczuje grę na zwłokę, tylko się nakręca.',
         secretGift: 'Nocna jazda po pustym torze lub flakon wyrazistych perfum z nutą skóry, dymu i czarnego pieprzu.'
       },
       f: {
-        conflict: 'Zapala się w kilka sekund, gdy wyczuje lekceważenie. Odkładanie trudnej rozmowy na bliżej nieokreślone jutro odbiera jak zbywanie jej emocji.',
+        conflict: 'Zapala się w kilka sekund, gdy wyczuje lekceważenie. Odkładanie trudnej rozmowy na jutro odbiera jak zbywanie jej emocji.',
         venusGift: 'Ceni gesty odważne i żywe. Pociąga ją partner, który w napiętej chwili zachowuje spokój, bierze inicjatywę i nadaje rytm wieczoru.',
-        openKey: 'Konkret bez kręcenia, własna inicjatywa i odwaga spojrzenia jej prosto w oczy.',
+        openKey: 'Przejdź do konkretu i nie owijaj odpowiedzi w ogólniki. Doceni, gdy utrzymasz spokój zamiast uciekać przed sporem.',
         secretGift: 'Niszowy ekstrakt perfum z nutą różowego pieprzu i żywicy albo dwa bilety wręczone godzinę przed wyjazdem.'
       }
     },
     {
       sign: 'Byk',
       m: {
-        conflict: 'W napięciu zamyka się i broni własnego tempa. Pod naciskiem nie przyspiesza, tylko wycofuje się w uparte milczenie, aż w mieszkaniu znów wróci spokój.',
+        conflict: 'W napięciu zamyka się i broni własnego tempa. Pod naciskiem nie przyspiesza, tylko wycofuje się w uparte milczenie.',
         venusGift: 'Otwiera go namacalna jakość i zmysłowy spokój: kolacja bez gonitwy, miękki kaszmir w dotyku oraz rzeczy szlachetniejące z upływem lat.',
-        openKey: 'Spokojna dłoń na karku, cichy głos w kuchni i wierność bez nerwowych wahań.',
+        openKey: 'Nie naciskaj na odpowiedź od razu i nie podnoś głosu. Spokojny ton i dotrzymanie drobnej obietnicy otwierają go pewniej niż argumenty.',
         secretGift: 'Ciężki szlafrok z czesanego kaszmiru albo rzemieślnicza woda kolońska z figowcem i sandałowcem.'
       },
       f: {
-        conflict: 'Kiedy w relacji brakuje jej oparcia i taktu, wycofuje się w chłodną rezerwę. Nie podnosi głosu, tylko ogranicza czułość i sprawdza uważność partnera.',
-        venusGift: 'Kocha prawdę materii wyczuwalną pod palcami. Gładki jedwab, stare drewno, spokojną kolację przy jednej lampce i piękno odporne na mody.',
-        openKey: 'Cierpliwa obecność, dotyk bez gonitwy i pewność, że obietnica znaczy więcej niż nastrój.',
+        conflict: 'Kiedy w relacji brakuje jej oparcia i taktu, wycofuje się w chłód. Nie podnosi głosu, tylko ogranicza bliskość i obserwuje partnera.',
+        venusGift: 'Ceni jakość wyczuwalną pod palcami: gładki jedwab, stare drewno, spokojną kolację oraz przedmioty odporne na sezonowe mody.',
+        openKey: 'Daj jej czas na oswojenie tematu i pokaż słowność w małych sprawach. Zaufanie wraca u niej przez czyny, a nie pośpiech w słowach.',
         secretGift: 'Jedwabny szlafrok w kolorze szampana albo ciężka świeca o zapachu figowca i drzewa sandałowego.'
       }
     },
     {
       sign: 'Bliźnięta',
       m: {
-        conflict: 'Zasłania się błyskotliwym żartem i szybką ripostą. Im cięższa atmosfera w mieszkaniu, tym chętniej zmienia temat albo ucieka w ironię.',
+        conflict: 'Zasłania się żartem i szybką ripostą. Im cięższa atmosfera w domu, tym chętniej zmienia temat albo ucieka w ironię.',
         venusGift: 'Budzi go rozmowa z drugim dnem, zaskoczenie i błyskotliwy flirt ponad stołem. Podarunek bez historii usypia jego ciekawość od razu.',
-        openKey: 'Lekkość słów, świeża myśl i brak ciężkiego przesłuchania za zamkniętymi drzwiami.',
+        openKey: 'Nie rób z rozmowy przesłuchania za zamkniętymi drzwiami. Krótki spacer i lżejszy ton szybciej przywracają dialog.',
         secretGift: 'Limitowany album fotograficzny albo bilety na nocny spektakl w innym mieście przed wspólną kolacją.'
       },
       f: {
-        conflict: 'Gdy czuje ciężar wyrzutów i próbę zamknięcia w nudzie, odpala ciętą ripostę albo znika z rozmowy za szybą własnych spraw.',
+        conflict: 'Gdy czuje ciężar wyrzutów i próbę zamknięcia w nudzie, odpala ciętą ripostę albo znika we własnych sprawach.',
         venusGift: 'Porywa ją dowcip, gra skojarzeń i gest otwierający okno na świat. Ceni przedmioty z ukrytą historią zamiast banałów z głównej witryny.',
-        openKey: 'Żywy umysł, brak zazdrości o jej krąg i swoboda w zmianie planów przed zmierzchem.',
+        openKey: 'Daj jej przestrzeń na złapanie oddechu i rozmawiaj bez zazdrości o jej czas. Otwiera się wtedy, gdy nikt nie trzyma jej pod kontrolą.',
         secretGift: 'Kolekcjonerska księga sztuki albo koperta z zagadką prowadząca do nieznanej restauracji na końcu miasta.'
       }
     },
     {
       sign: 'Rak',
       m: {
-        conflict: 'Wycofuje się w ciszę i obserwuje, czy zauważysz dystans. Długo pamięta szorstki ton głosu, bo pod spodem bardzo boi się odrzucenia.',
+        conflict: 'Wycofuje się w ciszę i obserwuje, czy zauważysz dystans. Długo pamięta szorstki ton głosu, bo bardzo boi się odrzucenia.',
         venusGift: 'Pragnie domowego spokoju i rzeczy świadczących o pamięci. Najmocniej trafia gest mówiący wprost: pamiętam, co jest dla Ciebie ważne.',
-        openKey: 'Bezpieczne schronienie, czułość bez świadków i zero kpin z jego miękkich miejsc.',
+        openKey: 'Rozmawiaj z nim w cztery oczy bez kpin i przytyków przy innych. Musi usłyszeć, że zostajesz obok mimo gorszego dnia.',
         secretGift: 'Zegarek lub spinki z grawerunkiem współrzędnych pierwszego spotkania albo ciężki koc z wełny merynosów.'
       },
       f: {
         conflict: 'Cichnie wśród zwykłych zajęć i czeka, aż sama obecność podpowie Ci, co ją zabolało. Niewypowiedziane żale potrafi długo nosić w sobie.',
         venusGift: 'Szuka ciepła z dala od hałasu ulicy. Najcenniejsze są drobiazgi niosące wspomnienie wspólnego świtu i troskę o jej spokój.',
-        openKey: 'Stałość obecności, ramię odgradzające od cudzej szorstkości i pamięć o ważnych datach.',
+        openKey: 'Zacznij od zapewnienia o lojalności, zanim zaczniesz wyjaśniać racje. Poczucie bezpieczeństwa zamyka u niej potrzebę milczenia.',
         secretGift: 'Złoty medalion z wyrytą datą albo pościel z ciężkiego morwowego jedwabiu.'
       }
     },
     {
       sign: 'Lew',
       m: {
-        conflict: 'Kiedy czuje się traktowany z chłodem i bez uważności, chowa zranienie za urażoną dumą. Najtrudniej znosi poczucie bycia na drugim planie.',
+        conflict: 'Kiedy czuje chłód i brak uwagi, chowa zranienie za urażoną dumą. Najtrudniej znosi poczucie bycia na drugim planie.',
         venusGift: 'Potrzebuje rozmachu, światła i gestu, przy którym pokój na chwilę milknie. Rzecz dla niego ma nieść wyrazisty znak szacunku.',
-        openKey: 'Lojalność przy ludziach, zachwyt bez fałszu i miejsce honorowe przy Twoim boku.',
+        openKey: 'Doceń jego intencje na osobności i nigdy nie podważaj go przy znajomych. Uznanie rozpuszcza u niego opór przed przyznaniem się do błędu.',
         secretGift: 'Rzemieślniczy sygnet z 18-karatowego złota albo prywatna degustacja rocznikowej whisky wieczorem.'
       },
       f: {
-        conflict: 'Gdy czuje się pomijana w planie tygodnia, szybko traci ciepło w głosie. Nie lubi dopraszać się o uwagę i wycofuje się z dystansem.',
+        conflict: 'Gdy czuje się pomijana w planie tygodnia, szybko traci ciepło w głosie. Nie lubi prosić o uwagę i odsuwa się z dystansem.',
         venusGift: 'Lubi pełny format i światło bez oszczędzania na detalu. Prezent ma jej przypominać, że jest wybrana ponad cały gwar ulicy.',
-        openKey: 'Otwarty zachwyt w oczach innych, hojność bez liczenia minut i odwaga wielkiego gestu.',
+        openKey: 'Odłóż telefon i poświęć jej pełną uwagę bez dzielenia wieczoru na inne sprawy. Wyraźny znak, że jest ważna, od razu łagodzi ton.',
         secretGift: 'Rzeźbiarska biżuteria ze złota albo kolacja przy świecach nad ciemną panoramą miasta.'
       }
     },
     {
       sign: 'Panna',
       m: {
-        conflict: 'Zamiast podnosić głos, przechodzi do suchego wyliczania potknięć. Ta surowość pomaga mu opanować niepokój, gdy wokół robi się chaotycznie.',
+        conflict: 'Zamiast podnosić głos, przechodzi do suchego wyliczania potknięć. Ta drobiazgowość pozwala mu opanować niepokój przy chaosie.',
         venusGift: 'Czyta miłość w drobiazgach niewidocznych dla tłumu. Porywa go szlachetne rzemiosło, czysta forma i rzecz rozwiązująca zwykły kłopot.',
-        openKey: 'Punktualność, słowność w małych sprawach i szacunek do porządku w jego pokoju.',
+        openKey: 'Dotrzymaj ustalonej godziny i uporządkuj choć jedną zaległą sprawę. Konkretny gest uspokaja go szybciej niż długie wyznania.',
         secretGift: 'Japońskie pióro wieczne o czystej linii albo skórzana teczka podróżna szyta ręcznie we Florencji.'
       },
       f: {
-        conflict: 'Kiedy zmęczenie odbiera jej cierpliwość, zaczyna poprawiać drobiazgi w organizacji domu, osłaniając własny lęk przed utratą kontroli.',
+        conflict: 'Kiedy zmęczenie odbiera jej cierpliwość, poprawia drobiazgi w organizacji domu, osłaniając lęk przed utratą kontroli.',
         venusGift: 'Wycisza ją minimalizm bez krzykliwych metek, naturalny surowiec i gest odciążający ją bez pytania.',
-        openKey: 'Czyn mocniejszy niż obietnica i przejęcie jednego trudnego ciężaru z jej listy.',
+        openKey: 'Przejmij jedno zadanie od początku do końca bez dziesięciu pytań o szczegóły. Gdy zdejmiesz z niej ciężar dnia, znika napięcie.',
         secretGift: 'Apteczny flakon czystych olejków albo dyskretny pierścionek z surowym kamieniem.'
       }
     },
     {
       sign: 'Waga',
       m: {
-        conflict: 'Unika ostrego krzyku i chaotycznych scen. Wycofuje się w uprzejmy dystans, waży w myślach proporcje zaangażowania i czeka na spokojną rozmowę.',
-        venusGift: 'Oddycha miarą, światłem i taktem. Przypadkowy drobiazg bez stylu potrafi zgasić w nim cały zachwyt.',
-        openKey: 'Kultura rozmowy, ładna oprawa wieczoru i uwaga bez zerkania na zegarek.',
+        conflict: 'Unika krzyku i chaotycznych scen. Wycofuje się w dystans, waży w myślach proporcje wkładu i czeka na spokojną rozmowę.',
+        venusGift: 'Lubi estetykę, dobre światło i takt. Przypadkowy drobiazg bez stylu potrafi zgasić w nim cały zachwyt.',
+        openKey: 'Zacznij spokojnym tonem i nie stawiaj go pod ścianą. Gdy zachowasz umiar w słowach, chętnie poszuka porozumienia.',
         secretGift: 'Flakon niszowych perfum z paryskiego domu albo kolekcjonerski album dawnej architektury.'
       },
       f: {
-        conflict: 'Zachowuje nienaganną formę przy stole, nawet gdy w środku narasta żal. Długo przemilcza zgrzyty w imię spokoju, zanim oddali się emocjonalnie.',
+        conflict: 'Zachowuje nienaganną formę, nawet gdy w środku narasta żal. Długo przemilcza zgrzyty w imię spokoju, zanim się oddali.',
         venusGift: 'Szuka harmonii w dotyku, proporcji i głosie. Nerwowe tempo i brak taktu zabijają jej pragnienie jeszcze przed deserem.',
-        openKey: 'Delikatność sporu, wieczór dopięty w szczegółach i pełna obecność bez rozpraszania.',
+        openKey: 'Przeproś za ostry ton bez tłumaczenia się i daj jej chwilę na złapanie równowagi. Wraca do bliskości, gdy czuje równy dialog.',
         secretGift: 'Flakon niszowych perfum z Paryża albo rzeźbiarski wazon z ciężkiego szkła Murano.'
       }
     },
     {
       sign: 'Skorpion',
       m: {
-        conflict: 'Źle znosi półprawdy i wymijające odpowiedzi. W sporze milknie, uważnie słucha tonu głosu i bezbłędnie wyczuwa moment przemilczenia.',
+        conflict: 'Źle znosi półprawdy i wymijające odpowiedzi. W sporze milknie, uważnie słucha głosu i wyczuwa moment przemilczenia.',
         venusGift: 'Omija powierzchowne błahostki. Pragnie rzeczy z głębią i charakterem — takich, które niosą osobisty ładunek oraz pamięć chwil.',
-        openKey: 'Naga szczerość bez pudru i odwaga zostania przy nim, gdy zapada noc.',
+        openKey: 'Powiedz mu całą prawdę bez upiększania i nie uciekaj przed trudnym pytaniem. Podejrzliwość mija u niego tylko przy faktach.',
         secretGift: 'Ekstrakt perfum z czarnym oudem, skórą i kadzidłem albo bibliofilskie wydanie klasyki o namiętności.'
       },
       f: {
-        conflict: 'Drobna nieszczerość budzi w niej silną rezerwę. Wycofuje czułość i z dystansu sprawdza, czy druga strona postawi na otwartą prawdę.',
+        conflict: 'Drobna nieszczerość budzi w niej rezerwę. Wycofuje czułość i z dystansu sprawdza, czy partner postawi na prawdę.',
         venusGift: 'Czeka na intensywność i autentyczność. Upominek ma nieść zmysłowe napięcie, dyskretną tajemnicę albo wyraźny znak wyłączności.',
-        openKey: 'Prawda prosto w oczy, wyłączność bez cienia gry i siła, która nie drży pod jej wzrokiem.',
+        openKey: 'Nie kręć w drobiazgach i stań przy niej otwarcie nawet przy niewygodnym temacie. Uczciwość rozbraja jej nieufność.',
         secretGift: 'Obsydianowy jedwab nocny albo ciężki ekstrakt z ciemnej róży, oudu i żywicy.'
       }
     },
     {
       sign: 'Strzelec',
       m: {
-        conflict: 'Kiedy wyczuje duszny ciężar wyrzutów albo kontrolę czasu, rzuca zbyt dosadne słowo bez dyplomacji i wychodzi przewietrzyć głowę.',
+        conflict: 'Kiedy wyczuje ciężar wyrzutów albo kontrolę czasu, rzuca dosadne słowo bez dyplomacji i wychodzi przewietrzyć głowę.',
         venusGift: 'Kocha przestrzeń, daleki horyzont i śmiech w biegu. Prezent ma obiecywać przygodę, książkę pisaną w drodze albo smak nowego miasta.',
-        openKey: 'Oddech bez kontroli, wspólny żart w złej chwili i zero prób przypinania go do krzesła.',
+        openKey: 'Nie rozliczaj go z każdej godziny i nie krępuj zakazami. Dobra wiara i odrobina humoru szybciej kończą kłótnię niż kazanie.',
         secretGift: 'Skórzana torba weekendowa z biletem w kieszeni albo rzadki trunek przywieziony z daleka.'
       },
       f: {
-        conflict: 'W dusznej powtarzalności zaczyna się szarpać. W złości mówi o dwa zdania za dużo, lecz gdy minie napięcie, nie nosi starej urazy.',
+        conflict: 'W dusznej powtarzalności zaczyna się szarpać. W złości mówi za dużo, lecz gdy minie napięcie, nie nosi urazy.',
         venusGift: 'Ożywia ją ruch, horyzont i odwaga wyobraźni. Poruszają ją rzeczy otwierające nową drogę albo wyrywające z piątkowej nudy.',
-        openKey: 'Wolność kroku, żywy entuzjazm i rola towarzysza drogi zamiast domowego strażnika.',
+        openKey: 'Daj jej swobodę ruchu i nie narzucaj roli domowego strażnika. Zbliża się wtedy, gdy widzi w Tobie kompana.',
         secretGift: 'Ręcznie szyty dziennik podróży z biletem w okładce albo biżuteria ze wzorem dawnych map nieba.'
       }
     },
     {
       sign: 'Koziorożec',
       m: {
-        conflict: 'Zamyka się za biurkiem z ciemnego drewna i chłodzi głos. Odcina czułość, chowając za obowiązkami obawę, że okaże słabość.',
+        conflict: 'Chowa się w pracy i chłodzi głos. Odcina czułość, bo za obowiązkami ukrywa obawę, że okaże słabość.',
         venusGift: 'Rozumie cichą klasę bez krzykliwych metek. Szlachetny metal, stara skóra i rzecz kupiona na dwadzieścia lat znaczą więcej niż sezonowy szał.',
-        openKey: 'Słowo twarde jak kamień, szacunek do jego pracy i pokój, w którym nie stoi na warcie.',
+        openKey: 'Uszanuj jego wysiłek i mów konkretnie, bez teatralnych gestów. Gdy czuje, że może na Tobie polegać, sam zdejmuje dystans.',
         secretGift: 'Klasyczny zegarek na pasku ze skóry, aktówka z włoskiej licówki albo rocznikowa butelka z prywatnej piwnicy.'
       },
       f: {
-        conflict: 'Chowa emocje za nienaganną uprzejmością i cichnie bez awantury. Pod samowystarczalnością nosi obawę, że w kryzysie zostanie bez oparcia.',
+        conflict: 'Chowa emocje za uprzejmością i cichnie bez awantury. Pod samowystarczalnością nosi obawę, że w kryzysie zostanie sama.',
         venusGift: 'Ceni dyskretną doskonałość formy i rzeczy odporne na czas. Omija głośne nowości; wybiera rzemiosło o spokojnej, ponadczasowej klasie.',
-        openKey: 'Spójność czynu ze słowem i przejęcie ciężaru bez proszenia po raz trzeci.',
+        openKey: 'Przejmij część obowiązków bez proszenia po raz trzeci i dotrzymaj słowa. Zyskuje spokój, gdy nie musi wszystkiego dźwigać sama.',
         secretGift: 'Ciężki szal z czystego kaszmiru, prosta torebka bez logo albo pierścień z matowego onyksu.'
       }
     },
     {
       sign: 'Wodnik',
       m: {
-        conflict: 'Wyłącza zaangażowanie w ułamku sekundy i ogląda spór z chłodnego dystansu. Im mocniejszy nacisk na wyznania, tym bardziej potrzebuje osobności.',
+        conflict: 'Wyłącza emocje w ułamku sekundy i ogląda spór z chłodnego dystansu. Im mocniej naciskasz na wyznania, tym bardziej się cofa.',
         venusGift: 'Pociąga go osobliwość i przedmiot nie z tego katalogu. Masowa produkcja ze sklepowej sieci od razu go nudzi.',
-        openKey: 'Przyjaźń mocniejsza niż zaborczość, ostra myśl i zgoda na jego własny rytm nocy.',
+        openKey: 'Daj mu przestrzeń na ochłonięcie i traktuj go po partnersku, bez prób narzucania reguł. Wraca do rozmowy, kiedy opadną nerwy.',
         secretGift: 'Surowy gramofon o czystym brzmieniu, rzadki sprzęt audio albo sygnowana grafika młodego artysty.'
       },
       f: {
-        conflict: 'Chowa się za chłodną uprzejmością i ucieka myślami mimo wspólnego wieczoru. Próba wtłoczenia w gotowy schemat zamyka ją we własnym świecie.',
+        conflict: 'Chowa się za uprzejmością i ucieka myślami mimo wspólnego wieczoru. Nacisk zamyka ją we własnym świecie.',
         venusGift: 'Otwiera ją to, co osobne, nieoczywiste i wolne od schematu. Szuka znaku, że dostrzegasz w niej prawdziwą indywidualność.',
-        openKey: 'Rozmowa na równej wysokości, zachwyt jej innością i prywatny pokój dla własnych myśli.',
+        openKey: 'Rozmawiaj na równi bez zaborczych pytań o to, gdzie znika myślami. Zbliża ją poszanowanie jej niezależności.',
         secretGift: 'Rzeźbiarska biżuteria z małej pracowni, zapach o mineralnej nucie albo winyl z archiwum.'
       }
     },
     {
       sign: 'Ryby',
       m: {
-        conflict: 'Silnie przejmuje napięcie domu, po czym ucieka w sen, muzykę albo milczenie. Przy szorstkim tonie zamyka się w sobie, chroniąc wrażliwość.',
+        conflict: 'Przejmuje napięcie w domu, po czym ucieka w sen, muzykę albo milczenie. Przy szorstkim tonie zamyka się, chroniąc wrażliwość.',
         venusGift: 'Wypatruje znaków między wierszami i nastroju chwili. Najmocniej działają rzeczy budzące wspomnienia, spokój i cichą wyobraźnię.',
-        openKey: 'Miękka dłoń, słuchanie tego, co zostało przemilczane, i ucieczka od wrzasku ulicy.',
+        openKey: 'Ścisz głos i zapytaj, co go przytłoczyło, zanim zaczniesz wytykać błędy. Gdy nie czuje ostrego ataku, sam opowiada o żalach.',
         secretGift: 'Winyl z nocną muzyką filmową, porządne słuchawki albo żywiczne kadzidło o zapachu cedru i dymu.'
       },
       f: {
-        conflict: 'Głęboko przeżywa cudzy gniew, szybko cichnie ze wzruszenia albo chowa się za niedopowiedzeniem. Ostry ton rani ją mocniej niż przedmiot sporu.',
+        conflict: 'Głęboko przeżywa cudzy gniew, szybko cichnie ze wzruszenia albo chowa się za niedopowiedzeniem. Ostry ton rani ją mocniej niż treść sporu.',
         venusGift: 'Pragnie poezji w zwykłym geście i ciepła po zachodzie słońca. Upominek ma wyciszać zmysły i budować spokojny wieczór.',
-        openKey: 'Czułość zanim padną zarzuty, wiara w jej przeczucie i zamknięcie drzwi przed zgiełkiem.',
+        openKey: 'Przytul ją i okaż cierpliwość, zanim padną zarzuty. Kiedy czuje bezpieczeństwo, przestaje zamykać się w ciszy.',
         secretGift: 'Wieczorny zestaw kąpielowy z solą morską i różą damasceńską albo jedwabna opaska na oczy.'
       }
     }
@@ -552,18 +552,46 @@
     Powietrze: 'Trzyma więź przez jasne ustalenia i rozmowę; chłód wchodzi przy unikaniu konkretów.',
     Woda: 'Sprawdza dojrzałość uczuć: zamiast sprawdzać się milczeniem, mówcie o obawach wprost.'
   };
-  const DISARM = {
-    Ogień: ['„Widzę, że bardzo Cię to rusza. Powiedz mi wprost, o co chodzi, tylko spokojniej.”', '„Nie uciekam od tej rozmowy, jestem tutaj. Powiedz bez nerwów, czego teraz potrzebujesz.”', '„Zróbmy pięć minut przerwy, napijmy się wody i wróćmy do tego ciszej.”'],
-    Ziemia: ['„Nie musisz odpowiadać w tej sekundzie. Odpocznijmy chwilę i wrócimy do tego za pół godziny.”', '„Rozumiem, gdzie jest Twoja granica. Ustalmy jedną rzecz, którą załatwimy dzisiaj od razu.”', '„Możesz na mnie liczyć na co dzień, nawet jeśli w tej jednej sprawie nie zgadzamy się od razu.”'],
-    Powietrze: ['„Zatrzymajmy na chwilę tę kłótnię i przejdźmy się dziesięć minut, żeby nie kręcić się w kółko.”', '„Nie szukam winnego ani nie chcę Cię rozliczać — po prostu chcę usłyszeć, jak Ty to widzisz.”', '„Powiedzmy sobie po jednym najważniejszym zdaniu bez przerywania.”'],
-    Woda: ['„Nigdzie nie idę, nawet gdy jest trudno. Powiedz spokojnie, co Cię w tym zabolało.”', '„Nie chcę zbywać tego samymi argumentami. Chodź na chwilę, usiądźmy blisko.”', '„Wiem, jak bardzo jest to dla Ciebie czuły punkt — nie chcę obracać tego przeciwko Tobie.”']
-  };
-  const TRIGGERS = {
-    Ogień: ['Przerywanie w pół zdania z ironicznym uśmieszkiem.', 'Obrażanie się na kilka dni i zamykanie drzwi bez wyjaśnienia.', 'Podważanie decyzji przy znajomych.'],
-    Ziemia: ['Popędzanie w nerwach i stawianie ultimatum w środku nocy.', 'Niedotrzymywanie drobnych obietnic oraz lekceważenie budżetu.', 'Wyśmiewanie potrzeby spokoju.'],
-    Powietrze: ['Ciężki patos i przesłuchania o każdą wiadomość w telefonie.', 'Sarkastyczne poprawianie słów zamiast słuchania uczuć.', 'Sztywna kontrola czasu i znajomych.'],
-    Woda: ['Podnoszenie głosu i zimny cynizm w chwili słabości.', 'Straszenie rozstaniem w zwykłej sprzeczce.', 'Kpina z przeczuć i obaw drugiej strony.']
-  };
+  const DISARM_12 = [
+    ['„Widzę, że Cię to wkurza. Powiedz krótko, co Cię boli, tylko bez krzyku.”', '„Nie uciekam od sporu. Zróbmy pięć minut przerwy na oddech i dokończmy temat.”', '„Słyszę Cię. Powiedz bez kręcenia, czego potrzebujesz ode mnie jeszcze dzisiaj.”', '„Nie spierajmy się teraz o ton. Ustalmy, co zmieniamy od jutra.”'],
+    ['„Nie musisz odpowiadać w tej chwili. Pogadamy za pół godziny, kiedy opadną nerwy.”', '„Rozumiem Twoją granicę. Wracam do tamtej obietnicy i załatwię to dzisiaj.”', '„Możesz na mnie liczyć, nawet jeśli w tej sprawie mamy inne zdanie.”', '„Odpuśćmy ten spór na noc. Rano spojrzymy na to spokojniej.”'],
+    ['„Przejdźmy się dziesięć minut, żeby nie kręcić się w kółko w czterech ścianach.”', '„Nie szukam winnego — opowiedz po swojemu, co poszło nie tak.”', '„Zatrzymajmy tę wymianę przytyków. Powiedzmy sobie po jednym najważniejszym zdaniu.”', '„Zmieńmy na chwilę miejsce, bo tutaj tylko przerzucamy się argumentami.”'],
+    ['„Nigdzie stąd nie idę. Powiedz, co Cię w tym najbardziej dotknęło.”', '„Zostawmy tłumaczenia na później. Chodź na chwilę, nie ma między nami wrogości.”', '„Przepraszam za ostry ton. Nie chcę, żeby ten żal został w Tobie na noc.”', '„Pamiętam, co dla Ciebie ważne — porozmawiajmy o tym jutro bez nerwów.”'],
+    ['„Doceniam wszystko, co robisz dla nas. Zobaczmy razem, gdzie nam się to rozjechało.”', '„Nie biorę tego przeciwko Tobie. Zależy mi, żebyśmy załatwili tę jedną sprawę.”', '„Odkładam telefon i słucham. Powiedz, czego w tym tygodniu zabrakło z mojej strony.”', '„Wiem, że zależy Ci tak samo mocno. Załatwmy to w cztery oczy bez dumy.”'],
+    ['„Masz rację w tym jednym punkcie. Przejmę tę sprawę i dopilnuję terminu dzisiaj.”', '„Nie kłóćmy się o szczegóły sprzed tygodnia. Wybierzmy jedną rzecz do poprawy od razu.”', '„Widzę, ile spraw masz na głowie. Zostaw mi zakupy i rachunki do jutra.”', '„Zamiast wytykać błędy, zróbmy krótką listę na ten tydzień i zamknijmy temat.”'],
+    ['„Przepraszam, jeśli zabrzmiało to zbyt ostro. Zależy mi na równym głosie między nami.”', '„Zatrzymajmy ten spór, zanim powiemy o dwa słowa za dużo. Wróćmy do tego ciszej.”', '„Nie chcę wymuszać zgody na siłę. Powiedz otwarcie, co nie daje Ci spokoju.”', '„Zadbajmy najpierw o ton rozmowy, a potem poszukamy rozwiązania dla nas.”'],
+    ['„Powiem Ci wprost, bez ukrywania, co naprawdę o tym myślę.”', '„Nie uciekam od trudnego pytania i niczego przed Tobą nie chowam.”', '„Wiem, że wyczuwasz każde zawahanie — dlatego mówię Ci czystą prawdę.”', '„Nie sprawdzajmy się milczeniem. Zapytaj otwarcie, a dostaniesz szczerą odpowiedź.”'],
+    ['„Zróbmy przerwę, przewietrzmy głowy i wróćmy do tego za godzinę bez wykładów.”', '„Nie trzymam Cię pod kontrolą ani nie rozliczam z zegarkiem. Po prostu mi powiedz.”', '„Zostawmy na chwilę powagę — nie chcę spędzić całego wieczoru na sądach.”', '„Powiedz bez ogródek, co Cię dusi, zamiast wychodzić bez słowa.”'],
+    ['„Szanuję Twój czas i wysiłek. Ustalmy jedną zasadę, którą utrzymamy na stałe.”', '„Nie musisz dźwigać tego w pojedynkę. Podzielmy te obowiązki między siebie.”', '„Mówię krótko i konkretnie: zależy mi na nas i naprawię ten błąd bez wymówek.”', '„Odłóżmy pracę na dwadzieścia minut — ta sprawa nie ucieknie do rana.”'],
+    ['„Daję Ci pół godziny dla siebie, a potem usiądziemy do tego z czystą głową.”', '„Nie zamykam Cię w żadnej roli. Powiedz po swojemu, co tu przestało działać.”', '„Przestańmy mówić z wysokości pretensji i pogadajmy normalnie, bez nacisku.”', '„Nikt nikomu nie dyktuje tu reguł. Znajdźmy wyjście dobre dla nas dwojga.”'],
+    ['„Nie chcę podnosić głosu ani Cię przyciskać. Powiedz, co Cię najbardziej przytłoczyło.”', '„Widzę, że bardzo to przeżywasz. Usiądź ze mną chwilę bez tłumaczenia całego dnia.”', '„Nie lekceważę tego, co czujesz. Daj sobie kwadrans spokoju, jestem obok.”', '„Przemilczenie tego nic nie naprawi, ale nie musisz opowiadać wszystkiego od razu.”']
+  ];
+  const DISARM = { Ogień: DISARM_12[0].slice(0, 3), Ziemia: DISARM_12[1].slice(0, 3), Powietrze: DISARM_12[2].slice(0, 3), Woda: DISARM_12[3].slice(0, 3) };
+  const TRIGGERS_12 = [
+    ['Obrażanie się bez słowa zamiast otwartej rozmowy.', 'Odbieranie prawa do inicjatywy i ciągłe spowalnianie decyzji.', 'Wypominanie dawnych błędów podczas zwykłej wymiany zdań.', 'Przerywanie w pół zdania z ironicznym uśmieszkiem.'],
+    ['Popędzanie w nerwach i stawianie ultimatum w środku nocy.', 'Niedotrzymywanie drobnych obietnic oraz lekceważenie budżetu.', 'Wymuszanie nagłych zmian bez uprzedzenia.', 'Wyśmiewanie potrzeby spokoju.'],
+    ['Przesłuchania o każdą wiadomość w telefonie.', 'Kłótnie bez prawa do żartu i złapania dystansu.', 'Sztywne pilnowanie każdej godziny w grafiku.', 'Zamykanie rozmowy przed wysłuchaniem argumentów.'],
+    ['Podnoszenie głosu w chwili zmęczenia.', 'Straszenie rozstaniem w zwykłej sprzeczce.', 'Wyśmiewanie troski o dom i bliskich.', 'Wycofywanie czułości na kilka dni w formie kary.'],
+    ['Podważanie decyzji przy znajomych.', 'Traktowanie z góry albo lekceważenie wysiłku.', 'Porównywanie do innych osób.', 'Chłodna obojętność na to, czym chce się pochwalić.'],
+    ['Ciągłe spóźnianie się bez uprzedzenia.', 'Składanie obietnic bez zamiaru ich spełnienia.', 'Zostawianie spraw w połowie bez wyjaśnienia.', 'Chaos we wspólnych ustaleniach i lekceważenie terminów.'],
+    ['Krzyk, trzaskanie drzwiami i brak szacunku w sporze.', 'Zmuszanie do decyzji bez zapytania o zdanie.', 'Niesmaczne docinki w obecności innych ludzi.', 'Odmowa rozmowy na równych zasadach.'],
+    ['Kłamstwo lub zatajanie faktów w drobnych sprawach.', 'Dwuznaczne żarty o lojalności przy obcych.', 'Zbywanie ważnych pytań wymijającą odpowiedzią.', 'Chłodne udawanie, że nic się nie stało.'],
+    ['Kontrolowanie czasu i przesłuchania po powrocie do domu.', 'Czepianie się drobiazgów zamiast rozmowy o celu.', 'Narzekanie na każdy wyjazd lub zmianę planu.', 'Zamykanie w schemacie bez prawa do własnego zdania.'],
+    ['Lekceważenie podjętych wspólnie zobowiązań.', 'Gwałtowne sceny zamiast rzeczowej rozmowy.', 'Podważanie pozycji w sprawach pracy i finansów.', 'Mieszanie starych pretensji do bieżących ustaleń.'],
+    ['Narzucanie gotowej roli i zakazów w imię zazdrości.', 'Próby grania na poczuciu winy.', 'Wymuszanie rozmowy pod presją chwili.', 'Kontrolowanie znajomości oraz prywatnego czasu.'],
+    ['Cynizm i szorstki ton w chwili słabości.', 'Kpina z intuicji i obaw partnera.', 'Wymuszanie deklaracji przy zmęczeniu.', 'Rozliczanie z każdej pomyłki bez cienia wyrozumiałości.']
+  ];
+  const TRIGGERS = { Ogień: TRIGGERS_12[0].slice(0, 3), Ziemia: TRIGGERS_12[1].slice(0, 3), Powietrze: TRIGGERS_12[2].slice(0, 3), Woda: TRIGGERS_12[3].slice(0, 3) };
+  function getConflictScripts(pos, shiftMoon, shiftMars) {
+    const mArr = DISARM_12[pos.moon.idx] || DISARM_12[0];
+    const rArr = TRIGGERS_12[pos.mars.idx] || TRIGGERS_12[0];
+    const altD = DISARM_12[(pos.mercury && typeof pos.mercury.idx === 'number' && pos.mercury.idx !== pos.moon.idx) ? pos.mercury.idx : (pos.moon.idx + 3) % 12];
+    const altT = TRIGGERS_12[(pos.sun && typeof pos.sun.idx === 'number' && pos.sun.idx !== pos.mars.idx) ? pos.sun.idx : (pos.mars.idx + 3) % 12];
+    return {
+      disarm: shiftMoon ? [mArr[3], altD[0], altD[1]] : mArr.slice(0, 3),
+      triggers: shiftMars ? [rArr[3], altT[0], altT[1]] : rArr.slice(0, 3)
+    };
+  }
   const RITUALS = [
     'Spontaniczny wyjazd bez sztywnego planu albo kolacja w nowym miejscu przed powrotem do domu.',
     'Wieczór bez zegarka: telefony w drugim pokoju, ciepłe światło, dobre wino i dotyk.',
@@ -604,7 +632,7 @@
     return 'Wyraźnie porusza tę sferę w zwykłym kontakcie między Wami.';
   }
 
-  window.__SYN_EXPAND_DATA__ = { OUTER_PAIRS, COMP_SATURN, DISARM, TRIGGERS, getSaturnMilestones, getTransitNote, getCoupleRitual, getPlanetHouseText };
+  window.__SYN_EXPAND_DATA__ = { OUTER_PAIRS, COMP_SATURN, DISARM, TRIGGERS, getConflictScripts, getSaturnMilestones, getTransitNote, getCoupleRitual, getPlanetHouseText };
 })();
 
 // 5. Porownanie 1:1 (Merkury, Mars, Wenus)
@@ -706,42 +734,42 @@
   }
 
   const LIFE_MONEY_PROSE = {
-    'Ogień+Ogień': (p) => `${p.bothCap} traktujecie pieniądze jako paliwo dla żywych przeżyć i śmiałych gestów, szybko nudząc się samą księgowością. Najwięcej spokoju daje Wam podział na żelazne koszty domu oraz osobne kieszenie na własne zachcianki bez rozliczania.`,
-    'Ziemia+Ziemia': () => `Poczucie oparcia budujecie przez solidną jakość, własny dach nad głową i niechęć do ryzykownych długów. Gdy odłożycie bezpieczną rezerwę, nie żałujcie sobie raz na miesiąc wspólnej przyjemności ponad zwykły plan.`,
-    'Powietrze+Powietrze': () => `Pieniądze krążą u Was lekko między wyjazdami, książkami, spotkaniami i nagłymi pomysłami rzuconymi przy kawie. Zamiast sztywnej kontroli paragonów lepiej działa krótka rozmowa raz w miesiącu o tym, na co teraz zbieracie.`,
-    'Woda+Woda': () => `Wydatki splatają się u Was z nastrojem i potrzebą oparcia, dlatego cichy niepokój o jutro potrafi szybko zepsuć wspólną kolację. Najłatwiej uniknąć napięcia, ustalając wspólną poduszkę finansową oraz prawo do drobnych gestów z serca.`,
-    'Ogień+Powietrze': (p) => `${p.cap(p.lead.nom)} wydaje pod wpływem pierwszego impulsu i chce od razu zobaczyć efekt, podczas gdy ${p.follow.nom} łatwo ulega pokusie nowości, biletów i kolejnych planów. Wspólna pula na mieszkanie oraz oddzielne środki na własne pasje zdejmą z Was cichą presję.`,
-    'Ogień+Woda': (p) => `${p.cap(p.lead.nom)} chętnie ryzykuje większy wydatek dla mocnego wrażenia, natomiast ${p.follow.nom} czyta w takich ruchach sygnał zagrożenia domowego spokoju. Uspokaja Was jasna granica między żelazną rezerwą a budżetem na spontaniczne wyjścia.`,
-    'Ogień+Ziemia': (p) => `${p.cap(p.lead.nom)} najchętniej płaci za gest i doświadczenie chwili, gdy ${p.follow.nom} woli mieć policzony koszt i trwałość na lata. Zamiast sporu między odwagą a oszczędnością pomaga wspólna kasa na dom i pełna swoboda przy własnych wydatkach.`,
-    'Powietrze+Woda': (p) => `Dla ${p.lead.gen} pieniądze służą głównie swobodzie i zmianie otoczenia, a u ${p.follow.gen} dają poczucie bezpiecznego zaplecza dla bliskich. Kiedy oddzielicie stałe opłaty od wolnych środków, przestaniecie czytać w cudzych zakupach braku troski.`,
-    'Powietrze+Ziemia': (p) => `${p.cap(p.lead.nom)} podchodzi do portfela lekko i chętnie płaci za wygodę w biegu, podczas gdy ${p.follow.nom} pamięta o terminach, ratach i przyszłych remontach. Wystarczy jedno proste ustalenie limitu wspólnych zakupów, by uniknąć zrzędliwej kontroli.`,
-    'Woda+Ziemia': (p) => `${p.bothCap} cenicie przewidywalny grunt i rzadko podejmujecie nieprzemyślane ruchy bez rezerwy w tle. Uważajcie jedynie, by ostrożność nie zamieniła wspólnych wieczorów w ciągłe odkładanie radości na później.`
+    'Ogień+Ogień': (p) => `${p.bothCap} traktujecie pieniądze jako środek na wrażenia i gest, nudząc się samymi tabelkami. Pomaga podział na rachunki domu oraz własne pieniądze na bieżące zachcianki bez rozliczania.`,
+    'Ziemia+Ziemia': () => `Poczucie oparcia daje Wam jakość, własny kąt i unikanie długów. Gdy macie odłożoną rezerwę, pamiętajcie też o wyjazdach i przyjemności dla siebie.`,
+    'Powietrze+Powietrze': () => `Pieniądze rozchodzą się u Was na wyjazdy, książki, spotkania i pomysły rzucane w biegu. Zamiast pilnować każdego paragonu, ustalcie raz w miesiącu, na co teraz odkładacie.`,
+    'Woda+Woda': () => `Wydatki splatają się u Was z nastrojem, przez co niepokój o jutro psuje wieczór. Najprościej odłożyć osobny zapas na gorszy czas i nie żałować sobie drobnych gestów.`,
+    'Ogień+Powietrze': (p) => `${p.cap(p.lead.nom)} wydaje pod wpływem impulsu i chce widzieć efekt od razu, a ${p.follow.nom} łatwo skłania się ku nowościom i wyjazdom. Wspólna pula na dom oraz osobne konta na własne pasje zdejmują z Was spory o zakupy.`,
+    'Ogień+Woda': (p) => `${p.cap(p.lead.nom)} chętnie ryzykuje większy wydatek dla wrażenia, natomiast ${p.follow.nom} widzi w tym zagrożenie dla spokoju domu. Uspokaja Was granica między oszczędnościami a pieniędzmi na wyjścia.`,
+    'Ogień+Ziemia': (p) => `${p.cap(p.lead.nom)} płaci chętnie za gest i wrażenia, gdy ${p.follow.nom} liczy koszt i trwałość na lata. Zamiast spierać się o zakupy, podzielcie wydatki na rachunki domu i własną pulę.`,
+    'Powietrze+Woda': (p) => `Dla ${p.lead.gen} pieniądze służą zmianie otoczenia i swobodzie, a dla ${p.follow.gen} dają poczucie oparcia. Kiedy oddzielicie opłaty domu od wolnych środków, przestaniecie oceniać swoje zakupy.`,
+    'Powietrze+Ziemia': (p) => `${p.cap(p.lead.nom)} podchodzi do portfela lekko i płaci za wygodę, podczas gdy ${p.follow.nom} pilnuje rat, terminów i przyszłych kosztów. Ustalenie progu większych decyzji uchroni Was przed kontrolą.`,
+    'Woda+Ziemia': (p) => `${p.bothCap} wolicie grunt pod nogami i rzadko kupujecie bez zastanowienia. Uważajcie jedynie, by ciągłe oszczędzanie nie odebrało Wam radości z czasu we dwoje.`
   };
 
   const LIFE_HOME_PROSE = {
-    'Ogień+Ogień': () => `W Waszym mieszkaniu trudno o senną ciszę: emocje wybuchają głośno, ale równie szybko gasną przy dobrym humorze. Po długim tygodniu bardziej służy Wam ruch i wspólne wyjście niż siedzenie w czterech ścianach bez zajęcia.`,
-    'Ziemia+Ziemia': () => `Dom działa u Was najlepiej wtedy, gdy w pokojach panuje ład, a zapach dobrego jedzenia i spokojny wieczór wyciszają cały tydzień. Pilnujcie tylko, by wygoda własnej kanapy nie zamknęła Was całkowicie przed znajomymi.`,
-    'Powietrze+Powietrze': () => `Lubicie przestrzeń do rozmów, otwarte okna i gości wpadających bez wielodniowego planowania. Żeby nie rozminąć się w samym biegu wiadomości, wyznaczcie jeden wieczór w tygodniu wolny od telefonów i obcych spraw.`,
-    'Woda+Woda': () => `Nastroje przenoszą się między Wami bez słów od razu po wejściu do domu, przez co cudze zmęczenie potrafi szybko osiąść w całym mieszkaniu. Pomaga jasne mówienie od progu, kiedy potrzebujesz przytulenia, a kiedy pół godziny spokoju.`,
-    'Ogień+Powietrze': (p) => `${p.cap(p.lead.nom)} wnosi do domu nagłą energię i ochotę na działanie od razu, a ${p.follow.nom} podchwytuje rozmowę do późna w nocy. Dwie żywe natury potrzebują czasem osobnego pokoju na wyciszenie, zanim zmęczenie przejdzie w nerwowy żart.`,
-    'Ogień+Woda': (p) => `${p.cap(p.lead.nom)} oczyszcza głowę otwartą wymianą zdań i głośnym ruchem, podczas gdy ${p.follow.nom} leczy stres cichą obecnością bez krzyku. Kwadrans oddechu zaraz po powrocie z pracy chroni mieszkanie przed zderzeniem dwóch temperatur.`,
-    'Ogień+Ziemia': (p) => `${p.cap(p.lead.nom)} szybko nudzi się przewidywalnym schematem wieczoru, gdy ${p.follow.nom} regeneruje siły w uporządkowanym, cichym kącie. Szacunek do własnego rytmu odpoczynku sprawia, że wspólne wyjścia smakują znacznie lepiej niż wymuszona obecność.`,
-    'Powietrze+Woda': (p) => `Po powrocie do domu ${p.lead.nom} szuka żywej rozmowy o wrażeniach z całego dnia, a ${p.follow.nom} najpierw potrzebuje cichego odpoczynku bez trudnych pytań. Krótka pauza na progu uwalnia Was od wrażenia, że partner nie słucha.`,
-    'Powietrze+Ziemia': (p) => `${p.cap(p.lead.nom)} chce zmieniać wystrój, zapraszać ludzi i przegadywać pomysły, natomiast ${p.follow.nom} odpoczywa dopiero przy porządku w kuchni i jasnym grafiku. Kiedy nie narzucacie sobie tego samego tempa weekendu, dom przestaje być polem sporu.`,
-    'Woda+Ziemia': (p) => `${p.bothCap} najbardziej cenicie prywatny azyl za zamkniętymi drzwiami i ciepło budowane z dala od miejskiego zgiełku. Pamiętajcie jedynie, by nie zamykać uczuć w milczącym domyśle zamiast prostej prośby przed snem.`
+    'Ogień+Ogień': () => `W Waszym mieszkaniu iskry sypią się głośno, lecz szybko gasną przy dobrym żarcie. Po pracy lepiej służy Wam wyjście i ruch niż siedzenie w miejscu bez zajęcia.`,
+    'Ziemia+Ziemia': () => `W domu odpoczywacie przy porządku, jedzeniu i wieczorze bez hałasu. Pilnujcie tylko, by wygoda kanapy nie odcięła Was zupełnie od spotkań ze znajomymi.`,
+    'Powietrze+Powietrze': () => `Lubicie przestrzeń do rozmów, ruch w domu i gości bez zapowiedzi. Żeby nie rozminąć się w wiadomościach i planach, zostawcie jeden wieczór w tygodniu tylko dla siebie.`,
+    'Woda+Woda': () => `Nastrój jednego z Was od razu udziela się w domu bez słów. Mówcie od progu, czy potrzebujecie rozmowy i przytulenia, czy pół godziny dla siebie.`,
+    'Ogień+Powietrze': (p) => `${p.cap(p.lead.nom)} wnosi do domu nagły zryw do działania, a ${p.follow.nom} nakręca rozmowy do późna w nocy. Przy zmęczeniu lepiej rozejść się na chwilę do innych pokoi, zanim żart zamieni się w docinek.`,
+    'Ogień+Woda': (p) => `${p.cap(p.lead.nom)} wyładowuje napięcie wprost w rozmowie i działaniu, podczas gdy ${p.follow.nom} potrzebuje spokoju bez podnoszenia głosu. Kwadrans wytchnienia po powrocie z pracy chroni wieczór przed spięciem.`,
+    'Ogień+Ziemia': (p) => `${p.cap(p.lead.nom)} nudzi się przy powtarzalnych wieczorach, gdy ${p.follow.nom} odpoczywa w porządku i spokoju. Szacunek do własnego tempa sprawia, że wyjścia razem dają więcej radości.`,
+    'Powietrze+Woda': (p) => `Po powrocie do domu ${p.lead.nom} od razu opowiada o sprawach z pracy, a ${p.follow.nom} potrzebuje najpierw chwili odpoczynku bez pytań. Krótka pauza na starcie zdejmie poczucie, że partner nie słucha.`,
+    'Powietrze+Ziemia': (p) => `${p.cap(p.lead.nom)} chce zmieniać plany, zapraszać znajomych i gadać do nocy, natomiast ${p.follow.nom} odpoczywa dopiero przy porządku w kuchni. Nie narzucajcie sobie tego samego rytmu w weekend.`,
+    'Woda+Ziemia': (p) => `${p.bothCap} cenicie prywatność za zamkniętymi drzwiami z dala od miejskiego hałasu. Pamiętajcie tylko, by nie zamykać żalów w milczeniu zamiast krótkiej rozmowy przed snem.`
   };
 
   const LIFE_WORK_PROSE = {
-    'Ogień+Ogień': (p) => `${p.bothCap} ruszacie do działania w pierwszej minucie, ale bez podziału zadań dwa mocne charaktery szybko zaczynają walczyć o ster. Wyznaczcie przed startem, kto prowadzi konkretny etap, a energię wyładujecie wspólnie zamiast na siebie.`,
-    'Ziemia+Ziemia': () => `Macie cierpliwość do remontów, dokumentów i dopinania spraw od początku do końca bez zbędnego zamieszania. Uważajcie jedynie, by twardy upór przy własnej metodzie nie zamienił zwykłego wyboru w wielodniowe przeciąganie liny.`,
-    'Powietrze+Powietrze': () => `Pomysłów na wyjazdy i wspólne projekty nie brakuje Wam nigdy, trudniej bywa z pilnowaniem terminu w środku tygodnia. Najlepiej działa spisanie trzech kroków na kartce i oddanie realizacji tej osobie, która ma akurat więcej czasu.`,
-    'Woda+Woda': () => `Tempo wspólnych zadań zależy u Was od klimatu między Wami: w zgodzie przenosicie góry, przy cichym żalu wszystko staje w miejscu. Zanim zabierzecie się za trudny temat, wyczyśćcie drobne napięcie krótką, życzliwą rozmową.`,
-    'Ogień+Powietrze': (p) => `${p.cap(p.lead.nom)} rzuca się od razu w działanie, podczas gdy ${p.follow.nom} najpierw szuka wariantów, pyta i zmienia zdanie po drodze. Krótkie ustalenie kierunku przed wyjściem z domu chroni przed irytacją o zbędne poprawki.`,
-    'Ogień+Woda': (p) => `${p.cap(p.lead.nom)} naciska na szybkie tempo i ostro się niecierpliwi, gdy ${p.follow.nom} potrzebuje chwili namysłu przed decyzją. Kiedy przestaniecie poganiać się tonem głosu, odwaga i wyczucie chwili zaczną świetnie się uzupełniać.`,
-    'Ogień+Ziemia': (p) => `${p.cap(p.lead.nom)} nadaje rozpęd i odważnie otwiera nowe sprawy, natomiast ${p.follow.nom} pilnuje kosztów, jakości oraz dopięcia finału. Ten duet robi najwięcej wtedy, gdy nikt nie podważa roli drugiego w połowie drogi.`,
-    'Powietrze+Woda': (p) => `${p.cap(p.lead.nom)} układa plan z perspektywy faktów i szybkiej wymiany zdań, a ${p.follow.nom} kieruje się przeczuciem i nastrojem chwili. Zamiast spierać się o sam sposób pracy, podzielcie zadania na część organizacyjną i wykonawczą.`,
-    'Powietrze+Ziemia': (p) => `${p.cap(p.lead.nom)} sypie świeżymi pomysłami i szybko się nudzi szczegółami, gdy ${p.follow.nom} metodycznie układa terminy, narzędzia i wykonanie. Jeśli podzielicie projekt na etap pomysłu i etap realizacji, zyskacie bardzo sprawny zespół.`,
-    'Woda+Ziemia': () => `Działacie po cichu i bez zbędnych fajerwerków, dowożąc wspólne cele krok po kroku własnym, spokojnym tempem. Zaufanie do tej niezawodności rośnie z każdym zamkniętym planem, jeśli tylko doceniacie włożony wysiłek na głos.`
+    'Ogień+Ogień': (p) => `${p.bothCap} ruszacie do zadań od razu, ale bez podziału ról zaczynacie spierać się o to, kto dowodzi. Wyznaczcie przed startem prowadzącego, a resztę załatwicie bez zgrzytów.`,
+    'Ziemia+Ziemia': () => `Macie cierpliwość do remontów, dokumentów i dopinania spraw do końca. Uważajcie jedynie, by upór przy własnym sposobie działania nie spowalniał prostych decyzji.`,
+    'Powietrze+Powietrze': () => `Pomysłów na wyjazdy i projekty nie brakuje Wam nigdy, gorzej bywa z dopilnowaniem terminu w tygodniu. Spiszcie trzy kroki na kartce i oddajcie je osobie, która ma mniej na głowie.`,
+    'Woda+Woda': () => `Tempo pracy zależy u Was od klimatu w relacji: przy zgodzie robicie wszystko razem, przy żalu stajecie w miejscu. Zanim zaczniecie trudny temat, wyjaśnijcie drobne napięcie z rana.`,
+    'Ogień+Powietrze': (p) => `${p.cap(p.lead.nom)} rzuca się od razu w działanie, podczas gdy ${p.follow.nom} szuka wariantów i zmienia zdanie w trakcie. Krótkie ustalenie planu przed wyjściem oszczędzi nerwów o poprawki.`,
+    'Ogień+Woda': (p) => `${p.cap(p.lead.nom)} naciska na szybkie tempo i niecierpliwi się, gdy ${p.follow.nom} potrzebuje chwili namysłu przed ruchem. Kiedy przestaniecie poganiać się głosem, zaczniecie świetnie się uzupełniać.`,
+    'Ogień+Ziemia': (p) => `${p.cap(p.lead.nom)} otwiera sprawy z rozpędem, natomiast ${p.follow.nom} pilnuje kosztów, terminów i wykończenia. Ten duet działa najlepiej wtedy, gdy nikt nie podważa roli partnera w połowie pracy.`,
+    'Powietrze+Woda': (p) => `${p.cap(p.lead.nom)} układa plan przez fakty i rozmowę, a ${p.follow.nom} kieruje się wyczuciem chwili. Zamiast spierać się o styl pracy, rozdzielcie organizację i wykonanie.`,
+    'Powietrze+Ziemia': (p) => `${p.cap(p.lead.nom)} rzuca pomysły i szybko nudzi się detalami, gdy ${p.follow.nom} układa terminy, narzędzia i wykonanie. Rozdzielcie projekt na pomysł i realizację, a stworzycie sprawny zespół.`,
+    'Woda+Ziemia': () => `Działacie po cichu i bez szumu, dowożąc wspólne plany krok po kroku swoim tempem. Zaufanie rośnie z każdym zamkniętym zadaniem, gdy doceniacie wysiłek partnera na głos.`
   };
 
   function buildLifeDomains(d, dos, houseHits) {

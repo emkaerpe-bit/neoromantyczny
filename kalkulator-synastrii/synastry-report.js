@@ -926,18 +926,18 @@
               <div class="syn-chapter-num">ROZDZIAŁ V • JAK WRACAĆ DO SIEBIE PO SPIĘCIU</div>
               <h4 class="syn-chapter-title">Co pomaga rozładować gniew i zamknięcie w stresie</h4>
               <p style="font-size:0.9rem;line-height:1.68;color:rgba(250,248,245,0.86);margin-bottom:1rem;">
-                W chwili przeciążenia <strong>${d.nameA}</strong> reaguje odruchami Księżyca w znaku <strong>${dos.posA.moon.gen}</strong> oraz Marsa w znaku <strong>${dos.posA.mars.gen}</strong>, natomiast <strong>${d.nameB}</strong> broni spokoju po swojemu przez Księżyc w znaku <strong>${dos.posB.moon.gen}</strong> i Marsa w znaku <strong>${dos.posB.mars.gen}</strong>. Zamiast nakręcać spór, użyjcie poniższych zdań i unikajcie zapalników z listy:
+                W chwili napięcia <strong>${(d.nameA === 'Ona' || d.nameA === 'On') ? ((d.nameB === 'Ona' || d.nameB === 'On') && d.genderA === d.genderB ? 'pierwsza osoba' : (d.genderA === 'f' ? 'partnerka' : 'partner')) : d.nameA}</strong> reaguje przez ${dos.posA.moon.idx === dos.posA.mars.idx ? `Księżyc i Marsa w znaku <strong>${dos.posA.moon.gen}</strong>` : `Księżyc w znaku <strong>${dos.posA.moon.gen}</strong> oraz Marsa w znaku <strong>${dos.posA.mars.gen}</strong>`}, natomiast <strong>${(d.nameB === 'Ona' || d.nameB === 'On') ? (d.genderB === 'f' ? 'partnerka' : 'partner') : d.nameB}</strong> szuka równowagi przez ${dos.posB.moon.idx === dos.posB.mars.idx ? `Księżyc i Marsa w znaku <strong>${dos.posB.moon.gen}</strong>` : `Księżyc w znaku <strong>${dos.posB.moon.gen}</strong> oraz Marsa w znaku <strong>${dos.posB.mars.gen}</strong>`}. Zamiast nakręcać spór, użyjcie poniższych zdań i omijajcie zapalniki z listy:
               </p>
               <div class="syn-grid-2" style="margin-bottom:0;">
                 <div class="syn-stat-box">
-                  <div class="syn-card-tag">KLUCZ DO ROZMOWY — ${d.nameA} (${d.sunA.name} • ☽ ${dos.posA.moon.name})</div>
-                  <p style="font-size:0.88rem;line-height:1.65;margin-top:0.4rem;">${profSunA.openKey}</p>
-                  <p style="font-size:0.8rem;opacity:0.82;line-height:1.55;margin-top:0.55rem;border-top:1px solid rgba(255,255,255,0.08);padding-top:0.5rem;"><strong style="color:#C9A96E;">Cień w stresie (☽ ${dos.posA.moon.name}):</strong> ${profMoonA.conflict}</p>
+                  <div class="syn-card-tag">KLUCZ DO ROZMOWY — ${d.nameA} (☉ ${d.sunA.name} • ☽ ${dos.posA.moon.name} • ♂ ${dos.posA.mars.name})</div>
+                  <p style="font-size:0.86rem;line-height:1.62;margin-top:0.4rem;">${profSunA.openKey}</p>
+                  <p style="font-size:0.82rem;opacity:0.86;line-height:1.58;margin-top:0.55rem;border-top:1px solid rgba(255,255,255,0.08);padding-top:0.5rem;"><strong style="color:#C9A96E;">Reakcja w stresie (☽ ${dos.posA.moon.name}):</strong> ${profMoonA.conflict}</p>
                 </div>
                 <div class="syn-stat-box">
-                  <div class="syn-card-tag">KLUCZ DO ROZMOWY — ${d.nameB} (${d.sunB.name} • ☽ ${dos.posB.moon.name})</div>
-                  <p style="font-size:0.88rem;line-height:1.65;margin-top:0.4rem;">${profSunB.openKey}</p>
-                  <p style="font-size:0.8rem;opacity:0.82;line-height:1.55;margin-top:0.55rem;border-top:1px solid rgba(255,255,255,0.08);padding-top:0.5rem;"><strong style="color:#C9A96E;">Cień w stresie (☽ ${dos.posB.moon.name}):</strong> ${profMoonB.conflict}</p>
+                  <div class="syn-card-tag">KLUCZ DO ROZMOWY — ${d.nameB} (☉ ${d.sunB.name} • ☽ ${dos.posB.moon.name} • ♂ ${dos.posB.mars.name})</div>
+                  <p style="font-size:0.86rem;line-height:1.62;margin-top:0.4rem;">${profSunB.openKey}</p>
+                  <p style="font-size:0.82rem;opacity:0.86;line-height:1.58;margin-top:0.55rem;border-top:1px solid rgba(255,255,255,0.08);padding-top:0.5rem;"><strong style="color:#C9A96E;">Reakcja w stresie (☽ ${dos.posB.moon.name}):</strong> ${profMoonB.conflict}</p>
                 </div>
               </div>
             </div>

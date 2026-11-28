@@ -342,14 +342,18 @@
 
     if (chaps[5]) {
       const cards = chaps[5].querySelectorAll('.syn-stat-box');
-      const applyScript = (card, moonEl, marsEl) => {
-        if (!card) return;
-        const p2 = card.querySelectorAll('p')[1];
-        const disarm = ED.DISARM[moonEl] || ED.DISARM.Ziemia, trigs = ED.TRIGGERS[marsEl] || ED.TRIGGERS.Powietrze;
-        if (p2) p2.outerHTML = `<div style="font-size:0.81rem;line-height:1.56;margin-top:0.55rem;border-top:1px solid rgba(255,255,255,0.08);padding-top:0.5rem;"><strong style="color:#34D399;">3 zdania rozbrajające:</strong><br>&bull; ${disarm.join('<br>&bull; ')}<br><br><strong style="color:#FB7185;">3 zapalniki do unikania:</strong><br>&bull; ${trigs.join('<br>&bull; ')}</div>`;
+      const sameMoon = dos.posA.moon.idx === dos.posB.moon.idx;
+      const sameMars = dos.posA.mars.idx === dos.posB.mars.idx;
+      const applyScript = (card, pos, shiftMoon, shiftMars) => {
+        if (!card || card.querySelector('.syn-exp-scripts')) return;
+        const sc = ED.getConflictScripts ? ED.getConflictScripts(pos, shiftMoon, shiftMars) : {
+          disarm: ED.DISARM[pos.moon.element] || ED.DISARM.Ziemia,
+          triggers: ED.TRIGGERS[pos.mars.element] || ED.TRIGGERS.Powietrze
+        };
+        card.insertAdjacentHTML('beforeend', `<div class="syn-exp-scripts" style="font-size:0.81rem;line-height:1.56;margin-top:0.55rem;border-top:1px solid rgba(255,255,255,0.08);padding-top:0.5rem;"><strong style="color:#34D399;">3 zdania, które wyciszają spór:</strong><br>&bull; ${sc.disarm.join('<br>&bull; ')}<br><br><strong style="color:#FB7185;">3 zapalniki do unikania:</strong><br>&bull; ${sc.triggers.join('<br>&bull; ')}</div>`);
       };
-      applyScript(cards[0], dos.posA.moon.element, dos.posA.mars.element);
-      applyScript(cards[1], dos.posB.moon.element, dos.posB.mars.element);
+      applyScript(cards[0], dos.posA, false, false);
+      applyScript(cards[1], dos.posB, sameMoon, sameMars);
     }
 
     if (chaps[6]) {
