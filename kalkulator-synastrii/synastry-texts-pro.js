@@ -622,6 +622,11 @@
     const map = { jupiter: h ? 'lżejszy czas i więcej swobody we wspólnych planach' : 'pokusa przesady i składania obietnic na wyrost', saturn: h ? 'utrwalenie więzi i dojrzałe decyzje na lata' : 'próba granic wymagająca uczciwej rozmowy', uranus: h ? 'świeży impuls przełamujący przewidywalność' : 'napięcie wokół swobody — warto poluzować sztywny grafik', pluto: h ? 'pogłębienie zaufania bez uników' : 'test zazdrości — nie warto wchodzić w ciche sprawdziany' };
     return `${w.tLabel} (${w.aspect} ${w.sym} ${target} kompozytu) — ${map[w.tKey] || 'ważna zmiana rytmu'}.`;
   }
+  function getTransitSummary(w) {
+    const h = w.tone === 'harmony' || w.tone === 'intense';
+    const map = { jupiter: h ? 'Lżejszy czas i więcej swobody we wspólnych planach.' : 'Pokusa przesady i składania obietnic na wyrost.', saturn: h ? 'Utrwalenie więzi i dojrzałe decyzje na lata.' : 'Próba granic wymagająca uczciwej rozmowy.', uranus: h ? 'Świeży impuls przełamujący przewidywalność.' : 'Napięcie wokół swobody — warto poluzować sztywny grafik.', pluto: h ? 'Pogłębienie zaufania bez uników.' : 'Test zazdrości — nie warto wchodzić w ciche sprawdziany.' };
+    return map[w.tKey] || 'Wyraźna zmiana rytmu w relacji.';
+  }
   function getCoupleRitual(venIdx, moonEl) {
     const anchor = moonEl === 'Woda' ? 'ciepło i poczucie wyłączności' : moonEl === 'Ziemia' ? 'spokój oraz uważny dotyk' : moonEl === 'Powietrze' ? 'swobodna rozmowa' : 'śmiała inicjatywa';
     return `${RITUALS[venIdx % 12]} Najbardziej regeneruje Was wtedy ${anchor}.`;
@@ -632,7 +637,7 @@
     return 'Wyraźnie porusza tę sferę w zwykłym kontakcie między Wami.';
   }
 
-  window.__SYN_EXPAND_DATA__ = { OUTER_PAIRS, COMP_SATURN, DISARM, TRIGGERS, getConflictScripts, getSaturnMilestones, getTransitNote, getCoupleRitual, getPlanetHouseText };
+  window.__SYN_EXPAND_DATA__ = { OUTER_PAIRS, COMP_SATURN, DISARM, TRIGGERS, getConflictScripts, getSaturnMilestones, getTransitNote, getTransitSummary, getCoupleRitual, getPlanetHouseText };
 })();
 
 // 5. Porownanie 1:1 (Merkury, Mars, Wenus)
@@ -1002,10 +1007,11 @@
   const M = typeof window !== 'undefined' ? window.SynPlMorphology : null;
   const norm = (x) => ((x % 360) + 360) % 360;
   const sep = (a, b) => { const df = Math.abs(norm(a) - norm(b)); return df > 180 ? 360 - df : df; };
+  const JUPITER_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:-2px;" xmlns="http://www.w3.org/2000/svg"><g transform="translate(12,12)"><path d="M-5,-4 C-5,-8 1,-8 1,-4 C1,1 -5,1 -5,4 L7,4 M3,-4 L3,10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></svg>';
   const bodyKeys = [
     { k: 'sun', l: 'Słońce', g: '☉' }, { k: 'moon', l: 'Księżyc', g: '☽' },
     { k: 'mercury', l: 'Merkury', g: '☿' }, { k: 'venus', l: 'Wenus', g: '♀' },
-    { k: 'mars', l: 'Mars', g: '♂' }, { k: 'jupiter', l: 'Jowisz', g: '♃' },
+    { k: 'mars', l: 'Mars', g: '♂' }, { k: 'jupiter', l: 'Jowisz', g: JUPITER_SVG },
     { k: 'saturn', l: 'Saturn', g: '♄' }, { k: 'pluto', l: 'Pluton', g: '♇' }, { k: 'lilith', l: 'Lilith', g: '⚸' }
   ];
   const hits = [];
@@ -1014,14 +1020,14 @@
     bodyKeys.forEach((bk) => {
       const sp = sep(pPos[bk.k].lon, nnLon);
       const cand = [
-        { orb: sp, type: 'Koniunkcja ☊', note: 'Bezpośredni impuls do wspólnego rozwoju oraz nowych decyzji wykraczających poza dawne nawyki.' },
-        { orb: Math.abs(sp - 180), type: 'Koniunkcja ☋', note: 'Natychmiastowe poczucie znajomości od pierwszego spotkania; uważajcie jedynie, by nie wracać do starych schematów.' },
-        { orb: Math.abs(sp - 120), type: 'Trygon ☊', note: 'Spokojne wsparcie, dzięki któremu łatwiej iść naprzód w wybranym kierunku bez ciężkiego oporu.' },
-        { orb: Math.abs(sp - 60), type: 'Sekstyl ☊', note: 'Życzliwa zachęta do rozmowy i małych kroków budujących zaufanie w czasie.' },
-        { orb: Math.abs(sp - 90), type: 'Kwadratura ☊☋', note: 'Wyraźny punkt zwrotny wymuszający szczerą decyzję zamiast stania w miejscu.' }
+        { orb: sp, sym: '☌', aspName: 'Koniunkcja', color: '#C9A96E', nodeGlyph: '☊', nodeLabel: 'Węzeł Płn.', type: 'Koniunkcja ☊', note: 'Bezpośredni impuls do wspólnego rozwoju oraz nowych decyzji wykraczających poza dawne nawyki.' },
+        { orb: Math.abs(sp - 180), sym: '☍', aspName: 'Opozycja', color: '#F59E0B', nodeGlyph: '☊', nodeLabel: 'Węzeł Płn.', type: 'Opozycja ☊', note: 'Natychmiastowe poczucie znajomości od pierwszego spotkania; uważajcie jedynie, by nie wracać do starych schematów.' },
+        { orb: Math.abs(sp - 120), sym: '△', aspName: 'Trygon', color: '#34D399', nodeGlyph: '☊', nodeLabel: 'Węzeł Płn.', type: 'Trygon ☊', note: 'Spokojne wsparcie, dzięki któremu łatwiej iść naprzód w wybranym kierunku bez ciężkiego oporu.' },
+        { orb: Math.abs(sp - 60), sym: '⚹', aspName: 'Sekstyl', color: '#34D399', nodeGlyph: '☊', nodeLabel: 'Węzeł Płn.', type: 'Sekstyl ☊', note: 'Życzliwa zachęta do rozmowy i małych kroków budujących zaufanie w czasie.' },
+        { orb: Math.abs(sp - 90), sym: '□', aspName: 'Kwadratura', color: '#FB7185', nodeGlyph: '☊', nodeLabel: 'Oś Węzłów', type: 'Kwadratura ☊☋', note: 'Wyraźny punkt zwrotny wymuszający szczerą decyzję zamiast stania w miejscu.' }
       ];
       cand.forEach((c) => {
-        if (c.orb <= 5.5) hits.push({ pOwner, nOwner, glyph: bk.g, pLabel: bk.l, pSign: pPos[bk.k].name, nSign: nPos.node.name, type: c.type, orb: c.orb, note: c.note });
+        if (c.orb <= 5.5) hits.push({ pOwner, nOwner, glyph: bk.g, pLabel: bk.l, pSign: pPos[bk.k].name, nSign: nPos.node.name, type: c.type, sym: c.sym, aspName: c.aspName, color: c.color, nodeGlyph: c.nodeGlyph, nodeLabel: c.nodeLabel, orb: c.orb, note: c.note });
       });
     });
   };
