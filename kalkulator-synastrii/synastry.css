@@ -1338,11 +1338,80 @@ body {
   text-align: center;
 }
 
+/* V3: Dev Badge, Sample Modal, Karta 9:16, 12M Strip & A4 Cover */
+.syn-v3-dev-pill {
+  display: inline-block;
+  margin-top: 0.65rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  background: rgba(52, 211, 153, 0.1);
+  color: #34D399;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+.syn-v3-sample-trigger,
+.syn-v3-card-btn {
+  margin-top: 0.65rem;
+  font-size: 0.8rem !important;
+  padding: 0.6rem 1.2rem !important;
+}
+.syn-v3-sample-card { max-width: 720px; }
+.syn-v3-sample-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; margin-top: 0.4rem; }
+.syn-v3-card916-modal { max-width: 440px; text-align: center; }
+.syn-v3-c916-preview {
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 0.85rem;
+  border: 1px solid rgba(201, 169, 110, 0.25);
+}
+#syn-c916-canvas { width: 100%; max-width: 240px; height: auto; border-radius: 0.65rem; display: block; }
+.syn-v3-timeline-wrap { margin-top: 1.15rem; }
+.syn-v3-tl-legend {
+  display: flex; flex-wrap: wrap; gap: 0.75rem;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.71rem; margin-bottom: 0.6rem;
+}
+.syn-v3-month-strip {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0.35rem; margin-bottom: 0.9rem;
+}
+.syn-v3-month-pill {
+  appearance: none; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.55rem; padding: 0.45rem 0.2rem; color: #FAF8F5; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 0.28rem; transition: all 0.2s ease;
+}
+.syn-v3-m-lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; text-transform: uppercase; }
+.syn-v3-m-dot { width: 8px; height: 8px; border-radius: 9999px; background: rgba(250, 248, 245, 0.32); }
+.syn-v3-month-pill.is-close .syn-v3-m-dot { background: #34D399; }
+.syn-v3-month-pill.is-pivot .syn-v3-m-dot { background: #C9A96E; }
+.syn-v3-month-pill.is-test .syn-v3-m-dot { background: #FB7185; }
+.syn-v3-month-pill.is-selected, .syn-v3-month-pill:hover {
+  border-color: #C9A96E; background: rgba(201, 169, 110, 0.14);
+}
+.syn-v3-print-cover { display: none; }
+@media (max-width: 720px) {
+  .syn-v3-month-strip { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
 @media print {
   body { background: #0D0D12 !important; color: #FAF8F5 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   #luxe-header-nav, #syn-form, .syn-paywall-overlay, .syn-no-print, .syn-tooltip-pop, .syn-info-pill, .syn-autocomplete-list { display: none !important; }
   .syn-container { padding: 1rem 0 !important; max-width: 100% !important; }
-  .syn-paywall-section:not(.is-unlocked) .syn-locked-content { display: none !important; }
+  .syn-paywall-section:not(.is-unlocked) .syn-locked-content,
+  .syn-paywall-section:not(.is-unlocked) .syn-v3-print-cover { display: none !important; }
+  .syn-paywall-section.is-unlocked .syn-v3-print-cover {
+    display: flex !important; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+    min-height: 92vh; padding: 3rem 2rem; border: 2px solid #C9A96E; border-radius: 1.25rem;
+    page-break-after: always; break-after: page; margin-bottom: 1.5rem;
+  }
+  .syn-v3-pc-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.24em; color: #C9A96E; margin-bottom: 1.25rem; }
+  .syn-v3-pc-names { font-family: 'Playfair Display', Georgia, serif; font-size: 2.6rem; font-weight: 700; color: #FAF8F5; margin-bottom: 0.6rem; }
+  .syn-v3-pc-sub { font-size: 0.95rem; color: rgba(250, 248, 245, 0.78); margin-bottom: 1.5rem; }
+  .syn-v3-pc-score { font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: #C9A96E; border: 1px solid rgba(201, 169, 110, 0.5); padding: 0.55rem 1.4rem; border-radius: 9999px; margin-bottom: 2.2rem; }
+  .syn-v3-pc-toc { text-align: left; font-size: 0.9rem; line-height: 2; color: rgba(250, 248, 245, 0.88); border-top: 1px solid rgba(201, 169, 110, 0.3); border-bottom: 1px solid rgba(201, 169, 110, 0.3); padding: 1.25rem 2rem; margin-bottom: 2rem; }
+  .syn-v3-pc-foot { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: rgba(250, 248, 245, 0.55); letter-spacing: 0.12em; }
   .syn-paywall-section.is-unlocked .syn-locked-content { filter: none !important; opacity: 1 !important; max-height: none !important; overflow: visible !important; }
   .syn-card, .syn-report-chapter, .syn-paywall-section { break-inside: avoid; box-shadow: none !important; border-color: rgba(201, 169, 110, 0.4) !important; }
 }
