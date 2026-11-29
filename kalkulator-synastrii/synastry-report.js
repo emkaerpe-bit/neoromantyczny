@@ -1345,47 +1345,12 @@
       });
     }
 
-    // Dyskretny dolny pasek sticky (zamiast automatycznego popupa po 700 ms)
+    // Usunięto dolny pasek sticky — na stronie pozostaje jedno główne CTA w paywallu
     const oldSticky = document.getElementById('syn-sticky-bar');
     if (oldSticky) oldSticky.remove();
-    if (!isReportUnlocked && paywallBtn) {
-      const sticky = document.createElement('div');
-      sticky.id = 'syn-sticky-bar';
-      sticky.className = 'syn-sticky-bar syn-no-print';
-      sticky.setAttribute('role', 'region');
-      sticky.setAttribute('aria-label', 'Odblokuj pełny raport synastrii');
-      sticky.innerHTML = `
-        <div class="syn-sticky-text">
-          <span class="syn-sticky-title">Pełny raport 7 rozdziałów — 39 zł</span>
-          <span class="syn-sticky-sub">BLIK • Bez konta • Dostęp od razu + PDF</span>
-        </div>
-        <div class="syn-sticky-actions">
-          <button type="button" class="syn-sticky-cta" id="syn-sticky-cta-btn">Odblokuj &rarr;</button>
-          <button type="button" class="syn-sticky-close" id="syn-sticky-close-btn" aria-label="Ukryj pasek">&times;</button>
-        </div>`;
-      document.body.appendChild(sticky);
-      let stickyDismissed = false;
-      const closeBtn = sticky.querySelector('#syn-sticky-close-btn');
-      const ctaBtn = sticky.querySelector('#syn-sticky-cta-btn');
-      if (closeBtn) closeBtn.addEventListener('click', () => { stickyDismissed = true; sticky.classList.remove('is-visible'); });
-      if (ctaBtn) ctaBtn.addEventListener('click', () => { paywallBtn.click(); });
-      const syncSticky = () => {
-        if (stickyDismissed || isReportUnlocked || !document.body.contains(sticky)) {
-          sticky.classList.remove('is-visible');
-          return;
-        }
-        const resEl = document.getElementById('syn-results');
-        const gateCta = document.getElementById('syn-paywall-checkout-btn');
-        const resRect = resEl ? resEl.getBoundingClientRect() : null;
-        const ctaRect = gateCta ? gateCta.getBoundingClientRect() : null;
-        const inResults = Boolean(resRect && resRect.top < 140 && resRect.bottom > 180);
-        const gateVisible = Boolean(ctaRect && ctaRect.top >= -20 && ctaRect.bottom <= window.innerHeight + 30);
-        sticky.classList.toggle('is-visible', inResults && !gateVisible);
-      };
-      if (window.__synStickyScrollFn) window.removeEventListener('scroll', window.__synStickyScrollFn);
-      window.__synStickyScrollFn = syncSticky;
-      window.addEventListener('scroll', syncSticky, { passive: true });
-      setTimeout(syncSticky, 250);
+    if (window.__synStickyScrollFn) {
+      window.removeEventListener('scroll', window.__synStickyScrollFn);
+      window.__synStickyScrollFn = null;
     }
 
     const triggerPrint = () => {
