@@ -226,17 +226,16 @@
       directUrl: 'https://buy.stripe.com/dRmaEQbv34rJa4mdKWcwg07'
     },
     'synastria': {
-      tag: 'BLACK WEEKEND -20% • PEŁNY RAPORT (7 ROZDZIAŁÓW)',
+      tag: 'PEŁNY RAPORT (7 ROZDZIAŁÓW)',
       title: 'Raport Synastrii Partnerskiej',
       sub: 'Kompletna analiza relacyjna dla Waszej pary + wersja PDF A4.',
-      oldPrice: '67,00 PLN',
-      price: '53,00 PLN',
-      promoNote: 'Black Weekend — cena promocyjna tylko do poniedziałku (30.11) do 23:59',
-      omnibus: 'Najniższa cena z ostatnich 30 dni: 67 zł',
-      btn: 'Zapłać 53,00 PLN i Odblokuj Raport &rarr;',
+      price: '39,00 PLN',
+      btn: 'Zapłać 39,00 PLN i Odblokuj Raport &rarr;',
       successHeading: 'Raport został odblokowany!',
       successSub: 'Wszystkie 7 rozdziałów analizy partnerskiej jest już aktywnych.',
-      unlockKey: 'neo_synastry_unlocked'
+      unlockKey: 'neo_synastry_unlocked',
+      // biome-ignore lint/security/noSecrets: public Stripe Payment Link URL
+      directUrl: 'https://buy.stripe.com/5kQ6oA7eN1fx4K27mycwg09'
     },
     'astrokartografia': {
       tag: 'ATLAS ASTROKARTOGRAFICZNY',
