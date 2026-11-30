@@ -1338,19 +1338,7 @@ body {
   text-align: center;
 }
 
-/* V3: Dev Badge, Sample Modal, Karta 9:16, 12M Strip & A4 Cover */
-.syn-v3-dev-pill {
-  display: inline-block;
-  margin-top: 0.65rem;
-  padding: 0.3rem 0.85rem;
-  border-radius: 9999px;
-  border: 1px solid rgba(52, 211, 153, 0.45);
-  background: rgba(52, 211, 153, 0.1);
-  color: #34D399;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 0.14em;
-}
+/* V3: Sample Modal, Karta 9:16, 12M Strip & A4 Cover */
 .syn-v3-sample-trigger,
 .syn-v3-card-btn {
   margin-top: 0.65rem;

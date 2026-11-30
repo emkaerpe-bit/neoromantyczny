@@ -642,6 +642,81 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
   const cityInfoA = cA.city ? `${escapeHtmlSyn(cA.city.name)} (${escapeHtmlSyn(cA.tzLabel.split(',')[0])})` : 'Polska';
   const cityInfoB = cB.city ? `${escapeHtmlSyn(cB.city.name)} (${escapeHtmlSyn(cB.tzLabel.split(',')[0])})` : 'Polska';
 
+  const lockedTopCardsHtml = `
+    <!-- 3. DWIE GŁÓWNE KARTY ANALIZY -->
+    <div class="syn-grid-2">
+      <!-- KARTA LEWA: EMOCJE I REAKCJA NA KRYZYS -->
+      <div class="syn-card">
+        <div class="syn-card-tag" style="color:#C9A96E;letter-spacing:0.14em;">✦ DYNAMIKA EMOCJONALNA W KRYZYSIE</div>
+        <h3 class="syn-card-heading" style="color:#FAF8F5;">Gdzie rodzi się między Wami chłód?</h3>
+        
+        <div style="margin-bottom:1.25rem;padding-bottom:1.15rem;border-bottom:1px solid rgba(255,255,255,0.06);">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#C9A96E;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.45rem;">
+            <strong>${safeNameA}</strong> • Księżyc w znaku ${moonA.gen} <span class="syn-glyph">${moonA.glyph}</span> • Mars w znaku ${marA.gen}
+          </div>
+          <p style="font-size:0.92rem;line-height:1.7;color:rgba(250,248,245,0.88);margin:0;">
+            ${jProfMoonA.conflict}
+          </p>
+        </div>
+
+        <div style="margin-bottom:1.25rem;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#C9A96E;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.45rem;">
+            <strong>${safeNameB}</strong> • Księżyc w znaku ${moonB.gen} <span class="syn-glyph">${moonB.glyph}</span> • Mars w znaku ${marB.gen}
+          </div>
+          <p style="font-size:0.92rem;line-height:1.7;color:rgba(250,248,245,0.88);margin:0;">
+            ${jProfMoonB.conflict}
+          </p>
+        </div>
+
+        ${buildRelationalCollisionBridge({ moon: moonA, mars: marA }, { moon: moonB, mars: marB }, nameA, nameB, syn, effectiveGenderA, effectiveGenderB)}
+
+        <div style="padding:0.95rem 1.15rem;background:rgba(201,169,110,0.06);border-left:3px solid #C9A96E;border-radius:0.75rem;margin-top:1.25rem;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#C9A96E;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.35rem;font-weight:600;">
+            ✦ Co gasi otwartość ${(window.SynPlMorphology && window.SynPlMorphology.atPerson(nameB, effectiveGenderB)) || escapeHtmlSyn(nameB)}:
+          </div>
+          <p style="font-size:0.86rem;line-height:1.6;color:rgba(250,248,245,0.85);margin:0;">
+            ${jProfMoonB.forbidden || 'Chłód, cynizm i nielojalność.'}
+          </p>
+        </div>
+      </div>
+
+      <!-- KARTA PRAWA: POŻĄDANIE I ZMYSŁY -->
+      <div class="syn-card">
+        <div class="syn-card-tag" style="color:#C9A96E;letter-spacing:0.14em;">✦ ARCHITEKTURA POŻĄDANIA & BLISKOŚĆ</div>
+        <h3 class="syn-card-heading" style="color:#FAF8F5;">${loveTitleB}</h3>
+        
+        <div class="syn-mono-meta" style="font-size:0.86rem;line-height:1.6;color:rgba(250,248,245,0.7);margin-bottom:1.15rem;font-family:'JetBrains Mono',monospace;">
+          ${sunNounB}: <strong>${sunB.name} (<span class="syn-glyph">${sunB.glyph}</span> ${sunB.deg}°)</strong> • Wenus: <strong>${venB.name} (<span class="syn-glyph">${venB.glyph}</span> ${venB.deg}°)</strong>${cB.asc !== null ? ` • Ascendent: ${ascTextB}` : ''}
+        </div>
+
+        <div style="margin-bottom:1.25rem;">
+          <p style="font-size:0.92rem;line-height:1.7;color:rgba(250,248,245,0.88);margin:0;">
+            ${jProfVenB.sensory || jProfVenB.venusGift}
+          </p>
+        </div>
+
+        <div style="padding:1rem 1.25rem;background:rgba(201,169,110,0.08);border:1px solid rgba(201,169,110,0.3);border-radius:0.85rem;margin-top:1.25rem;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#C9A96E;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.35rem;">
+            ✦ Jak rozładować napięcie ${(window.SynPlMorphology && window.SynPlMorphology.atPerson(nameB, effectiveGenderB)) || escapeHtmlSyn(nameB)}:
+          </div>
+          <p style="font-size:0.88rem;line-height:1.6;color:rgba(250,248,245,0.9);margin:0;">
+            ${jProfVenB.disarm || jProfSunB.openKey}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. KARTA ARCHITEKTURY RELACJI -->
+    <div class="syn-card" style="margin-top: 1.5rem; border-color: rgba(201,169,110,0.2); background: linear-gradient(180deg, rgba(20,20,28,0.7) 0%, rgba(12,12,18,0.7) 100%);">
+      <div class="syn-card-tag" style="letter-spacing:0.15em;color:#C9A96E;">✦ ARCHITEKTURA RELACJI: CO NAPRAWDĘ WAS TRZYMA?</div>
+      <h3 class="syn-card-heading" style="color:#FAF8F5;border:none;margin-bottom:0.65rem;">Lekcja Dojrzałości i Granic</h3>
+      <p style="font-size:0.95rem;line-height:1.75;color:rgba(250,248,245,0.88);margin:0;">
+        W tej relacji widać wyraźnie zarówno Wasze najmocniejsze punkty oparcia, jak i dawne obawy o zaufanie. Powroty do rozmowy po trudniejszych dniach pokazują, że pod różnicami temperamentu kryje się prawdziwa chęć porozumienia. Najwięcej spokoju daje tu rezygnacja z poprawiania drugiej osoby na własny wzór i zwykła lojalność wobec jej odrębnego tempa.
+      </p>
+    </div>
+  `;
+  window.__SYNASTRY_LOCKED_TOP_CARDS__ = function () { return lockedTopCardsHtml; };
+
   container.innerHTML = `
     <!-- 1. GŁÓWNA DIAGNOZA WIĘZI -->
     <div class="syn-card syn-jungian-hero-card" style="margin-bottom: 2rem; border-color: rgba(201,169,110,0.35); background: linear-gradient(180deg, rgba(24,24,32,0.96) 0%, rgba(13,13,19,0.96) 100%); box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(201,169,110,0.1);">
@@ -725,77 +800,6 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
       </div>
     </div>
 
-    <!-- 3. DWIE GŁÓWNE KARTY ANALIZY -->
-    <div class="syn-grid-2">
-      <!-- KARTA LEWA: EMOCJE I REAKCJA NA KRYZYS -->
-      <div class="syn-card">
-        <div class="syn-card-tag" style="color:#C9A96E;letter-spacing:0.14em;">✦ DYNAMIKA EMOCJONALNA W KRYZYSIE</div>
-        <h3 class="syn-card-heading" style="color:#FAF8F5;">Gdzie rodzi się między Wami chłód?</h3>
-        
-        <div style="margin-bottom:1.25rem;padding-bottom:1.15rem;border-bottom:1px solid rgba(255,255,255,0.06);">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#C9A96E;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.45rem;">
-            <strong>${safeNameA}</strong> • Księżyc w znaku ${moonA.gen} <span class="syn-glyph">${moonA.glyph}</span> • Mars w znaku ${marA.gen}
-          </div>
-          <p style="font-size:0.92rem;line-height:1.7;color:rgba(250,248,245,0.88);margin:0;">
-            ${jProfMoonA.conflict}
-          </p>
-        </div>
-
-        <div style="margin-bottom:1.25rem;">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#C9A96E;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.45rem;">
-            <strong>${safeNameB}</strong> • Księżyc w znaku ${moonB.gen} <span class="syn-glyph">${moonB.glyph}</span> • Mars w znaku ${marB.gen}
-          </div>
-          <p style="font-size:0.92rem;line-height:1.7;color:rgba(250,248,245,0.88);margin:0;">
-            ${jProfMoonB.conflict}
-          </p>
-        </div>
-
-        ${buildRelationalCollisionBridge({ moon: moonA, mars: marA }, { moon: moonB, mars: marB }, nameA, nameB, syn, effectiveGenderA, effectiveGenderB)}
-
-        <div style="padding:0.95rem 1.15rem;background:rgba(201,169,110,0.06);border-left:3px solid #C9A96E;border-radius:0.75rem;margin-top:1.25rem;">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#C9A96E;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.35rem;font-weight:600;">
-            ✦ Co gasi otwartość ${(window.SynPlMorphology && window.SynPlMorphology.atPerson(nameB, effectiveGenderB)) || escapeHtmlSyn(nameB)}:
-          </div>
-          <p style="font-size:0.86rem;line-height:1.6;color:rgba(250,248,245,0.85);margin:0;">
-            ${jProfMoonB.forbidden || 'Chłód, cynizm i nielojalność.'}
-          </p>
-        </div>
-      </div>
-
-      <!-- KARTA PRAWA: POŻĄDANIE I ZMYSŁY -->
-      <div class="syn-card">
-        <div class="syn-card-tag" style="color:#C9A96E;letter-spacing:0.14em;">✦ ARCHITEKTURA POŻĄDANIA & BLISKOŚĆ</div>
-        <h3 class="syn-card-heading" style="color:#FAF8F5;">${loveTitleB}</h3>
-        
-        <div class="syn-mono-meta" style="font-size:0.86rem;line-height:1.6;color:rgba(250,248,245,0.7);margin-bottom:1.15rem;font-family:'JetBrains Mono',monospace;">
-          ${sunNounB}: <strong>${sunB.name} (<span class="syn-glyph">${sunB.glyph}</span> ${sunB.deg}°)</strong> • Wenus: <strong>${venB.name} (<span class="syn-glyph">${venB.glyph}</span> ${venB.deg}°)</strong>${cB.asc !== null ? ` • Ascendent: ${ascTextB}` : ''}
-        </div>
-
-        <div style="margin-bottom:1.25rem;">
-          <p style="font-size:0.92rem;line-height:1.7;color:rgba(250,248,245,0.88);margin:0;">
-            ${jProfVenB.sensory || jProfVenB.venusGift}
-          </p>
-        </div>
-
-        <div style="padding:1rem 1.25rem;background:rgba(201,169,110,0.08);border:1px solid rgba(201,169,110,0.3);border-radius:0.85rem;margin-top:1.25rem;">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#C9A96E;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.35rem;">
-            ✦ Jak rozładować napięcie ${(window.SynPlMorphology && window.SynPlMorphology.atPerson(nameB, effectiveGenderB)) || escapeHtmlSyn(nameB)}:
-          </div>
-          <p style="font-size:0.88rem;line-height:1.6;color:rgba(250,248,245,0.9);margin:0;">
-            ${jProfVenB.disarm || jProfSunB.openKey}
-          </p>
-        </div>
-      </div>
-    </div>
-
-    <!-- 4. KARTA ARCHITEKTURY RELACJI -->
-    <div class="syn-card" style="margin-top: 1.5rem; border-color: rgba(201,169,110,0.2); background: linear-gradient(180deg, rgba(20,20,28,0.7) 0%, rgba(12,12,18,0.7) 100%);">
-      <div class="syn-card-tag" style="letter-spacing:0.15em;color:#C9A96E;">✦ ARCHITEKTURA RELACJI: CO NAPRAWDĘ WAS TRZYMA?</div>
-      <h3 class="syn-card-heading" style="color:#FAF8F5;border:none;margin-bottom:0.65rem;">Lekcja Dojrzałości i Granic</h3>
-      <p style="font-size:0.95rem;line-height:1.75;color:rgba(250,248,245,0.88);margin:0;">
-        W tej relacji widać wyraźnie zarówno Wasze najmocniejsze punkty oparcia, jak i dawne obawy o zaufanie. Powroty do rozmowy po trudniejszych dniach pokazują, że pod różnicami temperamentu kryje się prawdziwa chęć porozumienia. Najwięcej spokoju daje tu rezygnacja z poprawiania drugiej osoby na własny wzór i zwykła lojalność wobec jej odrębnego tempa.
-      </p>
-    </div>
     <div id="syn-paywall-mount"></div>
   `;
 

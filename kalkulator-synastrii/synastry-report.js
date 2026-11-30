@@ -537,12 +537,13 @@
     const T = N.renderTooltipCard;
     const M = N.buildMidpointCardDef;
     const Morph = window.SynPlMorphology;
-    const atA = Morph ? Morph.atPerson(d.nameA, d.genderA) : d.nameA;
-    const atB = Morph ? Morph.atPerson(d.nameB, d.genderB) : d.nameB;
+    const atA = Morph ? Morph.atPerson(d.nameA, d.genderA) : ('u ' + d.nameA);
+    const atB = Morph ? Morph.atPerson(d.nameB, d.genderB) : ('u ' + d.nameB);
     const genA = Morph ? Morph.inflectName(d.nameA, d.genderA).gen : d.nameA;
     const genB = Morph ? Morph.inflectName(d.nameB, d.genderB).gen : d.nameB;
 
     return `
+      ${unlocked ? `
       <!-- ROZDZIAŁ I (WIDOCZNY WSTĘP) -->
       <div class="syn-report-chapter" style="border-color:rgba(201,169,110,0.35);">
         <div class="syn-chapter-num">ROZDZIAŁ I • SYNTEZA GŁÓWNA I MATRYCA ŻYWIOŁÓW</div>
@@ -596,9 +597,10 @@
           )}
         </div>
       </div>
+      ` : ''}
 
       <!-- LOSS AVERSION POPUP / GATEWAY (POKAZUJE ILE % CIĘ OMINĘŁO) -->
-      <div class="syn-loss-gate" id="syn-loss-gate">
+      <div class="syn-loss-gate" id="syn-loss-gate"${!unlocked ? ' style="margin-top:0.25rem;"' : ''}>
         <div class="syn-loss-badge">
           <span class="syn-loss-dot"></span>
           <span><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0 0.28em 0 0" aria-hidden="true"><path d="M16 5.2L26.8 25.5H5.2L16 5.2Z" stroke-width="1.55"/><line x1="16" y1="12.2" x2="16" y2="19.2" stroke-width="1.35"/><circle cx="16" cy="22.3" r="1.05" stroke="none" fill="currentColor"/></svg>UKRYTE 86% PRAWDY O WASZEJ WIĘZI</span>
@@ -619,11 +621,19 @@
         <div class="syn-loss-grid">
           <div class="syn-loss-item">
             <span class="syn-loss-icon"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg></span>
-            <div><strong>Sprawdź, czy Wasz związek przetrwa próbę czasu <span class="syn-loss-planet">(Aspekty Saturna ♄)</span></strong><p>Twardy werdykt trwałości na progu 1, 3 i 7 lat — zobacz, czy łączy Was fundament na lata, czy chwilowe zauroczenie, które słabnie przy pierwszym kryzysie.</p></div>
+            <div><strong>Gdzie rodzi się między Wami chłód? <span class="syn-loss-planet">(Pętla wyzwalacz–reakcja)</span></strong><p>Jak rozładować napięcie ${atB}, co gasi otwartość w stresie (${d.moonA.name} &times; ${d.moonB.name}) oraz 3 gotowe zdania przerywające ciche dni.</p></div>
           </div>
           <div class="syn-loss-item">
             <span class="syn-loss-icon"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg></span>
-            <div><strong>Kto kogo bardziej pragnie — i kto ma nad kim przewagę? <span class="syn-loss-planet">(Pluton ♇ i Lilith ⚸)</span></strong><p>Ukryty magnetyzm, zazdrość, układ sił i odpowiedź na pytanie, kto w tej relacji budzi w drugiej osobie najsilniejsze, trudne do uciszenia pragnienie.</p></div>
+            <div><strong>Jak naprawdę kocha ${d.nameB}? <span class="syn-loss-planet">(Wenus ♀ ${d.venB.name} i Kalendarz 12M)</span></strong><p>Ukryta architektura pożądania i kod zmysłów (${d.sunB.name} / Wenus ${d.venB.name}), mapa przełomów na 12 miesięcy oraz 5 pytań na noc szczerej rozmowy.</p></div>
+          </div>
+          <div class="syn-loss-item">
+            <span class="syn-loss-icon"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg></span>
+            <div><strong>Wykryto Indeks Obsesji i Tabu: <span style="color:#FB7185;">${dos.obsessionFinal}%</span> — sprawdź, kto ma tu przewagę i skąd bierze się to napięcie <span class="syn-loss-planet">(Pluton ♇ i Lilith ⚸)</span></strong><p>Ukryty magnetyzm, zazdrość, układ sił oraz odpowiedź na pytanie, kto budzi tu najsilniejsze pragnienie (${dos.posA.lilith.name} &times; ${dos.posB.lilith.name}).</p></div>
+          </div>
+          <div class="syn-loss-item">
+            <span class="syn-loss-icon"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg></span>
+            <div><strong>Sprawdź, czy Wasz związek przetrwa próbę czasu <span class="syn-loss-planet">(Aspekty Saturna ♄)</span></strong><p>Twardy werdykt trwałości na progu 1, 3 i 7 lat — zobacz, czy łączy Was fundament na lata, czy chwilowe zauroczenie, które słabnie przy pierwszym kryzysie.</p></div>
           </div>
           <div class="syn-loss-item">
             <span class="syn-loss-icon"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg></span>
@@ -631,15 +641,7 @@
           </div>
           <div class="syn-loss-item">
             <span class="syn-loss-icon"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg></span>
-            <div><strong>O co będziecie się ranić — i jak przerwać ciche dni? <span class="syn-loss-planet">(Mars × Księżyc, Uran, Neptun)</span></strong><p>Wasze najczulsze punkty zapalne, ryzyko złudzeń lub nagłego chłodu oraz 3 gotowe zdania, które natychmiast rozbrajają gniew partnera.</p></div>
-          </div>
-          <div class="syn-loss-item">
-            <span class="syn-loss-icon"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg></span>
             <div><strong>Kim dla siebie będziecie pod jednym dachem, bez masek? <span class="syn-loss-planet">(12 Domów i Kompozyt)</span></strong><p>Prawda o wspólnej codzienności po opadnięciu zauroczenia: lojalność, pieniądze, granice i intymność w zderzeniu z prozą życia.</p></div>
-          </div>
-          <div class="syn-loss-item">
-            <span class="syn-loss-icon"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg></span>
-            <div><strong>Kiedy przyjdzie próba — i jak rozpalić bliskość na nowo? <span class="syn-loss-planet">(Kalendarz 12M i Wenus ♀)</span></strong><p>Osobista mapa napięć i przełomów na najbliższe 12 miesięcy, tajny kod zmysłów Wenus oraz 5 pytań na noc szczerej rozmowy we dwoje.</p></div>
           </div>
         </div>
         <div style="margin-top:1.2rem;text-align:center;">
@@ -647,7 +649,7 @@
             <span>Odblokuj Całą Prawdę o Waszej Relacji — ${priceDisplay} &rarr;</span>
           </button>
           <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:rgba(250,248,245,0.72);margin-top:0.5rem;">
-            ✓ BLIK / Apple Pay / Karta • Bez zakładania konta • Natychmiastowy dostęp + PDF
+            Natychmiastowy dostęp + gotowy plik PDF A4 • Płatność BLIK / Apple Pay / Karta
           </div>
         </div>
       </div>
@@ -889,10 +891,14 @@
       `Najważniejsze pytanie dotyczące naszej relacji:\n`
     );
 
+    const Morph = (typeof window !== 'undefined' && window.SynPlMorphology) || null;
+    const atB = Morph ? Morph.atPerson(d.nameB, d.genderB) : ('u ' + d.nameB);
     const ch1_4 = window.__SYNASTRY_RENDER_CH1_4__(d, dos, verdict, unlocked);
 
     return `
+      ${unlocked && typeof window.__SYNASTRY_LOCKED_TOP_CARDS__ === 'function' ? window.__SYNASTRY_LOCKED_TOP_CARDS__() : ''}
       <section class="syn-paywall-section ${isReportUnlocked ? 'is-unlocked' : ''}" id="syn-dossier-section">
+        ${unlocked ? `
         <div class="syn-paywall-header">
           <div>
             <div class="syn-card-tag">✦ PEŁNA ANALIZA SYNASTRII • 7 ROZDZIAŁÓW</div>
@@ -909,6 +915,7 @@
             </button>
           </div>
         </div>
+        ` : ''}
 
         <div class="syn-teaser-body">
           ${ch1_4}
@@ -998,19 +1005,19 @@
             <div class="syn-loss-grid">
               <div class="syn-loss-item">
                 <span class="syn-loss-icon"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg></span>
+                <div><strong>Gdzie rodzi się między Wami chłód? <span class="syn-loss-planet">(Pętla wyzwalacz–reakcja)</span></strong><p>Jak rozładować napięcie ${atB} i 3 zdania natychmiast gaszące gniew</p></div>
+              </div>
+              <div class="syn-loss-item">
+                <span class="syn-loss-icon"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg></span>
+                <div><strong>Wykryto Indeks Obsesji i Tabu: <span style="color:#FB7185;">${dos.obsessionFinal}%</span> — kto ma przewagę? <span class="syn-loss-planet">(Pluton ♇ i Lilith ⚸)</span></strong><p>Ukryty magnetyzm, zazdrość i to, skąd bierze się to napięcie</p></div>
+              </div>
+              <div class="syn-loss-item">
+                <span class="syn-loss-icon"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg></span>
+                <div><strong>Jak naprawdę kocha ${d.nameB}? <span class="syn-loss-planet">(Wenus ♀ ${d.venB.name})</span></strong><p>Ukryty kod zmysłów, pragnienia i bliskość na kolejnych stronach</p></div>
+              </div>
+              <div class="syn-loss-item">
+                <span class="syn-loss-icon"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg></span>
                 <div><strong>Czy Wasz związek przetrwa próbę czasu? <span class="syn-loss-planet">(Saturn ♄)</span></strong><p>Werdykt na progu 1, 3 i 7 lat — fundament na lata czy chwilowe zauroczenie?</p></div>
-              </div>
-              <div class="syn-loss-item">
-                <span class="syn-loss-icon"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg></span>
-                <div><strong>Kto kogo bardziej pragnie? <span class="syn-loss-planet">(Pluton ♇ i Lilith ⚸)</span></strong><p>Ukryty magnetyzm, zazdrość i to, kto ma nad kim cichą przewagę</p></div>
-              </div>
-              <div class="syn-loss-item">
-                <span class="syn-loss-icon"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg></span>
-                <div><strong>Komu zależy mocniej? <span class="syn-loss-planet">(Asymetria Uczuć %)</span></strong><p>Procentowy rozkład sił — kto nadaje ton, a kto mocniej przeżywa chłód</p></div>
-              </div>
-              <div class="syn-loss-item">
-                <span class="syn-loss-icon"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg></span>
-                <div><strong>O co będziecie się ranić? <span class="syn-loss-planet">(Klucz Kryzysowy)</span></strong><p>Zapalniki kłótni, ciche dni i 3 zdania natychmiast gaszące gniew</p></div>
               </div>
             </div>
             <div style="margin-top:0.8rem;text-align:center;">
@@ -1018,7 +1025,7 @@
                 <span>Przejdź do pełnej analizy (${priceDisplay}) &rarr;</span>
               </button>
               <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(250,248,245,0.68);margin-top:0.32rem;">
-                ✓ BLIK / Apple Pay / Karta • Bez zakładania konta • Natychmiastowy dostęp + PDF
+                Natychmiastowy dostęp + gotowy plik PDF A4 • Płatność BLIK / Apple Pay / Karta
               </div>
             </div>
           </div>
@@ -1067,28 +1074,10 @@
 
   window.__SYNASTRY_REPORT_MOUNT__ = function (mountEl, d, forceUnlock = false) {
     if (!mountEl || !window.__SYNASTRY_BUILD_DOSSIER__) return;
-    const IS_LOCAL_HOST = ['localhost', '127.0.0.1'].includes(window.location.hostname);
-    if (IS_LOCAL_HOST && !document.getElementById('syn-local-test-bar') && document.body) {
-      const bar = document.createElement('div');
-      bar.id = 'syn-local-test-bar';
-      bar.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:9998;display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:999px;background:rgba(14,12,18,0.94);border:1px solid rgba(201,168,76,0.45);box-shadow:0 10px 28px rgba(0,0,0,0.45);font-family:Inter,system-ui,sans-serif;font-size:12px;color:#FAF8F5;backdrop-filter:blur(10px);';
-      bar.innerHTML = '<span id="syn-test-status" style="color:#C9A84C;font-weight:600;">LOCALHOST · PAYWALL</span><button type="button" id="syn-test-toggle" style="cursor:pointer;border:1px solid rgba(201,168,76,0.55);background:rgba(201,168,76,0.16);color:#F5E4A0;padding:5px 12px;border-radius:999px;font-size:11px;font-weight:700;">Odblokuj za 0 zł</button>';
-      document.body.appendChild(bar);
-      document.getElementById('syn-test-toggle').addEventListener('click', () => {
-        window.__SYN_LOCAL_UNLOCK__ = !window.__SYN_LOCAL_UNLOCK__;
-        const st = document.getElementById('syn-test-status');
-        const btn = document.getElementById('syn-test-toggle');
-        if (st) st.textContent = window.__SYN_LOCAL_UNLOCK__ ? 'LOCALHOST · ODBLOKOWANY (0 zł)' : 'LOCALHOST · PAYWALL';
-        if (btn) btn.textContent = window.__SYN_LOCAL_UNLOCK__ ? 'Przywróć Paywall' : 'Odblokuj za 0 zł';
-        if (lastSynMountEl && lastSynRawData) {
-          window.__SYNASTRY_REPORT_MOUNT__(lastSynMountEl, lastSynRawData, Boolean(window.__SYN_LOCAL_UNLOCK__));
-        }
-      });
-    }
     lastSynMountEl = mountEl;
     lastSynRawData = d;
     currentSynHash = getSynChartHash(d);
-    isReportUnlocked = Boolean(forceUnlock || (IS_LOCAL_HOST && window.__SYN_LOCAL_UNLOCK__) || (window.NeoChartLock && window.NeoChartLock.isUnlocked('synastria', currentSynHash)));
+    isReportUnlocked = Boolean(forceUnlock || (window.NeoChartLock && window.NeoChartLock.isUnlocked('synastria', currentSynHash)));
     const safeD = { ...d, nameA: _neoEsc(d.nameA), nameB: _neoEsc(d.nameB) };
     const dos = window.__SYNASTRY_BUILD_DOSSIER__(safeD);
     const verdict = window.__SYNASTRY_NARRATIVES__.getVerdict(safeD, dos);
@@ -1102,15 +1091,16 @@
     const performUnlock = (instant = false) => {
       if (!isReportUnlocked && lastSynMountEl && lastSynRawData) {
         window.__SYNASTRY_REPORT_MOUNT__(lastSynMountEl, lastSynRawData, true);
-        const sec = document.getElementById('syn-dossier-section');
-        if (sec && !instant) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const scrollTarget = lastSynMountEl || document.getElementById('syn-dossier-section');
+        if (scrollTarget && !instant) scrollTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
       }
       isReportUnlocked = true;
       if (section) section.classList.add('is-unlocked');
       if (printTop) printTop.style.display = 'inline-flex';
-      if (!instant && section) {
-        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const scrollTarget = lastSynMountEl || mountEl || section;
+      if (!instant && scrollTarget) {
+        scrollTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     };
 
@@ -1292,7 +1282,8 @@
         if (sessionStorage.getItem('neo_just_unlocked') === 'synastria') {
           sessionStorage.removeItem('neo_just_unlocked');
           setTimeout(() => {
-            if (section) section.scrollIntoView({ behavior: 'auto', block: 'start' });
+            const scrollTarget = lastSynMountEl || mountEl || section;
+            if (scrollTarget) scrollTarget.scrollIntoView({ behavior: 'auto', block: 'start' });
           }, 60);
         }
       } catch (e) {}

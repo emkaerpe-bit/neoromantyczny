@@ -3,7 +3,6 @@
   'use strict';
 
   const esc = (x) => String(x || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-  const isLocal = () => typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
 
   function makeV3Badge(aspName, sym, color, orb) {
     const tip = (window.__GET_ASPECT_MUGOL_TIP__ && window.__GET_ASPECT_MUGOL_TIP__(aspName)) || {
@@ -21,74 +20,6 @@
     }) || null;
   }
 
-  function renderLocalTestBadge() {
-    if (!isLocal()) return;
-    const header = document.querySelector('#synastry-app .syn-hero');
-    if (!header || header.querySelector('.syn-v3-dev-pill')) return;
-    const pill = document.createElement('div');
-    pill.className = 'syn-v3-dev-pill syn-no-print';
-    pill.textContent = 'WERSJA TESTOWA V3 • CHIRON • KOMPOZYT • OSIE • 12M';
-    header.appendChild(pill);
-  }
-
-  function openSampleModal() {
-    let mod = document.getElementById('syn-sample-modal');
-    if (!mod) {
-      mod = document.createElement('div');
-      mod.id = 'syn-sample-modal';
-      mod.className = 'syn-modal-backdrop syn-no-print';
-      mod.setAttribute('role', 'dialog');
-      mod.setAttribute('aria-modal', 'true');
-      mod.innerHTML = `
-        <div class="syn-modal-card syn-v3-sample-card">
-          <button type="button" class="syn-modal-close" id="syn-sample-close" aria-label="Zamknij">&times;</button>
-          <div class="syn-card-tag">PRZYKŁADOWE STRONY Z RAPORTU • JULIA &times; KACPER</div>
-          <h3 class="syn-card-heading" style="font-size:1.35rem;margin:0.25rem 0 0.7rem;">Tak wygląda pełna analiza po odblokowaniu</h3>
-          <div class="syn-v3-sample-grid">
-            <div class="syn-stat-box">
-              <div class="syn-card-tag">FR. ROZDZIAŁU III-B • CO ZWIĄZEK BUDZI U JULII</div>
-              <p style="font-size:0.82rem;line-height:1.58;margin:0.35rem 0 0;">Dla Julii ten układ porusza sprawy czwartego domu i potrzebę spokojnego gniazda. Relacja zachęca do nazywania zmęczenia wprost bez zamykania drzwi na kilka dni.</p>
-            </div>
-            <div class="syn-stat-box">
-              <div class="syn-card-tag">FR. ROZDZIAŁU V-A • PĘTLA PRZYWIĄZANIA (⚷ CHIRON)</div>
-              <p style="font-size:0.82rem;line-height:1.58;margin:0.35rem 0 0;">Pod presją Julia szuka szybkiego potwierdzenia bliskości, a Kacper potrzebuje kwadransa ciszy. Prosta umowa na podanie godziny powrotu do rozmowy wycisza spór w kilka minut.</p>
-            </div>
-            <div class="syn-stat-box">
-              <div class="syn-card-tag">FR. ROZDZIAŁU VI • OŚ CZASU 12 MIESIĘCY</div>
-              <p style="font-size:0.82rem;line-height:1.58;margin:0.35rem 0 0;">Kolorowa oś roku wskazuje z góry miesiące sprzyjające wspólnym decyzjom oraz tygodnie pod wpływem Saturna, kiedy lepiej odłożyć ostre tematy na spokojniejszy weekend.</p>
-            </div>
-          </div>
-          <div style="margin-top:1rem;text-align:center;">
-            <button type="button" class="syn-btn-paywall" id="syn-sample-go-paywall" style="max-width:340px;margin:0 auto;">
-              <span>Odblokuj swój pełny raport &rarr;</span>
-            </button>
-          </div>
-        </div>`;
-      document.body.appendChild(mod);
-      mod.querySelector('#syn-sample-close').addEventListener('click', () => mod.classList.remove('is-active'));
-      mod.addEventListener('click', (e) => { if (e.target === mod) mod.classList.remove('is-active'); });
-      mod.querySelector('#syn-sample-go-paywall').addEventListener('click', () => {
-        mod.classList.remove('is-active');
-        const payBtn = document.getElementById('syn-paywall-checkout-btn');
-        if (payBtn) payBtn.click();
-      });
-    }
-    mod.classList.add('is-active');
-  }
-
-  function injectSampleButton(isUnl) {
-    if (isUnl) return;
-    const gate = document.getElementById('syn-loss-gate');
-    const payBtn = document.getElementById('syn-paywall-checkout-btn');
-    if (!gate || !payBtn || gate.querySelector('#syn-open-sample-btn')) return;
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.id = 'syn-open-sample-btn';
-    btn.className = 'syn-btn-secondary syn-no-print syn-v3-sample-trigger';
-    btn.innerHTML = '<span>✦ Zobacz 3 przykładowe strony raportu przed zakupem</span>';
-    btn.addEventListener('click', openSampleModal);
-    payBtn.insertAdjacentElement('afterend', btn);
-  }
   function drawCoupleCardCanvas(canvas, d, dos) {
     const ctx = canvas.getContext('2d');
     const W = 1080, H = 1920;
@@ -329,24 +260,20 @@
     window.__SYN_V3_HOOKED__ = true;
     window.__SYNASTRY_REPORT_MOUNT__ = function (mountEl, d, forceUnlock = false) {
       prevMount(mountEl, d, forceUnlock);
-      renderLocalTestBadge();
       const sec = document.getElementById('syn-dossier-section');
       const isUnl = Boolean(sec && sec.classList.contains('is-unlocked'));
       if (window.__SYNASTRY_BUILD_DOSSIER__) {
         const safeD = { ...d, nameA: esc(d.nameA), nameB: esc(d.nameB) };
         const dos = window.__SYNASTRY_BUILD_DOSSIER__(safeD);
         injectCoupleCardButton(safeD, dos);
-        injectSampleButton(isUnl);
         if (isUnl) injectProCore(safeD, dos);
       }
     };
   }
   installV3Hook();
-  setTimeout(renderLocalTestBadge, 60);
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
       installV3Hook();
-      setTimeout(renderLocalTestBadge, 60);
     });
   }
 })();
