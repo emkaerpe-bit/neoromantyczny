@@ -212,13 +212,10 @@
 
   const PRODUCTS_CONFIG = {
     'prezentownik': {
-      tag: 'BLACK WEEKEND -20% • NATYCHMIASTOWY DOSTĘP (PDF)',
+      tag: 'NATYCHMIASTOWY DOSTĘP (PDF)',
       title: 'Zodiakalny Prezentownik',
       sub: 'Praktyczny podręcznik trafionych prezentów dla 12 znaków zodiaku.',
-      oldPrice: '47,00 PLN',
       price: '37,00 PLN',
-      promoNote: 'Black Weekend — cena promocyjna tylko do poniedziałku (30.11) do 23:59',
-      omnibus: 'Najniższa cena z ostatnich 30 dni: 47 zł',
       btn: 'Zapłać 37,00 PLN i Odbierz E-book &rarr;',
       successHeading: 'Płatność zakończona pomyślnie!',
       successSub: 'Twój e-book Zodiakalny Prezentownik jest gotowy do pobrania.',
@@ -863,12 +860,8 @@
       cta.dataset.neoPromoBound = '1';
       const pre = document.createElement('div');
       pre.style.cssText = 'margin:0 auto 0.75rem;text-align:center;font-family:Inter,sans-serif;font-size:0.84rem;color:#F5E4A0;line-height:1.45;';
-      pre.innerHTML = '<strong style="color:#FAF8F5;"><s style="opacity:0.5;margin-right:6px;font-weight:400;">47 zł</s>37 zł (-20%)</strong> &bull; Black Weekend — cena promocyjna tylko do poniedziałku (30.11) do 23:59';
-      const post = document.createElement('div');
-      post.style.cssText = 'margin:0.55rem auto 0;text-align:center;font-family:Inter,sans-serif;font-size:11px;color:rgba(250,248,245,0.44);';
-      post.textContent = 'Najniższa cena z ostatnich 30 dni: 47 zł';
+      pre.innerHTML = '<strong style="color:#FAF8F5;">37 zł</strong> &bull; Natychmiastowy dostęp PDF';
       cta.parentNode.insertBefore(pre, cta);
-      cta.insertAdjacentElement('afterend', post);
     };
     decorate();
     if (typeof MutationObserver === 'function' && document.body) {

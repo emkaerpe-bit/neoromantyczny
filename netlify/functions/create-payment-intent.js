@@ -3,7 +3,7 @@ import https from 'https';
 const STRIPE_SECRET_KEY = process.env.STRIPE_SECRET_KEY;
 
 const PRODUCTS = {
-  'prezentownik': { amount: '3700', description: 'Zodiakalny Prezentownik (E-book PDF) — Black Weekend -20%' },
+  'prezentownik': { amount: '3700', description: 'Zodiakalny Prezentownik (E-book PDF)' },
   'synastria': { amount: '3900', description: 'Pełny Raport Synastrii Partnerskiej (7 Rozdziałów + PDF A4)' },
   'astrokartografia': { amount: '3900', description: 'Atlas Astrokartograficzny (Pełny Raport Relokacyjny)' },
   'dyspozytorzy': { amount: '2900', description: 'Architektura Podświadomości: Raport Władcy Horoskopu' },
