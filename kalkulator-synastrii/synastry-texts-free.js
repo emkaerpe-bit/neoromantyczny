@@ -7,11 +7,11 @@
     m: {
       conflict: 'Idzie na wprost, bez asekuracji. Cisza po kłótni jest dla niego gorsza niż krzyk, bo w niej czuje, że traci wpływ i grunt. Pięć minut szczerej wymiany zdań daje mu więcej niż dwa dni lodowatej grzeczności.',
       sensory: 'Zapala go ktoś, kto patrzy prosto w oczy i mówi, czego chce. Ugrzeczniona powściągliwość studzi go jak kubeł wody. Potrzebuje partnerki z własnym zdaniem, która umie odmówić. Wtedy iskrzy.',
-      disarm: 'Skończ z krzykiem i z milczeniem. Powiedz jednym zdaniem, co Cię zabolało, i postaw granicę bez wstępu. Konkret gasi go jak woda żar. Zaraz potem odpuszcza.',
+      disarm: 'Skończ z krzykiem i karaniem ciszą. Powiedz jednym zdaniem, co Cię zabolało, i postaw granicę. Konkret gasi go jak woda żar. Zaraz potem odpuszcza.',
       forbidden: 'Podważanie jego decyzji przy znajomych, foch bez słowa wyjaśnienia i bliskość wydawana jak nagroda za dobre sprawowanie.'
     },
     f: {
-      conflict: 'Zapala się od jednej iskry. Lekceważący ton albo zbycie tematu wystarczą, by wyrzuciła z siebie wszystko, nie licząc strat. Milczenie partnera czyta jak zamknięte drzwi i próbę przejęcia steru nad jej uczuciami.',
+      conflict: 'Zapala się od jednej iskry. Lekceważący ton albo zbycie tematu wystarczą, by wyrzuciła z siebie wszystko, nie licząc strat. Milczenie partnera czyta jak zamknięcie drzwi i próbę przejęcia steru nad jej uczuciami.',
       sensory: 'Szuka ognia i odwagi w pierwszym kroku. Nudzą ją grzeczne komplementy i wieczór ułożony z góry, w którym nikt nie ryzykuje. Lubi czuć, że ktoś obok niej nie zawaha się ani na moment.',
       disarm: 'Schowaj pouczenia. Nie mów, że przesadza. Podejdź blisko i wysłuchaj do końca, bez wpadania w słowo. Gdy widzi, że nie cofasz się pod naciskiem, gniew siada szybciej niż po długich przeprosinach.',
       forbidden: 'Przewracanie oczami, ironia zamiast rozmowy i trzaśnięcie drzwiami w połowie ważnego zdania.'
@@ -21,15 +21,15 @@
   window.__JUNGIAN_PROFILES__[1] = {
     sign: 'Byk',
     m: {
-      conflict: 'Zapiera się kopytami. Im głośniejszy nacisk i ultimatum, tym głębiej siada w uporze i milczy przy wspólnym stole jak głaz. Poganianie czyta jako brak szacunku dla swojego tempa.',
-      sensory: 'Bliskość buduje powoli, dłonią i zapachem. Dobry obiad, ciepły wieczór i dotrzymana obietnica ważą u niego więcej niż wielkie słowa. Nie goni za nowością, bo ufa temu, co sprawdzone.',
-      disarm: 'Odłóż poważne rozmowy z północy na rano. Zacznij od niskiego głosu i zwykłego gestu przy zlewie, z telefonem schowanym w kieszeni. Gdy nikt go nie pogania, opór mięknie jak wosk.',
+      conflict: 'Zapiera się nogami i rękami. Im mocniejsza presja, tym bardziej się upiera i milczy przy wspólnym stole jak głaz. Poganianie czyta jako brak szacunku dla swojego tempa.',
+      sensory: 'Bliskość buduje powoli, dotykiem i zapachem. Dobry obiad, ciepły wieczór i dotrzymana obietnica ważą u niego więcej niż wielkie słowa. Nie goni za nowością, bo ufa temu, co sprawdzone.',
+      disarm: 'Odłóż poważne rozmowy z północy na rano. Zacznij od łagodnego tonu i zwykłych gestów przy codziennych obowiązkach. Gdy nikt go nie pogania, opór mięknie jak wosk.',
       forbidden: 'Beztroskie wydawanie wspólnych pieniędzy, groźba rozstania rzucona w złości i drwiny z jego potrzeby spokoju.'
     },
     f: {
-      conflict: 'Zamienia się w nienagannie grzeczną, chłodną rezerwę. Bez podniesionego głosu i scen odbiera czułość i zostawia rozmowie tylko sprawy bieżące. Patrzy, czy zauważysz, że coś się przesunęło.',
-      sensory: 'Lubi dobrą tkaninę i uważną dłoń. Kocha wolny rytm wieczoru, ładny zapach i partnera, który robi to, co mówi. Otwiera ją poczucie, że grunt pod nogami trzyma.',
-      disarm: 'Weź na siebie jedną żmudną sprawę domową i zrób ją bez fanfar. Dotrzymaj drobnej obietnicy z zeszłego tygodnia. Czynowi ufa się szybciej niż słowu. Cierpliwość rozmraża dystans.',
+      conflict: 'Zamienia się w nienagannie grzeczną, ale chłodną. Nie podnosi głosu i nie robi scen, rozmawia tylko o sprawach bieżących. Obserwuje, czy zauważysz, że coś się zmieniło.',
+      sensory: 'Lubi dobrą tkaninę i uważność. Kocha wolny rytm wieczoru, ładny zapach i partnera, który robi to, co mówi. Otwiera ją poczucie twardego gruntu pod nogami.',
+      disarm: 'Weź na siebie jedną żmudną sprawę domową i zrób ją bez fanfar. Dotrzymaj drobnej obietnicy z zeszłego tygodnia. Czynom ufa się łatwiej niż słowu. Cierpliwość rozmraża dystans.',
       forbidden: 'Niedotrzymane drobiazgi, gonitwa w intymności i beztroska wobec jej poczucia finansowego bezpieczeństwa.'
     }
   };
@@ -37,16 +37,16 @@
   window.__JUNGIAN_PROFILES__[2] = {
     sign: 'Bliźnięta',
     m: {
-      conflict: 'Ucieka w dowcip i ciętą ripostę. Zamiast powiedzieć, co zabolało, łapie Cię za słówka i rozbiera Twoją logikę na części, aż druga osoba opuszcza ręce. Za tą szermierką siedzi lęk przed ciężarem uczuć.',
-      sensory: 'Przyciąga go rozmowa, która skacze jak iskra. Inteligentny flirt, dygresja przy kolacji i trafny SMS w środku dnia trzymają jego ciekawość dłużej niż poważne deklaracje. Bez nowego tematu gaśnie.',
-      disarm: 'Zrezygnuj z przesłuchania za zamkniętymi drzwiami. Wyjdźcie na krótki spacer i mów lekko, bez patosu. Gdy znika poczucie pułapki, sam wyciąga rękę.',
-      forbidden: 'Zaglądanie do telefonu, powaga przy każdym temacie i rozpisywanie wspólnego życia na dziesięć lat do przodu.'
+      conflict: 'Ucieka w dowcip i ciętą ripostę. Zamiast powiedzieć, co zabolało, łapie Cię za słówka i rozbiera Twoją logikę na części, aż druga osoba się poddaje. Za tą szermierką słowną kryje się lęk przed ciężarem swoich uczuć.',
+      sensory: 'Przyciąga go rozmowa, która skacze jak iskra. Inteligentny flirt, dygresja przy kolacji i trafny SMS w środku dnia trzymają jego ciekawość dłużej niż poważne deklaracje. Bez poczucia świeżości gaśnie.',
+      disarm: 'Zrezygnuj z przesłuchania za zamkniętymi drzwiami. Wyjdźcie na krótki spacer i mów lekko, bez patosu. Gdy znika przytłoczenie, sam wyciąga rękę do zgody.',
+      forbidden: 'Zaglądanie do telefonu, powaga przy każdym temacie i rozpisywanie wspólnych planów na dziesięć lat do przodu.'
     },
     f: {
-      conflict: 'Znika za szybą własnych spraw. Gdy w domu gęstnieje od wyrzutów, przełącza uwagę na wiadomości od znajomych albo pracę poza domem. Boi się relacji, w której trzeba się tłumaczyć z każdej wolnej godziny.',
-      sensory: 'Wciąga ją błysk w oku i dobry żart. Potrzebuje partnera z własnym życiem i otwartą głową, który lubi wyjazd z dnia na dzień i nie wciska jej w jedną rolę. Najmocniej działa świeża myśl.',
-      disarm: 'Daruj sobie wielogodzinne rozliczanie dawnych win. Zmień pokój albo zadaj pytanie, którego się nie spodziewa, a spór wypadnie z utartej koleiny. Lekki ton otwiera ją niemal od razu.',
-      forbidden: 'Jednostajny kalendarz bez odmiany, zazdrość o znajomych i zamykanie jej w ciasnym kółku obowiązków.'
+      conflict: 'Znika za parawanem własnych spraw. Gdy w domu gęstnieje atmosfera, przełącza uwagę na wiadomości od znajomych albo pracę poza domem. Boi się relacji, w której trzeba się tłumaczyć z każdej wolnej godziny.',
+      sensory: 'Wciąga ją błysk w oku i dobry żart. Potrzebuje partnera z własnym życiem i otwartą głową, który lubi wyjazd z dnia na dzień i nie wciska jej w jedną rolę. Najmocniej działa otwarty umysł i długie rozmowy.',
+      disarm: 'Daruj sobie wielogodzinne rozliczanie dawnych win. Daj od siebie odpocząć albo zrób jej niespodziankę, a spór rozejdzie się po kościach. Rozbudzanie jej ciekawości otwiera ją niemal od razu.',
+      forbidden: 'Monotonia w kalendarzu bez żadnej odmiany, zazdrość o znajomych i zamykanie jej w jednej ciasnej roli.'
     }
   };
 

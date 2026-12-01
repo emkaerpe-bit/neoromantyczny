@@ -55,7 +55,7 @@
     : `Powaga ${aGen(ctx)} brzmi dla ${rGen(ctx)} jak chłodna ocena, która gasi zapał. Ten układ wzmacnia więź dopiero wtedy, gdy obok wymagań pada wyraźne uznanie.`;
 
   P['node-sun'] = (ctx, h) => h
-    ? `Spotkanie, które przesuwa punkt odniesienia na dalsze lata. Przy ${aGen(ctx)} łatwiej dorosnąć do decyzji odkładanych od dawna.`
+    ? `Spotkanie, które przesuwa punkt odniesienia na dalsze lata. Przy boku ${aGen(ctx)} łatwiej dorosnąć do decyzji odkładanych od dawna.`
     : `Kontakt z ${aIns(ctx)} wybija ze starych wymówek szybciej, niż się spodziewacie. Opór oznacza tu, że rozmowa trafiła w ważny temat, a nie pomyłkę.`;
 
   P['pluto-sun'] = (ctx, h) => h

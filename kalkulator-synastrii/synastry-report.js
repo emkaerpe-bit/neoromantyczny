@@ -541,7 +541,9 @@
     const atB = Morph ? Morph.atPerson(d.nameB, d.genderB) : ('u ' + d.nameB);
     const genA = Morph ? Morph.inflectName(d.nameA, d.genderA).gen : d.nameA;
     const genB = Morph ? Morph.inflectName(d.nameB, d.genderB).gen : d.nameB;
+    const isAnonA = !d.nameA || d.nameA === 'Ona' || d.nameA === 'On';
     const isAnonB = !d.nameB || d.nameB === 'Ona' || d.nameB === 'On';
+    const personGenA = isAnonA ? (d.genderA === 'f' ? 'partnerki' : 'partnera') : genA;
     const personNomB = isAnonB ? (d.genderB === 'f' ? 'partnerka' : 'partner') : d.nameB;
     const personGenB = isAnonB ? (d.genderB === 'f' ? 'partnerki' : 'partnera') : genB;
 
@@ -655,7 +657,7 @@
           <div class="syn-preview-doc">
             <div class="syn-preview-doc-title">${d.nameA} &times; ${d.nameB} — Rozdział V: Bezpiecznik sporu i powrót do bliskości</div>
             <p class="syn-preview-excerpt">
-              W napięciu Księżyc ${d.nameA} (${d.moonA.name}) i Księżyc ${personGenB} (${d.moonB.name}) reagują w innym tempie. Zanim zapadnie chłód, najważniejsze jest nazwanie pierwszej potrzeby bez obrony...
+              W napięciu Księżyc ${personGenA} (${d.moonA.name}) i Księżyc ${personGenB} (${d.moonB.name}) reagują w innym tempie. Zanim zapadnie chłód, najważniejsze jest nazwanie pierwszej potrzeby bez obrony...
             </p>
             <div class="syn-preview-fade">
               <span>• 3 gotowe zdania przerywające ciche dni</span>
