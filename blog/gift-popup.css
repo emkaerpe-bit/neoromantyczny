@@ -1,0 +1,146 @@
+/* Neoromantyczny Midnight Luxe — Zodiac Gift Guide Scroll Slide-In */
+#neo-gift-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99989;
+  background: rgba(7, 7, 11, 0.58);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+#neo-gift-backdrop.is-visible { opacity: 1; pointer-events: auto; }
+#neo-gift-slidein {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 560px;
+  max-width: calc(100vw - 32px);
+  z-index: 99990;
+  background: rgba(15, 15, 22, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(201, 168, 76, 0.38);
+  border-radius: 22px;
+  padding: 24px 26px 22px;
+  color: #FAF8F5;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  box-shadow: 0 24px 65px rgba(0, 0, 0, 0.82), 0 0 32px rgba(201, 168, 76, 0.14);
+  box-sizing: border-box;
+  opacity: 0;
+  transform: translate(-50%, -44%) scale(0.97);
+  pointer-events: none;
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#neo-gift-slidein.is-visible { opacity: 1; transform: translate(-50%, -50%) scale(1); pointer-events: auto; }
+.neo-gs-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(250, 248, 245, 0.78);
+  font-size: 18px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.neo-gs-close:hover { color: #FAF8F5; border-color: rgba(201, 168, 76, 0.55); background: rgba(201, 168, 76, 0.14); }
+.neo-gs-body {
+  display: grid;
+  grid-template-columns: 128px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 22px;
+  align-items: center;
+}
+.neo-gs-cover-wrap { grid-column: 1; grid-row: 1 / span 2; position: relative; }
+.neo-gs-cover-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 14px;
+  background: radial-gradient(circle, rgba(201, 168, 76, 0.22) 0%, transparent 72%);
+  pointer-events: none;
+}
+@keyframes neoGsFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.neo-gs-cover-frame {
+  position: relative;
+  overflow: hidden;
+  line-height: 0;
+  background: #0B0B10;
+  border-radius: 10px;
+  border: 1px solid rgba(201, 168, 76, 0.28);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6), 0 0 24px rgba(201, 168, 76, 0.22);
+  animation: neoGsFloat 6s ease-in-out infinite;
+}
+.neo-gs-cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: scale(1.08);
+  transform-origin: center center;
+}
+.neo-gs-copy { grid-column: 2; grid-row: 1; min-width: 0; }
+.neo-gs-actions { grid-column: 2; grid-row: 2; min-width: 0; margin-top: 12px; }
+.neo-gs-kicker {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #C9A84C;
+  margin: 0 34px 6px 0;
+}
+.neo-gs-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.32rem;
+  line-height: 1.24;
+  font-weight: 700;
+  color: #FAF8F5;
+  margin: 0 28px 8px 0;
+}
+.neo-gs-desc { font-size: 0.86rem; line-height: 1.5; color: rgba(250, 248, 245, 0.78); margin: 0; }
+.neo-gs-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  background: #C9A84C;
+  color: #0D0D12;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  box-shadow: 0 0 24px rgba(201, 168, 76, 0.28);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.neo-gs-cta:hover { background: #DFC06B; transform: translateY(-1px); }
+.neo-gs-meta { font-size: 11px; color: rgba(250, 248, 245, 0.5); text-align: center; margin: 8px 0 0 0; }
+@media (max-width: 768px) {
+  #neo-gift-backdrop { display: none !important; }
+  #neo-gift-slidein {
+    top: auto; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom));
+    width: auto; max-width: none; padding: 13px 15px; border-radius: 18px; transform: translateY(24px);
+  }
+  #neo-gift-slidein.is-visible { transform: translateY(0); }
+  .neo-gs-body { grid-template-columns: 64px 1fr; gap: 10px 12px; }
+  .neo-gs-cover-wrap { grid-row: 1; width: 64px; }
+  .neo-gs-cover-frame { border-radius: 7px; }
+  .neo-gs-actions { grid-column: 1 / -1; margin-top: 0; }
+  .neo-gs-kicker { font-size: 9px; margin-bottom: 4px; }
+  .neo-gs-title { font-size: 1.02rem; margin: 0 28px 4px 0; }
+  .neo-gs-desc { font-size: 0.78rem; line-height: 1.4; }
+  .neo-gs-meta { font-size: 10px; margin-top: 6px; }
+  body.neo-gift-popup-open #reading-pulse-pill { opacity: 0 !important; pointer-events: none !important; }
+}
+@media (prefers-reduced-motion: reduce) { .neo-gs-cover-frame { animation: none; } }
+@media print { #neo-gift-slidein, #neo-gift-backdrop { display: none !important; } }

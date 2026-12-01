@@ -394,4 +394,13 @@
       loadLiveEditor();
     }
   });
+
+  // 8. ZODIAC GIFT GUIDE SCROLL SLIDE-IN LOADER
+  if (/^\/blog\/prezent-dla-/i.test(window.location.pathname || '') && !document.getElementById('neo-gift-popup-script')) {
+    var gp = document.createElement('script');
+    gp.id = 'neo-gift-popup-script';
+    gp.src = '/blog/gift-popup.js?v=1';
+    gp.defer = true;
+    document.body.appendChild(gp);
+  }
 })();

@@ -220,7 +220,8 @@ img, svg { display: block; max-width: 100%; }
 .neo-atelier .neo-lead { color: var(--muted); }
 .neo-atelier-visual { position: relative; display: flex; justify-content: center; align-items: center; padding: 10px; }
 .neo-atelier-glow { position: absolute; width: 270px; height: 270px; border-radius: 9999px; background: radial-gradient(circle, rgba(201, 168, 76, 0.24), transparent 72%); pointer-events: none; }
-.neo-atelier-book { position: relative; z-index: 1; width: min(100%, 290px); height: auto; filter: drop-shadow(0 25px 45px rgba(0, 0, 0, 0.8)); animation: neoFloat 6s ease-in-out infinite; }
+.neo-atelier-book-frame { position: relative; z-index: 1; width: min(100%, 290px); overflow: hidden; line-height: 0; background: #0B0B10; border-radius: 14px; border: 1px solid rgba(201, 168, 76, 0.32); box-shadow: 0 24px 50px rgba(0, 0, 0, 0.72), 0 0 32px rgba(201, 168, 76, 0.22); animation: neoFloat 6s ease-in-out infinite; }
+.neo-atelier-book { display: block; width: 100%; height: auto; transform: scale(1.08); transform-origin: center center; }
 @keyframes neoFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 .neo-atelier-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 22px; }
 .neo-pill-mini { padding: 6px 12px; border-radius: 9999px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); font-size: 0.82rem; color: var(--ivory); }
