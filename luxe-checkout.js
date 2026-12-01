@@ -285,7 +285,7 @@
     const l = document.createElement('link');
     l.id = 'neo-luxe-checkout-css';
     l.rel = 'stylesheet';
-    l.href = '/luxe-checkout.css?v=6.0';
+    l.href = '/luxe-checkout.css?v=7.0';
     document.head.appendChild(l);
   }
 
@@ -308,16 +308,19 @@
           
           <div id="luxe-modal-promo" style="display:none;margin:0 0 0.65rem;padding:0.42rem 0.75rem;border-radius:0.6rem;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.32);font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#F5E4A0;line-height:1.4;"></div>
 
-          <div class="luxe-stripe-badges">
-            <span class="luxe-badge" style="border-color:rgba(52,211,153,0.5);color:#34D399;font-weight:700;">BLIK</span>
-            <span class="luxe-badge">Karta / Google Pay</span>
-            <span class="luxe-badge">Apple Pay</span>
-            <span class="luxe-badge-price" id="luxe-modal-price">37,00 PLN</span>
+          <div class="luxe-order-summary">
+            <div class="luxe-order-left">
+              <div id="luxe-modal-pair" class="luxe-modal-pair" style="display:none;"></div>
+              <span class="luxe-onetime-pill">JEDNORAZOWO &bull; ZERO SUBSKRYPCJI</span>
+            </div>
+            <div class="luxe-order-right">
+              <span class="luxe-badge-price" id="luxe-modal-price">37,00 PLN</span>
+            </div>
           </div>
 
           <div id="luxe-stripe-loader" class="luxe-stripe-loader">
             <div class="luxe-stripe-spinner"></div>
-            <span>Bezpieczne szyfrowanie sesji...</span>
+            <span>Ładowanie bezpiecznej kasy BLIK / Karta...</span>
           </div>
 
           <div id="luxe-payment-element-mount"></div>
@@ -328,9 +331,15 @@
           </button>
           <div id="luxe-modal-omnibus" style="display:none;margin-top:0.45rem;text-align:center;font-size:10.5px;color:rgba(250,248,245,0.46);"></div>
 
+          <div class="luxe-antifear-box">
+            <div><span>&#10003;</span> <strong>Jednorazowa opłata bez abonamentu</strong> — karta nie jest zapisywana do cyklicznych opłat.</div>
+            <div><span>&#10003;</span> <strong>Natychmiastowy dostęp po opłaceniu</strong> — po zatwierdzeniu BLIK-a strona sama wraca i odblokowuje pełny raport / pobieranie PDF.</div>
+            <div><span>&#10003;</span> <strong>Pomoc w razie problemów</strong> — gdyby cokolwiek poszło nie tak, napisz na <a href="mailto:kontakt@neoromantyczny.pl">kontakt@neoromantyczny.pl</a> (odpowiadamy do 24h).</div>
+          </div>
+
           <div class="luxe-stripe-footer">
-            <svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0 0.28em 0 0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg>SSL 256-bit • Bezpieczne szyfrowanie Stripe<br>
-            <span style="font-size:0.74rem;opacity:0.8;">Zasady płatności i RODO: <a href="/polityka-prywatnosci/" style="color:#C9A84C;text-decoration:underline;">Polityka Prywatności</a></span>
+            <svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0 0.28em 0 0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg>SSL 256-bit • Szyfrowane płatności Stripe.com<br>
+            <span style="font-size:0.73rem;opacity:0.86;line-height:1.5;display:inline-block;margin-top:0.25rem;">Sprzedawca: Michał Krupiński, Neoromantyczny &bull; Pomoc: <a href="mailto:kontakt@neoromantyczny.pl" style="color:#C9A84C;text-decoration:underline;">kontakt@neoromantyczny.pl</a> &bull; <a href="/polityka-prywatnosci/" style="color:#C9A84C;text-decoration:underline;">Polityka Prywatności</a></span>
           </div>
         </div>
 
@@ -395,10 +404,20 @@
     const labelEl = document.getElementById('luxe-submit-label');
     const promoEl = document.getElementById('luxe-modal-promo');
     const omniEl = document.getElementById('luxe-modal-omnibus');
+    const pairEl = document.getElementById('luxe-modal-pair');
 
     if (tagEl) tagEl.innerText = prod.tag;
     if (headEl) headEl.innerText = prod.title;
     if (subEl) subEl.innerText = prod.sub;
+    if (pairEl) {
+      if (activePairLabel) {
+        pairEl.textContent = `Raport dla pary: ${activePairLabel}`;
+        pairEl.style.display = 'block';
+      } else {
+        pairEl.textContent = '';
+        pairEl.style.display = 'none';
+      }
+    }
     if (priceEl) {
       priceEl.innerHTML = prod.oldPrice
         ? `<s style="opacity:0.52;color:rgba(250,248,245,0.7);font-weight:400;margin-right:6px;">${_neoEsc(prod.oldPrice)}</s>${_neoEsc(prod.price)}`
@@ -556,7 +575,10 @@
         }
       });
 
-      paymentElement = stripeElementsInstance.create('payment');
+      paymentElement = stripeElementsInstance.create('payment', {
+        layout: 'tabs',
+        paymentMethodOrder: ['blik', 'p24', 'google_pay', 'apple_pay', 'card', 'klarna']
+      });
       paymentElement.mount(mount);
       paymentElement.on('ready', () => {
         if (loader) loader.style.display = 'none';
@@ -588,10 +610,23 @@
       const isLocalPreview = ['localhost', '127.0.0.1'].includes(window.location.hostname);
       if (errorBox) {
         errorBox.innerHTML = isLocalPreview
-          ? `<div style="padding:0.95rem; border:1px solid rgba(201,168,76,0.38); background:rgba(201,168,76,0.08); border-radius:10px; margin-top:0.75rem; font-size:0.83rem; color:#FAF8F5; text-align:center; line-height:1.55;">
-              <strong style="color:#F5E4A0;display:block;margin-bottom:4px;">Podgląd lokalny (localhost) — kwota do zapłaty: ${_neoEsc(prod.price)}</strong>
-              <span style="color:rgba(250,248,245,0.75);display:block;margin-bottom:0.7rem;">Klucz serwerowy Stripe działa w chmurze Netlify — po wdrożeniu formularz BLIK / Karta ładuje się tutaj na kwotę <strong>${_neoEsc(prod.price)}</strong>.</span>
-              <button type="button" id="luxe-local-free-unlock" class="luxe-btn-submit" style="width:100%;justify-content:center;padding:0.72rem 1.2rem;font-size:0.84rem;">
+          ? `<div class="luxe-local-blik-preview">
+              <div class="luxe-local-head">
+                <span class="luxe-local-pill">TRYB PODGLĄDU LOKALNEGO</span>
+                <span>Na produkcji (Netlify) w tym miejscu ładuje się prawdziwy formularz Stripe ze wszystkimi aktywnymi metodami.</span>
+              </div>
+              <div class="luxe-local-tabs" role="tablist">
+                <button type="button" class="luxe-local-tab is-active" data-method="blik">BLIK</button>
+                <button type="button" class="luxe-local-tab" data-method="gpay">G Pay / Apple Pay</button>
+                <button type="button" class="luxe-local-tab" data-method="p24">Przelewy24</button>
+                <button type="button" class="luxe-local-tab" data-method="card">Karta</button>
+                <button type="button" class="luxe-local-tab" data-method="klarna">Klarna</button>
+              </div>
+              <div id="luxe-local-method-body" class="luxe-local-blik-box">
+                <span style="font-size:0.78rem;color:rgba(250,248,245,0.78);">Wpisz 6-cyfrowy kod BLIK z aplikacji banku (1. domyślna zakładka na produkcji):</span>
+                <div class="luxe-local-code-mock">_ _ _ &nbsp; _ _ _</div>
+              </div>
+              <button type="button" id="luxe-local-free-unlock" class="luxe-btn-submit" style="width:100%;justify-content:center;padding:0.78rem 1.2rem;font-size:0.84rem;margin-top:0.75rem;">
                 Odblokuj testowo za 0 zł (localhost) &rarr;
               </button>
             </div>`
@@ -608,6 +643,23 @@
         `;
       }
       if (isLocalPreview) {
+        const localBodies = {
+          blik: '<span style="font-size:0.78rem;color:rgba(250,248,245,0.78);">Wpisz 6-cyfrowy kod BLIK z aplikacji banku (1. domyślna zakładka na produkcji):</span><div class="luxe-local-code-mock">_ _ _ &nbsp; _ _ _</div>',
+          gpay: `<span style="font-size:0.78rem;color:rgba(250,248,245,0.78);">Szybka płatność portfelem Google Pay lub Apple Pay jednym kliknięciem:</span><div class="luxe-local-code-mock" style="letter-spacing:0.06em;font-size:0.84rem;color:#FAF8F5;">G Pay / &#63743; Pay &bull; ${_neoEsc(prod.price)}</div>`,
+          p24: '<span style="font-size:0.78rem;color:rgba(250,248,245,0.78);">Przelewy24 — szybki przelew z polskiego banku (mBank, PKO, ING, Pekao, Santander...):</span><div class="luxe-local-code-mock" style="letter-spacing:0.04em;font-size:0.82rem;color:#FAF8F5;">Wybierz swój bank &rarr;</div>',
+          card: '<span style="font-size:0.78rem;color:rgba(250,248,245,0.78);">Płatność kartą Visa / Mastercard (jednorazowa, bez zapisu do subskrypcji):</span><div class="luxe-local-code-mock" style="letter-spacing:0.08em;font-size:0.82rem;">•••• •••• •••• •••• &nbsp; MM/RR &nbsp; CVC</div>',
+          klarna: '<span style="font-size:0.78rem;color:rgba(250,248,245,0.78);">Klarna — zapłać teraz albo odrocz płatność o 30 dni (jeśli aktywne w Stripe):</span><div class="luxe-local-code-mock" style="letter-spacing:0.04em;font-size:0.82rem;color:#FAF8F5;">Zapłać z Klarna &rarr;</div>'
+        };
+        const tabs = errorBox ? errorBox.querySelectorAll('.luxe-local-tab') : [];
+        const bodyEl = document.getElementById('luxe-local-method-body');
+        tabs.forEach((tab) => {
+          tab.addEventListener('click', () => {
+            tabs.forEach((t) => t.classList.remove('is-active'));
+            tab.classList.add('is-active');
+            const m = tab.getAttribute('data-method') || 'blik';
+            if (bodyEl && localBodies[m]) bodyEl.innerHTML = localBodies[m];
+          });
+        });
         const freeBtn = document.getElementById('luxe-local-free-unlock');
         if (freeBtn) {
           freeBtn.addEventListener('click', () => {

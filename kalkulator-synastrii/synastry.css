@@ -220,14 +220,16 @@ body {
   padding: 1.75rem 2.25rem; position: relative;
 }
 .syn-locked-content {
-  filter: blur(7px); user-select: none; pointer-events: none; opacity: 0.55;
+  filter: blur(7px); user-select: none; cursor: pointer; opacity: 0.55;
   max-height: 480px; overflow: hidden; position: relative;
   transition: filter 0.6s ease, opacity 0.6s ease, max-height 0.8s ease;
 }
+.syn-locked-content > * { pointer-events: none; }
 .syn-paywall-section.is-unlocked .syn-locked-content {
-  filter: none; user-select: auto; pointer-events: auto; opacity: 1;
+  filter: none; user-select: auto; cursor: default; opacity: 1;
   max-height: none !important; overflow: visible !important;
 }
+.syn-paywall-section.is-unlocked .syn-locked-content > * { pointer-events: auto; }
 .syn-loss-gate {
   margin: 2rem auto 1.5rem; max-width: 760px;
   background: linear-gradient(165deg, rgba(26, 26, 38, 0.95) 0%, rgba(14, 14, 22, 0.98) 100%);
@@ -1402,4 +1404,76 @@ body {
   .syn-v3-pc-foot { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: rgba(250, 248, 245, 0.55); letter-spacing: 0.12em; }
   .syn-paywall-section.is-unlocked .syn-locked-content { filter: none !important; opacity: 1 !important; max-height: none !important; overflow: visible !important; }
   .syn-card, .syn-report-chapter, .syn-paywall-section { break-inside: avoid; box-shadow: none !important; border-color: rgba(201, 169, 110, 0.4) !important; }
+}
+
+/* === ANTI-FEAR PAYWALL PREVIEW, 3-STEP FLOW & TRUST STRIP === */
+.syn-preview-sample {
+  margin-top: 1.25rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(201, 169, 110, 0.34);
+  background: linear-gradient(160deg, rgba(18, 18, 28, 0.96) 0%, rgba(11, 11, 17, 0.99) 100%);
+  padding: 1rem 1.15rem;
+  text-align: left;
+}
+.syn-preview-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;
+  margin-bottom: 0.7rem;
+}
+.syn-preview-tag {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em;
+  color: #C9A96E; font-weight: 700; text-transform: uppercase;
+}
+.syn-preview-badge {
+  font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700;
+  color: #34D399; background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.35);
+  border-radius: 9999px; padding: 0.18rem 0.6rem;
+}
+.syn-preview-doc {
+  background: rgba(250, 248, 245, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 3px solid #C9A96E;
+  border-radius: 0.75rem;
+  padding: 0.9rem 1rem;
+}
+.syn-preview-doc-title {
+  font-family: 'Playfair Display', Georgia, serif; font-size: 1rem; font-weight: 700;
+  color: #FAF8F5; margin-bottom: 0.45rem;
+}
+.syn-preview-excerpt {
+  font-size: 0.84rem; line-height: 1.6; color: rgba(250, 248, 245, 0.86); margin: 0 0 0.65rem;
+}
+.syn-preview-fade {
+  display: flex; flex-direction: column; gap: 0.25rem;
+  padding-top: 0.55rem; border-top: 1px dashed rgba(201, 169, 110, 0.28);
+  font-size: 0.78rem; color: rgba(201, 169, 110, 0.92);
+  font-family: 'JetBrains Mono', monospace;
+}
+.syn-steps-3 {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem;
+  margin-top: 1.1rem;
+}
+.syn-step-item {
+  background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 0.75rem; padding: 0.65rem 0.75rem; text-align: center;
+}
+.syn-step-item strong {
+  display: block; font-size: 0.79rem; color: #FAF8F5; margin-bottom: 0.15rem;
+}
+.syn-step-item span {
+  display: block; font-size: 0.72rem; color: rgba(201, 169, 110, 0.88);
+  font-family: 'JetBrains Mono', monospace;
+}
+.syn-trust-strip {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem 0.9rem;
+  max-width: 620px; margin: 0.9rem auto 0; padding: 0.85rem 1rem;
+  background: rgba(52, 211, 153, 0.05); border: 1px solid rgba(52, 211, 153, 0.22);
+  border-radius: 0.85rem; text-align: left;
+  font-size: 0.76rem; line-height: 1.45; color: rgba(250, 248, 245, 0.84);
+}
+.syn-trust-strip a { color: #C9A96E; text-decoration: underline; }
+@media (max-width: 680px) {
+  .syn-steps-3 { grid-template-columns: 1fr; gap: 0.45rem; }
+  .syn-step-item { display: flex; justify-content: space-between; align-items: center; text-align: left; padding: 0.6rem 0.85rem; }
+  .syn-trust-strip { grid-template-columns: 1fr; font-size: 0.74rem; padding: 0.75rem 0.85rem; }
+  .syn-preview-sample { padding: 0.85rem 0.9rem; }
 }

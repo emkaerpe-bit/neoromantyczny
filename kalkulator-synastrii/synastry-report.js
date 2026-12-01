@@ -647,12 +647,37 @@
             <div><strong>Życie pod jednym dachem bez masek <span class="syn-loss-planet">(12 Domów i Kompozyt)</span></strong><p>Pieniądze, wspólne mieszkanie, podział obowiązków i intymność, kiedy mija zauroczenie i zaczyna się zwykły tydzień.</p></div>
           </div>
         </div>
-        <div style="margin-top:1.2rem;text-align:center;">
+        <div class="syn-preview-sample" aria-label="Podgląd fragmentu gotowego raportu">
+          <div class="syn-preview-top">
+            <span class="syn-preview-tag">PODGLĄD GOTOWEGO RAPORTU &bull; 7 ROZDZIAŁÓW (~12 STRON A4 PDF)</span>
+            <span class="syn-preview-badge">A4 PDF + EKRAN</span>
+          </div>
+          <div class="syn-preview-doc">
+            <div class="syn-preview-doc-title">${d.nameA} &times; ${d.nameB} — Rozdział V: Bezpiecznik sporu i powrót do bliskości</div>
+            <p class="syn-preview-excerpt">
+              W napięciu Księżyc ${d.nameA} (${d.moonA.name}) i Księżyc ${personGenB} (${d.moonB.name}) reagują w innym tempie. Zanim zapadnie chłód, najważniejsze jest nazwanie pierwszej potrzeby bez obrony...
+            </p>
+            <div class="syn-preview-fade">
+              <span>• 3 gotowe zdania przerywające ciche dni</span>
+              <span>• Pełna tabela aspektów + Kosmobiologia 90°</span>
+              <span>• Kalendarz 12 miesięcy i Złoty Kod Wenus</span>
+            </div>
+          </div>
+        </div>
+        <div class="syn-steps-3" aria-label="Jak wygląda zakup">
+          <div class="syn-step-item"><strong>1. Wybierasz BLIK lub kartę</strong><span>Bez zakładania konta</span></div>
+          <div class="syn-step-item"><strong>2. Płacisz raz — ${priceDisplay}</strong><span>Zero subskrypcji</span></div>
+          <div class="syn-step-item"><strong>3. Otwiera się od razu</strong><span>Na ekranie + zapis PDF A4</span></div>
+        </div>
+        <div style="margin-top:1.15rem;text-align:center;">
           <button type="button" class="syn-btn-paywall syn-loss-cta" id="syn-paywall-checkout-btn">
-            <span>Odblokuj Pełny Raport Waszej Relacji — ${priceDisplay} &rarr;</span>
+            <span>Odblokuj Pełny Raport (${priceDisplay} jednorazowo) &rarr;</span>
           </button>
-          <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:rgba(250,248,245,0.72);margin-top:0.5rem;">
-            Pełny dostęp od razu po opłaceniu + gotowy PDF A4 • BLIK / Karta / Apple Pay
+          <div class="syn-trust-strip">
+            <span>&#10003; Płatność jednorazowa — bez subskrypcji i cyklicznych opłat</span>
+            <span>&#10003; Bezpieczny BLIK, Przelewy24, Apple Pay lub karta (Stripe SSL)</span>
+            <span>&#10003; Dostęp od razu na ekranie + gotowy zapis do PDF A4</span>
+            <span>&#10003; W razie problemów z dostępem napisz: <a href="mailto:kontakt@neoromantyczny.pl">kontakt@neoromantyczny.pl</a></span>
           </div>
         </div>
       </div>
@@ -1027,10 +1052,10 @@
             </div>
             <div style="margin-top:0.8rem;text-align:center;">
               <button type="button" class="syn-btn-paywall syn-loss-cta" id="syn-loss-modal-cta">
-                <span>Otwórz Cały Raport (${priceDisplay}) &rarr;</span>
+                <span>Otwórz Cały Raport (${priceDisplay} jednorazowo) &rarr;</span>
               </button>
-              <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(250,248,245,0.68);margin-top:0.32rem;">
-                Otwiera się natychmiast na ekranie (z drukiem A4) • Szybka płatność Stripe
+              <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(250,248,245,0.72);margin-top:0.45rem;line-height:1.5;">
+                Płatność jednorazowa 39 zł (zero subskrypcji) &bull; BLIK / Karta &bull; Pomoc w razie problemów: kontakt@neoromantyczny.pl
               </div>
             </div>
           </div>

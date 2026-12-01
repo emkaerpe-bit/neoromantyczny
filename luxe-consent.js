@@ -196,7 +196,7 @@
         var lc = document.createElement('link');
         lc.id = 'neo-luxe-checkout-css';
         lc.rel = 'stylesheet';
-        lc.href = '/luxe-checkout.css?v=6.0';
+        lc.href = '/luxe-checkout.css?v=7.0';
         document.head.appendChild(lc);
       }
       if (typeof window.openLuxeCheckout === 'function') {
@@ -206,7 +206,7 @@
         if (!existingScript) {
           var ls = document.createElement('script');
           ls.id = 'neo-luxe-checkout-js';
-          ls.src = '/luxe-checkout.js?v=6.4';
+          ls.src = '/luxe-checkout.js?v=7.0';
           ls.onload = function () {
             if (typeof window.openLuxeCheckout === 'function') window.openLuxeCheckout(prod);
           };
