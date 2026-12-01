@@ -40,10 +40,10 @@
     let html = '';
     if (!d.cA.hasTime || !d.cB.hasTime) {
       const who = (!d.cA.hasTime && !d.cB.hasTime) ? 'obu osób' : (!d.cA.hasTime ? esc(d.nameA) : esc(d.nameB));
-      html += `<div style="margin-bottom:1rem;padding:0.85rem 1.15rem;border-radius:0.9rem;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.38);color:#FDE68A;font-size:0.84rem;line-height:1.55;"><strong>Tryb bez pełnej godziny urodzenia (${who}):</strong> osie AC/DC/MC/IC i domy pozostają ukryte, a pozycja Księżyca może różnić się nawet o &plusmn;6&deg;.</div>`;
+      html += `<div style="margin-bottom:1rem;padding:0.85rem 1.15rem;border-radius:0.9rem;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.38);color:#FDE68A;font-size:0.84rem;line-height:1.55;"><strong>Tryb bez godziny urodzenia (${who}):</strong> osie AC/DC/MC/IC oraz domy pozostają schowane, a pozycja Księżyca może przesunąć się o &plusmn;6&deg;.</div>`;
     }
     if (Math.abs(d.cA.city.lat) >= 66.55 || Math.abs(d.cB.city.lat) >= 66.55) {
-      html += `<div style="margin-bottom:1rem;padding:0.85rem 1.15rem;border-radius:0.9rem;background:rgba(52,211,153,0.09);border:1px solid rgba(52,211,153,0.35);color:#A7F3D0;font-size:0.84rem;line-height:1.55;"><strong>Strefa podbiegunowa (&ge; 66.55&deg;):</strong> dla szerokości polarnej zastosowano automatycznie system domów <em>Whole Sign</em> zamiast Placidusa.</div>`;
+      html += `<div style="margin-bottom:1rem;padding:0.85rem 1.15rem;border-radius:0.9rem;background:rgba(52,211,153,0.09);border:1px solid rgba(52,211,153,0.35);color:#A7F3D0;font-size:0.84rem;line-height:1.55;"><strong>Strefa polarna (&ge; 66.55&deg;):</strong> dla wysokich szerokości włączono automatycznie system domów <em>Whole Sign</em> zamiast siatki Placidusa.</div>`;
     }
     if (html) res.insertAdjacentHTML('afterbegin', `<div id="syn-exp-banners">${html}</div>`);
   }
@@ -88,7 +88,7 @@
 
     const chips = (dos.fullAspects || []).slice(0, 5).map((a) => `<span class="syn-ev-chip" style="border-left-color:${a.color || '#C9A96E'};"><span><span class="syn-glyph">${a.bA.glyph}</span> ${a.bA.label}</span><span style="color:${a.color || '#C9A96E'};font-weight:700;padding:0 2px;">${a.sym}</span><span><span class="syn-glyph">${a.bB.glyph}</span> ${a.bB.label}</span><span class="syn-ev-orb">${a.orbStr}</span></span>`).join('') || '<span class="syn-ev-chip">Rozkład żywiołów pary</span>';
     const chev = '<svg class="syn-ev-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
-    const evBox = `<details class="syn-exp-evidence"><summary class="syn-ev-sum"><span class="syn-ev-sum-left"><span>✦ Skąd wziął się ten wynik?</span><span class="syn-ev-sum-sub" style="opacity:0.45;">&bull;</span><span class="syn-ev-sum-sub">Zestawienie aspektów</span></span>${chev}</summary><div class="syn-ev-body"><div class="syn-ev-label">Najważniejsze aspekty w tym wyniku</div><div class="syn-ev-chips">${chips}</div><div class="syn-ev-label" style="margin-bottom:0;">Rezonans Ebertina 90&deg;</div><div class="syn-ev-metrics"><div class="syn-ev-metric"><div class="syn-ev-m-k">Oś Małżeństwa</div><div class="syn-ev-m-v">&Delta; ${dos.ebertinMarriageDelta.toFixed(1)}&deg;</div></div><div class="syn-ev-metric"><div class="syn-ev-m-k">Oś Pożądania</div><div class="syn-ev-m-v">&Delta; ${dos.ebertinDesireDelta.toFixed(1)}&deg;</div></div><div class="syn-ev-metric"><div class="syn-ev-m-k">Obsesja ♇&times;⚸</div><div class="syn-ev-m-v" style="color:#FB7185;">${dos.obsessionFinal}%</div></div></div></div></details>`;
+    const evBox = `<details class="syn-exp-evidence"><summary class="syn-ev-sum"><span class="syn-ev-sum-left"><span>✦ Skąd wzięły się te liczby?</span><span class="syn-ev-sum-sub" style="opacity:0.45;">&bull;</span><span class="syn-ev-sum-sub">Główne aspekty i tarcza</span></span>${chev}</summary><div class="syn-ev-body"><div class="syn-ev-label">Najważniejsze zwarcia na kole</div><div class="syn-ev-chips">${chips}</div><div class="syn-ev-label" style="margin-bottom:0;">Rezonans Ebertina 90&deg;</div><div class="syn-ev-metrics"><div class="syn-ev-metric"><div class="syn-ev-m-k">Oś Małżeństwa</div><div class="syn-ev-m-v">&Delta; ${dos.ebertinMarriageDelta.toFixed(1)}&deg;</div></div><div class="syn-ev-metric"><div class="syn-ev-m-k">Oś Pożądania</div><div class="syn-ev-m-v">&Delta; ${dos.ebertinDesireDelta.toFixed(1)}&deg;</div></div><div class="syn-ev-metric"><div class="syn-ev-m-k">Obsesja ♇&times;⚸</div><div class="syn-ev-m-v" style="color:#FB7185;">${dos.obsessionFinal}%</div></div></div></div></details>`;
     anchor.insertAdjacentHTML('beforebegin', extraBars + evBox);
   }
 
@@ -167,7 +167,7 @@
           </div>
           <div class="syn-cmp-bridge">${esc(b.bridge)}</div>
         </div>`).join('');
-      chaps[0].insertAdjacentHTML('afterend', `<div class="syn-report-chapter syn-exp-life-chapter"><div class="syn-chapter-num">ROZDZIAŁ II-B &bull; PORÓWNANIE 1:1: ROZMOWA, DZIAŁANIE I BLISKOŚĆ</div><h4 class="syn-chapter-title">Jak myślicie, działacie i okazujecie uczucia?</h4><div class="syn-cmp-list">${blocks}</div></div>`);
+      chaps[0].insertAdjacentHTML('afterend', `<div class="syn-report-chapter syn-exp-life-chapter"><div class="syn-chapter-num">ROZDZIAŁ II-B &bull; PORÓWNANIE 1:1: ROZMOWA, DZIAŁANIE I BLISKOŚĆ</div><h4 class="syn-chapter-title">W jaki sposób myślicie, działacie i okazujecie troskę?</h4><div class="syn-cmp-list">${blocks}</div></div>`);
     }
 
     if (chaps[5]) {
@@ -178,7 +178,7 @@
           ${c.meta ? `<div style="font-family:'JetBrains Mono',monospace;font-size:0.71rem;color:#C9A96E;opacity:0.9;margin-bottom:0.45rem;">${esc(c.meta)}</div>` : ''}
           <p style="font-size:0.83rem;line-height:1.58;color:rgba(250,248,245,0.86);margin:0;">${esc(c.body)}</p>
         </div>`).join('');
-      chaps[5].insertAdjacentHTML('afterend', `<div class="syn-report-chapter syn-exp-life-chapter"><div class="syn-chapter-num">ROZDZIAŁ V-B &bull; CODZIENNOŚĆ, PIENIĄDZE I WSPÓLNY DOM</div><h4 class="syn-chapter-title">Trzy strefy wspólnego życia po pierwszym zauroczeniu</h4><div class="syn-life-grid-3">${cards}</div></div>`);
+      chaps[5].insertAdjacentHTML('afterend', `<div class="syn-report-chapter syn-exp-life-chapter"><div class="syn-chapter-num">ROZDZIAŁ V-B &bull; CODZIENNOŚĆ, PIENIĄDZE I WSPÓLNY DOM</div><h4 class="syn-chapter-title">Trzy filary codzienności po opadnięciu pierwszego ognia</h4><div class="syn-life-grid-3">${cards}</div></div>`);
     }
 
     if (chaps[7]) {
@@ -187,7 +187,7 @@
           <div class="syn-q-num">0${idx + 1}</div>
           <div><div class="syn-q-tag">${esc(item.tag)}</div><p class="syn-q-txt">${esc(item.q)}</p></div>
         </div>`).join('');
-      const wrap = `<div class="syn-exp-questions"><div class="syn-card-tag">NA WIECZÓR WE DWOJE</div><h4 style="font-family:'Playfair Display',Georgia,serif;font-size:1.22rem;color:#FAF8F5;margin:0.15rem 0 0.2rem;">5 pytań dobranych pod Wasz horoskop</h4><div class="syn-q-list">${qHtml}</div></div>`;
+      const wrap = `<div class="syn-exp-questions"><div class="syn-card-tag">NA WIECZÓR WE DWOJE</div><h4 style="font-family:'Playfair Display',Georgia,serif;font-size:1.22rem;color:#FAF8F5;margin:0.15rem 0 0.2rem;">5 pytań na wieczór bez telefonów</h4><div class="syn-q-list">${qHtml}</div></div>`;
       const actions = chaps[7].querySelector('.syn-no-print');
       if (actions) actions.insertAdjacentHTML('beforebegin', wrap);
       else chaps[7].insertAdjacentHTML('beforeend', wrap);
@@ -308,10 +308,10 @@
 
     const outerHits = calcOuterAspects(d, dos, utcA, utcB);
     if (chaps[0]) {
-      const rows = outerHits.length ? outerHits.map((h) => `<tr><td data-label="Planeta:"><strong>${esc(h.oSide)}:</strong> <span class="syn-glyph">${h.oSym}</span> ${h.oName}</td><td data-label="Aspekt:" style="color:${h.asp.col};font-family:'JetBrains Mono',monospace;font-weight:600;">${makeAspBadge(h.asp.n, h.asp.s, h.asp.col, h.orb)}</td><td data-label="Partner:"><strong>${esc(h.pSide)}:</strong> <span class="syn-glyph">${h.pGlyph}</span> ${h.pLabel} <span style="opacity:0.7;font-size:0.78rem;">(${h.sign})</span></td><td data-label="Wpływ:" style="font-size:0.81rem;opacity:0.88;">${h.txt}</td></tr>`).join('') : '<tr><td colspan="4">Brak ścisłych aspektów Urana i Neptuna poniżej 5&deg; — relacja bez nagłych zwrotów z Urana i bez złudzeń typowych dla silnego Neptuna.</td></tr>';
+      const rows = outerHits.length ? outerHits.map((h) => `<tr><td data-label="Planeta:"><strong>${esc(h.oSide)}:</strong> <span class="syn-glyph">${h.oSym}</span> ${h.oName}</td><td data-label="Aspekt:" style="color:${h.asp.col};font-family:'JetBrains Mono',monospace;font-weight:600;">${makeAspBadge(h.asp.n, h.asp.s, h.asp.col, h.orb)}</td><td data-label="Partner:"><strong>${esc(h.pSide)}:</strong> <span class="syn-glyph">${h.pGlyph}</span> ${h.pLabel} <span style="opacity:0.7;font-size:0.78rem;">(${h.sign})</span></td><td data-label="Wpływ:" style="font-size:0.81rem;opacity:0.88;">${h.txt}</td></tr>`).join('') : '<tr><td colspan="4">Brak ścisłych aspektów Urana i Neptuna w bliskim kontakcie — między Wami nie działa przymus nagłych wolt Urana ani mgła złudzeń Neptuna.</td></tr>';
       const br = C ? C.buildPolarityBridge(d, dos) : { hasParadox: false, bridgeSentence: '' };
-      const contra = br.hasParadox ? br.bridgeSentence : `Chemia oraz poczucie bezpieczeństwa układają się tu równo. Zgrzyty biorą się głównie z różnego tempa działania, a nie z braku dobrej woli — im szybciej ${both} nazywacie potrzeby wprost, tym spokojniej mija tydzień.`;
-      chaps[0].insertAdjacentHTML('beforeend', `<div style="margin-top:1.25rem;"><div class="syn-card-tag" style="color:#C9A96E;margin-bottom:0.5rem;">♅ URAN I ♆ NEPTUN — WOLNOŚĆ, ZMIANA I ZŁUDZENIA</div><div class="syn-table-wrap"><table class="syn-table"><thead><tr><th>Planeta zewnętrzna</th><th>Aspekt &amp; Orb</th><th>Planeta osobista</th><th>Psychologia kontaktu</th></tr></thead><tbody>${rows}</tbody></table></div><div class="syn-stat-box" style="margin-top:1rem;"><div class="syn-card-tag">SYNTEZA SPRZECZNOŚCI</div><p style="font-size:0.86rem;line-height:1.6;margin:0.35rem 0 0;">${contra}</p></div></div>`);
+      const contra = br.hasParadox ? br.bridgeSentence : `Napięcie i oparcie układają się tu równo na jednej szali. Drobne spięcia biorą się z innego tempa załatwiania spraw — im szybciej ${both} nazywacie potrzeby wprost, tym spokojniej mija zwykły tydzień.`;
+      chaps[0].insertAdjacentHTML('beforeend', `<div style="margin-top:1.25rem;"><div class="syn-card-tag" style="color:#C9A96E;margin-bottom:0.5rem;">♅ URAN I ♆ NEPTUN — WOLNOŚĆ, ZMIANA I ZŁUDZENIA</div><div class="syn-table-wrap"><table class="syn-table"><thead><tr><th>Planeta zewnętrzna</th><th>Aspekt &amp; Orb</th><th>Planeta osobista</th><th>Dynamika kontaktu</th></tr></thead><tbody>${rows}</tbody></table></div><div class="syn-stat-box" style="margin-top:1rem;"><div class="syn-card-tag">MOST MIĘDZY KONTRASTAMI</div><p style="font-size:0.86rem;line-height:1.6;margin:0.35rem 0 0;">${contra}</p></div></div>`);
     }
 
     revealCardDescriptions(chaps[1]); revealCardDescriptions(chaps[2]);
@@ -322,7 +322,7 @@
       const dLat = Math.asin(Math.max(-1, Math.min(1, sz / len))) * 180 / Math.PI, dLon = Math.atan2(sy, sx) * 180 / Math.PI;
       const davDt = new Date((utcA.getTime() + utcB.getTime()) / 2);
       const dSun = U.formatPos(getLon('Sun', davDt)), dMoon = U.formatPos(getLon('Moon', davDt)), dVen = U.formatPos(getLon('Venus', davDt));
-      const davDesc = `Wspólny środek czasu łączy Słońce w znaku ${dSun.gen} oraz Księżyc w znaku ${dMoon.gen}. W praktyce daje to klimat związku, w którym na zewnątrz pokazujecie siłę żywiołu ${M ? M.elemGen(dSun.element) : dSun.element}, a w domu odpoczywacie w rytmie żywiołu ${M ? M.elemGen(dMoon.element) : dMoon.element}.`;
+      const davDesc = `Środek czasu Waszych narodzin łączy Słońce w znaku ${dSun.gen} z Księżycem w znaku ${dMoon.gen}. Na zewnątrz pokazujecie siłę żywiołu ${M ? M.elemGen(dSun.element) : dSun.element}, a po zamknięciu drzwi odpoczywacie w rytmie żywiołu ${M ? M.elemGen(dMoon.element) : dMoon.element}.`;
       chaps[1].insertAdjacentHTML('beforeend', `<div class="syn-grid-2" style="margin-top:1rem;margin-bottom:0;"><div class="syn-stat-box"><div class="syn-card-tag">♄ SATURN KOMPOZYTOWY (${compSat.name} ${compSat.formatted})</div><p style="font-size:0.84rem;line-height:1.6;margin:0.35rem 0 0;">${ED.COMP_SATURN[compSat.element] || ''}</p></div><div class="syn-stat-box"><div class="syn-card-tag">HOROSKOP DAVISONA 3D (${Math.abs(dLat).toFixed(1)}&deg;${dLat >= 0 ? 'N' : 'S'}, ${Math.abs(dLon).toFixed(1)}&deg;${dLon >= 0 ? 'E' : 'W'})</div><div class="syn-mono-meta" style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:#C9A96E;margin-top:0.35rem;">Środek czasu (${dos.davisonDate}): ☉ ${dSun.name} (${dSun.formatted}) &bull; ☽ ${dMoon.name} (${dMoon.formatted}) &bull; ♀ ${dVen.name} (${dVen.formatted})</div><p style="font-size:0.84rem;line-height:1.6;margin:0.45rem 0 0;">${davDesc}</p></div></div>`);
     }
 
@@ -346,7 +346,7 @@
       const cap1 = (s) => s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
       const pNameA = anonA ? ((anonB && gA === gB) ? 'pierwsza osoba' : (gA === 'f' ? 'partnerka' : 'partner')) : nA;
       const pNameB = anonB ? (gB === 'f' ? 'partnerka' : 'partner') : nB;
-      const msaTxt = Math.abs(pctA - pctB) <= 8 ? `Równowaga zaangażowania — ${both} wnosicie do tej relacji podobną ilość inicjatywy i uwagi.` : (pctA > pctB ? `${cap1(pNameA)} częściej nadaje kierunek zmianom w relacji, a ${pNameB} głębiej je przeżywa i reaguje na nie emocjonalnie.` : `${cap1(pNameB)} częściej nadaje kierunek zmianom w relacji, a ${pNameA} głębiej je przeżywa i reaguje na nie emocjonalnie.`);
+      const msaTxt = Math.abs(pctA - pctB) <= 8 ? `Równy wkład obu stron — ${both} wnosicie do tej relacji podobną dawkę inicjatywy i uwagi.` : (pctA > pctB ? `${cap1(pNameA)} częściej nadaje ton zmianom w relacji, a ${pNameB} głębiej przeżywa każdy zwrot i zmianę nastroju.` : `${cap1(pNameB)} częściej nadaje ton zmianom w relacji, a ${pNameA} głębiej przeżywa każdy zwrot i zmianę nastroju.`);
       chaps[4].insertAdjacentHTML('beforeend', `<div class="syn-stat-box" style="margin-top:1rem;"><div class="syn-card-tag">ASYMETRIA ZAANGAŻOWANIA (MSA): ${nA} ${pctA}% &harr; ${nB} ${pctB}%</div><div style="display:flex;height:8px;border-radius:999px;overflow:hidden;margin:8px 0;background:rgba(255,255,255,0.08);"><div style="width:${pctA}%;background:#C9A96E;"></div><div style="width:${pctB}%;background:rgba(250,248,245,0.45);"></div></div><p style="font-size:0.84rem;line-height:1.58;margin:0;">${msaTxt}</p></div>`);
     }
 
@@ -360,7 +360,7 @@
           disarm: ED.DISARM[pos.moon.element] || ED.DISARM.Ziemia,
           triggers: ED.TRIGGERS[pos.mars.element] || ED.TRIGGERS.Powietrze
         };
-        card.insertAdjacentHTML('beforeend', `<div class="syn-exp-scripts" style="font-size:0.81rem;line-height:1.56;margin-top:0.55rem;border-top:1px solid rgba(255,255,255,0.08);padding-top:0.5rem;"><strong style="color:#34D399;">3 zdania, które wyciszają spór:</strong><br>&bull; ${sc.disarm.join('<br>&bull; ')}<br><br><strong style="color:#FB7185;">3 zapalniki do unikania:</strong><br>&bull; ${sc.triggers.join('<br>&bull; ')}</div>`);
+        card.insertAdjacentHTML('beforeend', `<div class="syn-exp-scripts" style="font-size:0.81rem;line-height:1.56;margin-top:0.55rem;border-top:1px solid rgba(255,255,255,0.08);padding-top:0.5rem;"><strong style="color:#34D399;">3 zdania, które wyciszają spór:</strong><br>&bull; ${sc.disarm.join('<br>&bull; ')}<br><br><strong style="color:#FB7185;">3 zapalniki, których lepiej unikać:</strong><br>&bull; ${sc.triggers.join('<br>&bull; ')}</div>`);
       };
       applyScript(cards[0], dos.posA, false, false);
       applyScript(cards[1], dos.posB, sameMoon, sameMars);
@@ -369,7 +369,7 @@
     if (chaps[6]) {
       const SN = window.__SYN_SATURN_NODES__, trs = calcTransits12M(dos);
       const cuA = calcCusps(d.cA), cuB = calcCusps(d.cB);
-      const trRows = trs.length ? trs.map((w) => `<tr><td data-label="Okres:"><strong>${w.month}:</strong> <span class="syn-glyph">${w.tGlyph}</span> ${w.tLabel}</td><td data-label="Aspekt:" style="color:${w.color};font-family:'JetBrains Mono',monospace;font-weight:600;">${makeAspBadge(w.aspect, w.sym, w.color, w.orb)}</td><td data-label="Kompozyt:"><span class="syn-glyph">${w.cGlyph}</span> ${w.cLabel} kompozytu</td><td data-label="Wpływ:" style="font-size:0.81rem;opacity:0.88;">${ED.getTransitSummary ? ED.getTransitSummary(w) : ED.getTransitNote(w)}</td></tr>`).join('') : '<tr><td colspan="4">Brak ścisłych tranzytów wolnych planet do Waszego Kompozytu w ciągu 12 miesięcy — spokojny rok budowania wspólnych rytuałów.</td></tr>';
+      const trRows = trs.length ? trs.map((w) => `<tr><td data-label="Okres:"><strong>${w.month}:</strong> <span class="syn-glyph">${w.tGlyph}</span> ${w.tLabel}</td><td data-label="Aspekt:" style="color:${w.color};font-family:'JetBrains Mono',monospace;font-weight:600;">${makeAspBadge(w.aspect, w.sym, w.color, w.orb)}</td><td data-label="Kompozyt:"><span class="syn-glyph">${w.cGlyph}</span> ${w.cLabel} kompozytu</td><td data-label="Wpływ:" style="font-size:0.81rem;opacity:0.88;">${ED.getTransitSummary ? ED.getTransitSummary(w) : ED.getTransitNote(w)}</td></tr>`).join('') : '<tr><td colspan="4">Brak ciasnych tranzytów wolnych planet do Waszego Kompozytu przez najbliższy rok — spokojny sezon na wspólne rytuały i planowanie.</td></tr>';
       const trHtml = `<div class="syn-table-wrap"><table class="syn-table"><thead><tr><th>Okres &amp; Tranzyt</th><th>Aspekt &amp; Orb</th><th>Punkt Kompozytu</th><th>Wpływ na relację</th></tr></thead><tbody>${trRows}</tbody></table></div>`;
       let snHtml = '';
       if (SN) {

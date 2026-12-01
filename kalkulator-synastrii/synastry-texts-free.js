@@ -1,230 +1,241 @@
-/* === SYNASTRIA: TEKSTY WERSJI DARMOWEJ (100% FREE TIER) === */
+/* === SYNASTRIA: TEKSTY DARMOWE (GŁOS AUTORSKI v10) === */
 (function () {
-window.__JUNGIAN_PROFILES__ = window.__JUNGIAN_PROFILES__ || {};
-window.__JUNGIAN_PROFILES__[0] = {
-  "sign": "Baran",
-  "m": {
-    "conflict": "W napięciu od razu mówi, co mu przeszkadza, i czeka na równie otwartą odpowiedź. Wielogodzinne milczenie odbiera jako chłód lub odrzucenie, ponieważ najbardziej ceni jasną sytuację przy wspólnym stole.",
-    "sensory": "Najmocniej przyciąga go wyrazisty charakter, śmiała bliskość oraz partnerka z własnym zdaniem. Grzeczny dystans szybko studzi jego zapał, bo woli szczerość bez udawania i odważną inicjatywę.",
-    "disarm": "Powiedz spokojnie, ale wprost, co Cię zabolało, i postaw czytelną granicę bez obrażania się. Kiedy widzi konkretną postawę zamiast aluzji, jego złość opada niemal od razu.",
-    "forbidden": "Publiczne podważanie jego decyzji przy znajomych, wielodniowe milczenie oraz traktowanie czułości w formie nagrody."
-  },
-  "f": {
-    "conflict": "Reaguje żywo i mówi całą prawdę bez długiego krążenia wokół tematu. Lekceważący ton lub długie milczenie partnera odbiera jako zbywanie jej emocji i brak uważności.",
-    "sensory": "Pociąga ją żywa energia, pewność siebie oraz gotowość do spontanicznego kroku naprzód. Zachowawcze komplementy szybko ją nudzą, bo najlepiej rozkwita przy kimś odważnym i zdecydowanym.",
-    "disarm": "Podejdź blisko, odłóż pouczający ton i wysłuchaj jej bez przerywania w pół zdania. Świadomość, że nie wycofujesz się pod presją, wycisza jej emocje znacznie skuteczniej niż przeprosiny.",
-    "forbidden": "Przewracanie oczami w sporze, złośliwa ironia oraz wychodzenie z domu w trakcie ważnej rozmowy."
-  }
-};
-window.__JUNGIAN_PROFILES__[1] = {
-  "sign": "Byk",
-  "m": {
-    "conflict": "Kiedy tempo rozmowy staje się zbyt nerwowe, zamyka się i broni własnego spokoju. Głośne ultimatum nie przyspiesza jego decyzji, tylko utrwala upór przy wspólnym stole.",
-    "sensory": "Bliskość buduje niespiesznie przez uważny dotyk, dobry smak oraz słowność w zwykłych sprawach. Bardziej niż wielkie deklaracje porusza go czuły, przewidywalny wieczór we dwoje.",
-    "disarm": "Zrezygnuj z ciężkich dyskusji późną nocą i zacznij od łagodnego głosu oraz prostego gestu troski w kuchni. Brak presji na natychmiastową odpowiedź naturalnie rozluźnia jego dystans.",
-    "forbidden": "Lekkomyślne wydawanie wspólnych pieniędzy, grożenie rozstaniem w kłótni oraz wyśmiewanie jego potrzeby spokoju."
-  },
-  "f": {
-    "conflict": "Zamiast podnosić głos, wycofuje czułość i przechodzi w chłodną, nienaganną uprzejmość. W ciszy uważnie obserwuje, czy zauważysz zmianę nastroju i okażesz prawdziwą troskę.",
-    "sensory": "Ceni szlachetny detal, spokojne tempo wieczoru oraz dotyk pełen uważności i ciepła. Najgłębiej otwiera się przy kimś słownym, kto daje jej poczucie stabilnego oparcia.",
-    "disarm": "Zrób bez rozgłosu jedną zaległą rzecz w domu i dotrzymaj drobnej obietnicy sprzed kilku dni. Spójność czynów przywraca jej zaufanie znacznie prędzej niż najpiękniejsze słowa.",
-    "forbidden": "Niesłowność w drobiazgach, nerwowe poganianie w bliskości oraz lekceważenie poczucia bezpieczeństwa."
-  }
-};
-window.__JUNGIAN_PROFILES__[2] = {
-  "sign": "Bliźnięta",
-  "m": {
-    "conflict": "W trudnej chwili zasłania się żartem albo zaczyna punktować nieścisłości w Twoich argumentach. Pod tym dystansem często kryje obawę przed ciężarem emocji, z którymi trudno mu sobie poradzić.",
-    "sensory": "Pragnienie rodzi się u niego w żywej rozmowie, błyskotliwym flircie i wspólnej ciekawości świata. Przewidywalna powaga bez świeżych tematów potrafi bardzo szybko ugasić jego zainteresowanie.",
-    "disarm": "Zamiast długiego przesłuchania zaproponuj krótki spacer i porozmawiaj w nieco lżejszym tonie. Kiedy przestaje czuć presję zamkniętego pokoju, sam wraca do czułości.",
-    "forbidden": "Przeglądanie telefonu bez pytania, ciężki patos przy drobiazgach oraz sztywne planowanie każdego tygodnia."
-  },
-  "f": {
-    "conflict": "Gdy atmosfera w domu gęstnieje od wyrzutów, odłącza uwagę i ucieka w wiadomości lub pracę. Potrzebuje przestrzeni do złapania oddechu, bo źle znosi poczucie nadmiernej kontroli.",
-    "sensory": "Pociąga ją bystry umysł, lekkie poczucie humoru oraz partner mający własne pasje i świat. Najchętniej zbliża się przy spontanicznych wyjazdach oraz rozmowach do późna.",
-    "disarm": "Zostaw rozliczanie dawnych spraw na później i zaskocz ją pytaniem, które zmieni rytm rozmowy. Swoboda w głosie i odrobina dystansu otwierają ją niemal od razu.",
-    "forbidden": "Ciągła podejrzliwość o znajomych, ciężka powaga bez uśmiechu oraz zamykanie jej w samych obowiązkach."
-  }
-};
-window.__JUNGIAN_PROFILES__[3] = {
-  "sign": "Rak",
-  "m": {
-    "conflict": "Wycofuje się w ciszę i uważnie sprawdza, czy zauważysz jego dystans mimo braku krzyku. Raniący ton pamięta wyjątkowo długo, ponieważ w chwili słabości bardzo obawia się ośmieszenia.",
-    "sensory": "Szuka prawdziwego ciepła w domowym zaciszu, uważnego słuchania oraz bliskości bez udawania. Wzrusza go prywatna czułość, przy której może wreszcie odłożyć wszelką ostrożność.",
-    "disarm": "Nigdy nie wyciągaj go na trudny spór przy obcych, tylko usiądź blisko w spokojnym pokoju. Łagodne pytanie i wyraźny sygnał, że nigdzie się nie wybierasz, od razu go otwierają.",
-    "forbidden": "Żarty z jego wrażliwości przy innych, zimny cynizm oraz kąśliwe uwagi pod adresem bliskich."
-  },
-  "f": {
-    "conflict": "Cichnie wśród domowych zajęć i czeka, aż sama obecność podpowie Ci, co sprawiło jej przykrość. Szorstki ton rzucony mimochodem boli ją znacznie dłużej, niż mogłoby się wydawać.",
-    "sensory": "Pragnie spokojnej wyłączności, czułego dotyku bez poganiania oraz pamięci o drobiazgach z jej dnia. Najpewniej czuje się za zamkniętymi drzwiami z dala od zgiełku.",
-    "disarm": "Pokaż pamięć o czymś drobnym sprzed kilku dni i zapewnij ją spokojnie o swojej lojalności. Mały dowód stałości koi jej nieufność głębiej niż kosztowne prezenty bez serca.",
-    "forbidden": "Podniesiony głos podczas sprzeczki, wyśmiewanie jej przeczuć oraz lekceważenie wspólnych obietnic."
-  }
-};
-window.__JUNGIAN_PROFILES__[4] = {
-  "sign": "Lew",
-  "m": {
-    "conflict": "Kiedy wyczuje chłód albo protekcjonalny ton, prostuje plecy i chowa zranienie za dumą. Pod tą pozorną wyniosłością siedzi obawa, że przestał zajmować ważne miejsce w Twoim życiu.",
-    "sensory": "Porusza go wyrazistość, szczodre gesty oraz partnerka szczerze dumna z tego, że idzie obok niego. Dobra oprawa wspólnego wieczoru i jawny podziw błyskawicznie podnoszą jego temperaturę.",
-    "disarm": "Powiedz mu w cztery oczy, co w nim cenisz, zanim zaczniesz mówić o samym kłopocie. Szczere uznanie rozpuszcza jego napięcie szybciej niż długie tłumaczenia i spory o rację.",
-    "forbidden": "Ośmieszanie go przy znajomych, chłodna obojętność w sypialni oraz pochwały rzucane bez przekonania."
-  },
-  "f": {
-    "conflict": "Upomina się o uwagę od razu, kiedy ma wrażenie, że zeszła w tygodniu na dalszy plan. Odkładanie ważnej rozmowy na później budzi w niej niepokój, że jej uczucia przestają się liczyć.",
-    "sensory": "Lubi przemyślane wieczory, śmiałe komplementy i kogoś, kto bez skrępowania staje przy niej pewnie. Najbardziej rozkwita wtedy, gdy czuje się wybrana spośród całego otoczenia.",
-    "disarm": "Odłóż telefon na drugi stół i okaż jej pełną obecność bez dzielenia uwagi na kilka spraw. Wyraźny, ciepły gest poza okazją wycisza jej emocje w kilka chwil.",
-    "forbidden": "Skąpienie czułości w tygodniu, zerkanie w ekran podczas kolacji oraz traktowanie jej obecności z obojętnością."
-  }
-};
-window.__JUNGIAN_PROFILES__[5] = {
-  "sign": "Panna",
-  "m": {
-    "conflict": "Zamiast przyznać wprost, co go dotknęło, zaczyna spokojnie wyliczać spóźnienia i zaległe niedopatrzenia. Taka drobiazgowość pozwala mu zapanować nad chaosem i własnym niepokojem.",
-    "sensory": "Pociąga go dyskretna klasa, porządek oraz uważność na ciche sygnały wysyłane bez słów. Głośne deklaracje robią na nim mniejsze wrażenie niż czysta forma i spokojny dotyk.",
-    "disarm": "Nie spieraj się z nim na paragrafy, tylko przejmij jedną zaległą sprawę z domowej listy. Konkretna pomoc oraz krótkie podziękowanie uspokajają go pewniej niż długie wyznania.",
-    "forbidden": "Ciągłe spóźnianie się bez uprzedzenia, bałagan we wspólnej przestrzeni oraz obietnice bez pokrycia."
-  },
-  "f": {
-    "conflict": "Zaczyna poprawiać szczegóły i wytykać drobiazgi wtedy, gdy dźwiga zbyt wiele spraw bez wsparcia. Pod pozornym krytycyzmem kryje się zwykle zmęczenie i cicha potrzeba ulgi.",
-    "sensory": "Wycisza ją naturalna prostota, słowność oraz partner, przy którym nie musi pilnować każdego terminu. Bezpieczny porządek i spokojna troska działają na nią wyjątkowo kojąco.",
-    "disarm": "Weź na siebie jedno domowe zadanie od początku do końca bez zadawania dziesięciu pytań po drodze. Realne odciążenie znaczy dla niej o wiele więcej niż najpiękniejsze deklaracje.",
-    "forbidden": "Udawana bezradność przy zwykłych obowiązkach, niesłowność oraz bagatelizowanie jej wysiłku."
-  }
-};
-window.__JUNGIAN_PROFILES__[6] = {
-  "sign": "Waga",
-  "m": {
-    "conflict": "Unika ostrego krzyku i dla świętego spokoju przytakuje przy stole, po czym zamyka się w uprzejmym dystansie. Obawia się, że gwałtowna kłótnia zostawi między Wami trudny do zatarcia chłód.",
-    "sensory": "Ceni kulturę gestu, ładne światło i rozmowę prowadzoną bez nerwowego nacisku. Miękkość głosu oraz wspólny smak wieczoru rozbudzają jego pragnienie znacznie skuteczniej niż ostre tempo.",
-    "disarm": "Zacznij trudny temat łagodnym tonem i zaproponuj rozwiązanie szanujące godność obu stron. Gdy nie czuje groźby awantury, bardzo chętnie wraca do szczerego dialogu.",
-    "forbidden": "Wyzwiska przy innych osobach, trzaskanie drzwiami oraz wymuszanie decyzji ostrym ultimatum."
-  },
-  "f": {
-    "conflict": "Kryje żal za nienaganną uprzejmością, choć jej krótkie zdania wyraźnie sygnalizują brak równowagi w relacji. Zanim wycofa zaangażowanie, długo stara się utrzymać w domu spokój.",
-    "sensory": "Porusza ją estetyka detalu, wysoka kultura osobista oraz uważna obecność przy wspólnym stole. Potrafi oddać mnóstwo czułości partnerowi, który traktuje ją z taktem nawet w sporze.",
-    "disarm": "Przyznaj bez wymówek, gdzie zabrakło wyczucia, i zadbaj o spokojne, kameralne miejsce do rozmowy. Poczucie równości oraz delikatność w geście szybko rozpuszczają jej rezerwę.",
-    "forbidden": "Niesmaczne żarty w towarzystwie, publiczne kłótnie oraz skąpienie jej uważności podczas spotkania."
-  }
-};
-window.__JUNGIAN_PROFILES__[7] = {
-  "sign": "Skorpion",
-  "m": {
-    "conflict": "Milknie i uważnie bada spójność Twoich słów, wyłapując najdrobniejsze zawahanie w głosie. Pod tą nieufnością kryje się głęboka wrażliwość na punkcie lojalności oraz lęk przed nieszczerością.",
-    "sensory": "Pociąga go pełna intensywność, głębokie spojrzenie i zaufanie sprawdzone w trudniejszym czasie. Powierzchowne, letnie znajomości bez prawdziwej bliskości szybko tracą w jego oczach urok.",
-    "disarm": "Mów mu czystą prawdę bez upiększania faktów i nie unikaj wzroku w trudniejszym momencie. Otwartość bez kręcenia rozbraja jego podejrzliwość niemal w jednej sekundzie.",
-    "forbidden": "Półprawdy w drobnych sprawach, dwuznaczne flirty przy innych oraz zbywanie pytań ogólnikami."
-  },
-  "f": {
-    "conflict": "Wycofuje ciepło z cichą powagą i zanim padną tłumaczenia, zwykle wyczuwa już fałszywą nutę. Nie robi głośnych scen, tylko zamyka dostęp do swoich najgłębszych spraw.",
-    "sensory": "Szuka partnera silnego wewnętrznie, szczerego i gotowego na rozmowę o pragnieniach bez wstydu. Najbardziej pociąga ją pełna wyłączność oraz odwaga stania przy niej w prawdzie.",
-    "disarm": "Odłóż gładkie komplementy i powiedz jej szczerze nawet niewygodną prawdę prosto w oczy. Odwaga oraz uczciwość budują u niej zaufanie pewniej niż tysiąc obietnic.",
-    "forbidden": "Odwracanie wzroku przy ważnych pytaniach, drobne kłamstwa oraz nieszczery uśmiech w kryzysie."
-  }
-};
-window.__JUNGIAN_PROFILES__[8] = {
-  "sign": "Strzelec",
-  "m": {
-    "conflict": "Mówi prosto z mostu bez dyplomacji, a kiedy atmosfera robi się duszna, wychodzi przewietrzyć głowę. Potrzebuje wtedy chwili przestrzeni, ponieważ boi się poczucia osaczenia w zamkniętym pokoju.",
-    "sensory": "Rozbudza go spontaniczność, wspólny śmiech i wyjazdy bez nadmiaru sztywnych planów. Lubi partnerkę z własną pasją, przy której ruch oraz świeży horyzont podkręcają chęć bliskości.",
-    "disarm": "Zostaw mu godzinę spokoju na ochłonięcie zamiast gonić go pytaniami w środku zdenerwowania. Gdy minie presja, sam wraca do rozmowy z otwartą głową i dobrą energią.",
-    "forbidden": "Kontrolowanie każdego wyjścia, zazdrość o jego swobodę oraz ciągłe narzekanie gaszące plany."
-  },
-  "f": {
-    "conflict": "W napięciu wchodzi w ton pouczający albo zaczyna szukać pretekstu do wyjścia z mieszkania. Dusi ją ciężar powtarzalnych wymagań, przez co w nerwach potrafi powiedzieć o dwa zdania za dużo.",
-    "sensory": "Pociąga ją dynamika, podróże i wspólna wyobraźnia wykraczająca poza schemat pracy oraz kanapy. Humor nawet w gorszym dniu otwiera ją na czułość znacznie szybciej niż powaga.",
-    "disarm": "Zaproponuj nagłą odmianę utartego planu, krótki wypad lub nowy pomysł na zbliżający się weekend. Poczucie ruchu natychmiast przywraca jej entuzjazm oraz bliskość między Wami.",
-    "forbidden": "Zamykanie jej w samych obowiązkach domu, chorobliwa zazdrość o znajomych oraz wieczne narzekanie."
-  }
-};
-window.__JUNGIAN_PROFILES__[9] = {
-  "sign": "Koziorożec",
-  "m": {
-    "conflict": "Przechodzi na chłodny, rzeczowy ton i chowa się w pracy, żeby zachować pełną samowystarczalność. Pod tym opanowaniem skrywa obawę przed oparciem się na kimś, kto w ważnej chwili zawiedzie.",
-    "sensory": "Ceni dyskretną elegancję, dojrzałą lojalność w trudniejszym miesiącu oraz partnerkę z własnym kręgosłupem. Szuka spokojnej, prywatnej klasy zamiast hałaśliwego pokazu przed obcymi.",
-    "disarm": "Nie wymuszaj na nim głośnych wyznań pod presją, tylko zdejmij z jego głowy jedną sprawę logistyczną. Konkretne wsparcie daje mu poczucie, że naprawdę może na Ciebie liczyć.",
-    "forbidden": "Lekkomyślność wobec wspólnego budżetu, głośne sceny w miejscach publicznych oraz łamanie słowa."
-  },
-  "f": {
-    "conflict": "Cichnie bez krzyku i ucina temat krótkim zdaniem, gdy ma wrażenie, że sama ciągnie wspólne sprawy. Nie lubi powtarzać tej samej prośby trzeci raz, więc chowa żal w obowiązkach.",
-    "sensory": "Pociąga ją spokojna pewność siebie partnera, zgodność obietnic z czynami oraz dyskretna elegancja. Otwiera się najgłębiej tam, gdzie czuje stabilność na kolejne lata.",
-    "disarm": "Załatw jedną ważną sprawę jeszcze zanim zdąży o nią poprosić, i powiedz o tym spokojnie. Konsekwencja buduje jej zaufanie mocniej niż piękne słowa przy kolacji.",
-    "forbidden": "Puste deklaracje bez pokrycia, szukanie wymówek w kryzysie oraz uciekanie przed odpowiedzialnością."
-  }
-};
-window.__JUNGIAN_PROFILES__[10] = {
-  "sign": "Wodnik",
-  "m": {
-    "conflict": "W jednej chwili odcina emocje i zaczyna analizować spór z bezpiecznego dystansu obserwatora. Im głośniej ktoś żąda od niego gwałtownych wyznań, tym mocniej broni prawa do własnej przestrzeni.",
-    "sensory": "Przyciąga go nieoczywisty humor, przyjaźń oraz nocne rozmowy o pomysłach wolnych od utartych schematów. Brak zaborczości działa na niego znacznie silniej niż tradycyjne zaloty.",
-    "disarm": "Odłóż ciężki dramat na bok, uszanuj jego godzinę ciszy i rozmawiaj z nim partnersko. Kiedy przestaje czuć nakaz uległości, sam wraca za wspólny stół.",
-    "forbidden": "Sceny zazdrości bez powodu, szantaż emocjonalny oraz wciskanie go w sztywne konwenanse."
-  },
-  "f": {
-    "conflict": "Zamyka się za uprzejmymi półsłówkami i odpływa myślami daleko od pokoju, w którym trwa spór. Zbyt mocny nacisk odbiera jej poczucie swobody, dlatego odruchowo stawia chłodną granicę.",
-    "sensory": "Szuka przyjaciela i partnera do rozmów, który szanuje jej ambicje oraz oryginalność. Najbardziej otwiera się wtedy, gdy przy Tobie nie musi grać żadnej narzuconej roli.",
-    "disarm": "Zaproponuj wieczorem coś nieoczywistego i pozwól na swobodną wymianę myśli bez oceniania. Poczucie przyjaźni oraz wolności przywraca między Wami ciepło niemal od razu.",
-    "forbidden": "Pouczenia o tym, co wypada w związku, oraz próby kontrolowania jej kręgu znajomych."
-  }
-};
-window.__JUNGIAN_PROFILES__[11] = {
-  "sign": "Ryby",
-  "m": {
-    "conflict": "Kiedy ton rozmowy staje się zbyt szorstki, odpływa w ciszę, muzykę albo zmęczenie. Trudno mu odpowiadać agresją, więc wycofuje obecność, chroniąc swoją delikatność przed ostrą wymianą zdań.",
-    "sensory": "Kocha łagodną bliskość bez oceniania, uważny dotyk wieczorem oraz zaufanie pozwalające odłożyć maski. Najpełniej rozluźnia się w spokojnym domu we dwoje.",
-    "disarm": "Ścisz głos, przytul go bez zadawania trudnych pytań i daj chwilę oddechu od nacisku. Łagodność oraz wyrozumiałość zawsze otwierają u niego drogę do szczerej rozmowy.",
-    "forbidden": "Cyniczne docinki, lekceważenie jego przeczuć oraz bezduszna kalkulacja przy wspólnych planach."
-  },
-  "f": {
-    "conflict": "Zamiast podnosić głos, cichnie ze smutku i stopniowo gaśnie, gdy wyczuje w głosie chłód. Szorstki pragmatyzm w trudnej chwili potrafi zranić ją znacznie mocniej niż sam przedmiot sporu.",
-    "sensory": "Pragnie czułości połączonej ze spokojnym oparciem, przy którym znikają napięcia zewnętrznego świata. Pociąga ją partner delikatny w dotyku, a jednocześnie pewny i przewidywalny w słowach.",
-    "disarm": "Obejmij ją najpierw, zanim zaczniesz wyjaśniać swoje racje, i wysłuchaj bez poprawiania. Ciepło połączone z drobnym gestem pamięci przywraca jej uśmiech szybciej niż logiczne argumenty.",
-    "forbidden": "Lodowaty dystans w głosie, wyśmiewanie jej wzruszeń oraz oschłość zamiast zwykłej empatii."
-  }
-};
-})();
-(function () {
+  'use strict';
+  window.__JUNGIAN_PROFILES__ = window.__JUNGIAN_PROFILES__ || {};
+  window.__JUNGIAN_PROFILES__[0] = {
+    sign: 'Baran',
+    m: {
+      conflict: 'Idzie na wprost, bez asekuracji. Cisza po kłótni jest dla niego gorsza niż krzyk, bo w niej czuje, że traci wpływ i grunt. Pięć minut szczerej wymiany zdań daje mu więcej niż dwa dni lodowatej grzeczności.',
+      sensory: 'Zapala go ktoś, kto patrzy prosto w oczy i mówi, czego chce. Ugrzeczniona powściągliwość studzi go jak kubeł wody. Potrzebuje partnerki z własnym zdaniem, która umie odmówić. Wtedy iskrzy.',
+      disarm: 'Skończ z krzykiem i z milczeniem. Powiedz jednym zdaniem, co Cię zabolało, i postaw granicę bez wstępu. Konkret gasi go jak woda żar. Zaraz potem odpuszcza.',
+      forbidden: 'Podważanie jego decyzji przy znajomych, foch bez słowa wyjaśnienia i bliskość wydawana jak nagroda za dobre sprawowanie.'
+    },
+    f: {
+      conflict: 'Zapala się od jednej iskry. Lekceważący ton albo zbycie tematu wystarczą, by wyrzuciła z siebie wszystko, nie licząc strat. Milczenie partnera czyta jak zamknięte drzwi i próbę przejęcia steru nad jej uczuciami.',
+      sensory: 'Szuka ognia i odwagi w pierwszym kroku. Nudzą ją grzeczne komplementy i wieczór ułożony z góry, w którym nikt nie ryzykuje. Lubi czuć, że ktoś obok niej nie zawaha się ani na moment.',
+      disarm: 'Schowaj pouczenia. Nie mów, że przesadza. Podejdź blisko i wysłuchaj do końca, bez wpadania w słowo. Gdy widzi, że nie cofasz się pod naciskiem, gniew siada szybciej niż po długich przeprosinach.',
+      forbidden: 'Przewracanie oczami, ironia zamiast rozmowy i trzaśnięcie drzwiami w połowie ważnego zdania.'
+    }
+  };
+
+  window.__JUNGIAN_PROFILES__[1] = {
+    sign: 'Byk',
+    m: {
+      conflict: 'Zapiera się kopytami. Im głośniejszy nacisk i ultimatum, tym głębiej siada w uporze i milczy przy wspólnym stole jak głaz. Poganianie czyta jako brak szacunku dla swojego tempa.',
+      sensory: 'Bliskość buduje powoli, dłonią i zapachem. Dobry obiad, ciepły wieczór i dotrzymana obietnica ważą u niego więcej niż wielkie słowa. Nie goni za nowością, bo ufa temu, co sprawdzone.',
+      disarm: 'Odłóż poważne rozmowy z północy na rano. Zacznij od niskiego głosu i zwykłego gestu przy zlewie, z telefonem schowanym w kieszeni. Gdy nikt go nie pogania, opór mięknie jak wosk.',
+      forbidden: 'Beztroskie wydawanie wspólnych pieniędzy, groźba rozstania rzucona w złości i drwiny z jego potrzeby spokoju.'
+    },
+    f: {
+      conflict: 'Zamienia się w nienagannie grzeczną, chłodną rezerwę. Bez podniesionego głosu i scen odbiera czułość i zostawia rozmowie tylko sprawy bieżące. Patrzy, czy zauważysz, że coś się przesunęło.',
+      sensory: 'Lubi dobrą tkaninę i uważną dłoń. Kocha wolny rytm wieczoru, ładny zapach i partnera, który robi to, co mówi. Otwiera ją poczucie, że grunt pod nogami trzyma.',
+      disarm: 'Weź na siebie jedną żmudną sprawę domową i zrób ją bez fanfar. Dotrzymaj drobnej obietnicy z zeszłego tygodnia. Czynowi ufa się szybciej niż słowu. Cierpliwość rozmraża dystans.',
+      forbidden: 'Niedotrzymane drobiazgi, gonitwa w intymności i beztroska wobec jej poczucia finansowego bezpieczeństwa.'
+    }
+  };
+
+  window.__JUNGIAN_PROFILES__[2] = {
+    sign: 'Bliźnięta',
+    m: {
+      conflict: 'Ucieka w dowcip i ciętą ripostę. Zamiast powiedzieć, co zabolało, łapie Cię za słówka i rozbiera Twoją logikę na części, aż druga osoba opuszcza ręce. Za tą szermierką siedzi lęk przed ciężarem uczuć.',
+      sensory: 'Przyciąga go rozmowa, która skacze jak iskra. Inteligentny flirt, dygresja przy kolacji i trafny SMS w środku dnia trzymają jego ciekawość dłużej niż poważne deklaracje. Bez nowego tematu gaśnie.',
+      disarm: 'Zrezygnuj z przesłuchania za zamkniętymi drzwiami. Wyjdźcie na krótki spacer i mów lekko, bez patosu. Gdy znika poczucie pułapki, sam wyciąga rękę.',
+      forbidden: 'Zaglądanie do telefonu, powaga przy każdym temacie i rozpisywanie wspólnego życia na dziesięć lat do przodu.'
+    },
+    f: {
+      conflict: 'Znika za szybą własnych spraw. Gdy w domu gęstnieje od wyrzutów, przełącza uwagę na wiadomości od znajomych albo pracę poza domem. Boi się związku, który przypomina dozór bez okna.',
+      sensory: 'Wciąga ją błysk w oku i dobry żart. Potrzebuje partnera z własnym życiem i otwartą głową, który lubi wyjazd z dnia na dzień i nie wciska jej w jedną rolę. Najmocniej działa świeża myśl.',
+      disarm: 'Daruj sobie wielogodzinne rozliczanie dawnych win. Zmień pokój albo zadaj pytanie, którego się nie spodziewa, a spór wypadnie z utartej koleiny. Lekki ton otwiera ją niemal od razu.',
+      forbidden: 'Jednostajny kalendarz bez odmiany, zazdrość o znajomych i zamykanie jej w ciasnym kółku obowiązków.'
+    }
+  };
+
+  window.__JUNGIAN_PROFILES__[3] = {
+    sign: 'Rak',
+    m: {
+      conflict: 'Wchodzi do skorupy i czeka. Ranny ton pamięta tygodniami, więc w kryzysie zamyka wrażliwość na klucz i rzuca krótkie zdania, sprawdzając, czy pójdziesz za nim. Za tym stoi strach przed ośmieszeniem w słabej chwili.',
+      sensory: 'Potrzebuje czułości bez udawania. Bliskość u siebie w domu, uważne słuchanie i zwykłe ciepło ciała otwierają go głębiej niż jakikolwiek blichtr. Rozkwita tam, gdzie czuje się bezpiecznie.',
+      disarm: 'Nie ciągnij go do sporu przy ludziach. Usiądź obok, zapytaj łagodnie o powód dystansu i pokaż, że nigdzie się nie wybierasz. Gdy czuje oparcie, napięcie schodzi jak woda z odpływu.',
+      forbidden: 'Drwiny z jego uczuć w towarzystwie, zimny cynizm i złośliwe uwagi o jego bliskich.'
+    },
+    f: {
+      conflict: 'Milknie tak gęsto, że w pokoju brakuje powietrza. Zamiast awantury na pokaz zabiera domowe ciepło i zbiera drobne zranienia jak kamyki do kieszeni, czekając, aż dostrzeżesz jej żal. Szorstkiego tonu rzuconego od niechcenia wybacza rzadko.',
+      sensory: 'Lubi bliskość bez pośpiechu i wyłączność. Porusza ją pamięć o drobiazgach jej dnia i ktoś, na kim można się oprzeć w kiepskim tygodniu. Szuka spokoju za zamkniętymi drzwiami.',
+      disarm: 'Przypomnij sobie coś małego sprzed paru dni i powiedz to na głos. Zapewnij ją spokojnie, że zostajesz. Drobny dowód stałości leczy jej nieufność prędzej niż drogi prezent bez serca. Czułość otwiera drzwi.',
+      forbidden: 'Podniesiony głos w kłótni, śmiech z jej przeczuć i lekceważenie drobnych obietnic.'
+    }
+  };
+
+  window.__JUNGIAN_PROFILES__[4] = {
+    sign: 'Lew',
+    m: {
+      conflict: 'Zranienie chowa za urażoną dumą. Gdy wyczuje chłód albo protekcjonalny ton, prostuje plecy i milknie z godnością, szukając potwierdzenia swojej wartości gdzie indziej. Za tą pozą siedzi lęk, że zszedł na drugi plan.',
+      sensory: 'Kocha rozmach i hojny gest. Chce partnerki, która z dumą idzie obok niego i nie przycina jego zachwytu ani pożądania w sypialni. Dobra oprawa wieczoru od razu rozpala mu krew.',
+      disarm: 'Oszczędź mu złośliwej ironii. Powiedz w cztery oczy, co w nim cenisz, zanim dotkniesz problemu. Szczere uznanie topi jego dumę w kilka chwil. Szacunek otwiera tu każde drzwi.',
+      forbidden: 'Śmiech z niego przy znajomych, letnia obojętność w łóżku i pochwały rzucane tylko z obowiązku.'
+    },
+    f: {
+      conflict: 'Płonie, gdy czuje się jak dekoracja. Chce Twojej uwagi teraz, bo w głębi boi się utraty podziwu i pierwszego miejsca w Twoim świecie. Odkładanie rozmowy tylko dorzuca drew do ognia.',
+      sensory: 'Ceni wieczór zaplanowany z klasą i komplement powiedziany z przekonaniem. Pociąga ją odwaga stylu i ktoś, kto nie kuli się przed jej blaskiem, tylko staje obok z równą pewnością. Lubi być wybrana.',
+      disarm: 'Odłóż telefon na czas rozmowy i zrób gest bez okazji, taki, który wymaga pomysłu. Cała uwaga, niepocięta na trzy sprawy, gasi jej gniew szybciej niż tłumaczenia. Pokaż jej, że jest ważna.',
+      forbidden: 'Sknerstwo w czułości, ekran przy kolacji i traktowanie jej obecności jak mebla.'
+    }
+  };
+
+  window.__JUNGIAN_PROFILES__[5] = {
+    sign: 'Panna',
+    m: {
+      conflict: 'Nerwy chowa za chłodnym wyliczaniem faktów. Zamiast powiedzieć, co zabolało, odgrzebuje spóźnienia, bałagan i zaniedbania z ostatnich tygodni, byle opanować chaos. Pod tą surowością bije troska o wspólne sprawy.',
+      sensory: 'Przyciąga go dyskretna elegancja i ład. Czysta linia, spokój i czujność na najcichszy sygnał ciała działają mocniej niż głośne deklaracje. Niezdarność i bałagan odbierają mu ochotę w pół minuty.',
+      disarm: 'Nie licytuj się z nim na suche argumenty. Weź jedną zaległą sprawę z jego listy i podziękuj za coś konkretnego, co zrobił w tym tygodniu. Pomoc uspokaja go szybciej niż wyznania.',
+      forbidden: 'Notoryczne spóźnienia, bałagan we wspólnym pokoju, puste słowa i udawane wzruszenia.'
+    },
+    f: {
+      conflict: 'Poprawia słowa i wytyka drobiazgi, bo od dawna dźwiga sama plan całego tygodnia jak plecak pełen kamieni. Zmęczenie mówi jej głosem. Krytyka bywa wołaniem o ulgę.',
+      sensory: 'Wycisza ją prostota i uważna dłoń. Szuka partnera słownego i zaradnego, przy którym wreszcie przestanie pilnować każdego rachunku i terminu. Spokojna troska przyciąga ją jak magnes.',
+      disarm: 'Weź jedną sprawę od początku do końca. Nie sypij pytaniami w trakcie. Prawdziwe odciążenie znaczy dla niej więcej niż najpiękniejsze obietnice bez pokrycia. Zrób i pozwól jej odetchnąć.',
+      forbidden: 'Niedotrzymane słowo, udawana bezradność w sprawach domu i umniejszanie jej wysiłku.'
+    }
+  };
+
+  window.__JUNGIAN_PROFILES__[6] = {
+    sign: 'Waga',
+    m: {
+      conflict: 'Woli ugiąć się, niż wszcząć wrzask. Przy stole kiwa głową dla świętego spokoju, a potem wycofuje się w uprzejmy dystans, w którym nie ma już dawnej otwartości. Boi się, że ostra awantura przechyli szalę na dobre.',
+      sensory: 'Ceni kulturę gestu i ładną oprawę. Miękka rozmowa, dobry smak i brak nacisku budzą w nim pożądanie skuteczniej niż szybkie tempo. Wulgarność i brak taktu gaszą go jak zdmuchnięta świeca.',
+      disarm: 'Zacznij od spokojnego tonu, zanim wyłożysz zarzut. Pokaż wyjście, w którym żadne z Was nie traci twarzy, a chęć rozmowy wróci szybko. Szacunek w głosie otwiera tu każdy zamek.',
+      forbidden: 'Obelgi rzucane przy ludziach, trzaskanie drzwiami i wyciskanie decyzji grubym ultimatum.'
+    },
+    f: {
+      conflict: 'Zamyka się za grzecznymi zdaniami. Krótkie odpowiedzi i urzędowy ton mówią, że szale przestały się równoważyć: daje więcej, niż dostaje. Zgrzyty znosi cierpliwie, aż w końcu mówi stop.',
+      sensory: 'Lubi piękny detal i uważną obecność. Szuka partnera z kulturą osobistą, który pamięta o oprawie wieczoru i umie rozmawiać z klasą nawet o trudnej sprawie. Przyciąga ją urok i takt.',
+      disarm: 'Przeproś za brak wyczucia i nie szukaj wymówek. Zaproponuj ciche miejsce i zapytaj o jej komfort. Poczucie równości topi rezerwę szybciej niż argumenty. Delikatność przywraca bliskość.',
+      forbidden: 'Wulgarny żart, awantura na ulicy i skąpienie uwagi przy wspólnym stole.'
+    }
+  };
+
+  window.__JUNGIAN_PROFILES__[7] = {
+    sign: 'Skorpion',
+    m: {
+      conflict: 'Milknie i wchodzi w cichy egzamin. Waży spójność Twoich odpowiedzi, łapie drżenie w głosie i zadaje celne pytania, by sprawdzić, czy mówisz całą prawdę. Za tą podejrzliwością stoi wielki strach przed zdradą.',
+      sensory: 'Pociąga go intensywność bez hamulców. Głębokie spojrzenie, fizyczna bliskość i lojalność wypróbowana w złym czasie budzą w nim oddanie na lata. Letnie, ostrożne układy nudzą go szybko.',
+      disarm: 'Nie upiększaj faktów i nie kręć w drobiazgach. Przyznaj się do błędu albo do własnego lęku i wytrzymaj jego spojrzenie bez uników. Goła prawda rozbraja podejrzliwość od razu. Szczerość liczy się tu najbardziej.',
+      forbidden: 'Półprawdy w drobnych sprawach, flirt przy innych i zbywanie trudnych pytań ogólnikiem.'
+    },
+    f: {
+      conflict: 'Wycofuje ciepło i robi się cicho poważna. Zanim padną pierwsze tłumaczenia, już wyczuwa fałszywą nutę w powietrzu i spokojnie patrzy, czy wybierzesz uczciwość. Scen przy obcych nie urządza. Zamyka drzwi do swoich spraw.',
+      sensory: 'Szuka partnera mocnego w głowie i szczerego. Pociąga ją ktoś, kto nie ucieka od trudnych rozmów o granicach, zazdrości i pragnieniach, prowadzonych za zamkniętymi drzwiami. Ceni wyłączność bez gry.',
+      disarm: 'Odłóż gładkie komplementy. Powiedz jej jedną prawdę, nawet niewygodną, patrząc prosto w oczy. Odwaga działa na nią mocniej niż stos obietnic. Uczciwość buduje jej pełne zaufanie.',
+      forbidden: 'Uciekanie wzrokiem, drobne kłamstwa, sztuczny uśmiech w kryzysie i lekceważenie jej pytań.'
+    }
+  };
+
+  window.__JUNGIAN_PROFILES__[8] = {
+    sign: 'Strzelec',
+    m: {
+      conflict: 'Wystrzeli prawdą jak strzałą, bez dyplomacji, i wychodzi. Gdy czuje duszny ciężar wyrzutów albo kontrolę nad swoim czasem, znika na kilka godzin przewietrzyć głowę i nie odbiera telefonu. Za tą ucieczką stoi lęk przed życiem bez okna.',
+      sensory: 'Budzi go spontaniczność i wspólny śmiech. Lubi wyjazd z plecakiem, śmiały plan na weekend i partnera z własną pasją, który nie stoi nad nim z zegarkiem. Droga i horyzont podkręcają chęć bliskości.',
+      disarm: 'Nie goń go kolejnymi pytaniami w środku złości. Daj mu godzinę powietrza, a potem wróć do rozmowy lekko i konkretnie, bez ciężkiego tonu. Bez kontroli sam wraca do stołu.',
+      forbidden: 'Śledzenie jego lokalizacji, zakazy z zazdrości i gaszenie planów stałym narzekaniem.'
+    },
+    f: {
+      conflict: 'Wchodzi w ton wykładowczyni, żeby ukryć niepokój. Gdy dusi ją presja domowych oczekiwań i jednostajność tygodnia, robi się nerwowa i szuka pretekstu do wyjścia. W gniewie mówi o dwa zdania za dużo.',
+      sensory: 'Lubi ruch, podróże i wyobraźnię. Najmocniej przyciąga ją partner, przy którym związek oddycha i otwiera nowe drogi, a nie stoi w miejscu między biurkiem a kanapą. Humor ceni nawet w gorszy dzień.',
+      disarm: 'Zaproponuj nagłą zmianę utartego planu. Rozmowa o wspólnej podróży albo świeżym pomyśle na weekend gasi w niej chęć ucieczki i wraca entuzjazm. Pozwól jej poczuć ruch.',
+      forbidden: 'Zamykanie jej w samych obowiązkach, zazdrość o znajomych i wieczne narzekanie na brak czasu.'
+    }
+  };
+
+  window.__JUNGIAN_PROFILES__[9] = {
+    sign: 'Koziorożec',
+    m: {
+      conflict: 'Przechodzi na chłodny, urzędowy ton. Cofa dłoń i zaszywa się w pracy po godzinach, byle udowodnić, że sam sobie wystarcza, zamiast poprosić o pomoc. Pod tym spokojem siedzi dawna obawa, że komuś zaufa i zostanie zawiedziony.',
+      sensory: 'Pociąga go dyskrecja i klasa bez krzyku. Ceni lojalność w chudym miesiącu i partnerkę z własnym kręgosłupem, przy której nie musi całą noc stać na warcie. Szuka spokoju na długie lata.',
+      disarm: 'Nie wyciągaj z niego głośnej spowiedzi z uczuć. Weź z jego głowy jedną zwykłą sprawę logistyczną i daj mu spokojnie do zrozumienia, że może na Ciebie liczyć. Konkret otwiera go szybciej niż nacisk.',
+      forbidden: 'Lekkomyślność z pieniędzmi, sceny w miejscach publicznych i łamanie danego słowa.'
+    },
+    f: {
+      conflict: 'Cichnie bez jednego krzyku. Nie lubi trzeciego powtarzania tej samej prośby, więc gdy traci oparcie, ucina temat rzeczowym zdaniem i chowa emocje w obowiązkach. Boi się, że sama zostanie z całym ciężarem spraw.',
+      sensory: 'Ceni jakość bardziej niż pokaz. Pociąga ją spokojna pewność partnera, zgodność obietnic z czynami i stabilność, na której można postawić dom. Lubi dyskretną elegancję.',
+      disarm: 'Załatw ważną sprawę, zanim zdąży o nią poprosić. Powiedz o tym krótko i spokojnie. Konsekwencja buduje jej zaufanie mocniej niż piękne wyznania przy winie. Słowo i czyn mają iść w parze.',
+      forbidden: 'Obietnice bez pokrycia, wymówki w trudnej chwili i uciekanie przed dorosłymi decyzjami.'
+    }
+  };
+
+  window.__JUNGIAN_PROFILES__[10] = {
+    sign: 'Wodnik',
+    m: {
+      conflict: 'Wyłącza emocje w ułamku sekundy. Ogląda kłótnię jak komentator z trybun, a im głośniej ktoś domaga się łez i wyznań, tym dalej cofa się w chłodną analizę. Tak pilnuje swojej przestrzeni.',
+      sensory: 'Przyciąga go nietypowy humor i przyjaźń. Nocne rozmowy o dziwnych pomysłach, wolność i brak zazdrosnych gier o kontrolę działają na niego lepiej niż tradycyjne zaloty. Lubi świeżość bez szablonu.',
+      disarm: 'Odłóż ciężki dramat. Rzuć trzeźwą obserwację, uszanuj godzinę w drugim pokoju i rozmawiaj jak równy z równym, nie jak dozorca. Gdy nie ciągniesz na siłę, wraca sam.',
+      forbidden: 'Sceny zazdrości, wyciskanie deklaracji szantażem i wciskanie w sztywne konwenanse.'
+    },
+    f: {
+      conflict: 'Znika za uprzejmymi monosylabami. Ciało zostaje w pokoju, myśli dawno wyszły, bo boi się związku, który odbiera jej własny rytm. Nacisk na natychmiastową uległość zatrzaskuje ją od razu.',
+      sensory: 'Szuka przyjaciela i partnera do rozmów. Pociągają ją nietypowe pomysły, szacunek dla jej ambicji i pewność, że przy Tobie nie musi grać kogoś innego. Otwiera się przy pełnym zaufaniu.',
+      disarm: 'Zaproponuj coś nieoczywistego na wieczór. Szczera wymiana myśli bez narzuconych ról daje jej oddech i bliskość wraca niemal od ręki. Wolność i przyjaźń to tu fundament.',
+      forbidden: 'Pouczanie, co wypada w związku, i kontrolowanie jej kręgu znajomych.'
+    }
+  };
+
+  window.__JUNGIAN_PROFILES__[11] = {
+    sign: 'Ryby',
+    m: {
+      conflict: 'Wycofuje się w sen, muzykę albo milczenie. Gdy rozmowa robi się brutalna, nie umie odpłacić tym samym, więc znika z pokoju w myślach, osłaniając się przed szorstkością. Zbyt twardy spór zostawia w nim długi ślad.',
+      sensory: 'Kocha miękką bliskość bez oceniania. Uważny dotyk po długim dniu, prywatna czułość i zaufanie, które pozwala odłożyć wszystkie maski, rozbrajają jego ostrożność. Najlepiej mu w ciszy we dwoje.',
+      disarm: 'Nie dociskaj go pytaniami podniesionym głosem. Przytul go spokojnie, ścisz ton i daj odetchnąć bez wymogu natychmiastowej odpowiedzi. Łagodność zawsze przywraca tu kontakt.',
+      forbidden: 'Cyniczne docinki, wyśmiewanie jego przeczuć i bezduszna kalkulacja przy wspólnych planach.'
+    },
+    f: {
+      conflict: 'Zalewa ją cichy, ciężki smutek zamiast krzyku. Ostrych słów nie rzuca, tylko gaśnie po trochu i cofa obecność, gdy usłyszy chłód albo obojętność w Twoim głosie. Szorstki pragmatyzm rani ją łatwo.',
+      sensory: 'Szuka czułości złączonej ze spokojną stabilnością. Pociąga ją partner delikatny w dotyku i pewny wobec zewnętrznego zamętu, przy którym nie czeka na nagły cios. Liczy się dla niej nastrój.',
+      disarm: 'Obejmij ją, zanim zaczniesz tłumaczyć racje. Wysłuchaj bez poprawiania i zostaw mały, osobisty gest pamięci. Uważne ciepło szybko przywraca jej zaufanie. Czułość działa tu lepiej niż logika.',
+      forbidden: 'Lodowaty ton głosu, lekceważenie jej emocji i twarda oschłość zamiast zwykłej empatii.'
+    }
+  };
+
   const MOON_COMBOS = {
-  "Ogień-Ogień": {
-    "title": "Dwa Wysokie Temperamenty w Jednym Domu",
-    "desc": "W dobrych dniach przyciągacie się z ogromną energią i entuzjazmem. Podczas kłótni oba upory walczą jednak o pierwszeństwo, co szybko zamienia drobną różnicę zdań w głośny spór, dopóki któreś z Was nie odpuści dumy."
-  },
-  "Ogień-Ziemia": {
-    "title": "Szybki Impuls i Spokojna Rachuba",
-    "desc": "Jedno z Was chce decydować tu i teraz, drugie najpierw liczy koszty, terminy i ryzyko. Gdy pęd nazywa ostrożność brakiem pasji, a ostrożność ocenia spontaniczność zbyt surowo, rośnie cicha frustracja."
-  },
-  "Ogień-Powietrze": {
-    "title": "Rozmowa, Która Nakręca Działanie",
-    "desc": "Rozmawiacie żywo, nakręcacie swoje pomysły i rzadko nudzicie się we wspólnym towarzystwie. Bez kilku stałych nawyków w tygodniowym grafiku ten wysoki poziom bodźców łatwo prowadzi jednak do zmęczenia i rozproszenia."
-  },
-  "Ogień-Woda": {
-    "title": "Krótki Wybuch i Długa Pamięć Serca",
-    "desc": "Ogień rzuca ostre słowa w przypływie irytacji i po kwadransie zapomina o sporze, podczas gdy Woda pamięta ten ton przez wiele dni i zamyka się emocjonalnie. Silna chemia wymaga tu dużej uważności na granice."
-  },
-  "Ziemia-Ziemia": {
-    "title": "Pewny Grunt na Długie Lata",
-    "desc": "Nikt nie grozi tu rozstaniem po jednej gorszej rozmowie, bo działacie konsekwentnie i szanujecie dane słowo. Jedynym realnym zagrożeniem jest wpadnięcie w czysto logistyczną przewidywalność bez zmysłowej spontaniczności."
-  },
-  "Ziemia-Powietrze": {
-    "title": "Konkret Faktu i Swoboda Myśli",
-    "desc": "Ziemia pyta o budżet i konkretny plan, podczas gdy Powietrze analizuje dziesięć nowych koncepcji naraz. Jeśli nie ustalicie wspólnego języka między planem a swobodą, zaczniecie mówić obok siebie."
-  },
-  "Ziemia-Woda": {
-    "title": "Oparcie, Które Uspokaja Nastrój",
-    "desc": "Jedna z najbardziej naturalnych konfiguracji bezpieczeństwa — konkret i stałość Ziemi koją wahania nastroju Wody, a czułość ociepla domową dyscyplinę."
-  },
-  "Powietrze-Powietrze": {
-    "title": "Wspólny Język i Poczucie Humoru",
-    "desc": "Nie brakuje Wam tematów do rozmów nawet po wielu latach. Ryzyko pojawia się wtedy, gdy błyskotliwy żart zaczyna zastępować szczerą rozmowę o trudnych uczuciach i lękach."
-  },
-  "Powietrze-Woda": {
-    "title": "Logika w Zderzeniu z Czułością",
-    "desc": "Powietrze próbuje rozwiązać napięcie racjonalnymi argumentami, podczas gdy Woda potrzebuje najpierw zwykłego przytulenia i wysłuchania bez wykładu. Kluczem do zgody jest dopasowanie tempa reakcji."
-  },
-  "Woda-Woda": {
-    "title": "Ciche Wyczucie Bez Długich Wyjaśnień",
-    "desc": "Wyczuwacie swoje zmęczenie i zmianę tonu wiadomości bez długich wyjaśnień. Taka wrażliwość daje niezwykłą intymność, dopóki pilnujecie granicy między własnym stresem a nastrojem partnera."
-  }
-};
+    'Ogień-Ogień': {
+      title: 'Dwie Iskry w Jednym Domu',
+      desc: 'W dobre dni rozświetlacie pokój od pierwszego słowa. W złe zderzają się dwie dumy i drobna uwaga zapala cały stół. Spokój wraca, gdy ktoś pierwszy odłoży chęć wygranej.'
+    },
+    'Ogień-Ziemia': {
+      title: 'Rozpęd i Spokojny Rachunek',
+      desc: 'Ogień chce ruszać dziś, Ziemia liczy terminy i koszty, i stąd bierze się większość zgrzytów. Gdy uszanujecie cudze tempo, ten duet zaczyna budować.'
+    },
+    'Ogień-Powietrze': {
+      title: 'Rozmowa Dolewająca Płomienia',
+      desc: 'Pomysły przeskakują między Wami iskrami między dwoma biegunami. Nuda Wam nie grozi, grozi rozproszenie, gdy tydzień nie ma stałych punktów. Wieczorem wystarczy kwadrans ciszy.'
+    },
+    'Ogień-Woda': {
+      title: 'Szybka Burza, Wolna Pamięć',
+      desc: 'Ogień wyrzuca gniew i po chwili już o nim nie pamięta. Woda długo słyszy szorstki ton i wycofuje zaufanie, nim opadnie piana kłótni. Chemia jest tu silna i prosi o miękkie słowa w nerwach.'
+    },
+    'Ziemia-Ziemia': {
+      title: 'Mocny Fundament na Długie Lata',
+      desc: 'Po gorszym wieczorze nikt tu nie pakuje walizki. Dotrzymujecie słowa i budujecie powoli, tylko łatwo zatopić się w samych rachunkach i zapomnieć o zmysłach. Wpiszcie w kalendarz randki, nie tylko zakupy.'
+    },
+    'Ziemia-Powietrze': {
+      title: 'Twardy Plan i Lotna Myśl',
+      desc: 'Ziemia pyta o budżet i harmonogram, Powietrze rozważa dziesięć dróg naraz. Bez rozdzielenia rozmów o uczuciach od ustaleń zaczniecie mówić obok siebie. Jedno zdanie na koniec ucina większość sporów.'
+    },
+    'Ziemia-Woda': {
+      title: 'Brzeg, Który Koi Fale',
+      desc: 'To jedna z najcieplejszych par. Stałość Ziemi uspokaja wahania Wody, a jej czułość zmiękcza twardy porządek domu. Łatwo tu poczuć, że wróciło się do siebie.'
+    },
+    'Powietrze-Powietrze': {
+      title: 'Wspólny Język i Wspólny Śmiech',
+      desc: 'Tematy nie kończą się nawet po latach. Pułapką bywa żart albo długi wywód, który zasłania czułość i trudniejsze uczucia. Czasem odłóżcie argumenty i usiądźcie ramię przy ramieniu.'
+    },
+    'Powietrze-Woda': {
+      title: 'Chłodny Rozum, Ciepła Fala',
+      desc: 'Powietrze szuka rozwiązania w argumentach, Woda najpierw potrzebuje uścisku i uwagi bez wykładu. Ułóżcie te kroki we właściwej kolejności, a nieporozumień ubędzie. Pierwsze ciepło, potem rachunek.'
+    },
+    'Woda-Woda': {
+      title: 'Zrozumienie Bez Długich Tłumaczeń',
+      desc: 'Zmianę nastroju czujecie, zanim padnie pytanie, i stąd bierze się głęboka bliskość. Trzeba tylko odróżniać własne zmęczenie od cudzego napięcia. Pomaga powiedzieć to na głos.'
+    }
+  };
   const getComboKey = (a, b) => MOON_COMBOS[`${a}-${b}`] ? `${a}-${b}` : (MOON_COMBOS[`${b}-${a}`] ? `${b}-${a}` : 'Ziemia-Woda');
   const _esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const getSignEl = (nm) => ['Baran', 'Lew', 'Strzelec'].includes(nm) ? 'Ogień' : ['Byk', 'Panna', 'Koziorożec'].includes(nm) ? 'Ziemia' : ['Bliźnięta', 'Waga', 'Wodnik'].includes(nm) ? 'Powietrze' : 'Woda';
@@ -247,9 +258,21 @@ window.__JUNGIAN_PROFILES__[11] = {
     const dynamics = MOON_COMBOS[getComboKey(elA, elB)] || MOON_COMBOS['Ziemia-Woda'];
     const moonDesc = dynamics.desc;
     const topAsp = syn.aspects && syn.aspects[0];
-    let aspAnchor = `Układ żywiołów Waszych Słońc oraz Wenus w znaku ${M ? M.signGen((venA && venA.name) || sA) : sA} wyznacza ton tej relacji. `;
-    if (topAsp && C) { const flow = C.resolveDirectionalAspect({ bA: topAsp.pA, bB: topAsp.pB }, d); aspAnchor = `Główny ton nadaje tu ścisły kontakt, w którym ${flow.canonicalFlow}. `; }
-    const D = [{"key":"HIGH_CHEM_FRIC","title":"Wysokie Napięcie i Magnetyzm","tpl":"Przyciąganie działa między Wami natychmiast, choć w zmęczeniu odmienne temperamenty potrafią zapalić ostry spór o drobiazg."},{"key":"CHEM_AND_SEC","title":"Iskra i Spokój w Jednym Miejscu","tpl":"Silna chemia idzie tu w parze z naturalnym zaufaniem, dzięki czemu możecie być blisko i bezpiecznie bez udawania chłodu."},{"key":"SAFE_HAVEN","title":"Spokojna Przystań Bez Gier","tpl":"W tym układzie dominuje kojące poczucie bezpieczeństwa, warto więc jedynie dbać o wspólne randki ponad zwykłym grafikiem."},{"key":"DEEP_FRIC","title":"Głęboka Więź w Ogniu Różnic","tpl":"Mocne oparcie emocjonalne spaja ten związek, jednak w stresie uruchamiacie zupełnie inne odruchy i łatwo zahaczyć o dumę."},{"key":"HOT_TRUST","title":"Gorący Impuls i Test Zaufania","tpl":"Fizyczna uwaga zapala się tu prędzej niż gotowość do pełnego zaufania, dlatego bliskość dojrzewa wtedy, gdy ${both} odkładacie ostrożność."},{"key":"STRONG_WILLS","title":"Zderzenie Silnych Charakterów","tpl":"Spotkały się tu dwie wyraziste osobowości o własnym zdaniu, jednak przy otwartych kartach oraz jasnych zasadach potraficie zbudować zaskakująco zgrany zespół."},{"key":"LOYAL_SPARK","title":"Lojalne Przymierze Szukające Iskry","tpl":"Poczucie stabilności wyraźnie wyprzedza tu pierwszy ogień randek, więc przy dbaniu o dotyk budujecie bardzo solidny dom."},{"key":"MAGNET_CAUTIOUS","title":"Magnetyzm Kontra Ostrożność","tpl":"Zmysłowe przyciąganie działa tu mocniej niż chęć odsłonięcia własnych lęków, dlatego spójne czyny ważą więcej niż deklaracje."},{"key":"SAME_ELEM","title":"Wspólny Kod Żywiołu ${elG}","tpl":"Wnosicie podobny rytm emocjonalny i szybko czytacie swoje intencje, choć w gorszym tygodniu łatwo odbijać w sobie ten sam upór."},{"key":"COMPLEMENT","title":"Naturalne Dopełnienie Temperamentów","tpl":"Wasze usposobienia uzupełniają się od pierwszych rozmów — jedno z Was wnosi inicjatywę z Marsa w znaku ${marBGen}, drugie domyka szczegóły."},{"key":"CONTRAST","title":"Przyciąganie Odmiennych Światów","tpl":"Spotkanie żywiołów ${sunElAGen} i ${sunElBGen} wybija Was z utartych schematów tym, w jakim tempie podchodzicie do bliskości oraz ryzyka."}];
+    let aspAnchor = `Rytm Waszych Słońc oraz Wenus w znaku ${M ? M.signGen((venA && venA.name) || sA) : sA} ustawia pierwszy ton spotkania. `;
+    if (topAsp && C) { const flow = C.resolveDirectionalAspect({ bA: topAsp.pA, bB: topAsp.pB }, d); aspAnchor = `Pierwsze skrzypce gra tu ścisły kąt, w którym ${flow.canonicalFlow}. `; }
+    const D = [
+      { key: 'HIGH_CHEM_FRIC', title: 'Wysokie Napięcie i Magnetyzm', tpl: 'Przyciąganie działa od pierwszej chwili, choć w zmęczeniu odmienne odruchy szybko podnoszą temperaturę sporu. Iskra nie wygasa, gdy szanujecie własne granice.' },
+      { key: 'CHEM_AND_SEC', title: 'Iskra i Spokój pod Jednym Dachem', tpl: 'Zmysłowy żar idzie tu w parze z cichym zaufaniem, dzięki czemu bliskość rośnie bez udawania chłodu. Rzadkie połączenie ognia i bezpieczeństwa.' },
+      { key: 'SAFE_HAVEN', title: 'Cicha Przystań Bez Gier', tpl: 'W tym układzie wygrywa poczucie spokoju i oparcia na lata, warto więc jedynie pilnować wspólnych wieczorów poza stałym grafikiem.' },
+      { key: 'DEEP_FRIC', title: 'Głębokie Oparcie w Ogniu Różnic', tpl: 'Silna więź emocjonalna trzyma Was blisko, jednak pod presją uruchamiacie inne odruchy obronne i łatwo zahaczyć o dumę.' },
+      { key: 'HOT_TRUST', title: 'Żar Startu i Test Zaufania', tpl: 'Ciało reaguje tu szybciej niż gotowość do odsłonięcia własnych obaw, dlatego pełna bliskość dojrzewa wtedy, gdy ${both} odkładacie dystans na progu.' },
+      { key: 'STRONG_WILLS', title: 'Dwa Wyraziste Charaktery przy Jednym Stole', tpl: 'Spotkały się dwie silne wole o własnym zdaniu, lecz przy otwartych kartach oraz jasnym podziale ról budujecie zgrany zespół.' },
+      { key: 'LOYAL_SPARK', title: 'Wierny Sojusz Szukający Świeżości', tpl: 'Zaufanie wyprzedza tu pierwszy płomień randek, więc przy odrobinie spontaniczności i dotyku tworzycie trwały dom.' },
+      { key: 'MAGNET_CAUTIOUS', title: 'Magnetyzm Kontra Ostrożność', tpl: 'Napięcie zmysłów wyprzedza tu gotowość do zwierzeń, dlatego dotrzymane słowo waży więcej niż najpiękniejsza obietnica.' },
+      { key: 'SAME_ELEM', title: 'Wspólny Rytm Żywiołu ${elG}', tpl: 'Dzielicie podobny kod reakcji i czytacie się w lot, choć w trudnym tygodniu łatwo odbijać w sobie ten sam upór.' },
+      { key: 'COMPLEMENT', title: 'Zgrany Kontrast Żywiołów', tpl: 'Wasze usposobienia uzupełniają się od pierwszej rozmowy: śmiały impuls Marsa w znaku ${marBGen} spotyka tu spokojne wykończenie detali.' },
+      { key: 'CONTRAST', title: 'Spotkanie Odmiennych Światów', tpl: 'Zderzenie żywiołów ${sunElAGen} i ${sunElBGen} wytrąca z utartych nawyków tempem, w jakim podchodzicie do ryzyka i czułości.' }
+    ];
     let idx = 10;
     if (chem >= 74 && fric >= 56) idx = 0; else if (chem >= 68 && sec >= 68 && fric < 56) idx = 1;
     else if (sec >= 70 && fric <= 48) idx = 2; else if (sec >= 62 && fric > 48) idx = 3;
@@ -264,117 +287,73 @@ window.__JUNGIAN_PROFILES__[11] = {
 (function () {
   'use strict';
   const ASPECT_MUGOL_MAP = {
-  "Koniunkcja": {
-    "title": "Koniunkcja (0°) — Zespolenie Energii",
-    "desc": "Planety stoją w tym samym miejscu nieba, dlatego w tej sferze działacie wspólnie i szybko łapiecie ten sam rytm."
-  },
-  "Trygon": {
-    "title": "Trygon (120°) — Naturalna Zgoda",
-    "desc": "Swobodny kąt sprzyjający wzajemnemu zrozumieniu, przy którym energia płynie bez oporu i bez potrzeby udowadniania racji."
-  },
-  "Sekstyl": {
-    "title": "Sekstyl (60°) — Przyjazny Impuls",
-    "desc": "Zgodne żywioły wnoszą sympatię, lekkość rozmowy oraz ochotę na wspólne kroki, gdy tylko wyjdziecie z inicjatywą."
-  },
-  "Kwadratura": {
-    "title": "Kwadratura (90°) — Napięcie i Iskra",
-    "desc": "Kąt prosty wywołujący tarcie, który podkręca silne pożądanie, a zarazem prowokuje spory o pierwszeństwo."
-  },
-  "Opozycja": {
-    "title": "Opozycja (180°) — Przyciąganie Kontrastu",
-    "desc": "Planety naprzeciwko siebie wnoszą pociągającą odmienność charakterów wymagającą dialogu zamiast przeciągania liny."
-  }
-};
-  window.__GET_ASPECT_MUGOL_TIP__ = (n) => { for (const k in ASPECT_MUGOL_MAP) { if (n.includes(k)) return ASPECT_MUGOL_MAP[k]; } return { title: n, desc: 'Wzajemne oddziaływanie energii planetarnych w Waszej relacji.' }; };
-  const AXIS_TIPS = [
-  {
-    "t": "Magnetyzm i Chemia (Wenus–Mars)",
-    "c": "#C9A96E",
-    "d": "Mierzy siłę fizycznego przyciągania, zmysłową iskrę i napięcie między Wenus, Marsem a Słońcem w obu kosmogramach."
-  },
-  {
-    "t": "Bezpieczeństwo Emocjonalne (Księżyc–Słońce)",
-    "c": "#34D399",
-    "d": "Pokazuje zgodność rytmu domowego, intuicyjną czułość oraz to, na ile łatwo dajecie sobie spokój i oparcie."
-  },
-  {
-    "t": "Indeks Tarcia i Napięcia (Mars–Księżyc)",
-    "c": "#FB7185",
-    "d": "Wskazuje częstotliwość ostrych spięć, różnic tempa reakcji i punktów zapalnych wymagających jasnych granic."
-  },
-  {
-    "t": "Dialog i Zrozumienie (Merkury)",
-    "c": "#60A5FA",
-    "d": "Ocenia płynność rozmów, humor oraz zdolność do gaszenia nieporozumień bez obrażania się i złośliwości."
-  },
-  {
-    "t": "Trwałość i Granice (Saturn / Węzły)",
-    "c": "#A78BFA",
-    "d": "Sprawdza trwałość więzi po pierwszym zauroczeniu, szacunek dla granic oraz zbieżność Osi Małżeństwa (☉/☽)."
-  }
-];
-function getMoonElementAndModality(signName) {
-  const el = ['Baran', 'Lew', 'Strzelec'].includes(signName) ? 'Ogień' :
-             ['Byk', 'Panna', 'Koziorożec'].includes(signName) ? 'Ziemia' :
-             ['Bliźnięta', 'Waga', 'Wodnik'].includes(signName) ? 'Powietrze' : 'Woda';
-  const mod = ['Baran', 'Rak', 'Waga', 'Koziorożec'].includes(signName) ? 'Kardynalny' :
-              ['Byk', 'Lew', 'Skorpion', 'Wodnik'].includes(signName) ? 'Stały' : 'Zmienny';
-  return { el, mod };
-}
-function escapeHtmlSyn(s) {
-  return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
-function buildMoonCollision(chartA, chartB, rawNameA, rawNameB, syn, gAIn, gBIn) {
-  const M = typeof window !== 'undefined' ? window.SynPlMorphology : null;
-  const gA = M ? M.inferGender(rawNameA, gAIn || 'f') : (gAIn || 'f');
-  const gB = M ? M.inferGender(rawNameB, gBIn || 'm') : (gBIn || 'm');
-  const both = M ? M.pairBoth(gA, gB) : 'oboje';
-  const proseName = (raw, g, isSecondAnon) => {
-    const t = String(raw || '').trim();
-    if (!t || t === 'Ona' || t === 'On') {
-      if (isSecondAnon) return g === 'f' ? 'partnerka' : 'partner';
-      return 'pierwsza osoba';
-    }
-    return escapeHtmlSyn(t);
+    Koniunkcja: { title: 'Koniunkcja (0°) — Zespolenie Sił', desc: 'Dwie planety stają w jednym punkcie zodiaku, łącząc swoje tematy w natychmiastowe, wspólne działanie.' },
+    Trygon: { title: 'Trygon (120°) — Swobodny Przepływ', desc: 'Harmonijny kąt sprzyjający zaufaniu i porozumieniu, w którym wsparcie przychodzi bez zbędnego wysiłku.' },
+    Sekstyl: { title: 'Sekstyl (60°) — Zaproszenie do Ruchu', desc: 'Życzliwy kąt dający lekkość rozmowy oraz szansę na bliskość, jeśli wyjdziecie sobie naprzeciw.' },
+    Kwadratura: { title: 'Kwadratura (90°) — Kuźnia Napięcia', desc: 'Ostre tarcie budzące gorące pożądanie, a zarazem zmuszające do wyznaczenia uczciwych granic.' },
+    Opozycja: { title: 'Opozycja (180°) — Lustro Kontrastu', desc: 'Dwa bieguny naprzeciw siebie przyciągają odmiennością i uczą rozmowy zamiast przeciągania liny.' }
   };
-  const bothAnonSame = (!rawNameA || rawNameA === 'Ona' || rawNameA === 'On') && (!rawNameB || rawNameB === 'Ona' || rawNameB === 'On') && gA === gB;
-  const nameA = proseName(rawNameA, gA, !bothAnonSame), nameB = proseName(rawNameB, gB, true);
-  const mA = chartA && chartA.moon ? chartA.moon : { name: 'Baran' };
-  const mB = chartB && chartB.moon ? chartB.moon : { name: 'Byk' };
-  const infoA = getMoonElementAndModality(mA.name), infoB = getMoonElementAndModality(mB.name);
-  const pairKey = [infoA.el, infoB.el].sort().join('+');
-  const friction = syn && typeof syn.friction === 'number' ? syn.friction : 50;
-  const dativeBoth = M ? M.pairDative(gA, gB) : 'obojgu';
-  const capF = (s) => s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
-  let loopDesc = '';
-  if (pairKey === 'Ogień+Woda') {
-    const fN = infoA.el === 'Ogień' ? nameA : nameB, wN = infoA.el === 'Woda' ? nameA : nameB;
-    const wG = infoA.el === 'Woda' ? gA : gB;
-    const silent = wG === 'f' ? 'milknie i odsuwa zaufanie' : 'milknie i wycofuje się w ciszę';
-    loopDesc = `${capF(fN)} podnosi głos i oczekuje odpowiedzi od razu, przez co ${wN} odbiera nacisk w formie ostrego zarzutu, ${silent}. Krótki kwadrans spokojnej przerwy zatrzymuje tę spiralę, zanim narosną zbędne urazy.`;
-  } else if (pairKey === 'Powietrze+Ziemia') {
-    const eN = infoA.el === 'Ziemia' ? nameA : nameB, aN = infoA.el === 'Powietrze' ? nameA : nameB;
-    const aG = infoA.el === 'Powietrze' ? gA : gB;
-    const grilled = aG === 'f' ? 'czuje się przyciśnięta do ściany' : 'czuje się przyciśnięty do ściany';
-    loopDesc = `${capF(eN)} oczekuje jasnych ustaleń oraz konkretnych faktów na stole, podczas gdy ${aN} potrzebuje najpierw omówić kontekst i ${grilled} przy twardych pytaniach. Oddzielenie rozmowy o uczuciach od spraw z kalendarza przynosi ulgę.`;
-  } else if (pairKey === 'Ogień+Ziemia') {
-    loopDesc = 'Jedna osoba naciska na szybką zmianę kursu pod wpływem chwili, natomiast partner z ostrożności wstrzymuje ruch i brzmi wtedy zbyt chłodno. Spokojny podział ról przed ważną decyzją pozwala wykorzystać oba talenty bez tarcia.';
-  } else if (pairKey === 'Powietrze+Woda') {
-    const aN = infoA.el === 'Powietrze' ? nameA : nameB, wN = infoA.el === 'Woda' ? nameA : nameB;
-    loopDesc = `W napięciu ${aN} próbuje rozłożyć emocje na chłodne argumenty, co ${wN} odbiera jako brak czułości wobec własnego żalu. Krótkie wysłuchanie tonu i nastroju jeszcze przed analizą przywraca poczucie zrozumienia.`;
-  } else if (infoA.el === infoB.el) {
-    const elG = M ? M.elemGen(infoA.el) : infoA.el;
-    loopDesc = `${both.charAt(0).toUpperCase() + both.slice(1)} macie Księżyc w żywiole ${elG}, dlatego w stresie uruchamiacie podobny odruch obrony i łatwo nakręcacie własne uparte reakcje. Świadome zwolnienie tempa przez jedno z Was szybko gasi niepotrzebny spór.`;
-  } else {
-    const elGA = M ? M.elemGen(infoA.el) : infoA.el, elGB = M ? M.elemGen(infoB.el) : infoB.el;
-    loopDesc = `Połączenie żywiołów ${elGA} i ${elGB} daje w nerwach wyraźną różnicę potrzeb, ponieważ jedno z Was szuka wtedy bliskości, a drugie krótkiego dystansu. Nazwanie tej potrzeby wprost oszczędza ${dativeBoth} wielu cichych żalów.`;
+  window.__GET_ASPECT_MUGOL_TIP__ = (n) => { for (const k in ASPECT_MUGOL_MAP) { if (n.includes(k)) return ASPECT_MUGOL_MAP[k]; } return { title: n, desc: 'Żywy kontakt dwóch planet w Waszym kosmogramie.' }; };
+  const AXIS_TIPS = [
+    { t: 'Magnetyzm i Chemia (Wenus–Mars)', c: '#C9A96E', d: 'Mierzy siłę zmysłowego przyciągania, temperaturę sypialni i napięcie między Wenus, Marsem a Słońcem.' },
+    { t: 'Bezpieczeństwo Emocjonalne (Księżyc–Słońce)', c: '#34D399', d: 'Pokazuje zgodność domowego rytmu, czułość i łatwość wracania do spokoju po trudnym dniu.' },
+    { t: 'Indeks Tarcia i Napięcia (Mars–Księżyc)', c: '#FB7185', d: 'Wskazuje częstotliwość ostrych spięć, różnic tempa reakcji oraz miejsc wymagających jasnych granic.' },
+    { t: 'Dialog i Zrozumienie (Merkury)', c: '#60A5FA', d: 'Ocenia płynność rozmów, humor oraz umiejętność gaszenia nieporozumień bez cichych uraz.' },
+    { t: 'Trwałość i Granice (Saturn / Węzły)', c: '#A78BFA', d: 'Sprawdza wytrzymałość więzi po pierwszym zauroczeniu, słowność oraz rezonans Osi Małżeństwa (☉/☽).' }
+  ];
+  const getMoonElementAndModality = (nm) => ({
+    el: ['Baran', 'Lew', 'Strzelec'].includes(nm) ? 'Ogień' : ['Byk', 'Panna', 'Koziorożec'].includes(nm) ? 'Ziemia' : ['Bliźnięta', 'Waga', 'Wodnik'].includes(nm) ? 'Powietrze' : 'Woda',
+    mod: ['Baran', 'Rak', 'Waga', 'Koziorożec'].includes(nm) ? 'Kardynalny' : ['Byk', 'Lew', 'Skorpion', 'Wodnik'].includes(nm) ? 'Stały' : 'Zmienny'
+  });
+  const escapeHtmlSyn = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  function buildMoonCollision(chartA, chartB, rawNameA, rawNameB, syn, gAIn, gBIn) {
+    const M = typeof window !== 'undefined' ? window.SynPlMorphology : null;
+    const gA = M ? M.inferGender(rawNameA, gAIn || 'f') : (gAIn || 'f');
+    const gB = M ? M.inferGender(rawNameB, gBIn || 'm') : (gBIn || 'm');
+    const both = M ? M.pairBoth(gA, gB) : 'oboje';
+    const proseName = (raw, g, isSecondAnon) => {
+      const t = String(raw || '').trim();
+      if (!t || t === 'Ona' || t === 'On') return isSecondAnon ? (g === 'f' ? 'partnerka' : 'partner') : 'pierwsza osoba';
+      return escapeHtmlSyn(t);
+    };
+    const bothAnonSame = (!rawNameA || rawNameA === 'Ona' || rawNameA === 'On') && (!rawNameB || rawNameB === 'Ona' || rawNameB === 'On') && gA === gB;
+    const nameA = proseName(rawNameA, gA, !bothAnonSame), nameB = proseName(rawNameB, gB, true);
+    const mA = chartA && chartA.moon ? chartA.moon : { name: 'Baran' };
+    const mB = chartB && chartB.moon ? chartB.moon : { name: 'Byk' };
+    const infoA = getMoonElementAndModality(mA.name), infoB = getMoonElementAndModality(mB.name);
+    const pairKey = [infoA.el, infoB.el].sort().join('+');
+    const friction = syn && typeof syn.friction === 'number' ? syn.friction : 50;
+    const dativeBoth = M ? M.pairDative(gA, gB) : 'obojgu';
+    const capF = (s) => s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+    let loopDesc = '';
+    if (pairKey === 'Ogień+Woda') {
+      const fN = infoA.el === 'Ogień' ? nameA : nameB, wN = infoA.el === 'Woda' ? nameA : nameB;
+      const silent = (infoA.el === 'Woda' ? gA : gB) === 'f' ? 'milknie i odsuwa zaufanie' : 'milknie i wycofuje się w dystans';
+      loopDesc = `${capF(fN)} podnosi ton i żąda odpowiedzi od razu, więc ${wN} odbiera ten nacisk jak oskarżenie, ${silent}. Krótki kwadrans przerwy przerywa tę pętlę, zanim zastygnie chłód.`;
+    } else if (pairKey === 'Powietrze+Ziemia') {
+      const eN = infoA.el === 'Ziemia' ? nameA : nameB, aN = infoA.el === 'Powietrze' ? nameA : nameB;
+      const grilled = (infoA.el === 'Powietrze' ? gA : gB) === 'f' ? 'czuje się przyciśnięta do ściany' : 'czuje się przyciśnięty do ściany';
+      loopDesc = `${capF(eN)} stawia na stole twarde fakty i terminy, a ${aN} potrzebuje najpierw omówić szerszy kontekst i ${grilled} pod presją pytań. Rozdzielenie rozmów o uczuciach od spraw z kalendarza przynosi ulgę.`;
+    } else if (pairKey === 'Ogień+Ziemia') {
+      loopDesc = 'Pierwsza osoba naciska na szybki ruch pod wpływem impulsu, a druga z ostrożności wstrzymuje kurs i brzmi wtedy surowo. Ustalenie tempa przed startem zmienia to tarcie w napęd.';
+    } else if (pairKey === 'Powietrze+Woda') {
+      const aN = infoA.el === 'Powietrze' ? nameA : nameB, wN = infoA.el === 'Woda' ? nameA : nameB;
+      loopDesc = `W stresie ${aN} układa emocje w chłodną analizę, co ${wN} czyta jako brak serca wobec własnego żalu. Wysłuchanie nastroju przed szukaniem rozwiązań od razu topi napięcie.`;
+    } else if (infoA.el === infoB.el) {
+      const elG = M ? M.elemGen(infoA.el) : infoA.el;
+      loopDesc = `${capF(both)} macie Księżyc w żywiole ${elG}, więc w stresie włączacie lustrzany upór i podbijacie wzajemnie ten sam odruch. Świadome zwolnienie przez jedną z osób szybko gasi spór.`;
+    } else {
+      const elGA = M ? M.elemGen(infoA.el) : infoA.el, elGB = M ? M.elemGen(infoB.el) : infoB.el;
+      loopDesc = `Spotkanie żywiołów ${elGA} i ${elGB} tworzy w nerwach różnicę potrzeb: jedno szuka wtedy bliskości, a drugie chwili oddechu. Nazwanie tego wprost oszczędza ${dativeBoth} cichych żalów.`;
+    }
+    const modNote = (infoA.mod === 'Stały' && infoB.mod === 'Stały')
+      ? ' Przy dwóch znakach stałych głównym ryzykiem bywa wielodniowe czekanie, kto pierwszy wyciągnie rękę.'
+      : (infoA.mod === 'Kardynalny' && infoB.mod === 'Kardynalny')
+      ? ` Gdy ${both} macie Księżyc w znakach kardynalnych, łatwo o rywalizację o to, kto prowadzi rozmowę.` : '';
+    return `<div style="margin-top:1.15rem;padding:0.95rem 1.15rem;background:rgba(251,113,133,0.06);border-left:3px solid #FB7185;border-radius:0.75rem;"><div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#FB7185;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.35rem;font-weight:700;">✦ PĘTLA WYZWALACZ–REAKCJA (${mA.name} &times; ${mB.name} • Tarcie ${friction}%)</div><p style="font-size:0.86rem;line-height:1.62;color:rgba(250,248,245,0.88);margin:0;">${loopDesc}${modNote}</p></div>`;
   }
-  const modNote = (infoA.mod === 'Stały' && infoB.mod === 'Stały')
-    ? ' Przy dwóch znakach stałych największą pułapką bywa wielodniowe czekanie, kto pierwszy wyciągnie rękę do zgody.'
-    : (infoA.mod === 'Kardynalny' && infoB.mod === 'Kardynalny')
-    ? ` Gdy ${both} macie Księżyc w znakach kardynalnych, warto pilnować wspólnego tempa bez rywalizacji o to, kto ma prowadzić rozmowę.` : '';
-  return `<div style="margin-top:1.15rem;padding:0.95rem 1.15rem;background:rgba(251,113,133,0.06);border-left:3px solid #FB7185;border-radius:0.75rem;"><div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#FB7185;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.35rem;font-weight:700;">✦ PĘTLA WYZWALACZ–REAKCJA (${mA.name} &times; ${mB.name} • Tarcie ${friction}%)</div><p style="font-size:0.86rem;line-height:1.62;color:rgba(250,248,245,0.88);margin:0;">${loopDesc}${modNote}</p></div>`;
-}
+
   function buildMaturityLesson(d, dos) {
     const M = typeof window !== 'undefined' ? window.SynPlMorphology : null;
     const gA = M ? M.inferGender(d.nameA, d.genderA) : (d.genderA || 'f'), gB = M ? M.inferGender(d.nameB, d.genderB) : (d.genderB || 'm');
@@ -382,18 +361,32 @@ function buildMoonCollision(chartA, chartB, rawNameA, rawNameB, syn, gAIn, gBIn)
     const chem = d.syn.chemistry, sec = d.syn.security, fric = d.syn.friction, comm = dos.commFinal, sat = dos.saturnFinal, obs = dos.obsessionFinal;
     const pair = [dos.posA.moon.element, dos.posB.moon.element].sort().join('+');
     const meta = `Chemia ${chem}% • Bezpieczeństwo ${sec}% • Tarcie ${fric}% • Księżyce: ${d.moonA.name} i ${d.moonB.name}`;
-    const L = [{"key":"HIGH_CHEM_FRIC","title":"Wysokie Napięcie i Sztuka Granic","body":"Przy tak silnym przyciąganiu ta relacja rzadko bywa letnia, ponieważ ta sama różnica temperamentów budzi iskrę ${between} i zaostrza spór w zmęczeniu. Dojrzałość zaczyna się wtedy, gdy ${both} umawiacie się na kwadrans przerwy przed ważną odpowiedzią."},{"key":"HIGH_SEC_SAT","title":"Spokojny Grunt i Odwaga Świeżości","body":"Macie tu cenny fundament zaufania w zwykłych sprawach, choć z biegiem miesięcy przewidywalny rytm obowiązków potrafi cicho wyprzeć randki z kalendarza. Zadbajcie razem o spontaniczne wyjścia oraz czułość oderwaną od spraw domu."},{"key":"LOW_COMM_WATER","title":"Dwa Inne Kody Reakcji","body":"Emocje płyną w tej relacji w innym tempie, ponieważ w stresie jedna osoba szuka natychmiastowej rozmowy, a partner potrzebuje chwili ciszy przed otwarciem. Różny rytm nie oznacza tu braku uczuć, lecz inny sposób odzyskiwania równowagi."},{"key":"HIGH_OBS","title":"Głębia Zamiast Walki o Kontrolę","body":"Ta więź wciąga od pierwszego spotkania i potrafi odsłaniać ukryte obawy jeszcze zanim padną najtrudniejsze pytania między Wami. Szczere nazywanie potrzeb na głos oszczędza nerwów i buduje znacznie spokojniejsze zaufanie."},{"key":"HIGH_COMM","title":"Porozumienie Słów i Obecność w Czynach","body":"Łapiecie wspólny język niemal od razu, chociaż bystra wymiana zdań zaczyna czasem zasłaniać zwykłą czułość oraz ludzkie zmęczenie. Po długim dniu więcej daje spokojne przytulenie i obecność niż najlepszy argument."},{"key":"DEFAULT","title":"Lojalność i Szacunek do Innego Tempa","body":"To układ na długi dystans łączący momenty naturalnej bliskości z obszarami wymagającymi wypracowania własnych zasad bez poprawiania partnera na swoją modłę. Cierpliwa uwaga w drobnych gestach wzmacnia poczucie wspólnoty."}];
+    const L = [
+      { title: 'Wysokie Napięcie i Sztuka Granic', body: 'Przy takim przyciąganiu związek rzadko bywa letni, choć ta sama różnica temperamentów, która rozpala ${between}, w zmęczeniu zapala spór o drobiazg. Dojrzałość zaczyna się wtedy, gdy ${both} ustalacie krótką przerwę, zanim złość chwyci kierownicę.' },
+      { title: 'Spokojny Grunt i Odwaga Świeżości', body: 'Macie rzadki fundament zaufania w zwykłych sprawach, jednak stały rytm domu potrafi po cichu wypchnąć randki z kalendarza. Wpiszcie je tam z powrotem, razem z uważnym dotykiem.' },
+      { title: 'Dwa Inne Kody Reakcji', body: 'Emocje płyną u Was z różną prędkością: w stresie jedno szuka rozmowy od razu, drugie potrzebuje najpierw ciszy i ciepła. Inne tempo bywa mylone z chłodem. To tylko inna pogoda.' },
+      { title: 'Głębia Zamiast Gier o Kontrolę', body: 'Ta więź wciąga od pierwszego spotkania i odsłania ukryte lęki, zanim padną najważniejsze pytania. Szczere nazwanie obaw na głos oszczędza nerwów i buduje spokojniejsze zaufanie.' },
+      { title: 'Porozumienie Słów i Obecność w Czynach', body: 'Wspólny język łapiecie w locie, lecz bystra dyskusja potrafi przykryć czułość albo przyznanie się do zmęczenia. Po ciężkim dniu więcej znaczy dłoń na ramieniu niż najlepszy argument.' },
+      { title: 'Lojalność i Szacunek do Innego Tempa', body: 'To układ na długi dystans łączący chwile naturalnej bliskości z miejscami, w których trzeba wypracować własne zasady bez poprawiania drugiej osoby na swoją modłę. Liczy się uważny gest.' }
+    ];
     let idx = 5;
     if (chem >= 72 && fric >= 58) idx = 0; else if (sec >= 70 && sat >= 65) idx = 1;
     else if (comm <= 48 || ((pair === 'Ogień+Woda' || pair === 'Powietrze+Woda') && fric >= 52)) idx = 2;
     else if (obs >= 75) idx = 3; else if (comm >= 72) idx = 4;
     return { title: L[idx].title, body: L[idx].body.replace(/\${between}/g, between).replace(/\${both}/g, both), meta };
   }
+
   function getVerdict(d, dos) {
     const M = typeof window !== 'undefined' ? window.SynPlMorphology : null;
     const gA = M ? M.inferGender(d.nameA, d.genderA) : (d.genderA || 'f'), gB = M ? M.inferGender(d.nameB, d.genderB) : (d.genderB || 'm');
     const between = M ? M.betweenPair(d.nameA, gA, d.nameB, gB) : 'między Wami';
-    const { chemistry, security, friction } = d.syn, V = [{"key":"KARMIC_MAGNET","title":"RZADKI REZONANS DROGI I SILNY MAGNETYZM","summary":"Spotkanie ${between} łączy rzadką zbieżność Węzła Północnego z bardzo wyraźnym przyciąganiem fizycznym, które od początku nadaje Waszym wyborom poważny ciężar. W tej relacji trudno o obojętność, a wspólny czas wyraźnie zmienia dotychczasowy kierunek."},{"key":"FIRE_BOUNDARY","title":"ŻAR I WYRAŹNE GRANICE W JEDNYM UKŁADZIE","summary":"Silny żar pożądania spotyka się tu z ostrym temperamentem w sporze, więc jedno spojrzenie potrafi rozgrzać wieczór albo wywołać spięcie w kilka chwil. Im więcej taktu zachowujecie w nerwach, tym pewniej ta energia pracuje na bliskość."},{"key":"SAFE_SATURN","title":"SPOKOJNA PRZYSTAŃ I SOJUSZ NA LATA","summary":"Zgodność emocjonalna idzie tu w parze z dojrzałą lojalnością Saturna, dzięki czemu budujecie spokojny dach nad głową bez ciągłego sprawdzania intencji. Czas wyraźnie sprzyja temu układowi, umacniając zaufanie z każdym kolejnym rokiem."},{"key":"DEFAULT","title":"SPOTKANIE DWÓCH TEMPERAMENTÓW (PRÓBA DOJRZAŁOŚCI)","summary":"Zestawienie ${between} łączy odmienne nawyki z autentyczną ciekawością siebie, dlatego różnice w stresie chronią przed wygodną nudą i skłaniają do otwartości. Gdy dajecie sobie prawo do własnego tempa, wygrywa między Wami prawdziwa bliskość."}];
+    const { chemistry, security, friction } = d.syn;
+    const V = [
+      { title: 'MAGNETYZM Z WYRAŹNYM KIERUNKIEM', summary: 'Zestawienie ${between} łączy gęste przyciąganie z rzadką zbieżnością kierunku życiowego. Od pierwszych dni przestawia kompas Waszych wyborów na długo. Obojętność nie ma tu wstępu.' },
+      { title: 'ŻAR, KTÓRY WYMAGA GRANIC', summary: 'Wysoka temperatura pożądania spotyka tu ostry temperament w sporze, choć pod tarciem bije silna żywotność. Jedno spojrzenie rozgrzewa wieczór, jedno słowo potrafi go przepalić. Takt jest Waszym bezpiecznikiem.' },
+      { title: 'PRZYSTAŃ BUDOWANA NA LATA', summary: 'Zgodność emocji idzie tu w parze z dojrzałą lojalnością Saturna, dając dach, pod którym nikt nie sprawdza cudzych intencji. Czas wyraźnie pracuje na Waszą korzyść.' },
+      { title: 'DWA TEMPERAMENTY, JEDNA PRÓBA DOJRZAŁOŚCI', summary: 'Zestawienie ${between} łączy odmienne nawyki z wyraźną ciekawością siebie, więc różnica reakcji w stresie nie pozwala na letnią wygodę i wymusza szczerość. Wygrywa bliskość.' }
+    ];
     let idx = 3;
     if (chemistry >= 80 && dos.karmaHits >= 2) idx = 0; else if (chemistry >= 78 && friction >= 60) idx = 1;
     else if (security >= 75 && dos.saturnFinal >= 70) idx = 2;

@@ -348,25 +348,25 @@
 
 
   const WHEEL_SIGN_INFO = [
-    { name: 'Baran', glyph: '♈', elem: 'Ogień • Kardynalny', meaning: 'Śmiałość, bezpośredniość, szybki żar i potrzeba własnej przestrzeni.' },
-    { name: 'Byk', glyph: '♉', elem: 'Ziemia • Stały', meaning: 'Zmysłowy spokój, wierność, potrzeba dotyku i budowania trwałego oparcia.' },
-    { name: 'Bliźnięta', glyph: '♊', elem: 'Powietrze • Zmienny', meaning: 'Żywy dialog, intelektualny flirt, gra słowna i ciekawość partnera.' },
-    { name: 'Rak', glyph: '♋', elem: 'Woda • Kardynalny', meaning: 'Głęboka czułość, wyczuwanie nastrojów, opiekuńczość i domowe ciepło.' },
-    { name: 'Lew', glyph: '♌', elem: 'Ogień • Stały', meaning: 'Wyrazisty magnetyzm, duma, hojność w uczuciach i docenianie partnera.' },
-    { name: 'Panna', glyph: '♍', elem: 'Ziemia • Zmienny', meaning: 'Dyskretna troska, słowność w małych sprawach, ład i konkretna pomoc.' },
-    { name: 'Waga', glyph: '♎', elem: 'Powietrze • Kardynalny', meaning: 'Estetyka, takt, kultura dialogu i szukanie równowagi w parze.' },
-    { name: 'Skorpion', glyph: '♏', elem: 'Woda • Stały', meaning: 'Głębokie zaangażowanie, prawda bez uników, erotyczna siła i wyłączność.' },
-    { name: 'Strzelec', glyph: '♐', elem: 'Ogień • Zmienny', meaning: 'Wspólny horyzont, radość z odkrywania świata, humor i oddech.' },
-    { name: 'Koziorożec', glyph: '♑', elem: 'Ziemia • Stały', meaning: 'Spokojne zaufanie na lata, powaga, dojrzałość i dotrzymywanie słowa.' },
-    { name: 'Wodnik', glyph: '♒', elem: 'Powietrze • Stały', meaning: 'Nieszablonowa przyjaźń, porozumienie myśli, brak sztywnych ról i szacunek dla odrębności.' },
-    { name: 'Ryby', glyph: '♓', elem: 'Woda • Zmienny', meaning: 'Ciche wyczucie, miękka wrażliwość, czułość i bliskość bez udawania.' }
+    { name: 'Baran', glyph: '♈', elem: 'Ogień • Kardynalny', meaning: 'Bezpośredniość, szybka iskra i potrzeba własnej przestrzeni.' },
+    { name: 'Byk', glyph: '♉', elem: 'Ziemia • Stały', meaning: 'Spokojny dotyk, zmysłowość i wierność sprawdzonym wyborom.' },
+    { name: 'Bliźnięta', glyph: '♊', elem: 'Powietrze • Zmienny', meaning: 'Żywa rozmowa, cięty żart i ciekawość drugiej osoby.' },
+    { name: 'Rak', glyph: '♋', elem: 'Woda • Kardynalny', meaning: 'Czułe wyczucie nastroju i silna potrzeba własnego domu.' },
+    { name: 'Lew', glyph: '♌', elem: 'Ogień • Stały', meaning: 'Wyrazista obecność, szczodry gest i duma z bliskiej osoby.' },
+    { name: 'Panna', glyph: '♍', elem: 'Ziemia • Zmienny', meaning: 'Dyskretna troska, pamięć o szczegółach i konkretna pomoc.' },
+    { name: 'Waga', glyph: '♎', elem: 'Powietrze • Kardynalny', meaning: 'Takt, smak i szukanie równej miary w rozmowie.' },
+    { name: 'Skorpion', glyph: '♏', elem: 'Woda • Stały', meaning: 'Prawda bez zasłon, głębokie zaufanie i silny magnetyzm.' },
+    { name: 'Strzelec', glyph: '♐', elem: 'Ogień • Zmienny', meaning: 'Wspólny horyzont, ruch i oddech bez ciasnych ram.' },
+    { name: 'Koziorożec', glyph: '♑', elem: 'Ziemia • Stały', meaning: 'Konsekwencja na lata, ciężar danego słowa i spokojne oparcie.' },
+    { name: 'Wodnik', glyph: '♒', elem: 'Powietrze • Stały', meaning: 'Partnerska przyjaźń, świeża myśl i szacunek dla odrębności.' },
+    { name: 'Ryby', glyph: '♓', elem: 'Woda • Zmienny', meaning: 'Ciche wyczucie, łagodność i wyrozumiałość bez udawania.' }
   ];
 
   const WHEEL_BODY_DEFS = {
-    sun: { label: 'Słońce', role: 'Świadome Ja, rdzeń tożsamości, wola życiowa i styl wyrażania siebie.' },
-    moon: { label: 'Księżyc', role: 'Świat emocji, potrzeba bezpiecznego domu, nawyki i wrażliwość.' },
-    venus: { label: 'Wenus', role: 'Język miłości, poczucie piękna, styl uwodzenia i to, co zachwyca.' },
-    mars: { label: 'Mars', role: 'Temperatura pożądania, inicjatywa i sposób rozładowywania gniewu.' }
+    sun: { label: 'Słońce', role: 'Rdzeń tożsamości, kierunek decyzji i życiowa energia.' },
+    moon: { label: 'Księżyc', role: 'Świat emocji, nawyki domowe i potrzeba spokoju.' },
+    venus: { label: 'Wenus', role: 'Kod zmysłów, smak codzienności i styl okazywania czułości.' },
+    mars: { label: 'Mars', role: 'Temperatura pożądania, inicjatywa i reakcja w sporze.' }
   };
 
   function renderBiWheelSvg(chartA, chartB, aspects, nameA = 'Osoba A', nameB = 'Osoba B') {
@@ -543,7 +543,7 @@
 // Part 2: Profile prezentowe ładowane z synastry-texts-pro.js
 const SYNASTRY_PROFILES = (typeof window !== 'undefined' && window.__SYN_GIFT_PROFILES__) || [];
 
-const DEFAULT_WHEEL_HINT = '✦ Dotknij lub najedź na dowolną planetę, znak lub aspekt na kole, aby odkryć jego znaczenie';
+const DEFAULT_WHEEL_HINT = '✦ Dotknij wybranej planety, znaku albo linii aspektu na kole, by odczytać jej rolę między Wami';
 
 function escapeHtmlSyn(s) {
   return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -588,16 +588,16 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
 
   const safeNameA = escapeHtmlSyn(nameA);
   const safeNameB = escapeHtmlSyn(nameB);
-  const loveTitleB = `Jak kocha ${safeNameB}?`;
+  const loveTitleB = (!nameB || nameB === 'Ona' || nameB === 'On') ? (isFemB ? 'Czego w bliskości szuka partnerka?' : 'Czego w bliskości szuka partner?') : `Czego w bliskości szuka ${safeNameB}?`;
   const pronounGenB = isFemB ? 'jej' : 'jego';
   const pronounAccB = isFemB ? 'ją' : 'go';
   const sunNounB    = isFemB ? `Urodzeniowe Słońce partnerki` : `Urodzeniowe Słońce partnera`;
 
   const jungianDiag = (typeof window !== 'undefined' && window.__GENERATE_JUNGIAN_DIAGNOSIS__ && window.__GENERATE_JUNGIAN_DIAGNOSIS__(d)) || {
-    title: 'Ciche Przymierze i Głębia Przyciągania',
-    hook: 'W synastrii ten układ odsłania spotkanie dwojga ludzi, którzy szybko rozpoznają u siebie nawzajem zarówno naturalną bliskość, jak i czułe miejsca wymagające uważności.',
-    moonTitle: 'Dynamika Emocjonalna',
-    moonDesc: 'Spotkanie dwóch wrażliwości sprzyja bliskości, gdy towarzyszy mu spokój i szacunek dla granic.'
+    title: 'Spotkanie Dwóch Temperamentów',
+    hook: 'Ten układ zestawia dwie odrębne natury i daje duży potencjał bliskości w zwykłych sytuacjach dnia. Gdy nauczycie się czytać różnicę swojego tempa bez urazy, codzienne spięcia zamieniają się w trwałe zaufanie.',
+    moonTitle: 'Odruch Emocji na Co Dzień',
+    moonDesc: 'Domowa bliskość krzepnie tutaj dzięki prostym umowom i szacunkowi dla własnych granic.'
   };
 
   const ascTextB = cB.asc !== null ? `${ZODIAC_GLYPHS_MAP(cB.asc)}` : 'Brak godziny';
@@ -647,8 +647,8 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
     <div class="syn-grid-2">
       <!-- KARTA LEWA: EMOCJE I REAKCJA NA KRYZYS -->
       <div class="syn-card">
-        <div class="syn-card-tag" style="color:#C9A96E;letter-spacing:0.14em;">✦ DYNAMIKA EMOCJONALNA W KRYZYSIE</div>
-        <h3 class="syn-card-heading" style="color:#FAF8F5;">Gdzie rodzi się między Wami chłód?</h3>
+        <div class="syn-card-tag" style="color:#C9A96E;letter-spacing:0.14em;">✦ REAKCJA NA NAPIĘCIE I STRES</div>
+        <h3 class="syn-card-heading" style="color:#FAF8F5;">Skąd bierze się chłód pod wspólnym dachem?</h3>
         
         <div style="margin-bottom:1.25rem;padding-bottom:1.15rem;border-bottom:1px solid rgba(255,255,255,0.06);">
           <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#C9A96E;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.45rem;">
@@ -672,7 +672,7 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
 
         <div style="padding:0.95rem 1.15rem;background:rgba(201,169,110,0.06);border-left:3px solid #C9A96E;border-radius:0.75rem;margin-top:1.25rem;">
           <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#C9A96E;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.35rem;font-weight:600;">
-            ✦ Co gasi otwartość ${(window.SynPlMorphology && window.SynPlMorphology.atPerson(nameB, effectiveGenderB)) || escapeHtmlSyn(nameB)}:
+            ✦ Co zamyka otwartość ${(window.SynPlMorphology && window.SynPlMorphology.atPerson(nameB, effectiveGenderB)) || escapeHtmlSyn(nameB)}:
           </div>
           <p style="font-size:0.86rem;line-height:1.6;color:rgba(250,248,245,0.85);margin:0;">
             ${jProfMoonB.forbidden || 'Chłód, cynizm i nielojalność.'}
@@ -697,7 +697,7 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
 
         <div style="padding:1rem 1.25rem;background:rgba(201,169,110,0.08);border:1px solid rgba(201,169,110,0.3);border-radius:0.85rem;margin-top:1.25rem;">
           <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#C9A96E;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.35rem;">
-            ✦ Jak rozładować napięcie ${(window.SynPlMorphology && window.SynPlMorphology.atPerson(nameB, effectiveGenderB)) || escapeHtmlSyn(nameB)}:
+            ✦ Co zdejmuje napięcie ${(window.SynPlMorphology && window.SynPlMorphology.atPerson(nameB, effectiveGenderB)) || escapeHtmlSyn(nameB)}:
           </div>
           <p style="font-size:0.88rem;line-height:1.6;color:rgba(250,248,245,0.9);margin:0;">
             ${jProfVenB.disarm || jProfSunB.openKey}
@@ -709,9 +709,9 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
     <!-- 4. KARTA ARCHITEKTURY RELACJI -->
     <div class="syn-card" style="margin-top: 1.5rem; border-color: rgba(201,169,110,0.2); background: linear-gradient(180deg, rgba(20,20,28,0.7) 0%, rgba(12,12,18,0.7) 100%);">
       <div class="syn-card-tag" style="letter-spacing:0.15em;color:#C9A96E;">✦ ARCHITEKTURA RELACJI: CO NAPRAWDĘ WAS TRZYMA?</div>
-      <h3 class="syn-card-heading" style="color:#FAF8F5;border:none;margin-bottom:0.65rem;">Lekcja Dojrzałości i Granic</h3>
+      <h3 class="syn-card-heading" style="color:#FAF8F5;border:none;margin-bottom:0.65rem;">Co decyduje o trwałości po pierwszym zauroczeniu?</h3>
       <p style="font-size:0.95rem;line-height:1.75;color:rgba(250,248,245,0.88);margin:0;">
-        W tej relacji widać wyraźnie zarówno Wasze najmocniejsze punkty oparcia, jak i dawne obawy o zaufanie. Powroty do rozmowy po trudniejszych dniach pokazują, że pod różnicami temperamentu kryje się prawdziwa chęć porozumienia. Najwięcej spokoju daje tu rezygnacja z poprawiania drugiej osoby na własny wzór i zwykła lojalność wobec jej odrębnego tempa.
+        Ten układ pokazuje zarazem Wasz twardy punkt oparcia i miejsca, w których dawna ostrożność miesza się z chęcią bliskości. Kiedy wracacie do spokojnej rozmowy po gorszym dniu, różnice temperamentu stają się źródłem siły. Najlepiej działa tu rezygnacja z poprawiania drugiej osoby na własny wzór i zwykła słowność w codziennych sprawach.
       </p>
     </div>
   `;

@@ -131,16 +131,16 @@
     const extB = U.calcExtendedBodies(d.dateB, document.getElementById('timeB')?.value || '', d.cB);
 
     const bodyDefs = [
-      { key: 'sun', label: 'Słońce', glyph: '☉', role: 'Rdzeń Ego' },
-      { key: 'moon', label: 'Księżyc', glyph: '☽', role: 'Baza Emocji' },
-      { key: 'mercury', label: 'Merkury', glyph: '☿', role: 'Kod Komunikacji' },
-      { key: 'venus', label: 'Wenus', glyph: '♀', role: 'Estetyka i Miłość' },
-      { key: 'mars', label: 'Mars', glyph: '♂', role: 'Pożądanie i Gniew' },
-      { key: 'jupiter', label: 'Jowisz', glyph: JUPITER_GLYPH, role: 'Ekspansja i Dar' },
-      { key: 'saturn', label: 'Saturn', glyph: '♄', role: 'Trwałość i Granice' },
-      { key: 'pluto', label: 'Pluton', glyph: '♇', role: 'Obsesja i Władza' },
-      { key: 'lilith', label: 'Lilith', glyph: '⚸', role: 'Tabu i Cień Pożądania' },
-      { key: 'node', label: 'Węzeł Płn.', glyph: '☊', role: 'Oś Przeznaczenia' }
+      { key: 'sun', label: 'Słońce', glyph: '☉', role: 'Wola i Kierunek' },
+      { key: 'moon', label: 'Księżyc', glyph: '☽', role: 'Dom i Odruch Serca' },
+      { key: 'mercury', label: 'Merkury', glyph: '☿', role: 'Język Rozmowy' },
+      { key: 'venus', label: 'Wenus', glyph: '♀', role: 'Czułość i Gust' },
+      { key: 'mars', label: 'Mars', glyph: '♂', role: 'Ogień i Spór' },
+      { key: 'jupiter', label: 'Jowisz', glyph: JUPITER_GLYPH, role: 'Rozmach i Horyzont' },
+      { key: 'saturn', label: 'Saturn', glyph: '♄', role: 'Fundament i Próba Czasu' },
+      { key: 'pluto', label: 'Pluton', glyph: '♇', role: 'Głębia i Przemiana' },
+      { key: 'lilith', label: 'Lilith', glyph: '⚸', role: 'Niepokorność i Tabu' },
+      { key: 'node', label: 'Węzeł Płn.', glyph: '☊', role: 'Kompas Rozwoju' }
     ];
 
     const posA = {}, posB = {};
@@ -531,8 +531,8 @@
     const compArchText = N.COMPOSITE_ARCHETYPES[dos.compSun.idx];
 
     const marriageResonance = dos.ebertinMarriageDelta <= 4.5
-      ? 'Macie niemal ten sam kąt łączący wolę z potrzebą domu na tarczy kosmobiologicznej, dlatego szybko łapiecie wspólny rytm w zwykłych sprawach.'
-      : 'Wasze osie leżą w różnych punktach tarczy kosmobiologicznej, więc wspólny rytm domu i zaufania budujecie przez rozmowę oraz kompromis, a nie z samego automatu.';
+      ? 'Na tarczy kosmobiologicznej Wasze osie woli i domu schodzą się niemal w jednym punkcie, więc szybko łapiecie wspólny rytm w codziennych sprawach.'
+      : 'Wasze punkty na tarczy leżą osobno — wspólny rytm domu i zaufania nie bierze się tu z przypadku, lecz z mądrych rozmów oraz wzajemnej cierpliwości.';
 
     const T = N.renderTooltipCard;
     const M = N.buildMidpointCardDef;
@@ -541,6 +541,9 @@
     const atB = Morph ? Morph.atPerson(d.nameB, d.genderB) : ('u ' + d.nameB);
     const genA = Morph ? Morph.inflectName(d.nameA, d.genderA).gen : d.nameA;
     const genB = Morph ? Morph.inflectName(d.nameB, d.genderB).gen : d.nameB;
+    const isAnonB = !d.nameB || d.nameB === 'Ona' || d.nameB === 'On';
+    const personNomB = isAnonB ? (d.genderB === 'f' ? 'partnerka' : 'partner') : d.nameB;
+    const personGenB = isAnonB ? (d.genderB === 'f' ? 'partnerki' : 'partnera') : genB;
 
     return `
       ${unlocked ? `
@@ -553,22 +556,22 @@
           ${T(
             'KOMUNIKACJA (MERKURY)',
             `<div style="font-size:1.35rem;font-family:'JetBrains Mono',monospace;color:#C9A96E;font-weight:700;">${dos.commFinal}%</div>
-             <div style="font-size:0.78rem;opacity:0.65;margin-top:0.2rem;">Zrozumienie werbalne i styl sporu</div>`,
-            'Określa łatwość porozumienia, wspólne poczucie humoru i zdolność do szybkiego gaszenia nieporozumień bez obrażania się w milczeniu.',
-            'Wskaźnik uwzględnia zgodność żywiołów Merkurego i Księżyca oraz ścisłość aspektów (ważoną orbem) z planetami osobistymi partnera. Harmonijne kąty ze Słońcem, Księżycem, Wenus i Jowiszem podnoszą płynność dialogu, natomiast kwadratury i opozycje z Marsem lub Saturnem odejmują punkty, wskazując na ostrzejszy ton w sporze.'
+             <div style="font-size:0.78rem;opacity:0.65;margin-top:0.2rem;">Język rozmowy i ton w sporze</div>`,
+            'Pokazuje łatwość rozmowy, wspólne poczucie humoru i zdolność do szybkiego wygaszania nieporozumień bez cichych dni.',
+            'Wynik sumuje zgodność żywiołów Merkurego i Księżyca oraz ścisłość kątów do planet osobistych. Harmonijne kontakty ze Słońcem, Księżycem, Wenus i Jowiszem niosą płynny dialog, natomiast napięcia z Marsem lub Saturnem przypominają o tonie głosu w zmęczeniu.'
           )}
           ${T(
             'TRWAŁOŚĆ I GRANICE (SATURN)',
             `<div style="font-size:1.35rem;font-family:'JetBrains Mono',monospace;color:#34D399;font-weight:700;">${dos.saturnFinal}%</div>
-             <div style="font-size:0.78rem;opacity:0.65;margin-top:0.2rem;">Stabilność długoterminowa i lojalność</div>`,
-            'Pokazuje fundament wierności i dojrzałości. To siła, która sprawia, że Wasza więź wytrzymuje próbę czasu i trudniejsze momenty życiowe.',
-            'Obliczane na podstawie uziemienia kosmogramów (żywioł Ziemi i jakość Stała), rezonansu Osi Małżeństwa (☉/☽) oraz aspektów Saturna wyłącznie do planet osobistych i Węzła Północnego partnera (z pominięciem pokoleniowego tła). Trygony, sekstyle i koniunkcje wzmacniają trwałość więzi, a kwadratury odejmują punkty, sygnalizując chłód lub obronny dystans.'
+             <div style="font-size:0.78rem;opacity:0.65;margin-top:0.2rem;">Słowność na lata i oparcie</div>`,
+            'Odsłania fundament wierności oraz cierpliwości. To kotwica, dzięki której więź trzyma kurs nawet w trudniejszym roku i pod presją obowiązków.',
+            'Liczony na fundamencie żywiołu Ziemi i jakości Stałej, rezonansu Osi Małżeństwa oraz aspektów Saturna do planet osobistych i Węzła Północnego. Miękkie kąty wzmacniają lojalność, a napięcia wyznaczają progi do spokojnego oswojenia.'
           )}
           ${T(
             'PUNKT CZASOPRZESTRZENNY DAVISONA',
             `<div style="font-size:1rem;font-family:'Playfair Display',serif;color:#FAF8F5;font-weight:700;margin-top:0.15rem;">${dos.davisonDate}</div>
-             <div style="font-size:0.78rem;opacity:0.65;margin-top:0.2rem;">Astronomiczny środek czasu Waszych narodzin</div>`,
-            'To data symbolicznych narodzin Waszego związku — pokazuje odrębny charakter i kierunek Waszej relacji.'
+             <div style="font-size:0.78rem;opacity:0.65;margin-top:0.2rem;">Astronomiczny środek Waszego czasu</div>`,
+            'Data wyznaczająca odrębny kompas Waszego duetu — pokazuje kierunek, w jakim rośniecie ramię w ramię.'
           )}
           ${T(
             'BILANS ŻYWIOŁÓW PARY (16 PUNKTÓW)',
@@ -576,24 +579,24 @@
                <svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0 0.22em 0 0;color:#C9A96E" aria-hidden="true"><path d="M16.5 4.8C13.8 9.2 9.5 13 9.5 18.2a6.5 6.5 0 0 0 13 0c0-3.2-1.8-5.6-3.2-7.8c-.4 1.6-1.4 2.5-2.3 2.5c.2-2.6-.2-5.4-.5-8.1Z" stroke-width="1.65"/><path d="M16 15.8c1.2 1.8 1.5 3.3 1 4.6a1.8 1.8 0 0 1-2.5-.2c-.3-1.4.4-2.8 1.5-4.4Z" stroke-width="0.9" fill="currentColor" fill-opacity="0.28"/><line x1="11" y1="26.8" x2="21" y2="26.8" stroke-width="1" opacity="0.65"/></svg>${dos.elemCount['Ogień']} • <svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0 0.22em 0 0;color:#C9A96E" aria-hidden="true"><path d="M9.5 26.8C12 20 14.5 13.5 20.5 6" stroke-width="1.6"/><path d="M17.2 11.2c-4.8-.8-7.5-3.2-6.8-6.4c3.5.4 6 2.5 6.8 6.4Z" stroke-width="1.45"/><path d="M14.2 17.8c4.6-1 8-.2 9.5 2.5c-3 2-6.5 1.2-9.5-2.5Z" stroke-width="1.45"/><path d="M11.8 22.5c-3.8-.5-6-.2-6.8 2.2c2.8 1.4 5.2.5 6.8-2.2Z" stroke-width="1.15" opacity="0.75"/></svg>${dos.elemCount['Ziemia']} • <svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0 0.22em 0 0;color:#C9A96E" aria-hidden="true"><path d="M4.8 13.5c4.5-2.5 10.2-2 15.2-2a3.2 3.2 0 1 0-3-4.2" stroke-width="1.65"/><path d="M6.5 18.2h17a3 3 0 1 1-2.6 4.4" stroke-width="1.35"/><path d="M5.5 23.2c3.2 0 6.8 0 9.5 0a2 2 0 1 1-1.8 2.9" stroke-width="0.95" opacity="0.7"/></svg>${dos.elemCount['Powietrze']} • <svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0 0.22em 0 0;color:#C9A96E" aria-hidden="true"><path d="M4.5 20.5c3.5-4.8 6.2-6 9.5-4.5c2.2 1 2.2 4.2 0 4.5c-1.8.2-2.6-1.2-1.8-2.2" stroke-width="1.65"/><path d="M12.5 22c4.5 1.8 8.8.8 14.5-2.5" stroke-width="1.5"/><path d="M22.2 6.5c1.8 2.8 2.8 4.4 2.8 5.8a2.8 2.8 0 1 1-5.6 0c0-1.4 1-3 2.8-5.8Z" stroke-width="1.3" fill="currentColor" fill-opacity="0.22"/></svg>${dos.elemCount['Woda']}
              </div>
              <div style="font-size:0.76rem;opacity:0.65;margin-top:0.2rem;">Kardynalne: ${dos.modCount['Kardynalna']} | Stałe: ${dos.modCount['Stała']} | Zmienne: ${dos.modCount['Zmienna']}</div>`,
-            'Wypadkowa Waszych temperamentów: Ogień daje pasję, Ziemia stabilność i zmysłowość, Powietrze rozmowę, a Woda bliskość emocjonalną.'
+            'Wspólny przekrój temperamentów: Ogień niesie płomień i odwagę, Ziemia daje konkret i dotyk, Powietrze otwiera rozmowę, a Woda pogłębia czułość.'
           )}
           ${T(
             'INDEKS OBSESJI I TABU (♇ PLUTON × ⚸ LILITH)',
             `<div style="font-size:1.35rem;font-family:'JetBrains Mono',monospace;color:#FB7185;font-weight:700;">${dos.obsessionFinal}%</div>
              <div style="font-size:0.78rem;opacity:0.7;margin-top:0.2rem;">♇ ${dos.posA.pluto.name}/${dos.posB.pluto.name} • ⚸ Lilith: ${dos.posA.lilith.name} × ${dos.posB.lilith.name}</div>`,
-            'Mierzy siłę podświadomego magnetyzmu seksualnego, pokusy, zazdrości i tzw. „zakazanego owocu”. Wysoki wskaźnik oznacza więź o bardzo silnym, trudnym do zignorowania przyciąganiu.',
-            'Algorytm odrzuca pokoleniowe aspekty Pluton–Pluton, badając wyłącznie bezpośrednie kontakty Plutona i Czarnego Księżyca Lilith z planetami osobistymi partnera (szczególnie Wenus, Marsa, Księżyc i Słońce), obsadę w Skorpionie/8. Domu oraz ścisłość kątową (im mniejszy orb, tym silniejszy ładunek emocjonalny).'
+            'Mierzy napięcie zmysłowej fascynacji, pokusę wyłączności i miejsca, w których zwykła uprzejmość przestaje wystarczać.',
+            'Pomija pokoleniowe położenia Plutona i sprawdza wyłącznie osobiste zwarcia Plutona oraz Lilith ze Słońcem, Księżycem, Wenus i Marsem. Im ściślejszy kąt i aktywniejsza oś Skorpiona, tym mocniejszy ładunek emocji.'
           )}
           ${T(
             'NAKŁADKA DOMÓW PARTNERSKICH (HOUSE OVERLAYS)',
             dos.houseOverlays.length > 0
               ? `<div style="font-size:0.92rem;font-family:'Playfair Display',serif;color:#C9A96E;font-weight:700;margin-top:0.15rem;">Aktywne Domy: ${dos.houseOverlays.slice(0, 3).map(o => `${o.body.glyph}→${o.house}. Dom`).join(' • ')}</div>
-                 <div style="font-size:0.76rem;opacity:0.7;margin-top:0.2rem;">Wyliczono dokładne położenie planet w 12 domach Ascendentu</div>`
+                 <div style="font-size:0.76rem;opacity:0.7;margin-top:0.2rem;">Wyliczono położenie planet w 12 domach Ascendentu</div>`
               : `<div style="font-size:0.9rem;font-family:'Playfair Display',serif;color:rgba(250,248,245,0.75);margin-top:0.15rem;">Wpisz godzinę urodzenia wyżej ↑</div>
-                 <div style="font-size:0.76rem;opacity:0.65;margin-top:0.2rem;">Odblokowuje 7. Dom Małżeński i 8. Dom Seksualności</div>`,
-            'Pokazuje, którą sferę Twojego życia (np. 7. Dom Małżeństwa, 8. Dom Intymności i Zaufania, 5. Dom Romansu) najmocniej poruszają planety partnera.',
-            'Wymaga podania godziny urodzenia przynajmniej jednej osoby, aby wyznaczyć dokładny stopień Ascendentu i siatkę 12 domów horoskopowych.'
+                 <div style="font-size:0.76rem;opacity:0.65;margin-top:0.2rem;">Otwiera 7. Dom Związku i 8. Dom Głębokiego Zaufania</div>`,
+            'Pokazuje, które obszary Twojego życia (np. 4. dom rodziny, 7. dom stałego związku czy 8. dom intymności) najmocniej poruszają planety drugiej osoby.',
+            'Wymaga podania godziny urodzenia przynajmniej jednej ze stron, aby wyznaczyć dokładny stopień Ascendentu i siatkę dwunastu domów.'
           )}
         </div>
       </div>
@@ -603,16 +606,16 @@
       <div class="syn-loss-gate" id="syn-loss-gate"${!unlocked ? ' style="margin-top:0.25rem;"' : ''}>
         <div class="syn-loss-badge">
           <span class="syn-loss-dot"></span>
-          <span><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0 0.28em 0 0" aria-hidden="true"><path d="M16 5.2L26.8 25.5H5.2L16 5.2Z" stroke-width="1.55"/><line x1="16" y1="12.2" x2="16" y2="19.2" stroke-width="1.35"/><circle cx="16" cy="22.3" r="1.05" stroke="none" fill="currentColor"/></svg>UKRYTE 86% PRAWDY O WASZEJ WIĘZI</span>
+          <span><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0 0.28em 0 0" aria-hidden="true"><path d="M16 5.2L26.8 25.5H5.2L16 5.2Z" stroke-width="1.55"/><line x1="16" y1="12.2" x2="16" y2="19.2" stroke-width="1.35"/><circle cx="16" cy="22.3" r="1.05" stroke="none" fill="currentColor"/></svg>UKRYTE 86% RAPORTU WASZEJ RELACJI</span>
         </div>
-        <h4 class="syn-loss-title">Chemia na starcie to dopiero 14% historii. Co wyjdzie na jaw, gdy opadną pierwsze emocje?</h4>
+        <h4 class="syn-loss-title">Chemia na starcie to dopiero 14% historii. Co wyjdzie między Wami, gdy opadną pierwsze emocje?</h4>
         <p class="syn-loss-desc">
-          Pierwsza iskra potrafi zmylić nawet najbardziej świadomych ludzi. Zanim zainwestujesz kolejne miesiące uczuć albo przeoczysz cichy sygnał ostrzegawczy, odkryj <strong>pozostałe 86% analizy</strong> — od podświadomego pożądania i układu sił po twardy test przetrwania na lata:
+          Silne przyciąganie potrafi uśpić czujność nawet u bardzo rozsądnych ludzi. Zanim wejdziesz głębiej i przeoczysz ciche sygnały ostrzegawcze, sprawdź <strong>pozostałe 86% analizy</strong> — od ukrytych punktów zapalnych i układu sił po twardy test trwałości na lata:
         </p>
         <div class="syn-loss-meter">
           <div class="syn-loss-meter-labels">
-            <span>Odkryto: <strong style="color:#C9A96E;">14% (zarys)</strong></span>
-            <span>Ukryto przed Tobą: <strong style="color:#FB7185;">86% głębokiej analizy</strong></span>
+            <span>Odkryto teraz: <strong style="color:#C9A96E;">14% (zarys)</strong></span>
+            <span>Zamknięte: <strong style="color:#FB7185;">86% pełnej analizy</strong></span>
           </div>
           <div class="syn-loss-bar">
             <div class="syn-loss-bar-fill" style="width:14%;"></div>
@@ -621,35 +624,35 @@
         <div class="syn-loss-grid">
           <div class="syn-loss-item">
             <span class="syn-loss-icon"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg></span>
-            <div><strong>Gdzie rodzi się między Wami chłód? <span class="syn-loss-planet">(Pętla wyzwalacz–reakcja)</span></strong><p>Jak rozładować napięcie ${atB}, co gasi otwartość w stresie (${d.moonA.name} &times; ${d.moonB.name}) oraz 3 gotowe zdania przerywające ciche dni.</p></div>
+            <div><strong>Skąd biorą się między Wami ciche dni? <span class="syn-loss-planet">(Księżyc ☽ i Mars ♂)</span></strong><p>Co zamyka otwartość ${atB} w stresie (${d.moonA.name} &times; ${d.moonB.name}), jakich słów unikać w nerwach oraz 3 gotowe zdania, które przerywają chłód.</p></div>
           </div>
           <div class="syn-loss-item">
             <span class="syn-loss-icon"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg></span>
-            <div><strong>Jak naprawdę kocha ${d.nameB}? <span class="syn-loss-planet">(Wenus ♀ ${d.venB.name} i Kalendarz 12M)</span></strong><p>Ukryta architektura pożądania i kod zmysłów (${d.sunB.name} / Wenus ${d.venB.name}), mapa przełomów na 12 miesięcy oraz 5 pytań na noc szczerej rozmowy.</p></div>
+            <div><strong>Czego w bliskości naprawdę pragnie ${personNomB}? <span class="syn-loss-planet">(Wenus ♀ ${d.venB.name} i Kalendarz 12M)</span></strong><p>Język dotyku, czułości i prezentów dla Wenus w znaku ${dos.posB.venus.gen}, ważne daty na najbliższy rok oraz 5 pytań na wieczór we dwoje.</p></div>
           </div>
           <div class="syn-loss-item">
             <span class="syn-loss-icon"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg></span>
-            <div><strong>Wykryto Indeks Obsesji i Tabu: <span style="color:#FB7185;">${dos.obsessionFinal}%</span> — sprawdź, kto ma tu przewagę i skąd bierze się to napięcie <span class="syn-loss-planet">(Pluton ♇ i Lilith ⚸)</span></strong><p>Ukryty magnetyzm, zazdrość, układ sił oraz odpowiedź na pytanie, kto budzi tu najsilniejsze pragnienie (${dos.posA.lilith.name} &times; ${dos.posB.lilith.name}).</p></div>
+            <div><strong>Indeks Obsesji i Tabu: <span style="color:#FB7185;">${dos.obsessionFinal}%</span> — kto rozdaje tu karty? <span class="syn-loss-planet">(Pluton ♇ i Lilith ⚸)</span></strong><p>Niewypowiedziane pragnienia, zazdrość, próba sił i odpowiedź na pytanie, kogo ten układ przyciąga mocniej (${dos.posA.lilith.name} &times; ${dos.posB.lilith.name}).</p></div>
           </div>
           <div class="syn-loss-item">
             <span class="syn-loss-icon"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg></span>
-            <div><strong>Sprawdź, czy Wasz związek przetrwa próbę czasu <span class="syn-loss-planet">(Aspekty Saturna ♄)</span></strong><p>Twardy werdykt trwałości na progu 1, 3 i 7 lat — zobacz, czy łączy Was fundament na lata, czy chwilowe zauroczenie, które słabnie przy pierwszym kryzysie.</p></div>
+            <div><strong>Czy ta więź przetrwa próbę 1, 3 i 7 lat? <span class="syn-loss-planet">(Aspekty Saturna ♄)</span></strong><p>Sprawdź, czy macie fundament na gorszy czas, czy tylko gorący początek, który gaśnie przy pierwszym poważnym kryzysie.</p></div>
           </div>
           <div class="syn-loss-item">
             <span class="syn-loss-icon"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg></span>
-            <div><strong>Komu zależy mocniej, a kto trzyma dystans? <span class="syn-loss-planet">(Asymetria Uczuć %)</span></strong><p>Procentowy rozkład zaangażowania między Wami — sprawdź, kto nadaje ton relacji, a kto głębiej przeżywa każdy chłód i niedopowiedzenie.</p></div>
+            <div><strong>Komu zależy mocniej, a kto trzyma dystans? <span class="syn-loss-planet">(Asymetria Uczuć)</span></strong><p>Rozkład inicjatywy między Wami — zobacz, kto nadaje ton relacji, a kto głębiej przeżywa każdy unik i zmianę głosu.</p></div>
           </div>
           <div class="syn-loss-item">
             <span class="syn-loss-icon"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg></span>
-            <div><strong>Kim dla siebie będziecie pod jednym dachem, bez masek? <span class="syn-loss-planet">(12 Domów i Kompozyt)</span></strong><p>Prawda o wspólnej codzienności po opadnięciu zauroczenia: lojalność, pieniądze, granice i intymność w zderzeniu z prozą życia.</p></div>
+            <div><strong>Życie pod jednym dachem bez masek <span class="syn-loss-planet">(12 Domów i Kompozyt)</span></strong><p>Pieniądze, wspólne mieszkanie, podział obowiązków i intymność, kiedy mija zauroczenie i zaczyna się zwykły tydzień.</p></div>
           </div>
         </div>
         <div style="margin-top:1.2rem;text-align:center;">
           <button type="button" class="syn-btn-paywall syn-loss-cta" id="syn-paywall-checkout-btn">
-            <span>Odblokuj Całą Prawdę o Waszej Relacji — ${priceDisplay} &rarr;</span>
+            <span>Odblokuj Pełny Raport Waszej Relacji — ${priceDisplay} &rarr;</span>
           </button>
           <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:rgba(250,248,245,0.72);margin-top:0.5rem;">
-            Natychmiastowy dostęp + gotowy plik PDF A4 • Płatność BLIK / Apple Pay / Karta
+            Pełny dostęp od razu po opłaceniu + gotowy PDF A4 • BLIK / Karta / Apple Pay
           </div>
         </div>
       </div>
@@ -657,9 +660,9 @@
       <!-- ZABLOKOWANA CZĘŚĆ DOSSIER (ROZDZIAŁY II - VII) -->
       <div class="syn-locked-content" id="syn-locked-dossier">
         ${!unlocked ? `
-        <div class="syn-report-chapter"><div class="syn-chapter-num">ROZDZIAŁ II • PEŁNA EFEMERYDA 10 PUNKTÓW & ASPEKTARIUM</div><p style="opacity:0.65;">Szczegółowa tabela pozycji i aspektów międzyplanetarnych zostanie wygenerowana po odblokowaniu raportu.</p></div>
-        <div class="syn-report-chapter"><div class="syn-chapter-num">ROZDZIAŁ III • HOROSKOP KOMPOZYTOWY & DAVISON</div><p style="opacity:0.65;">Analiza wspólnego kompozytu oraz punktów środkowych Słońce/Księżyc/Wenus/Mars dostępna po odblokowaniu.</p></div>
-        <div class="syn-report-chapter"><div class="syn-chapter-num">ROZDZIAŁ IV • KOSMOBIOLOGIA EBERTINA, PLUTON/LILITH & DOMY</div><p style="opacity:0.65;">Indeks obsesji i nakładka domów partnerskich otwierają się natychmiast po zakupie.</p></div>` : `
+        <div class="syn-report-chapter"><div class="syn-chapter-num">ROZDZIAŁ II • PEŁNA EFEMERYDA 10 PUNKTÓW & ASPEKTARIUM</div><p style="opacity:0.65;">Kompletna tabela pozycji planetarnych oraz porównanie rozmowy, złości i czułości 1:1 pojawią się od razu po odblokowaniu.</p></div>
+        <div class="syn-report-chapter"><div class="syn-chapter-num">ROZDZIAŁ III • HOROSKOP KOMPOZYTOWY & DAVISON</div><p style="opacity:0.65;">Wspólny kompas duetu, punkty środkowe Słońce/Księżyc/Wenus/Mars oraz lustro ról dla każdej ze stron.</p></div>
+        <div class="syn-report-chapter"><div class="syn-chapter-num">ROZDZIAŁ IV • KOSMOBIOLOGIA EBERTINA, PLUTON/LILITH & DOMY</div><p style="opacity:0.65;">Osie małżeństwa i pożądania, tarcie Plutona oraz nakładka dwunastu domów partnerskich otwierają się bez czekania.</p></div>` : `
         <div class="syn-report-chapter">
           <div class="syn-chapter-num">ROZDZIAŁ II • PEŁNA EFEMERYDA 10 PUNKTÓW (Z PLUTONEM I LILITH) & ASPEKTARIUM</div>
           <h4 class="syn-chapter-title">Pozycje Planetarne i Ścisłe Aspekty Międzyplanetarne</h4>
@@ -683,34 +686,34 @@
 
         <div class="syn-report-chapter">
           <div class="syn-chapter-num">ROZDZIAŁ III • HOROSKOP KOMPOZYTOWY &amp; DAVISON</div>
-          <h4 class="syn-chapter-title">Kim jesteście jako „My”? Analiza Punktów Środkowych Krótkiego Łuku</h4>
+          <h4 class="syn-chapter-title">Kim jesteście jako „My”? Środek ciężkości między Wami</h4>
           <p style="font-size:0.92rem;line-height:1.68;color:rgba(250,248,245,0.88);margin-bottom:1rem;">
-            ${compArchText} Główny ton Waszej relacji nadaje Słońce kompozytowe w znaku <strong>${dos.compSun.gen}</strong>.
+            ${compArchText} Główny kurs Waszego duetu nadaje Słońce kompozytowe w znaku <strong>${dos.compSun.gen}</strong>.
           </p>
           <div class="syn-pill-grid">
             ${T(
-              'SŁOŃCE KOMPOZYTOWE (CEL ZWIĄZKU)',
+              'SŁOŃCE KOMPOZYTOWE (KIERUNEK DUETU)',
               `<div style="font-size:1.1rem;font-family:'Playfair Display',serif;color:#FAF8F5;font-weight:700;"><span class="syn-glyph">${dos.compSun.glyph}</span> ${dos.compSun.name} (${dos.compSun.formatted})</div>
-               <div style="font-size:0.78rem;opacity:0.75;margin-top:0.35rem;">Wspólny kierunek pary i to, co pokazujecie na zewnątrz (${dos.compSun.element}).</div>`,
-              M('Midpoint Słońc obu osób — kierunek Waszej relacji i to, kim stajecie się razem.', dos.compSun, 'compSun')
+               <div style="font-size:0.78rem;opacity:0.75;margin-top:0.35rem;">Wspólny horyzont pary i wizerunek na zewnątrz (${dos.compSun.element}).</div>`,
+              M('Punkt środkowy obu Słońc — wspólna oś kierunku i spraw, w których tworzycie zgrany zespół.', dos.compSun, 'compSun')
             )}
             ${T(
-              'KSIĘŻYC KOMPOZYTOWY (EMOCJE PARY)',
+              'KSIĘŻYC KOMPOZYTOWY (ODDECH DOMU)',
               `<div style="font-size:1.1rem;font-family:'Playfair Display',serif;color:#FAF8F5;font-weight:700;"><span class="syn-glyph">${dos.compMoon.glyph}</span> ${dos.compMoon.name} (${dos.compMoon.formatted})</div>
-               <div style="font-size:0.78rem;opacity:0.75;margin-top:0.35rem;">Domowy klimat pary i sposób odpoczynku po stresie (${dos.compMoon.element}).</div>`,
-              M('Midpoint Księżyców obu osób — to, jak czujecie się razem w domu i jak wracacie do spokoju.', dos.compMoon, 'compMoon')
+               <div style="font-size:0.78rem;opacity:0.75;margin-top:0.35rem;">Domowy rytm po pracy i powrót do spokoju (${dos.compMoon.element}).</div>`,
+              M('Punkt środkowy obu Księżyców — atmosfera za własnymi drzwiami i sposób wyciszania napięcia.', dos.compMoon, 'compMoon')
             )}
             ${T(
-              'WENUS KOMPOZYTOWA (KOD MIŁOŚCI)',
+              'WENUS KOMPOZYTOWA (KOD CZUŁOŚCI)',
               `<div style="font-size:1.1rem;font-family:'Playfair Display',serif;color:#FAF8F5;font-weight:700;"><span class="syn-glyph">${dos.compVen.glyph}</span> ${dos.compVen.name} (${dos.compVen.formatted})</div>
-               <div style="font-size:0.78rem;opacity:0.75;margin-top:0.35rem;">Styl randek, czułości i wspólnych przyjemności w znaku ${dos.compVen.gen}.</div>`,
-              M('Midpoint Wenus obu osób — wspólny język bliskości, gustu oraz gestów wobec siebie.', dos.compVen, 'compVenus')
+               <div style="font-size:0.78rem;opacity:0.75;margin-top:0.35rem;">Styl randek, dotyku i małych gestów w znaku ${dos.compVen.gen}.</div>`,
+              M('Punkt środkowy obu Wenus — język troski, wspólny smak oraz to, co cieszy na co dzień.', dos.compVen, 'compVenus')
             )}
             ${T(
-              'MARS KOMPOZYTOWY (SIŁA I EROTYKA)',
+              'MARS KOMPOZYTOWY (NAPĘD I SPÓR)',
               `<div style="font-size:1.1rem;font-family:'Playfair Display',serif;color:#FAF8F5;font-weight:700;"><span class="syn-glyph">${dos.compMar.glyph}</span> ${dos.compMar.name} (${dos.compMar.formatted})</div>
-               <div style="font-size:0.78rem;opacity:0.75;margin-top:0.35rem;">Inicjatywa, pożądanie i sposób rozwiązywania sporów w znaku ${dos.compMar.gen}.</div>`,
-              M('Midpoint Marsów obu osób — napęd w działaniu, temperatura sypialni i sposób reagowania w kłótni.', dos.compMar, 'compMars')
+               <div style="font-size:0.78rem;opacity:0.75;margin-top:0.35rem;">Inicjatywa w działaniu, żar i temperatura sporu w znaku ${dos.compMar.gen}.</div>`,
+              M('Punkt środkowy obu Marsów — iskra pragnienia, szybkość decyzji oraz sposób rozładowania gniewu.', dos.compMar, 'compMars')
             )}
           </div>
         </div>
@@ -719,32 +722,32 @@
           <div class="syn-chapter-num">ROZDZIAŁ IV • KOSMOBIOLOGIA EBERTINA (TARCZA 90° • OŚ MAŁŻEŃSTWA I POŻĄDANIA)</div>
           <h4 class="syn-chapter-title">Punkty Czułe Słońce/Księżyc (☉/☽) oraz Wenus/Mars (♀/♂)</h4>
           <p style="font-size:0.9rem;line-height:1.68;color:rgba(250,248,245,0.86);margin-bottom:1rem;">
-            W szkole hamburskiej kluczowe są punkty środkowe Słońca z Księżycem oraz Wenus z Marsem. ${marriageResonance}
+            W ujęciu kosmobiologii tarczy ważą się dwie kotwice: punkt między Słońcem a Księżycem oraz punkt między Wenus a Marsem. ${marriageResonance}
           </p>
           <div class="syn-pill-grid">
             ${T(
               `OŚ MAŁŻEŃSTWA ☉/☽ (${d.nameA})`,
               `<div style="font-size:1rem;color:#C9A96E;font-weight:600;"><span class="syn-glyph">${dos.mpSunMoonA.glyph}</span> ${dos.mpSunMoonA.name} ${dos.mpSunMoonA.formatted} <span style="opacity:0.65;font-size:0.8rem;">(Mod 90°: ${(dos.mpSunMoonA.lon % 90).toFixed(1)}°)</span></div>
-               <div style="font-size:0.76rem;opacity:0.7;margin-top:0.3rem;">Stałe partnerstwo i zaufanie ${atA}.</div>`,
-              M(`Punkt między Słońcem a Księżycem ${atA} — pokazuje, co daje poczucie trwałego oparcia w związku.`, dos.mpSunMoonA, 'marriage')
+               <div style="font-size:0.76rem;opacity:0.7;margin-top:0.3rem;">Przymierze i lojalność ${atA}.</div>`,
+              M(`Punkt Słońce/Księżyc ${atA} — wyznacza fundament oparcia w długiej relacji.`, dos.mpSunMoonA, 'marriage')
             )}
             ${T(
               `OŚ MAŁŻEŃSTWA ☉/☽ (${d.nameB})`,
               `<div style="font-size:1rem;color:#C9A96E;font-weight:600;"><span class="syn-glyph">${dos.mpSunMoonB.glyph}</span> ${dos.mpSunMoonB.name} ${dos.mpSunMoonB.formatted} <span style="opacity:0.65;font-size:0.8rem;">(Mod 90°: ${(dos.mpSunMoonB.lon % 90).toFixed(1)}°)</span></div>
-               <div style="font-size:0.76rem;opacity:0.7;margin-top:0.3rem;">Stałe partnerstwo i zaufanie ${atB}.</div>`,
-              M(`Punkt między Słońcem a Księżycem ${atB} — wskazuje, przy kim łatwiej o spokojną wierność na lata.`, dos.mpSunMoonB, 'marriage')
+               <div style="font-size:0.76rem;opacity:0.7;margin-top:0.3rem;">Przymierze i lojalność ${atB}.</div>`,
+              M(`Punkt Słońce/Księżyc ${atB} — wskazuje grunt sprzyjający spokojnej wierności na lata.`, dos.mpSunMoonB, 'marriage')
             )}
             ${T(
               `OŚ POŻĄDANIA ♀/♂ (${d.nameA})`,
               `<div style="font-size:1rem;color:#FAF8F5;font-weight:600;"><span class="syn-glyph">${dos.mpVenMarA.glyph}</span> ${dos.mpVenMarA.name} ${dos.mpVenMarA.formatted} <span style="opacity:0.65;font-size:0.8rem;">(Mod 90°: ${(dos.mpVenMarA.lon % 90).toFixed(1)}°)</span></div>
                <div style="font-size:0.76rem;opacity:0.7;margin-top:0.3rem;">Temperament i przyciąganie (${dos.mpVenMarA.element}).</div>`,
-              M(`Punkt między Wenus a Marsem ${atA} — pokazuje, jaki dotyk, rytm i postawa najszybciej przełamują rezerwę.`, dos.mpVenMarA, 'desire')
+              M(`Punkt Wenus/Mars ${atA} — mówi, jaki dotyk i rytm najszybciej przełamuje rezerwę.`, dos.mpVenMarA, 'desire')
             )}
             ${T(
               `OŚ POŻĄDANIA ♀/♂ (${d.nameB})`,
               `<div style="font-size:1rem;color:#FAF8F5;font-weight:600;"><span class="syn-glyph">${dos.mpVenMarB.glyph}</span> ${dos.mpVenMarB.name} ${dos.mpVenMarB.formatted} <span style="opacity:0.65;font-size:0.8rem;">(Mod 90°: ${(dos.mpVenMarB.lon % 90).toFixed(1)}°)</span></div>
                <div style="font-size:0.76rem;opacity:0.7;margin-top:0.3rem;">Temperament i dynamika zbliżeń (${dos.mpVenMarB.element}, Δ90°: ${dos.ebertinDesireDelta.toFixed(1)}°).</div>`,
-              M(`Punkt między Wenus a Marsem ${atB} — określa styl inicjatywy i bliskości, na który ${(d.nameB === 'Ona' || d.nameB === 'On') ? (d.genderB === 'f' ? 'partnerka' : 'partner') : d.nameB} reaguje najmocniej.`, dos.mpVenMarB, 'desire')
+              M(`Punkt Wenus/Mars ${atB} — określa rodzaj śmiałości i czułości, na który ${(d.nameB === 'Ona' || d.nameB === 'On') ? (d.genderB === 'f' ? 'partnerka' : 'partner') : d.nameB} odpowiada najżywiej.`, dos.mpVenMarB, 'desire')
             )}
           </div>
         </div>
@@ -757,19 +760,19 @@
             <strong>${d.nameB}:</strong> ⚸ Lilith ${dos.posB.lilith.name} (${dos.posB.lilith.formatted}) &bull; ♇ Pluton ${dos.posB.pluto.name} (${dos.posB.pluto.formatted})
           </div>
           <p style="font-size:0.9rem;line-height:1.68;color:rgba(250,248,245,0.88);margin-bottom:1rem;">
-            Podczas gdy Wenus i Mars odpowiadają za widoczny flirt, <strong>Pluton</strong> oraz <strong>Czarny Księżyc Lilith</strong> dotykają zazdrości, potrzeby wpływu oraz pragnień, o których rzadko mówi się przy świetle dnia. Tutaj wychodzi na jaw to, co w Waszym przyciąganiu bywa najbardziej osobiste i bezkompromisowe.
+            Wenus i Mars prowadzą widoczny flirt, natomiast <strong>Pluton</strong> oraz <strong>Czarny Księżyc Lilith</strong> dotykają zazdrości, układu sił i pragnień, o których rzadko mówi się w ciągu dnia. Tutaj widać najbardziej osobisty, trudny do zignorowania ładunek Waszego przyciągania — oswojony daje ogromną bliskość.
           </p>
           <div class="syn-grid-2" style="margin-bottom:0;">
             <div class="syn-stat-box" style="border-color:rgba(251,113,133,0.3);">
               <div class="syn-card-tag" style="color:#FB7185;">⚸ KOD LILITH: ${d.nameA} (${dos.posA.lilith.name})</div>
               <p style="font-size:0.86rem;line-height:1.62;margin-top:0.35rem;">
-                Czuły punkt niezależności ${atA} leży w znaku ${dos.posA.lilith.gen}. Ta strona budzi się natychmiast, gdy druga osoba próbuje narzucać sztywne ramy albo ograniczać swobodę wyboru.
+                Czuły punkt niezależności ${atA} stoi w znaku ${dos.posA.lilith.gen}. Ta strona budzi się natychmiast, gdy druga osoba narzuca ciasny scenariusz albo ogranicza swobodę wyboru.
               </p>
             </div>
             <div class="syn-stat-box" style="border-color:rgba(251,113,133,0.3);">
               <div class="syn-card-tag" style="color:#FB7185;">⚸ KOD LILITH: ${d.nameB} (${dos.posB.lilith.name})</div>
               <p style="font-size:0.86rem;line-height:1.62;margin-top:0.35rem;">
-                Ukryty wyzwalacz pożądania ${atB} w znaku ${dos.posB.lilith.gen}. Aby utrzymać silne przyciąganie, ta relacja potrzebuje własnej tajemnicy i niedopowiedzenia, bo całkowita przewidywalność szybko chłodzi tu zmysły.
+                Osobisty wyzwalacz pragnienia ${atB} w znaku ${dos.posB.lilith.gen}. Żeby iskra została żywa po miesiącach wspólnej codzienności, warto zostawić tu odrobinę prywatnej tajemnicy i niedopowiedzenia.
               </p>
             </div>
           </div>
@@ -785,7 +788,7 @@
                       <th>Planeta (${d.nameA})</th>
                       <th>Aspekt & Orb</th>
                       <th>Planeta (${d.nameB})</th>
-                      <th>Znaczenie Psychologiczne</th>
+                      <th>Jak działa między Wami</th>
                     </tr>
                   </thead>
                   <tbody>${tabooAspectRows}</tbody>
@@ -794,7 +797,7 @@
             </div>
           ` : `
             <div style="margin-top:1.15rem;padding:0.9rem 1.1rem;background:rgba(0,0,0,0.25);border-radius:0.85rem;border:1px dashed rgba(251,113,133,0.25);font-size:0.85rem;line-height:1.6;color:rgba(250,248,245,0.78);">
-              Brak ścisłych aspektów napięciowych z udziałem Plutona i Lilith (orby poniżej 4.5°) — Wasza relacja nie niesie ciężkich podświadomych gier o władzę ani destrukcyjnej obsesji.
+              Brak ścisłych zwarć napięciowych Plutona i Lilith w ciasnym progu — ten układ obywa się bez ciężkich cichych rozgrywek o kontrolę.
             </div>
           `}
         </div>
@@ -802,24 +805,24 @@
         <div class="syn-report-chapter">
           <div class="syn-chapter-num">ROZDZIAŁ IV-C • NAKŁADKA DOMÓW PARTNERSKICH (HOUSE OVERLAYS)</div>
           <h4 class="syn-chapter-title" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.6rem;">
-            <span>Które sfery życia najmocniej poruszają planety partnera?</span>
+            <span>Które sfery codziennego życia poruszają planety drugiej osoby?</span>
             <span class="syn-asp-badge" tabindex="0" style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:#C9A96E;">
               <span class="syn-info-pill" style="font-size:9px;padding:0.2rem 0.65rem;cursor:help;">ⓘ O CO W TYM CHODZI?</span>
               <span class="syn-asp-tip">
                 <strong style="color:#C9A96E;display:block;margin-bottom:4px;font-size:0.82rem;">✦ Czym są Domy Partnerskie?</strong>
-                Na podstawie godziny urodzenia horoskop dzieli się na <strong>12 Domów</strong>, czyli 12 obszarów życia (np. 1. Dom = wygląd i pierwsze wrażenie, 4. Dom = dom i rodzina, 5. Dom = randki i pasja, 7. Dom = stały związek, 8. Dom = seks i intymność).<br/><br/>
-                Zestawienie pokazuje po prostu, <strong>w którym Domu u jednej osoby znajduje się planeta drugiej osoby</strong> — i którą sferę Waszego życia ta planeta najmocniej porusza.
+                Po podaniu godziny urodzenia koło dzieli się na <strong>12 Domów</strong>, czyli dwanaście dziedzin codzienności (np. 1. Dom — pierwsze wrażenie, 4. Dom — gniazdo i korzenie, 5. Dom — randki i radość, 7. Dom — stałe przymierze, 8. Dom — głębokie zaufanie i intymność).<br/><br/>
+                Zestawienie pokazuje po prostu, <strong>do którego domu w Twoim horoskopie wchodzi planeta partnera</strong> — i które sfery najszybciej budzi do życia.
               </span>
             </span>
           </h4>
           ${dos.houseOverlays.length > 0 ? `
             <p style="font-size:0.9rem;line-height:1.68;color:rgba(250,248,245,0.86);margin-bottom:1rem;">
-              Poniższa tabela pokazuje, w którym Domu u jednej osoby znajdują się planety drugiej osoby oraz jak wpływa to na Waszą codzienność i intymność:
+              Tabela niżej pokazuje, do którego domu w horoskopie jednej osoby trafiają planety drugiej i co uruchamiają między Wami:
             </p>
             <div class="syn-table-wrap">
               <table class="syn-table">
                 <thead>
-                  <tr><th>Planeta</th><th>Znajduje się w Domu</th><th>W horoskopie osoby</th><th>Co to oznacza dla Waszej relacji?</th></tr>
+                  <tr><th>Planeta</th><th>Wchodzi do Domu</th><th>W horoskopie osoby</th><th>Co to oznacza między Wami</th></tr>
                 </thead>
                 <tbody>
                   ${dos.houseOverlays.map(o => `
@@ -829,9 +832,9 @@
                         <span class="syn-asp-badge" tabindex="0">
                           <span style="white-space:nowrap;">${o.house}. DOM <span class="syn-info-pill" style="font-size:8px;padding:1px 5px;margin-left:3px;">ⓘ</span></span>
                           <span class="syn-asp-tip">
-                            <strong style="color:#C9A96E;display:block;margin-bottom:4px;font-size:0.82rem;">${o.body.glyph} ${o.body.label} (${o.guest}) znajduje się w ${o.house}. Domu (${o.owner})</strong>
+                            <strong style="color:#C9A96E;display:block;margin-bottom:4px;font-size:0.82rem;">${o.body.glyph} ${o.body.label} (${o.guest}) w ${o.house}. Domu (${o.owner})</strong>
                             ${o.meaning}<br/><br/>
-                            <span style="opacity:0.85;font-size:0.76rem;">Oznacza to, że planeta <strong>${o.body.label}</strong> u osoby <strong>${o.guest}</strong> trafia bezpośrednio do <strong>${o.house}. Domu</strong> w horoskopie osoby <strong>${o.owner}</strong> i naturalnie pobudza tę sferę między Wami.</span>
+                            <span style="opacity:0.85;font-size:0.76rem;">Planeta <strong>${o.body.label}</strong> (${o.guest}) wchodzi wprost w obszar <strong>${o.house}. Domu</strong> (${o.owner}) i rozgrzewa tę sferę między Wami.</span>
                           </span>
                         </span>
                       </td>
@@ -844,7 +847,7 @@
             </div>
           ` : `
             <p style="font-size:0.9rem;line-height:1.68;color:rgba(250,248,245,0.82);">
-              Aby odblokować tabelę nakładki domów partnerskich — w tym siódmy dom małżeństwa, ósmy dom intymności oraz piąty dom romansu — uzupełnij godzinę urodzenia przynajmniej jednej osoby w formularzu na górze strony.
+              Aby otworzyć tabelę dwunastu domów partnerskich — w tym siódmy dom przymierza, ósmy dom intymności oraz piąty dom romansu — wpisz godzinę urodzenia przynajmniej jednej osoby wyżej w formularzu.
             </p>
           `}
         </div>`}`;
@@ -893,6 +896,8 @@
 
     const Morph = (typeof window !== 'undefined' && window.SynPlMorphology) || null;
     const atB = Morph ? Morph.atPerson(d.nameB, d.genderB) : ('u ' + d.nameB);
+    const isAnonB = !d.nameB || d.nameB === 'Ona' || d.nameB === 'On';
+    const personGenB = isAnonB ? (d.genderB === 'f' ? 'partnerki' : 'partnera') : (Morph ? Morph.inflectName(d.nameB, d.genderB).gen : d.nameB);
     const ch1_4 = window.__SYNASTRY_RENDER_CH1_4__(d, dos, verdict, unlocked);
 
     return `
@@ -921,42 +926,42 @@
           ${ch1_4}
 
             ${!unlocked ? `
-            <div class="syn-report-chapter"><div class="syn-chapter-num">ROZDZIAŁ V–VII • TRUDNE CHWILE, KONTRAKT KARMICZNY I ZŁOTY PREZENT</div><p style="opacity:0.65;">Wskazówki wyciszania napięć oraz psychologiczny profil prezentowy Wenus dostępne po odblokowaniu.</p></div>
+            <div class="syn-report-chapter"><div class="syn-chapter-num">ROZDZIAŁ V–VII • TRUDNE CHWILE, KOMPAS WĘZŁÓW I ZŁOTY PREZENT</div><p style="opacity:0.65;">Zdania wyciszające spór, próg trwałości Saturna oraz prezentowy kod Wenus otwierają się po zakupie dostępu.</p></div>
           </div>` : `
             <div class="syn-report-chapter">
-              <div class="syn-chapter-num">ROZDZIAŁ V • JAK WRACAĆ DO SIEBIE PO SPIĘCIU</div>
-              <h4 class="syn-chapter-title">Co pomaga rozładować gniew i zamknięcie w stresie</h4>
+              <div class="syn-chapter-num">ROZDZIAŁ V • ROZŁADOWANIE KRYZYSU I POWRÓT DO BLISKOŚCI</div>
+              <h4 class="syn-chapter-title">Co wycisza gniew i otwiera rozmowę po spięciu</h4>
               <p style="font-size:0.9rem;line-height:1.68;color:rgba(250,248,245,0.86);margin-bottom:1rem;">
-                W chwili napięcia <strong>${(d.nameA === 'Ona' || d.nameA === 'On') ? ((d.nameB === 'Ona' || d.nameB === 'On') && d.genderA === d.genderB ? 'pierwsza osoba' : (d.genderA === 'f' ? 'partnerka' : 'partner')) : d.nameA}</strong> reaguje przez ${dos.posA.moon.idx === dos.posA.mars.idx ? `Księżyc i Marsa w znaku <strong>${dos.posA.moon.gen}</strong>` : `Księżyc w znaku <strong>${dos.posA.moon.gen}</strong> oraz Marsa w znaku <strong>${dos.posA.mars.gen}</strong>`}, natomiast <strong>${(d.nameB === 'Ona' || d.nameB === 'On') ? (d.genderB === 'f' ? 'partnerka' : 'partner') : d.nameB}</strong> szuka równowagi przez ${dos.posB.moon.idx === dos.posB.mars.idx ? `Księżyc i Marsa w znaku <strong>${dos.posB.moon.gen}</strong>` : `Księżyc w znaku <strong>${dos.posB.moon.gen}</strong> oraz Marsa w znaku <strong>${dos.posB.mars.gen}</strong>`}. Zamiast nakręcać spór, użyjcie poniższych zdań i omijajcie zapalniki z listy:
+                W ostrej chwili <strong>${(d.nameA === 'Ona' || d.nameA === 'On') ? ((d.nameB === 'Ona' || d.nameB === 'On') && d.genderA === d.genderB ? 'pierwsza osoba' : (d.genderA === 'f' ? 'partnerka' : 'partner')) : d.nameA}</strong> reaguje przez ${dos.posA.moon.idx === dos.posA.mars.idx ? `Księżyc i Marsa w znaku <strong>${dos.posA.moon.gen}</strong>` : `Księżyc w znaku <strong>${dos.posA.moon.gen}</strong> oraz Marsa w znaku <strong>${dos.posA.mars.gen}</strong>`}, natomiast <strong>${(d.nameB === 'Ona' || d.nameB === 'On') ? (d.genderB === 'f' ? 'partnerka' : 'partner') : d.nameB}</strong> szuka równowagi przez ${dos.posB.moon.idx === dos.posB.mars.idx ? `Księżyc i Marsa w znaku <strong>${dos.posB.moon.gen}</strong>` : `Księżyc w znaku <strong>${dos.posB.moon.gen}</strong> oraz Marsa w znaku <strong>${dos.posB.mars.gen}</strong>`}. Gdy atmosfera gęstnieje, sięgnijcie po krótkie zdania z kart niżej i omijajcie wypisane zapalniki:
               </p>
               <div class="syn-grid-2" style="margin-bottom:0;">
                 <div class="syn-stat-box">
                   <div class="syn-card-tag">KLUCZ DO ROZMOWY — ${d.nameA} (☉ ${d.sunA.name} • ☽ ${dos.posA.moon.name} • ♂ ${dos.posA.mars.name})</div>
                   <p style="font-size:0.86rem;line-height:1.62;margin-top:0.4rem;">${profSunA.openKey}</p>
-                  <p style="font-size:0.82rem;opacity:0.86;line-height:1.58;margin-top:0.55rem;border-top:1px solid rgba(255,255,255,0.08);padding-top:0.5rem;"><strong style="color:#C9A96E;">Reakcja w stresie (☽ ${dos.posA.moon.name}):</strong> ${profMoonA.conflict}</p>
+                  <p style="font-size:0.82rem;opacity:0.86;line-height:1.58;margin-top:0.55rem;border-top:1px solid rgba(255,255,255,0.08);padding-top:0.5rem;"><strong style="color:#C9A96E;">Odruch w stresie (☽ ${dos.posA.moon.name}):</strong> ${profMoonA.conflict}</p>
                 </div>
                 <div class="syn-stat-box">
                   <div class="syn-card-tag">KLUCZ DO ROZMOWY — ${d.nameB} (☉ ${d.sunB.name} • ☽ ${dos.posB.moon.name} • ♂ ${dos.posB.mars.name})</div>
                   <p style="font-size:0.86rem;line-height:1.62;margin-top:0.4rem;">${profSunB.openKey}</p>
-                  <p style="font-size:0.82rem;opacity:0.86;line-height:1.58;margin-top:0.55rem;border-top:1px solid rgba(255,255,255,0.08);padding-top:0.5rem;"><strong style="color:#C9A96E;">Reakcja w stresie (☽ ${dos.posB.moon.name}):</strong> ${profMoonB.conflict}</p>
+                  <p style="font-size:0.82rem;opacity:0.86;line-height:1.58;margin-top:0.55rem;border-top:1px solid rgba(255,255,255,0.08);padding-top:0.5rem;"><strong style="color:#C9A96E;">Odruch w stresie (☽ ${dos.posB.moon.name}):</strong> ${profMoonB.conflict}</p>
                 </div>
               </div>
             </div>
 
             <div class="syn-report-chapter">
               <div class="syn-chapter-num">ROZDZIAŁ VI • KIERUNEK SPOTKANIA (WĘZŁY ☊) I TRWAŁOŚĆ SATURNA (♄)</div>
-              <h4 class="syn-chapter-title">Wspólna Droga, Granice i Horyzont na Lata</h4>
+              <h4 class="syn-chapter-title">Wspólny Kompas, Granice i Horyzont na Lata</h4>
               <div class="syn-mono-meta" style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:#C9A96E;margin-bottom:0.65rem;">
                 ☊ Węzły: ${d.nameA} (${dos.posA.node.name} ${dos.posA.node.formatted}) &bull; ${d.nameB} (${dos.posB.node.name} ${dos.posB.node.formatted}) &nbsp;|&nbsp; ♄ Saturn: ${dos.posA.saturn.name} &times; ${dos.posB.saturn.name} (${dos.saturnFinal}%)
               </div>
               <p style="font-size:0.9rem;line-height:1.68;color:rgba(250,248,245,0.88);">
-                Kierunek rozwoju w tej relacji pokazuje Węzeł Północny w znaku <strong>${dos.posA.node.gen}</strong> oraz w znaku <strong>${dos.posB.node.gen}</strong>, natomiast Saturn wyznacza granice, słowność i cierpliwość dokładnie wtedy, gdy opadną pierwsze emocje zauroczenia.
+                Kierunek rozwoju w tej relacji wyznacza Węzeł Północny w znaku <strong>${dos.posA.node.gen}</strong> oraz w znaku <strong>${dos.posB.node.gen}</strong>, natomiast Saturn sprawdza Waszą słowność, granice i cierpliwość wtedy, gdy opadną pierwsze emocje.
               </p>
             </div>
 
             <div class="syn-report-chapter" style="border-color:rgba(201,169,110,0.5);background:rgba(201,169,110,0.05);">
               <div class="syn-chapter-num">ROZDZIAŁ VII • ZŁOTY KOD PREZENTOWY I ZMYSŁOWY KLUCZ WENUS</div>
-              <h4 class="syn-chapter-title">Co podarować, by trafić prosto w gust drugiej osoby?</h4>
+              <h4 class="syn-chapter-title">Jaki gest i podarunek trafiają w sam środek gustu?</h4>
               <div class="syn-grid-2" style="margin-bottom:0;">
                 <div class="syn-stat-box" style="border-color:rgba(201,169,110,0.4);">
                   <div class="syn-card-tag">ZŁOTY PREZENT — ${d.nameB} (${d.sunB.name} / Wenus: ${d.venB.name})</div>
@@ -987,16 +992,16 @@
             <button type="button" class="syn-modal-close" id="syn-loss-modal-close" aria-label="Zamknij">&times;</button>
             <div class="syn-loss-badge">
               <span class="syn-loss-dot"></span>
-              <span><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0 0.28em 0 0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg>SEKCJA DOSSIER WYMAGA ODBLOKOWANIA</span>
+              <span><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0 0.28em 0 0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg>DOSTĘP DO PEŁNEGO DOSSIER (ROZDZIAŁY II–VII)</span>
             </div>
-            <h3 class="syn-loss-title">Najtrudniejsze pytania o Waszą relację są o krok</h3>
+            <h3 class="syn-loss-title">Najważniejsze odpowiedzi o Waszej relacji są o jeden krok</h3>
             <p class="syn-loss-desc">
-              Widzisz dopiero wstęp (14%). Prawdziwe napięcie, układ sił i test przetrwania otwierają się natychmiast w rozdziałach II–VII:
+              Widzisz teraz skrócony wstęp (14%). Otwórz sześć zamkniętych rozdziałów ze szczegółową analizą obu kosmogramów:
             </p>
             <div class="syn-loss-meter">
               <div class="syn-loss-meter-labels">
-                <span>Odkryto: <strong style="color:#C9A96E;">14% (zarys)</strong></span>
-                <span>Zamknięte: <strong style="color:#FB7185;">86% (6 rozdziałów)</strong></span>
+                <span>Wersja wstępna: <strong style="color:#C9A96E;">14% (szkic)</strong></span>
+                <span>Czeka na odczyt: <strong style="color:#FB7185;">86% treści raportu</strong></span>
               </div>
               <div class="syn-loss-bar">
                 <div class="syn-loss-bar-fill" style="width:14%;"></div>
@@ -1005,27 +1010,27 @@
             <div class="syn-loss-grid">
               <div class="syn-loss-item">
                 <span class="syn-loss-icon"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg></span>
-                <div><strong>Gdzie rodzi się między Wami chłód? <span class="syn-loss-planet">(Pętla wyzwalacz–reakcja)</span></strong><p>Jak rozładować napięcie ${atB} i 3 zdania natychmiast gaszące gniew</p></div>
+                <div><strong>Co najszybciej przerywa kłótnię? <span class="syn-loss-planet">(Bezpiecznik sporu)</span></strong><p>Trzy zdania rozładowujące gniew ${atB} oraz lista zapalników do unikania</p></div>
               </div>
               <div class="syn-loss-item">
                 <span class="syn-loss-icon"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg></span>
-                <div><strong>Wykryto Indeks Obsesji i Tabu: <span style="color:#FB7185;">${dos.obsessionFinal}%</span> — kto ma przewagę? <span class="syn-loss-planet">(Pluton ♇ i Lilith ⚸)</span></strong><p>Ukryty magnetyzm, zazdrość i to, skąd bierze się to napięcie</p></div>
+                <div><strong>Napięcie Plutona i Lilith: <span style="color:#FB7185;">${dos.obsessionFinal}%</span> <span class="syn-loss-planet">(Układ sił)</span></strong><p>Zazdrość, wyłączność i odpowiedź, kto ma tu przewagę emocjonalną</p></div>
               </div>
               <div class="syn-loss-item">
                 <span class="syn-loss-icon"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg></span>
-                <div><strong>Jak naprawdę kocha ${d.nameB}? <span class="syn-loss-planet">(Wenus ♀ ${d.venB.name})</span></strong><p>Ukryty kod zmysłów, pragnienia i bliskość na kolejnych stronach</p></div>
+                <div><strong>Kod zmysłów i czułości ${personGenB} <span class="syn-loss-planet">(Wenus ♀ ${d.venB.name})</span></strong><p>Co otwiera bliskość bez słów, styl randek oraz trafiony prezent</p></div>
               </div>
               <div class="syn-loss-item">
                 <span class="syn-loss-icon"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg></span>
-                <div><strong>Czy Wasz związek przetrwa próbę czasu? <span class="syn-loss-planet">(Saturn ♄)</span></strong><p>Werdykt na progu 1, 3 i 7 lat — fundament na lata czy chwilowe zauroczenie?</p></div>
+                <div><strong>Prognoza na rok, trzy i siedem lat <span class="syn-loss-planet">(Saturn ♄ i Węzły ☊)</span></strong><p>Ocena lojalności, wspólnego budżetu i szans na stabilny związek</p></div>
               </div>
             </div>
             <div style="margin-top:0.8rem;text-align:center;">
               <button type="button" class="syn-btn-paywall syn-loss-cta" id="syn-loss-modal-cta">
-                <span>Przejdź do pełnej analizy (${priceDisplay}) &rarr;</span>
+                <span>Otwórz Cały Raport (${priceDisplay}) &rarr;</span>
               </button>
               <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(250,248,245,0.68);margin-top:0.32rem;">
-                Natychmiastowy dostęp + gotowy plik PDF A4 • Płatność BLIK / Apple Pay / Karta
+                Otwiera się natychmiast na ekranie (z drukiem A4) • Szybka płatność Stripe
               </div>
             </div>
           </div>
