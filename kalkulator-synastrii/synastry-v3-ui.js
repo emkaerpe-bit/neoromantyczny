@@ -160,10 +160,37 @@
       const dual = V3.calcDualTransits12M(d, dos);
       const legend = `<div class="syn-v3-tl-legend"><span style="color:#34D399;">● Okno Bliskości</span><span style="color:#C9A96E;">● Czas Przełomu</span><span style="color:#FB7185;">● Okno Próby</span><span style="color:rgba(250,248,245,0.5);">● Spokojny Rytm</span></div>`;
       const pills = dual.months.map((m) => `<button type="button" class="syn-v3-month-pill is-${m.kind}" data-mkey="${m.key}" title="${esc(m.full)}"><span class="syn-v3-m-lbl">${esc(m.label)}</span><span class="syn-v3-m-dot"></span></button>`).join('');
+      const tlMap = {
+        jupiter: {
+          harmony: 'Więcej lekkości i zaufania — dobry miesiąc na wyjazd albo odważniejszy krok razem.',
+          intense: 'Wyraźny powiew optymizmu otwiera plany, które wcześniej stały w miejscu.',
+          friction: 'Kuszą zbyt hojne obietnice oraz wydatki na wyrost — sprawdzajcie realne możliwości.',
+          polar: 'Różne oczekiwania co do skali planów — ustalcie wspólny limit, zanim ruszycie dalej.'
+        },
+        saturn: {
+          harmony: 'Sprzyjający czas na spokojne ustalenia, mieszkanie i umocnienie zaufania.',
+          intense: 'Moment poważnej rozmowy o przyszłości, który porządkuje zasady między Wami.',
+          friction: 'Więcej obowiązków i chłodu w tygodniu — nie odkładajcie drobnych napięć na później.',
+          polar: 'Sprawdzian cierpliwości i podziału ról; zyskacie, mówiąc wprost o swoim zmęczeniu.'
+        },
+        uranus: {
+          harmony: 'Świeży impuls odrywa od rutyny i przywraca ciekawość siebie poza grafikiem.',
+          intense: 'Nagły zwrot spraw zmusza do wyjścia z utartego schematu na lepsze.',
+          friction: 'Rośnie potrzeba wolności i własnego czasu — poluzujcie sztywną kontrolę.',
+          polar: 'Nieprzewidziana zmiana planów testuje elastyczność; reagujcie bez nerwowego uporu.'
+        },
+        pluto: {
+          harmony: 'Głębsza szczerość oczyszcza atmosferę i wzmacnia poczucie lojalności.',
+          intense: 'Mocny punkt zwrotny odsłania to, co dotąd było przemilczane — czas na czyste karty.',
+          friction: 'Napięcie wokół kontroli lub zazdrości; zamiast zgadywać, zapytajcie otwarcie.',
+          polar: 'Układ sił staje się bardzo wyraźny — szanujcie swoje granice bez cichej presji.'
+        }
+      };
       const trRows = dual.transits.length
         ? dual.transits.map((w) => {
             const targetTxt = w.tag === 'Kompozyt' ? `<span class="syn-glyph">${w.cGlyph}</span> ${w.cLabel} kompozytu` : `<strong>${esc(w.owner)}:</strong> <span class="syn-glyph">${w.cGlyph}</span> ${w.cLabel}`;
-            const kindTxt = w.tone === 'harmony' ? 'Wspólny impet, otwarta rozmowa i sprzyjający moment na ważne decyzje.' : (w.tone === 'intense' ? 'Mocne skupienie uwagi na tym punkcie przynosi wyraźny przełom.' : 'Zostawcie więcej oddechu w rozmowie i odłóżcie ostre decyzje na jutro.');
+            const pMap = tlMap[w.tKey] || tlMap.saturn;
+            const kindTxt = pMap[w.tone] || pMap.friction;
             return `<tr data-mkey="${w.mKey}"><td data-label="Okres:"><strong>${esc(w.month)}:</strong> <span class="syn-glyph">${w.tGlyph}</span> ${esc(w.tLabel)}</td><td data-label="Aspekt:" style="color:${w.color};font-family:'JetBrains Mono',monospace;font-weight:600;">${makeV3Badge(w.aspect, w.sym, w.color, w.orb)}</td><td data-label="Cel:">${targetTxt}</td><td data-label="Wpływ:" style="font-size:0.81rem;opacity:0.88;">${kindTxt}</td></tr>`;
           }).join('')
         : '<tr><td colspan="4">Brak ścisłych tranzytów wolnych planet przez najbliższy rok — spokojny czas na budowanie domu i własnych planów.</td></tr>';

@@ -204,7 +204,7 @@
       return {
         hasParadox: true,
         code: 'CHEM_VS_FRICTION',
-        bridgeSentence: `Prąd ${between} płynie wysokim napięciem: to, co wieczorem rozpala zmysły, w zmęczeniu sypie iskry w sporze, choć pod spodem jest czysta żywotność. Kiedy ${both} przestajecie szukać winnego, żar wraca na swój tor.`
+        bridgeSentence: `Ta sama energia ${between} raz podkręca pożądanie, a w zmęczeniu odpala ostry spór, choć pod powierzchnią jest tu dużo żywotności. Kiedy ${both} przestajecie szukać winnego, żar wraca na swój tor.`
       };
     }
     if (syn.security >= 68 && syn.friction >= 52) {
@@ -218,7 +218,7 @@
       return {
         hasParadox: true,
         code: 'CHEM_VS_SATURN',
-        bridgeSentence: `Iskra przyszła tu szybciej niż gotowość do wspólnego kalendarza i twardych ustaleń. Żeby ogień ${between} nie wypalił się jak słoma, potrzebujecie prostych obietnic, które da się dotrzymać.`
+        bridgeSentence: `Iskra przyszła tu szybciej niż gotowość do wspólnego kalendarza i twardych ustaleń. Żeby ogień ${between} nie zgasł po pierwszych miesiącach, potrzebujecie prostych obietnic, które da się dotrzymać.`
       };
     }
     if (syn.security >= 70 && syn.chemistry <= 54) {

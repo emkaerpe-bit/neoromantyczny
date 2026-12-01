@@ -303,8 +303,8 @@
           const customDesc = typeof pairEntry === 'function'
             ? pairEntry(dirCtx, isHarm)
             : (isHarm
-              ? `Żywioły ${elGA} i ${elGB} dobrze się tu uzupełniają i ułatwiają wzajemne zrozumienie.`
-              : `Różnica między żywiołem ${elGA} a żywiołem ${elGB} wymaga tu cierpliwości i spokojnej rozmowy.`);
+              ? `Żywioły ${elGA} i ${elGB} dobrze się tu uzupełniają, więc porozumienie przychodzi bez siłowania się.`
+              : `Zderzenie żywiołów ${elGA} i ${elGB} ujawnia inne tempo reakcji i wymusza jasne ustalenia wprost.`);
 
           const item = {
             bA, bB, posA: posA[bA.key], posB: posB[bB.key],

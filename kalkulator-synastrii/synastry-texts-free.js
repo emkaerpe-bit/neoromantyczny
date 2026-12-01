@@ -43,7 +43,7 @@
       forbidden: 'Zaglądanie do telefonu, powaga przy każdym temacie i rozpisywanie wspólnego życia na dziesięć lat do przodu.'
     },
     f: {
-      conflict: 'Znika za szybą własnych spraw. Gdy w domu gęstnieje od wyrzutów, przełącza uwagę na wiadomości od znajomych albo pracę poza domem. Boi się związku, który przypomina dozór bez okna.',
+      conflict: 'Znika za szybą własnych spraw. Gdy w domu gęstnieje od wyrzutów, przełącza uwagę na wiadomości od znajomych albo pracę poza domem. Boi się relacji, w której trzeba się tłumaczyć z każdej wolnej godziny.',
       sensory: 'Wciąga ją błysk w oku i dobry żart. Potrzebuje partnera z własnym życiem i otwartą głową, który lubi wyjazd z dnia na dzień i nie wciska jej w jedną rolę. Najmocniej działa świeża myśl.',
       disarm: 'Daruj sobie wielogodzinne rozliczanie dawnych win. Zmień pokój albo zadaj pytanie, którego się nie spodziewa, a spór wypadnie z utartej koleiny. Lekki ton otwiera ją niemal od razu.',
       forbidden: 'Jednostajny kalendarz bez odmiany, zazdrość o znajomych i zamykanie jej w ciasnym kółku obowiązków.'
@@ -55,11 +55,11 @@
     m: {
       conflict: 'Wchodzi do skorupy i czeka. Ranny ton pamięta tygodniami, więc w kryzysie zamyka wrażliwość na klucz i rzuca krótkie zdania, sprawdzając, czy pójdziesz za nim. Za tym stoi strach przed ośmieszeniem w słabej chwili.',
       sensory: 'Potrzebuje czułości bez udawania. Bliskość u siebie w domu, uważne słuchanie i zwykłe ciepło ciała otwierają go głębiej niż jakikolwiek blichtr. Rozkwita tam, gdzie czuje się bezpiecznie.',
-      disarm: 'Nie ciągnij go do sporu przy ludziach. Usiądź obok, zapytaj łagodnie o powód dystansu i pokaż, że nigdzie się nie wybierasz. Gdy czuje oparcie, napięcie schodzi jak woda z odpływu.',
+      disarm: 'Nie ciągnij go do sporu przy ludziach. Usiądź obok, zapytaj łagodnie o powód dystansu i pokaż, że nigdzie się nie wybierasz. Gdy czuje, że nie odchodzisz, napięcie szybko opada i sam zaczyna mówić.',
       forbidden: 'Drwiny z jego uczuć w towarzystwie, zimny cynizm i złośliwe uwagi o jego bliskich.'
     },
     f: {
-      conflict: 'Milknie tak gęsto, że w pokoju brakuje powietrza. Zamiast awantury na pokaz zabiera domowe ciepło i zbiera drobne zranienia jak kamyki do kieszeni, czekając, aż dostrzeżesz jej żal. Szorstkiego tonu rzuconego od niechcenia wybacza rzadko.',
+      conflict: 'Milknie tak gęsto, że w pokoju brakuje powietrza. Zamiast awantury na pokaz zabiera domowe ciepło i zbiera drobne zranienia jak kamyki do kieszeni, czekając, aż dostrzeżesz jej żal. Szorstki ton rzucony mimochodem pamięta tygodniami i nie odpuszcza go łatwo.',
       sensory: 'Lubi bliskość bez pośpiechu i wyłączność. Porusza ją pamięć o drobiazgach jej dnia i ktoś, na kim można się oprzeć w kiepskim tygodniu. Szuka spokoju za zamkniętymi drzwiami.',
       disarm: 'Przypomnij sobie coś małego sprzed paru dni i powiedz to na głos. Zapewnij ją spokojnie, że zostajesz. Drobny dowód stałości leczy jej nieufność prędzej niż drogi prezent bez serca. Czułość otwiera drzwi.',
       forbidden: 'Podniesiony głos w kłótni, śmiech z jej przeczuć i lekceważenie drobnych obietnic.'
@@ -93,7 +93,7 @@
     f: {
       conflict: 'Poprawia słowa i wytyka drobiazgi, bo od dawna dźwiga sama plan całego tygodnia jak plecak pełen kamieni. Zmęczenie mówi jej głosem. Krytyka bywa wołaniem o ulgę.',
       sensory: 'Wycisza ją prostota i uważna dłoń. Szuka partnera słownego i zaradnego, przy którym wreszcie przestanie pilnować każdego rachunku i terminu. Spokojna troska przyciąga ją jak magnes.',
-      disarm: 'Weź jedną sprawę od początku do końca. Nie sypij pytaniami w trakcie. Prawdziwe odciążenie znaczy dla niej więcej niż najpiękniejsze obietnice bez pokrycia. Zrób i pozwól jej odetchnąć.',
+      disarm: 'Weź jedną sprawę od początku do końca. Nie zasypuj jej pytaniami w trakcie. Prawdziwe odciążenie znaczy dla niej więcej niż najpiękniejsze obietnice bez pokrycia. Zrób i pozwól jej odetchnąć.',
       forbidden: 'Niedotrzymane słowo, udawana bezradność w sprawach domu i umniejszanie jej wysiłku.'
     }
   };
@@ -133,7 +133,7 @@
   window.__JUNGIAN_PROFILES__[8] = {
     sign: 'Strzelec',
     m: {
-      conflict: 'Wystrzeli prawdą jak strzałą, bez dyplomacji, i wychodzi. Gdy czuje duszny ciężar wyrzutów albo kontrolę nad swoim czasem, znika na kilka godzin przewietrzyć głowę i nie odbiera telefonu. Za tą ucieczką stoi lęk przed życiem bez okna.',
+      conflict: 'Wystrzeli prawdą jak strzałą, bez dyplomacji, i wychodzi. Gdy czuje duszny ciężar wyrzutów albo kontrolę nad swoim czasem, znika na kilka godzin przewietrzyć głowę i nie odbiera telefonu. Za tą ucieczką stoi strach, że związek zamieni się w ciasny harmonogram bez własnej przestrzeni.',
       sensory: 'Budzi go spontaniczność i wspólny śmiech. Lubi wyjazd z plecakiem, śmiały plan na weekend i partnera z własną pasją, który nie stoi nad nim z zegarkiem. Droga i horyzont podkręcają chęć bliskości.',
       disarm: 'Nie goń go kolejnymi pytaniami w środku złości. Daj mu godzinę powietrza, a potem wróć do rozmowy lekko i konkretnie, bez ciężkiego tonu. Bez kontroli sam wraca do stołu.',
       forbidden: 'Śledzenie jego lokalizacji, zakazy z zazdrości i gaszenie planów stałym narzekaniem.'
@@ -205,7 +205,7 @@
     },
     'Ogień-Powietrze': {
       title: 'Rozmowa Dolewająca Płomienia',
-      desc: 'Pomysły przeskakują między Wami iskrami między dwoma biegunami. Nuda Wam nie grozi, grozi rozproszenie, gdy tydzień nie ma stałych punktów. Wieczorem wystarczy kwadrans ciszy.'
+      desc: 'Pomysły przeskakują między Wami w sekundę, więc rozmowa rzadko się rwie. Nuda Wam nie grozi, grozi rozproszenie, gdy tydzień nie ma stałych punktów. Wieczorem wystarczy kwadrans ciszy.'
     },
     'Ogień-Woda': {
       title: 'Szybka Burza, Wolna Pamięć',
@@ -263,14 +263,14 @@
     const D = [
       { key: 'HIGH_CHEM_FRIC', title: 'Wysokie Napięcie i Magnetyzm', tpl: 'Przyciąganie działa od pierwszej chwili, choć w zmęczeniu odmienne odruchy szybko podnoszą temperaturę sporu. Iskra nie wygasa, gdy szanujecie własne granice.' },
       { key: 'CHEM_AND_SEC', title: 'Iskra i Spokój pod Jednym Dachem', tpl: 'Zmysłowy żar idzie tu w parze z cichym zaufaniem, dzięki czemu bliskość rośnie bez udawania chłodu. Rzadkie połączenie ognia i bezpieczeństwa.' },
-      { key: 'SAFE_HAVEN', title: 'Cicha Przystań Bez Gier', tpl: 'W tym układzie wygrywa poczucie spokoju i oparcia na lata, warto więc jedynie pilnować wspólnych wieczorów poza stałym grafikiem.' },
+      { key: 'SAFE_HAVEN', title: 'Cicha Przystań Bez Gier', tpl: 'W tym układzie łatwo o zaufanie i stałość, choć w przewidywalnym tygodniu bliskość potrafi po cichu zejść na poziom samej logistyki. Randki poza domem utrzymują tu puls.' },
       { key: 'DEEP_FRIC', title: 'Głębokie Oparcie w Ogniu Różnic', tpl: 'Silna więź emocjonalna trzyma Was blisko, jednak pod presją uruchamiacie inne odruchy obronne i łatwo zahaczyć o dumę.' },
       { key: 'HOT_TRUST', title: 'Żar Startu i Test Zaufania', tpl: 'Ciało reaguje tu szybciej niż gotowość do odsłonięcia własnych obaw, dlatego pełna bliskość dojrzewa wtedy, gdy ${both} odkładacie dystans na progu.' },
       { key: 'STRONG_WILLS', title: 'Dwa Wyraziste Charaktery przy Jednym Stole', tpl: 'Spotkały się dwie silne wole o własnym zdaniu, lecz przy otwartych kartach oraz jasnym podziale ról budujecie zgrany zespół.' },
       { key: 'LOYAL_SPARK', title: 'Wierny Sojusz Szukający Świeżości', tpl: 'Zaufanie wyprzedza tu pierwszy płomień randek, więc przy odrobinie spontaniczności i dotyku tworzycie trwały dom.' },
       { key: 'MAGNET_CAUTIOUS', title: 'Magnetyzm Kontra Ostrożność', tpl: 'Napięcie zmysłów wyprzedza tu gotowość do zwierzeń, dlatego dotrzymane słowo waży więcej niż najpiękniejsza obietnica.' },
       { key: 'SAME_ELEM', title: 'Wspólny Rytm Żywiołu ${elG}', tpl: 'Dzielicie podobny kod reakcji i czytacie się w lot, choć w trudnym tygodniu łatwo odbijać w sobie ten sam upór.' },
-      { key: 'COMPLEMENT', title: 'Zgrany Kontrast Żywiołów', tpl: 'Wasze usposobienia uzupełniają się od pierwszej rozmowy: śmiały impuls Marsa w znaku ${marBGen} spotyka tu spokojne wykończenie detali.' },
+      { key: 'COMPLEMENT', title: 'Zgrany Kontrast Żywiołów', tpl: 'Wasze temperamenty uzupełniają się od pierwszej rozmowy: śmiały impuls Marsa w znaku ${marBGen} spotyka tu spokojne wykończenie detali.' },
       { key: 'CONTRAST', title: 'Spotkanie Odmiennych Światów', tpl: 'Zderzenie żywiołów ${sunElAGen} i ${sunElBGen} wytrąca z utartych nawyków tempem, w jakim podchodzicie do ryzyka i czułości.' }
     ];
     let idx = 10;
@@ -364,7 +364,7 @@
     const L = [
       { title: 'Wysokie Napięcie i Sztuka Granic', body: 'Przy takim przyciąganiu związek rzadko bywa letni, choć ta sama różnica temperamentów, która rozpala ${between}, w zmęczeniu zapala spór o drobiazg. Dojrzałość zaczyna się wtedy, gdy ${both} ustalacie krótką przerwę, zanim złość chwyci kierownicę.' },
       { title: 'Spokojny Grunt i Odwaga Świeżości', body: 'Macie rzadki fundament zaufania w zwykłych sprawach, jednak stały rytm domu potrafi po cichu wypchnąć randki z kalendarza. Wpiszcie je tam z powrotem, razem z uważnym dotykiem.' },
-      { title: 'Dwa Inne Kody Reakcji', body: 'Emocje płyną u Was z różną prędkością: w stresie jedno szuka rozmowy od razu, drugie potrzebuje najpierw ciszy i ciepła. Inne tempo bywa mylone z chłodem. To tylko inna pogoda.' },
+      { title: 'Dwa Inne Kody Reakcji', body: 'Emocje płyną u Was z różną prędkością: w stresie jedno szuka rozmowy od razu, drugie potrzebuje najpierw ciszy i ciepła. Inne tempo bywa mylone z chłodem. To nie brak uczuć — po prostu inaczej regulujecie stres.' },
       { title: 'Głębia Zamiast Gier o Kontrolę', body: 'Ta więź wciąga od pierwszego spotkania i odsłania ukryte lęki, zanim padną najważniejsze pytania. Szczere nazwanie obaw na głos oszczędza nerwów i buduje spokojniejsze zaufanie.' },
       { title: 'Porozumienie Słów i Obecność w Czynach', body: 'Wspólny język łapiecie w locie, lecz bystra dyskusja potrafi przykryć czułość albo przyznanie się do zmęczenia. Po ciężkim dniu więcej znaczy dłoń na ramieniu niż najlepszy argument.' },
       { title: 'Lojalność i Szacunek do Innego Tempa', body: 'To układ na długi dystans łączący chwile naturalnej bliskości z miejscami, w których trzeba wypracować własne zasady bez poprawiania drugiej osoby na swoją modłę. Liczy się uważny gest.' }
@@ -382,10 +382,10 @@
     const between = M ? M.betweenPair(d.nameA, gA, d.nameB, gB) : 'między Wami';
     const { chemistry, security, friction } = d.syn;
     const V = [
-      { title: 'MAGNETYZM Z WYRAŹNYM KIERUNKIEM', summary: 'Zestawienie ${between} łączy gęste przyciąganie z rzadką zbieżnością kierunku życiowego. Od pierwszych dni przestawia kompas Waszych wyborów na długo. Obojętność nie ma tu wstępu.' },
-      { title: 'ŻAR, KTÓRY WYMAGA GRANIC', summary: 'Wysoka temperatura pożądania spotyka tu ostry temperament w sporze, choć pod tarciem bije silna żywotność. Jedno spojrzenie rozgrzewa wieczór, jedno słowo potrafi go przepalić. Takt jest Waszym bezpiecznikiem.' },
-      { title: 'PRZYSTAŃ BUDOWANA NA LATA', summary: 'Zgodność emocji idzie tu w parze z dojrzałą lojalnością Saturna, dając dach, pod którym nikt nie sprawdza cudzych intencji. Czas wyraźnie pracuje na Waszą korzyść.' },
-      { title: 'DWA TEMPERAMENTY, JEDNA PRÓBA DOJRZAŁOŚCI', summary: 'Zestawienie ${between} łączy odmienne nawyki z wyraźną ciekawością siebie, więc różnica reakcji w stresie nie pozwala na letnią wygodę i wymusza szczerość. Wygrywa bliskość.' }
+      { title: 'MAGNETYZM Z WYRAŹNYM KIERUNKIEM', summary: 'Zestawienie ${between} łączy gęste przyciąganie z rzadką zbieżnością kierunku życiowego. Od pierwszych dni przestawia kompas Waszych wyborów i nie zostawia miejsca na letnie półśrodki.' },
+      { title: 'ŻAR, KTÓRY WYMAGA GRANIC', summary: 'Wysoka temperatura pożądania spotyka tu ostry temperament w sporze, choć pod tarciem bije silna żywotność. Jedno spojrzenie rozgrzewa wieczór, jedno słowo potrafi go przepalić — wyczucie granicy decyduje tu o wszystkim.' },
+      { title: 'PRZYSTAŃ BUDOWANA NA LATA', summary: 'Zgodność emocji idzie tu w parze z dojrzałą lojalnością Saturna, dzięki czemu nikt nie musi tracić sił na sprawdzanie cudzych intencji. Czas wyraźnie pracuje na Waszą korzyść.' },
+      { title: 'DWA TEMPERAMENTY, JEDNA PRÓBA DOJRZAŁOŚCI', summary: 'Zestawienie ${between} łączy odmienne nawyki z wyraźną ciekawością siebie, więc różnica reakcji w stresie nie pozwala na wygodne udawanie i wymusza szczerość. Stawka jest wysoka, ale czysta.' }
     ];
     let idx = 3;
     if (chemistry >= 80 && dos.karmaHits >= 2) idx = 0; else if (chemistry >= 78 && friction >= 60) idx = 1;
