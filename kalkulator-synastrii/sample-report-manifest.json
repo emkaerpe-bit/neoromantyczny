@@ -1,0 +1,47 @@
+{
+  "couple": "Zofia × Jakub",
+  "width": 940,
+  "totalHeight": 12359,
+  "files": [
+    {
+      "file": "sample-report-1.jpg",
+      "height": 1600,
+      "bytes": 185153
+    },
+    {
+      "file": "sample-report-2.jpg",
+      "height": 1600,
+      "bytes": 181532
+    },
+    {
+      "file": "sample-report-3.jpg",
+      "height": 1600,
+      "bytes": 198014
+    },
+    {
+      "file": "sample-report-4.jpg",
+      "height": 1600,
+      "bytes": 204162
+    },
+    {
+      "file": "sample-report-5.jpg",
+      "height": 1600,
+      "bytes": 213637
+    },
+    {
+      "file": "sample-report-6.jpg",
+      "height": 1600,
+      "bytes": 207992
+    },
+    {
+      "file": "sample-report-7.jpg",
+      "height": 1600,
+      "bytes": 220164
+    },
+    {
+      "file": "sample-report-8.jpg",
+      "height": 1159,
+      "bytes": 154722
+    }
+  ]
+}

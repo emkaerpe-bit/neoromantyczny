@@ -649,22 +649,12 @@
             <div><strong>Życie pod jednym dachem bez masek <span class="syn-loss-planet">(12 Domów i Kompozyt)</span></strong><p>Pieniądze, wspólne mieszkanie, podział obowiązków i intymność, kiedy mija zauroczenie i zaczyna się zwykły tydzień.</p></div>
           </div>
         </div>
-        <div class="syn-preview-sample" aria-label="Podgląd fragmentu gotowego raportu">
-          <div class="syn-preview-top">
-            <span class="syn-preview-tag">PODGLĄD GOTOWEGO RAPORTU &bull; 7 ROZDZIAŁÓW (~12 STRON A4 PDF)</span>
-            <span class="syn-preview-badge">A4 PDF + EKRAN</span>
-          </div>
-          <div class="syn-preview-doc">
-            <div class="syn-preview-doc-title">${d.nameA} &times; ${d.nameB} — Rozdział V: Bezpiecznik sporu i powrót do bliskości</div>
-            <p class="syn-preview-excerpt">
-              W napięciu Księżyc ${personGenA} (${d.moonA.name}) i Księżyc ${personGenB} (${d.moonB.name}) reagują w innym tempie. Zanim zapadnie chłód, najważniejsze jest nazwanie pierwszej potrzeby bez obrony...
-            </p>
-            <div class="syn-preview-fade">
-              <span>• 3 gotowe zdania przerywające ciche dni</span>
-              <span>• Pełna tabela aspektów + Kosmobiologia 90°</span>
-              <span>• Kalendarz 12 miesięcy i Złoty Kod Wenus</span>
-            </div>
-          </div>
+        <div class="syn-sample-trigger-wrap">
+          <button type="button" class="syn-sample-trigger" id="syn-sample-preview-trigger" aria-haspopup="dialog" aria-expanded="false">
+            <span class="syn-sample-trigger-dot" aria-hidden="true"></span>
+            <span class="syn-sample-trigger-text">Zobacz, jak będzie wyglądać Twój raport</span>
+            <span class="syn-sample-trigger-hint">Najedź lub kliknij &bull; podgląd 7 rozdziałów</span>
+          </button>
         </div>
         <div class="syn-steps-3" aria-label="Jak wygląda zakup">
           <div class="syn-step-item"><strong>1. Wybierasz BLIK lub kartę</strong><span>Bez zakładania konta</span></div>
@@ -1384,6 +1374,7 @@
     };
     if (printTop) printTop.addEventListener('click', triggerPrint);
     if (printBot) printBot.addEventListener('click', triggerPrint);
+    if (typeof window.__INIT_SYN_SAMPLE_PREVIEW__ === 'function') window.__INIT_SYN_SAMPLE_PREVIEW__();
   };
 
   // GLOBAL PORTAL FLOATING TOOLTIP (ALWAYS #1 LAYER ON DOCUMENT.BODY)
