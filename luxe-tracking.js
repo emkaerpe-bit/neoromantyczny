@@ -1,58 +1,50 @@
 (function () {
   'use strict';
-  if (window.__neoHasInlineTracking || window.__neoGlobalTrackingBound) return;
+  if (window.__neoGlobalTrackingBound) return;
   window.__neoGlobalTrackingBound = true;
 
-  var gaDone = false;
+  var clarityBooted = false;
   var fbDone = false;
 
-  function boot(c) {
-    if (!c) return;
-    if (c.analytics && !gaDone) {
-      gaDone = true;
-      window.dataLayer = window.dataLayer || [];
-      if (typeof window.gtag !== 'function') {
-        window.gtag = function () { window.dataLayer.push(arguments); };
-      }
-      if (!window.__neoGtmLoaded) {
-        window.__neoGtmLoaded = true;
-        var gs = document.createElement('script');
-        gs.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-PBP5CDDN';
-        gs.async = true;
-        document.head.appendChild(gs);
-        window.gtag('js', new Date());
-      }
-
+  function bootClarity(c) {
+    if (window.__neoHasInlineTracking) return;
+    if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+    if (!clarityBooted) {
+      clarityBooted = true;
       (function (c2, l, a, r, i, t, y) {
         c2[a] = c2[a] || function () { (c2[a].q = c2[a].q || []).push(arguments); };
         t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
         y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
       })(window, document, 'clarity', 'script', 'vwqhwp92jz');
-
-      try {
-        var rawPath = (location.pathname || '/').replace(/\/index\.html$/i, '/').replace(/\.html$/i, '');
-        var cleanPath = rawPath === '/' ? '/' : rawPath.replace(/\/+$/, '');
-        var pageSlug = cleanPath === '/' ? 'home' : cleanPath.replace(/^\/+/, '');
-        var pageGroup = 'landing';
-        if (cleanPath.indexOf('/kalkulator-') === 0) pageGroup = 'kalkulator';
-        else if (cleanPath === '/blog') pageGroup = 'blog-hub';
-        else if (cleanPath.indexOf('/blog/') === 0) pageGroup = 'blog-artykul';
-        else if (cleanPath.indexOf('/zodiakalny-prezentownik') === 0 || cleanPath.indexOf('/konsultacja-') === 0) pageGroup = 'oferta';
-        else if (cleanPath.indexOf('/sukces-') === 0) pageGroup = 'sukces-zakupu';
-
-        window.clarity('consentv2', {
-          ad_Storage: c.marketing ? 'granted' : 'denied',
-          analytics_Storage: 'granted'
-        });
-        window.clarity('set', 'page_slug', pageSlug);
-        window.clarity('set', 'page_path', cleanPath);
-        window.clarity('set', 'page_group', pageGroup);
-        if (document.title) {
-          window.clarity('set', 'page_title', document.title.replace(/\s*[|–—-]\s*Neoromantyczny.*$/i, '').trim());
-        }
-      } catch (_e) {}
     }
-    if (c.marketing && !fbDone) {
+    try {
+      var rawPath = (location.pathname || '/').replace(/\/index\.html$/i, '/').replace(/\.html$/i, '');
+      var cleanPath = rawPath === '/' ? '/' : rawPath.replace(/\/+$/, '');
+      var pageSlug = cleanPath === '/' ? 'home' : cleanPath.replace(/^\/+/, '');
+      var pageGroup = 'landing';
+      if (cleanPath.indexOf('/kalkulator-') === 0) pageGroup = 'kalkulator';
+      else if (cleanPath === '/blog') pageGroup = 'blog-hub';
+      else if (cleanPath.indexOf('/blog/') === 0) pageGroup = 'blog-artykul';
+      else if (cleanPath.indexOf('/zodiakalny-prezentownik') === 0 || cleanPath.indexOf('/konsultacja-') === 0) pageGroup = 'oferta';
+      else if (cleanPath.indexOf('/sukces-') === 0) pageGroup = 'sukces-zakupu';
+
+      window.clarity('consentv2', {
+        ad_Storage: c && c.marketing ? 'granted' : 'denied',
+        analytics_Storage: c && c.analytics ? 'granted' : 'denied'
+      });
+      window.clarity('set', 'page_slug', pageSlug);
+      window.clarity('set', 'page_path', cleanPath);
+      window.clarity('set', 'page_group', pageGroup);
+      if (document.title) {
+        window.clarity('set', 'page_title', document.title.replace(/\s*[|–—-]\s*Neoromantyczny.*$/i, '').trim());
+      }
+    } catch (_e) {}
+  }
+
+  function boot(c) {
+    if (window.__neoHasInlineTracking) return;
+    bootClarity(c);
+    if (c && c.marketing && !fbDone) {
       fbDone = true;
       !function (f, b, e, v, n, t, s) {
         if (f.fbq) return; n = f.fbq = function () {
@@ -69,48 +61,74 @@
 
   document.addEventListener('click', function (e) {
     var cta = e.target.closest('a[href*="stripe.com"]:not([data-luxe-checkout]):not(.js-open-checkout)');
-    if (!cta || !window.neoConsent) return;
-    var c = window.neoConsent.get();
-    if (!c) return;
+    if (!cta) return;
+    var c = window.neoConsent ? window.neoConsent.get() : null;
     var prod = cta.getAttribute('data-luxe-checkout') || 'prezentownik';
-    if (c.marketing && typeof window.fbq === 'function') {
+    if (c && c.marketing && typeof window.fbq === 'function') {
       window.fbq('track', 'InitiateCheckout', { content_name: prod, currency: 'PLN' });
     }
-    if (c.analytics && typeof window.gtag === 'function') {
+    if (typeof window.gtag === 'function') {
       window.gtag('event', 'begin_checkout', { currency: 'PLN', item_id: prod });
     }
-    if (c.analytics && typeof window.clarity === 'function') {
+    if (typeof window.clarity === 'function') {
       window.clarity('set', 'checkout_product', prod);
       window.clarity('event', 'begin_checkout');
     }
   });
 
-  if (window.neoConsent) window.neoConsent.onChange(boot);
+  if (window.neoConsent) {
+    bootClarity(window.neoConsent.get());
+    window.neoConsent.onChange(boot);
+  }
 
   function bindMicroConversions() {
     var raw = (location.pathname || '/').replace(/\/index\.html$/i, '/').replace(/\.html$/i, '');
     var slug = raw === '/' ? 'home' : raw.replace(/^\/+|\/+$/g, '');
     var isCalc = slug.indexOf('kalkulator-') === 0;
-    var calcSent = false;
+    var calcCount = 0;
     var paywallSent = false;
     var s50 = false;
     var s90 = false;
+    var tooltipCount = 0;
+    var citySelectSent = false;
 
     function fire(name, params) {
-      var c = window.neoConsent ? window.neoConsent.get() : null;
-      if (!c || !c.analytics) return;
       if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
       if (typeof window.clarity === 'function') window.clarity('event', name);
     }
 
-    if (isCalc) {
-      document.addEventListener('submit', function () {
-        if (calcSent) return;
-        calcSent = true;
-        if (typeof window.clarity === 'function') window.clarity('set', 'calculator_used', slug);
-        fire('calculator_submit', { calculator: slug });
-      }, true);
-    }
+    document.addEventListener('submit', function (e) {
+      var form = e.target;
+      if (isCalc || (form && form.id === 'hero-quick-form')) {
+        calcCount += 1;
+        var calcName = (form && form.id === 'hero-quick-form') ? 'hero-quick-chart' : slug;
+        if (typeof window.clarity === 'function') {
+          window.clarity('set', 'calculator_used', calcName);
+          window.clarity('set', 'calculator_runs', String(calcCount));
+        }
+        fire('calculator_submit', { calculator: calcName, run_number: calcCount });
+        if (form && form.id === 'hero-quick-form') fire('hero_chart_calculated', { run_number: calcCount });
+      }
+    }, true);
+
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('.syn-info-pill, .syn-tooltip-btn, [data-syn-tooltip]')) {
+        tooltipCount += 1;
+        if (tooltipCount <= 5) fire('synastry_tooltip_open', { page_slug: slug, count: tooltipCount });
+        return;
+      }
+      if (!citySelectSent && e.target.closest('.syn-autocomplete-item, .neo-city-item, [data-city-option]')) {
+        citySelectSent = true;
+        fire('city_autocomplete_select', { page_slug: slug });
+        return;
+      }
+      var actEl = e.target.closest('#syn-share-btn, #syn-share-whatsapp-btn, #syn-card-916-btn, #syn-print-pdf-top, #syn-print-pdf-bottom');
+      if (actEl) {
+        var actName = actEl.id.replace(/^syn-/, '');
+        fire('report_action', { page_slug: slug, action: actName });
+        if (typeof window.clarity === 'function') window.clarity('event', 'report_action_' + actName);
+      }
+    });
 
     if (typeof IntersectionObserver === 'function') {
       var pwSelector = '[data-luxe-checkout], .js-open-checkout, .paywall-blur, .lock-overlay, #paywall, .locked-section, a[href*="stripe.com"], #syn-loss-gate, #syn-paywall-checkout-btn, .syn-btn-paywall, #syn-locked-dossier';

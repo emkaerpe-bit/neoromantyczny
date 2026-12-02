@@ -52,6 +52,14 @@
   }
 
   function syncGtag(c) {
+    if (typeof window.clarity === 'function') {
+      try {
+        window.clarity('consentv2', {
+          ad_Storage: c && c.marketing ? 'granted' : 'denied',
+          analytics_Storage: c && c.analytics ? 'granted' : 'denied'
+        });
+      } catch (_e) {}
+    }
     if (typeof window.gtag !== 'function') return;
     window.gtag('consent', 'update', {
       analytics_storage: c.analytics ? 'granted' : 'denied',
@@ -63,12 +71,11 @@
     });
   }
 
-  function ensureTrackingLoaded(c) {
-    if (!c || (!c.analytics && !c.marketing) || window.__neoHasInlineTracking) return;
+  function ensureTrackingLoaded() {
     if (document.getElementById('neo-tracking-js')) return;
     var s = document.createElement('script');
     s.id = 'neo-tracking-js';
-    s.src = '/luxe-tracking.js?v=1.3';
+    s.src = '/luxe-tracking.js?v=1.4';
     document.head.appendChild(s);
   }
 
@@ -258,7 +265,8 @@
 
   function init() {
     var cur = readConsent();
-    if (cur) { syncGtag(cur); ensureTrackingLoaded(cur); }
+    ensureTrackingLoaded();
+    if (cur) { syncGtag(cur); }
     else showBanner();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
