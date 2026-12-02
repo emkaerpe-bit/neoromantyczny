@@ -1137,11 +1137,6 @@
         }
         openStripeCheckout();
       });
-      mountEl.querySelectorAll('.syn-loss-item').forEach((item) => {
-        item.addEventListener('click', () => {
-          if (!isReportUnlocked) paywallBtn.click();
-        });
-      });
     }
 
     const stripeModal = document.getElementById('syn-stripe-modal');
