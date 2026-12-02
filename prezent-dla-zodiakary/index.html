@@ -200,6 +200,31 @@
         .custom-scrollbar::-webkit-scrollbar-thumb:hover {
             background: #C9A84C66;
         }
+        .neo-atelier-book-frame {
+            position: relative;
+            z-index: 10;
+            width: min(100%, 260px);
+            margin-left: auto;
+            margin-right: auto;
+            overflow: hidden;
+            line-height: 0;
+            background: #0B0B10;
+            border-radius: 14px;
+            border: 1px solid rgba(201, 168, 76, 0.36);
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.72), 0 0 32px rgba(201, 168, 76, 0.24);
+            animation: neoFloat 6s ease-in-out infinite;
+        }
+        .neo-atelier-book {
+            display: block;
+            width: 100%;
+            height: auto;
+            transform: scale(1.08);
+            transform-origin: center center;
+        }
+        @keyframes neoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
     </style>
 <style>
 @keyframes heroFadeIn {
@@ -359,12 +384,14 @@
                 </div>
             </div>
             
-            <div class="flex-1 w-full max-w-[16rem] sm:max-w-xs lg:max-w-sm hero-element relative mt-20 lg:mt-0 lg:ml-12 mx-auto pt-10 lg:pt-0">
+            <div class="flex-1 w-full max-w-[260px] hero-element relative mt-20 lg:mt-0 lg:ml-12 mx-auto pt-10 lg:pt-0">
                 <div class="absolute inset-0 bg-primary/20 blur-[80px] rounded-full"></div>
-                <picture class="relative z-10 w-full h-auto drop-shadow-2xl floating-mockup">
-                    <source srcset="/hero_mockup.webp" type="image/webp">
-                    <img src="/hero_mockup.png" alt="Zodiakalny Prezentownik – Prezent dla zodiakary dopasowany do znaku zodiaku" width="364" height="570" loading="eager" fetchpriority="high" decoding="async" class="w-full h-auto" style="clip-path: inset(3px 0 3px 0);" />
-                </picture>
+                <div class="neo-atelier-book-frame">
+                    <picture class="block w-full h-auto">
+                        <source srcset="/hero_mockup.webp" type="image/webp">
+                        <img src="/hero_mockup.png" alt="Zodiakalny Prezentownik – Prezent dla zodiakary dopasowany do znaku zodiaku" width="364" height="570" loading="eager" fetchpriority="high" decoding="async" class="neo-atelier-book" />
+                    </picture>
+                </div>
             </div>
         </div>
     </section>
