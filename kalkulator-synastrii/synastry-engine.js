@@ -86,12 +86,19 @@
     const baseClean = clean.replace(/\s*\([^)]*\)\s*$/, '').trim() || clean;
     const nk = normCityKey(baseClean);
 
-    // 1. Sprawdź bazę ACG_CITIES_DB jeśli załadowana (240+ miast Polski i świata)
+    // 1. Sprawdź bazy miast (ACG_CITIES_DB z polskimi egzonimami + SYNASTRY_CITIES_DB 36k+ miast PL/Świat)
+    const pools = [];
     if (typeof window !== 'undefined' && window.ACG_CITIES_DB && Array.isArray(window.ACG_CITIES_DB.allCities)) {
-      const pool = window.ACG_CITIES_DB.allCities;
-      const exactDb = pool.find(c => normCityKey(c.name) === nk);
+      pools.push(window.ACG_CITIES_DB.allCities);
+    }
+    if (typeof window !== 'undefined' && window.SYNASTRY_CITIES_DB && Array.isArray(window.SYNASTRY_CITIES_DB.allCities)) {
+      pools.push(window.SYNASTRY_CITIES_DB.allCities);
+    }
+    for (let p = 0; p < pools.length; p++) {
+      const pool = pools[p];
+      const exactDb = pool.find(c => (c._n || normCityKey(c.name)) === nk);
       const match = exactDb || (nk.length >= 3 ? pool.find(c => {
-        const cn = normCityKey(c.name);
+        const cn = c._n || normCityKey(c.name);
         return cn.startsWith(nk) || (cn.length >= 3 && nk.startsWith(cn));
       }) : null);
       if (match) return { id: nk, name: match.name, lat: match.lat, lon: match.lon, tz: match.tz || 'Europe/Warsaw', group: match.isPL ? 'Polska' : 'Zagranica' };
@@ -1293,9 +1300,14 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
       let matches = [];
       let activeIdx = -1;
 
+      let cachedPool = null;
       function getPool() {
-        if (window.ACG_CITIES_DB && Array.isArray(window.ACG_CITIES_DB.allCities) && window.ACG_CITIES_DB.allCities.length) {
-          return window.ACG_CITIES_DB.allCities;
+        if (cachedPool && cachedPool.length > 500) return cachedPool;
+        const acg = (window.ACG_CITIES_DB && Array.isArray(window.ACG_CITIES_DB.allCities)) ? window.ACG_CITIES_DB.allCities : [];
+        const syn = (window.SYNASTRY_CITIES_DB && Array.isArray(window.SYNASTRY_CITIES_DB.allCities)) ? window.SYNASTRY_CITIES_DB.allCities : [];
+        if (acg.length || syn.length) {
+          cachedPool = acg.concat(syn);
+          return cachedPool;
         }
         return (window.__SYNASTRY_ASTRO__ && window.__SYNASTRY_ASTRO__.SYNASTRY_CITIES) || [];
       }
@@ -1309,12 +1321,23 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
         } else {
           const starts = [];
           const contains = [];
-          pool.forEach(c => {
-            const nName = norm(c.name);
-            const nCountry = norm(c.country || c.group || 'Polska');
-            if (nName.startsWith(q)) starts.push(c);
-            else if (nName.includes(q) || nCountry.includes(q)) contains.push(c);
-          });
+          const seen = new Set();
+          for (let i = 0; i < pool.length; i++) {
+            const c = pool[i];
+            const nName = c._n || norm(c.name);
+            const nCountry = c._c || norm(c.shortCountry || c.country || c.group || 'Polska');
+            const isStart = nName.startsWith(q);
+            if (!isStart && !nName.includes(q) && !nCountry.includes(q)) continue;
+            const dedupKey = `${nName}|${nCountry}`;
+            if (seen.has(dedupKey)) continue;
+            seen.add(dedupKey);
+            if (isStart) {
+              starts.push(c);
+              if (starts.length >= 18) break;
+            } else if (contains.length < 18) {
+              contains.push(c);
+            }
+          }
           matches = starts.concat(contains).slice(0, 18);
         }
         activeIdx = matches.length ? 0 : -1;
