@@ -348,25 +348,25 @@
 
 
   const WHEEL_SIGN_INFO = [
-    { name: 'Baran', glyph: '♈', elem: 'Ogień • Kardynalny', meaning: 'Bezpośredniość, szybka iskra i potrzeba własnej przestrzeni.' },
-    { name: 'Byk', glyph: '♉', elem: 'Ziemia • Stały', meaning: 'Spokojny dotyk, zmysłowość i wierność sprawdzonym wyborom.' },
-    { name: 'Bliźnięta', glyph: '♊', elem: 'Powietrze • Zmienny', meaning: 'Żywa rozmowa, cięty żart i ciekawość drugiej osoby.' },
-    { name: 'Rak', glyph: '♋', elem: 'Woda • Kardynalny', meaning: 'Czułe wyczucie nastroju i silna potrzeba własnego domu.' },
-    { name: 'Lew', glyph: '♌', elem: 'Ogień • Stały', meaning: 'Wyrazista obecność, szczodry gest i duma z bliskiej osoby.' },
-    { name: 'Panna', glyph: '♍', elem: 'Ziemia • Zmienny', meaning: 'Dyskretna troska, pamięć o szczegółach i konkretna pomoc.' },
-    { name: 'Waga', glyph: '♎', elem: 'Powietrze • Kardynalny', meaning: 'Takt, smak i szukanie równej miary w rozmowie.' },
-    { name: 'Skorpion', glyph: '♏', elem: 'Woda • Stały', meaning: 'Prawda bez zasłon, głębokie zaufanie i silny magnetyzm.' },
-    { name: 'Strzelec', glyph: '♐', elem: 'Ogień • Zmienny', meaning: 'Wspólny horyzont, ruch i oddech bez ciasnych ram.' },
-    { name: 'Koziorożec', glyph: '♑', elem: 'Ziemia • Stały', meaning: 'Konsekwencja na lata, ciężar danego słowa i spokojne oparcie.' },
-    { name: 'Wodnik', glyph: '♒', elem: 'Powietrze • Stały', meaning: 'Partnerska przyjaźń, świeża myśl i szacunek dla odrębności.' },
-    { name: 'Ryby', glyph: '♓', elem: 'Woda • Zmienny', meaning: 'Ciche wyczucie, łagodność i wyrozumiałość bez udawania.' }
+    { name: 'Baran', glyph: '♈', elem: 'Ogień • Kardynalny', meaning: 'Otwarty ruch, szybka iskra i wyraźna potrzeba swobody.' },
+    { name: 'Byk', glyph: '♉', elem: 'Ziemia • Stały', meaning: 'Niespieszny dotyk, zmysłowość i wierność raz wybranym ludziom.' },
+    { name: 'Bliźnięta', glyph: '♊', elem: 'Powietrze • Zmienny', meaning: 'Bystra rozmowa, cięty dowcip i żywa ciekawość partnera.' },
+    { name: 'Rak', glyph: '♋', elem: 'Woda • Kardynalny', meaning: 'Czułe czytanie nastroju oraz silna potrzeba bezpiecznego dachu.' },
+    { name: 'Lew', glyph: '♌', elem: 'Ogień • Stały', meaning: 'Wyraźna obecność, hojny gest i duma z ukochanej osoby.' },
+    { name: 'Panna', glyph: '♍', elem: 'Ziemia • Zmienny', meaning: 'Dyskretna uważność, pamięć o szczegółach i konkretne odciążenie.' },
+    { name: 'Waga', glyph: '♎', elem: 'Powietrze • Kardynalny', meaning: 'Klasa, wyczucie miary i szukanie równego głosu w dialogu.' },
+    { name: 'Skorpion', glyph: '♏', elem: 'Woda • Stały', meaning: 'Szczerość bez zasłon, bezkompromisowe zaufanie i silne przyciąganie.' },
+    { name: 'Strzelec', glyph: '♐', elem: 'Ogień • Zmienny', meaning: 'Daleki horyzont, droga i oddech bez ciasnych ograniczeń.' },
+    { name: 'Koziorożec', glyph: '♑', elem: 'Ziemia • Stały', meaning: 'Wytrwałość na lata, powaga obietnicy i spokojny grunt.' },
+    { name: 'Wodnik', glyph: '♒', elem: 'Powietrze • Stały', meaning: 'Przyjaźń w parze, niezależna myśl i szacunek dla odrębności.' },
+    { name: 'Ryby', glyph: '♓', elem: 'Woda • Zmienny', meaning: 'Ciche wyczucie chwili, miękkość i łagodność bez masek.' }
   ];
 
   const WHEEL_BODY_DEFS = {
-    sun: { label: 'Słońce', role: 'Rdzeń tożsamości, kierunek decyzji i życiowa energia.' },
-    moon: { label: 'Księżyc', role: 'Świat emocji, nawyki domowe i potrzeba spokoju.' },
-    venus: { label: 'Wenus', role: 'Kod zmysłów, smak codzienności i styl okazywania czułości.' },
-    mars: { label: 'Mars', role: 'Temperatura pożądania, inicjatywa i reakcja w sporze.' }
+    sun: { label: 'Słońce', role: 'Rdzeń tożsamości, kierunek wyborów i życiowy napęd.' },
+    moon: { label: 'Księżyc', role: 'Strefa emocji, domowe odruchy i potrzeba ukojenia.' },
+    venus: { label: 'Wenus', role: 'Zmysłowość, gust i sposób okazywania czułości.' },
+    mars: { label: 'Mars', role: 'Siła pożądania, inicjatywa i reakcja w sporze.' }
   };
 
   function renderBiWheelSvg(chartA, chartB, aspects, nameA = 'Osoba A', nameB = 'Osoba B') {
@@ -473,7 +473,7 @@
         <g class="syn-wheel-hit" tabindex="0" role="button"
            data-type="planet"
            data-person="${safeA}"
-           data-role="Biel (Ty)"
+           data-role="Biel (Pierwsza osoba)"
            data-label="${def.label}"
            data-glyph="${p.g}"
            data-sign="${sign.name}"
@@ -512,7 +512,7 @@
         <g class="syn-wheel-hit" tabindex="0" role="button"
            data-type="planet"
            data-person="${safeB}"
-           data-role="Złoto (Partner)"
+           data-role="Złoto (Bliska osoba)"
            data-label="${def.label}"
            data-glyph="${p.g}"
            data-sign="${sign.name}"
@@ -543,7 +543,7 @@
 // Part 2: Profile prezentowe ładowane z synastry-texts-pro.js
 const SYNASTRY_PROFILES = (typeof window !== 'undefined' && window.__SYN_GIFT_PROFILES__) || [];
 
-const DEFAULT_WHEEL_HINT = '✦ Dotknij wybranej planety, znaku albo linii aspektu na kole, by odczytać jej rolę między Wami';
+const DEFAULT_WHEEL_HINT = '✦ Dotknij planety, znaku albo linii aspektu na kole, aby odczytać jej rolę w Waszej dynamice';
 
 function escapeHtmlSyn(s) {
   return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -594,10 +594,10 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
   const sunNounB    = isFemB ? `Urodzeniowe Słońce partnerki` : `Urodzeniowe Słońce partnera`;
 
   const jungianDiag = (typeof window !== 'undefined' && window.__GENERATE_JUNGIAN_DIAGNOSIS__ && window.__GENERATE_JUNGIAN_DIAGNOSIS__(d)) || {
-    title: 'Spotkanie Dwóch Temperamentów',
-    hook: 'Ten układ zestawia dwie odrębne natury i daje duży potencjał bliskości w zwykłych sytuacjach dnia. Gdy nauczycie się czytać różnicę swojego tempa bez urazy, codzienne spięcia zamieniają się w trwałe zaufanie.',
+    title: 'Zderzenie Dwóch Rytmów',
+    hook: 'Ten układ łączy dwa różne temperamenty, które mają duży potencjał, by uzupełniać się w zwykłych sytuacjach. Gdy przestajecie ścigać się na tempo, drobne spięcia zmieniają się w trwałą ufność.',
     moonTitle: 'Odruch Emocji na Co Dzień',
-    moonDesc: 'Domowa bliskość krzepnie tutaj dzięki prostym umowom i szacunkowi dla własnych granic.'
+    moonDesc: 'Domowa bliskość krzepnie tutaj przez jasne ustalenia oraz szacunek dla własnych granic.'
   };
 
   const ascTextB = cB.asc !== null ? `${ZODIAC_GLYPHS_MAP(cB.asc)}` : 'Brak godziny';
@@ -647,12 +647,12 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
     <div class="syn-grid-2">
       <!-- KARTA LEWA: EMOCJE I REAKCJA NA KRYZYS -->
       <div class="syn-card">
-        <div class="syn-card-tag" style="color:#C9A96E;letter-spacing:0.14em;">✦ REAKCJA NA NAPIĘCIE I STRES</div>
+        <div class="syn-card-tag" style="color:#C9A96E;letter-spacing:0.14em;">✦ ODRUCH W KRYZYSIE I NAPIĘCIE</div>
         <h3 class="syn-card-heading" style="color:#FAF8F5;">Skąd bierze się chłód pod wspólnym dachem?</h3>
         
         <div style="margin-bottom:1.25rem;padding-bottom:1.15rem;border-bottom:1px solid rgba(255,255,255,0.06);">
           <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#C9A96E;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.45rem;">
-            <strong>${safeNameA}</strong> • Księżyc w znaku ${moonA.gen} <span class="syn-glyph">${moonA.glyph}</span> • Mars w znaku ${marA.gen}
+            <strong>${safeNameA}</strong> • Księżyc: ${moonA.name} <span class="syn-glyph">${moonA.glyph}</span> • Mars: ${marA.name}
           </div>
           <p style="font-size:0.92rem;line-height:1.7;color:rgba(250,248,245,0.88);margin:0;">
             ${jProfMoonA.conflict}
@@ -661,7 +661,7 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
 
         <div style="margin-bottom:1.25rem;">
           <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#C9A96E;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.45rem;">
-            <strong>${safeNameB}</strong> • Księżyc w znaku ${moonB.gen} <span class="syn-glyph">${moonB.glyph}</span> • Mars w znaku ${marB.gen}
+            <strong>${safeNameB}</strong> • Księżyc: ${moonB.name} <span class="syn-glyph">${moonB.glyph}</span> • Mars: ${marB.name}
           </div>
           <p style="font-size:0.92rem;line-height:1.7;color:rgba(250,248,245,0.88);margin:0;">
             ${jProfMoonB.conflict}
@@ -672,7 +672,7 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
 
         <div style="padding:0.95rem 1.15rem;background:rgba(201,169,110,0.06);border-left:3px solid #C9A96E;border-radius:0.75rem;margin-top:1.25rem;">
           <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#C9A96E;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.35rem;font-weight:600;">
-            ✦ Co zamyka otwartość ${(window.SynPlMorphology && window.SynPlMorphology.atPerson(nameB, effectiveGenderB)) || escapeHtmlSyn(nameB)}:
+            ✦ Co zamyka serce ${(window.SynPlMorphology && window.SynPlMorphology.atPerson(nameB, effectiveGenderB)) || escapeHtmlSyn(nameB)}:
           </div>
           <p style="font-size:0.86rem;line-height:1.6;color:rgba(250,248,245,0.85);margin:0;">
             ${jProfMoonB.forbidden || 'Chłód, cynizm i nielojalność.'}
@@ -682,7 +682,7 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
 
       <!-- KARTA PRAWA: POŻĄDANIE I ZMYSŁY -->
       <div class="syn-card">
-        <div class="syn-card-tag" style="color:#C9A96E;letter-spacing:0.14em;">✦ ARCHITEKTURA POŻĄDANIA & BLISKOŚĆ</div>
+        <div class="syn-card-tag" style="color:#C9A96E;letter-spacing:0.14em;">✦ TEMPERAMENT, ZMYSŁY I BLISKOŚĆ</div>
         <h3 class="syn-card-heading" style="color:#FAF8F5;">${loveTitleB}</h3>
         
         <div class="syn-mono-meta" style="font-size:0.86rem;line-height:1.6;color:rgba(250,248,245,0.7);margin-bottom:1.15rem;font-family:'JetBrains Mono',monospace;">
@@ -697,7 +697,7 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
 
         <div style="padding:1rem 1.25rem;background:rgba(201,169,110,0.08);border:1px solid rgba(201,169,110,0.3);border-radius:0.85rem;margin-top:1.25rem;">
           <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#C9A96E;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.35rem;">
-            ✦ Co zdejmuje napięcie ${(window.SynPlMorphology && window.SynPlMorphology.atPerson(nameB, effectiveGenderB)) || escapeHtmlSyn(nameB)}:
+            ✦ Co rozluźnia obronę ${(window.SynPlMorphology && window.SynPlMorphology.atPerson(nameB, effectiveGenderB)) || escapeHtmlSyn(nameB)}:
           </div>
           <p style="font-size:0.88rem;line-height:1.6;color:rgba(250,248,245,0.9);margin:0;">
             ${jProfVenB.disarm || jProfSunB.openKey}
@@ -708,10 +708,10 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
 
     <!-- 4. KARTA ARCHITEKTURY RELACJI -->
     <div class="syn-card" style="margin-top: 1.5rem; border-color: rgba(201,169,110,0.2); background: linear-gradient(180deg, rgba(20,20,28,0.7) 0%, rgba(12,12,18,0.7) 100%);">
-      <div class="syn-card-tag" style="letter-spacing:0.15em;color:#C9A96E;">✦ ARCHITEKTURA RELACJI: CO NAPRAWDĘ WAS TRZYMA?</div>
-      <h3 class="syn-card-heading" style="color:#FAF8F5;border:none;margin-bottom:0.65rem;">Co decyduje o trwałości po pierwszym zauroczeniu?</h3>
+      <div class="syn-card-tag" style="letter-spacing:0.15em;color:#C9A96E;">✦ ARCHITEKTURA RELACJI • CO NAPRAWDĘ WAS SCALA?</div>
+      <h3 class="syn-card-heading" style="color:#FAF8F5;border:none;margin-bottom:0.65rem;">Co rozstrzyga o trwałości, gdy opadnie pierwszy zachwyt?</h3>
       <p style="font-size:0.95rem;line-height:1.75;color:rgba(250,248,245,0.88);margin:0;">
-        Ten układ pokazuje zarazem Wasz twardy punkt oparcia i miejsca, w których dawna ostrożność miesza się z chęcią bliskości. Kiedy wracacie do spokojnej rozmowy po gorszym dniu, różnice temperamentu stają się źródłem siły. Najlepiej działa tu rezygnacja z poprawiania drugiej osoby na własny wzór i zwykła słowność w codziennych sprawach.
+        Ten układ pokazuje zarówno Wasz najmocniejszy punkt, jak i miejsca, w których dawna nieufność ściera się z głodem bliskości. Kiedy po trudnym dniu umiecie usiąść do spokojnej rozmowy, odmienny temperament staje się atutem zamiast źródłem ciągłych spięć. Najlepiej procentuje tu rezygnacja z przerabiania partnera na własną modłę oraz zwykła słowność w bieżących sprawach.
       </p>
     </div>
   `;
@@ -720,7 +720,7 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
   container.innerHTML = `
     <!-- 1. GŁÓWNA DIAGNOZA WIĘZI -->
     <div class="syn-card syn-jungian-hero-card" style="margin-bottom: 2rem; border-color: rgba(201,169,110,0.35); background: linear-gradient(180deg, rgba(24,24,32,0.96) 0%, rgba(13,13,19,0.96) 100%); box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(201,169,110,0.1);">
-      <div class="syn-card-tag" style="letter-spacing:0.18em;color:#C9A96E;">✦ GŁĘBIA RELACJI & DIAGNOZA WIĘZI</div>
+      <div class="syn-card-tag" style="letter-spacing:0.18em;color:#C9A96E;">✦ PORTRET WIĘZI • GŁÓWNA DIAGNOZA</div>
       <h2 class="syn-card-heading" style="font-size:1.6rem;color:#FAF8F5;border:none;padding-bottom:0.25rem;margin-bottom:0.75rem;line-height:1.3;">
         ${jungianDiag.title}
       </h2>
@@ -729,7 +729,7 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
       </p>
       <div style="padding:1.15rem 1.35rem;background:rgba(201,169,110,0.06);border-left:3px solid #C9A96E;border-radius:0.75rem;">
         <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#C9A96E;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.35rem;">
-          PRAWDA O ŚWIECIE EMOCJONALNYM (${moonA.name} &times; ${moonB.name})
+          EMOCJONALNY PUNKT CIĘŻKOŚCI (${moonA.name} &times; ${moonB.name})
         </div>
         ${jungianDiag.moonLegend ? `<div class="syn-mono-meta" style="font-family:'Inter',sans-serif;font-size:0.82rem;color:rgba(250,248,245,0.76);margin-bottom:0.55rem;padding-bottom:0.45rem;border-bottom:1px solid rgba(201,169,110,0.16);line-height:1.5;">${jungianDiag.moonLegend}</div>` : ''}
         <p style="font-size:0.92rem;line-height:1.65;color:rgba(250,248,245,0.85);margin:0;">
@@ -742,7 +742,7 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
     <div class="syn-card" style="margin-bottom: 2rem;">
       <div class="syn-grid-2" style="align-items:center; margin-bottom:0;">
         <div>
-          <div class="syn-card-tag">PODWÓJNE KOŁO SYNASTRYCZNE (BI-WHEEL)</div>
+          <div class="syn-card-tag">PODWÓJNE KOŁO KOSMOGRAMÓW (BI-WHEEL)</div>
           <h3 class="syn-card-heading" style="border:none;padding-bottom:0.2rem;margin-bottom:0.35rem;">${safeNameA} <span style="color:#C9A96E;">&times;</span> ${safeNameB}</h3>
           <p style="font-size:0.8rem;color:rgba(250,248,245,0.62);margin-bottom:0.85rem;line-height:1.5;">
             Biel: <strong>${safeNameA}</strong> (${cityInfoA}) • Złoto: <strong>${safeNameB}</strong> (${cityInfoB})
@@ -759,20 +759,20 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
           <div class="syn-no-print" style="text-align:center;margin-top:1.1rem;display:flex;gap:0.6rem;justify-content:center;flex-wrap:wrap;">
             <button type="button" id="syn-share-link-btn" class="syn-btn-secondary" aria-live="polite" style="padding:0.55rem 1.15rem;font-size:10.5px;display:inline-flex;align-items:center;gap:6px;position:relative;">
               <svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;pointer-events:none;" aria-hidden="true"><path d="M13 19l6-6" stroke-width="1.35"/><path d="M10.5 14.5l-3 3a4.2 4.2 0 0 0 6 6l3-3" stroke-width="1.55"/><path d="M21.5 17.5l3-3a4.2 4.2 0 0 0-6-6l-3 3" stroke-width="1.55"/></svg>
-              <span id="syn-share-link-label" style="pointer-events:none;">Skopiuj link</span>
+              <span id="syn-share-link-label" style="pointer-events:none;">Skopiuj adres</span>
             </button>
             <a id="syn-share-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="syn-btn-secondary" style="padding:0.55rem 1.15rem;font-size:10.5px;color:#34D399;border-color:rgba(52,211,153,0.35);text-decoration:none;display:inline-flex;align-items:center;gap:6px;background:rgba(52,211,153,0.08);border-radius:9999px;font-family:'Inter',sans-serif;font-weight:600;letter-spacing:0.05em;transition:all 0.25s ease;">
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none;"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>
-              <span style="pointer-events:none;">Wyślij na WhatsApp</span>
+              <span style="pointer-events:none;">Udostępnij na WhatsApp</span>
             </a>
           </div>
           <div id="syn-share-feedback" class="syn-no-print" aria-live="polite" style="display:none;text-align:center;margin-top:0.55rem;font-size:0.76rem;color:#34D399;font-family:'JetBrains Mono',monospace;"></div>
         </div>
         <div>
-          <div class="syn-card-tag">INDEKSY DYNAMIKI RELACJI</div>
+          <div class="syn-card-tag">WSKAŹNIKI TEMPERAMENTU PARY</div>
           <div style="margin-bottom:1.25rem; margin-top:0.75rem;">
             <div style="display:flex;justify-content:space-between;font-size:0.9rem;font-weight:600;">
-              <span>Magnetyzm i Chemia (Wenus–Mars)</span>
+              <span>Chemia i Przyciąganie (Wenus–Mars)</span>
               <span style="color:#C9A96E;font-family:'JetBrains Mono',monospace;">${syn.chemistry}%</span>
             </div>
             <div class="syn-bar-track"><div class="syn-bar-fill" style="width:${syn.chemistry}%;background:linear-gradient(90deg,#C9A96E,#FDE68A);"></div></div>
@@ -780,7 +780,7 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
 
           <div style="margin-bottom:1.25rem;">
             <div style="display:flex;justify-content:space-between;font-size:0.9rem;font-weight:600;">
-              <span>Bezpieczeństwo Emocjonalne (Księżyc–Słońce)</span>
+              <span>Bezpieczne Oparcie (Księżyc–Słońce)</span>
               <span style="color:#34D399;font-family:'JetBrains Mono',monospace;">${syn.security}%</span>
             </div>
             <div class="syn-bar-track"><div class="syn-bar-fill" style="width:${syn.security}%;background:linear-gradient(90deg,#059669,#34D399);"></div></div>
@@ -788,7 +788,7 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
 
           <div style="margin-bottom:1.5rem;">
             <div style="display:flex;justify-content:space-between;font-size:0.9rem;font-weight:600;">
-              <span>Indeks Tarcia i Napięcia (Mars–Księżyc)</span>
+              <span>Napięcie i Tarcie (Mars–Księżyc)</span>
               <span style="color:#FB7185;font-family:'JetBrains Mono',monospace;">${syn.friction}%</span>
             </div>
             <div class="syn-bar-track"><div class="syn-bar-fill" style="width:${syn.friction}%;background:linear-gradient(90deg,#E11D48,#FB7185);"></div></div>
@@ -909,7 +909,7 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
 
   const waBtn = document.getElementById('syn-share-whatsapp-btn');
   if (waBtn) {
-    const waText = `Sprawdź nasz kosmogram partnerski (${nameA} × ${nameB}): Chemia ${syn.chemistry}%, Stabilność ${syn.security}%. Zobacz bi-wheel i naszą synastrię: ${shareUrl}`;
+    const waText = `Zobacz nasz układ kosmogramów (${nameA} × ${nameB}): Chemia ${syn.chemistry}%, Oparcie ${syn.security}%. Sprawdź podwójne koło i pełną synastrię: ${shareUrl}`;
     waBtn.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(waText)}`;
   }
 
@@ -952,10 +952,10 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
           <span style="opacity:0.85;font-size:0.75rem;">${p.sign} (${p.deg}) • ${p.role}</span>`;
         infoHtml = `
           <div class="syn-wib-header">
-            <span class="syn-wib-title" style="color:${color};">${p.person} • ${p.glyph} ${p.label} w znaku ${p.sign} (${p.deg})</span>
+            <span class="syn-wib-title" style="color:${color};">${p.person} • ${p.glyph} ${p.label}: ${p.sign} (${p.deg})</span>
             <span class="syn-wib-tag" style="color:${color};font-family:'JetBrains Mono',monospace;">${p.role}</span>
           </div>
-          <div class="syn-wib-body"><strong>Rola w Synastrii:</strong> ${p.meaning}</div>`;
+          <div class="syn-wib-body"><strong>Działanie między Wami:</strong> ${p.meaning}</div>`;
       } else if (type === 'sign') {
         const s = hit.dataset;
         popHtml = `
@@ -963,7 +963,7 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
           <span style="opacity:0.85;font-size:0.75rem;">${s.elem}</span>`;
         infoHtml = `
           <div class="syn-wib-header">
-            <span class="syn-wib-title" style="color:#C9A96E;">Znak Zodiaku: ${s.glyph} ${s.name}</span>
+            <span class="syn-wib-title" style="color:#C9A96E;">Znak: ${s.glyph} ${s.name}</span>
             <span class="syn-wib-tag" style="color:var(--champagne);font-family:'JetBrains Mono',monospace;">${s.elem}</span>
           </div>
           <div class="syn-wib-body">${s.meaning}</div>`;
@@ -1163,41 +1163,41 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
         <header class="syn-hero">
           <div class="syn-badge"><span class="syn-glyph">✦</span> Magia dzieje się Teraz</div>
           <h2 class="syn-title">Chemia czy <em>Toksyczność?</em></h2>
-          <p class="syn-subtitle">Wpisz daty urodzenia obojga (godzina i miasto są opcjonalne — odblokowują Ascendent i 12 Domów). Obliczamy rzeczywiste aspekty planetarne między Waszymi kosmogramami.</p>
+          <p class="syn-subtitle">Wpisz daty urodzenia obojga (godzina i miasto są opcjonalne — otwierają Ascendent oraz 12 Domów). Wyliczamy rzeczywiste kąty między Waszymi kosmogramami.</p>
         </header>
 
         <form id="syn-form" onsubmit="return false;">
           <div class="syn-grid-2">
             <section class="syn-card">
-              <div class="syn-card-tag">OSOBA PIERWSZA (TY)</div>
-              <h3 class="syn-card-heading">Twój Kosmogram</h3>
+              <div class="syn-card-tag">OSOBA PIERWSZA</div>
+              <h3 class="syn-card-heading">Pierwszy Kosmogram</h3>
               <div class="syn-field">
-                <label class="syn-label">Twoja Płeć *</label>
+                <label class="syn-label">Płeć *</label>
                 <div class="syn-gender-group" id="gender-group-A">
                   <button type="button" class="syn-gender-btn ${genderA === 'f' ? 'active' : ''}" data-gender="f"><span class="syn-glyph">♀</span> Kobieta</button>
                   <button type="button" class="syn-gender-btn ${genderA === 'm' ? 'active' : ''}" data-gender="m"><span class="syn-glyph">♂</span> Mężczyzna</button>
                 </div>
               </div>
               <div class="syn-field">
-                <label class="syn-label" for="nameA">Twoje Imię</label>
+                <label class="syn-label" for="nameA">Imię pierwszej osoby</label>
                 <input class="syn-input" id="nameA" type="text" value="${escapeHtmlSyn(init.nameA)}" />
               </div>
               <div class="syn-field">
-                <label class="syn-label" for="dateA">Data Urodzenia *</label>
+                <label class="syn-label" for="dateA">Data urodzenia *</label>
                 <div class="syn-input-relative">
                   <input class="syn-input syn-input-with-icon" id="dateA" type="date" value="${escapeHtmlSyn(init.dateA)}" required />
                   <svg class="syn-input-pin" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
                 </div>
               </div>
               <div class="syn-field">
-                <label class="syn-label" for="timeA">Godzina Urodzenia</label>
+                <label class="syn-label" for="timeA">Godzina urodzenia</label>
                 <div class="syn-input-relative">
                   <input class="syn-input syn-input-with-icon" id="timeA" type="time" value="${escapeHtmlSyn(init.timeA)}" />
                   <svg class="syn-input-pin" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>
                 </div>
               </div>
               <div class="syn-field">
-                <label class="syn-label" for="cityA">Miejsce Narodzin</label>
+                <label class="syn-label" for="cityA">Miasto urodzenia</label>
                 <div class="syn-input-relative">
                   <input class="syn-input syn-input-with-icon" id="cityA" type="text" value="${escapeHtmlSyn(init.cityA || '')}" autocomplete="off" />
                   <svg class="syn-input-pin" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
@@ -1207,35 +1207,35 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
             </section>
 
             <section class="syn-card">
-              <div class="syn-card-tag">OSOBA DRUGA (PARTNER / PARTNERKA)</div>
+              <div class="syn-card-tag">OSOBA DRUGA</div>
               <h3 class="syn-card-heading">Kosmogram Partnera</h3>
               <div class="syn-field">
-                <label class="syn-label">Płeć Partnera / Partnerki *</label>
+                <label class="syn-label">Płeć partnera / partnerki *</label>
                 <div class="syn-gender-group" id="gender-group-B">
                   <button type="button" class="syn-gender-btn ${genderB === 'f' ? 'active' : ''}" data-gender="f"><span class="syn-glyph">♀</span> Kobieta</button>
                   <button type="button" class="syn-gender-btn ${genderB === 'm' ? 'active' : ''}" data-gender="m"><span class="syn-glyph">♂</span> Mężczyzna</button>
                 </div>
               </div>
               <div class="syn-field">
-                <label class="syn-label" for="nameB">Imię Partnera / Partnerki</label>
+                <label class="syn-label" for="nameB">Imię partnera / partnerki</label>
                 <input class="syn-input" id="nameB" type="text" value="${escapeHtmlSyn(init.nameB)}" />
               </div>
               <div class="syn-field">
-                <label class="syn-label" for="dateB">Data Urodzenia Partnera *</label>
+                <label class="syn-label" for="dateB">Data urodzenia partnera *</label>
                 <div class="syn-input-relative">
                   <input class="syn-input syn-input-with-icon" id="dateB" type="date" value="${escapeHtmlSyn(init.dateB)}" required />
                   <svg class="syn-input-pin" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
                 </div>
               </div>
               <div class="syn-field">
-                <label class="syn-label" for="timeB">Godzina Urodzenia</label>
+                <label class="syn-label" for="timeB">Godzina urodzenia</label>
                 <div class="syn-input-relative">
                   <input class="syn-input syn-input-with-icon" id="timeB" type="time" value="${escapeHtmlSyn(init.timeB)}" />
                   <svg class="syn-input-pin" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>
                 </div>
               </div>
               <div class="syn-field">
-                <label class="syn-label" for="cityB">Miejsce Narodzin Partnera</label>
+                <label class="syn-label" for="cityB">Miasto urodzenia partnera</label>
                 <div class="syn-input-relative">
                   <input class="syn-input syn-input-with-icon" id="cityB" type="text" value="${escapeHtmlSyn(init.cityB || '')}" autocomplete="off" />
                   <svg class="syn-input-pin" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
@@ -1247,11 +1247,11 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
 
           <div style="text-align:center; margin-bottom: 3rem;">
             <button type="submit" id="syn-submit-btn" class="syn-btn-main">
-              <span>Oblicz Synastrię i Napięcie Relacji</span>
+              <span>Oblicz Synastrię i Profil Relacji</span>
               <span>&rarr;</span>
             </button>
             <p style="margin:0.85rem 0 0;font-size:0.75rem;color:rgba(250,248,245,0.52);line-height:1.5;">
-              100% prywatności — Wasze daty urodzenia nie trafiają do żadnej bazy danych ani nie są nikomu udostępniane. <a href="/polityka-prywatnosci/" style="color:#C9A84C;text-decoration:underline;">Polityka Prywatności</a>
+              Pełna dyskrecja — daty urodzenia pozostają wyłącznie w Twojej przeglądarce i nigdzie ich nie zapisujemy. <a href="/polityka-prywatnosci/" style="color:#C9A84C;text-decoration:underline;">Polityka Prywatności</a>
             </p>
           </div>
         </form>
@@ -1319,7 +1319,7 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
         }
         activeIdx = matches.length ? 0 : -1;
         if (!matches.length) {
-          dropdownEl.innerHTML = `<div class="syn-autocomplete-empty">Nie znaleziono miasta „${escapeHtmlSyn(cleanQ)}”. Wpisz ręcznie lub wybierz najbliższe większe miasto.</div>`;
+          dropdownEl.innerHTML = `<div class="syn-autocomplete-empty">Nie odnaleziono miejscowości „${escapeHtmlSyn(cleanQ)}”. Wpisz nazwę ręcznie lub wskaż najbliższe miasto.</div>`;
           dropdownEl.classList.add('is-open');
           return;
         }

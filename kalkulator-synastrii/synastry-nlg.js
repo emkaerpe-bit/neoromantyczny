@@ -147,8 +147,8 @@
       ? `${infA.gen} ${actorRaw.body.label}`
       : `${actorRaw.body.label} ${infA.gen}`;
     const flowLabel = actorRaw.name && reactorRaw.name
-      ? `${actorPoss} dotyka ${reactorRaw.body.label} ${M ? M.atPerson(reactorRaw.name, reactorRaw.gender) : 'u ' + infR.gen}`
-      : `${actorRaw.body.label} spotyka ${reactorRaw.body.label}`;
+      ? `${actorPoss} porusza ${reactorRaw.body.label} ${M ? M.atPerson(reactorRaw.name, reactorRaw.gender) : 'u ' + infR.gen}`
+      : `${actorRaw.body.label} styka się z punktem ${reactorRaw.body.label}`;
 
     return {
       directedKey: `${actorRaw.body.key}->${reactorRaw.body.key}`,
@@ -204,35 +204,35 @@
       return {
         hasParadox: true,
         code: 'CHEM_VS_FRICTION',
-        bridgeSentence: `Ta sama energia ${between} raz podkręca pożądanie, a w zmęczeniu odpala ostry spór, choć pod powierzchnią jest tu dużo żywotności. Kiedy ${both} przestajecie szukać winnego, żar wraca na swój tor.`
+        bridgeSentence: `Ten sam ładunek ${between} raz podbija namiętność, a po ciężkim dniu odpala ostrą sprzeczkę, choć pod napięciem jest tu dużo siły. Kiedy ${both} przestajecie szukać winnego, ogień wraca we właściwe miejsce.`
       };
     }
     if (syn.security >= 68 && syn.friction >= 52) {
       return {
         hasParadox: true,
         code: 'SAFE_VS_FRICTION',
-        bridgeSentence: `Fundament stoi tu stabilnie, jednak w zwykłym tygodniu łatwo zahaczyć o odmienne tempo reakcji. Drobne tarcia nie niszczą zaufania, jeśli ${both} odkładacie dumę, zanim zapadnie cisza.`
+        bridgeSentence: `Grunt trzyma tu mocno, jednak w zwykłym tygodniu łatwo zderzyć się w różnym tempie reakcji. Drobne starcia nie niszczą zaufania, jeśli ${both} odkładacie urazę, zanim zapadnie cisza.`
       };
     }
     if (syn.chemistry >= 70 && sat <= 52) {
       return {
         hasParadox: true,
         code: 'CHEM_VS_SATURN',
-        bridgeSentence: `Iskra przyszła tu szybciej niż gotowość do wspólnego kalendarza i twardych ustaleń. Żeby ogień ${between} nie zgasł po pierwszych miesiącach, potrzebujecie prostych obietnic, które da się dotrzymać.`
+        bridgeSentence: `Magnetyzm pojawił się tu szybciej niż gotowość do twardych ustaleń i wspólnego kalendarza. Żeby zapał ${between} nie wypalił się po kilku miesiącach, potrzebujecie prostych obietnic łatwych do dotrzymania.`
       };
     }
     if (syn.security >= 70 && syn.chemistry <= 54) {
       return {
         hasParadox: true,
         code: 'SAFE_VS_LOW_SPARK',
-        bridgeSentence: `Spokojna przystań buduje się tu niemal bez oporu, lecz w wygodnym przewidywalnym rytmie łatwo zgubić napięcie. Jeśli ${both} nie wpiszecie w grafik czasu bez obowiązków, bliskość zastygnie w koleżeństwie.`
+        bridgeSentence: `Spokojny port buduje się tu niemal bez wysiłku, lecz w wygodnym porządku łatwo zgubić dreszcz zaciekawienia. Jeśli ${both} nie wygospodarujecie czasu wyłącznie dla siebie bez domowych spraw, bliskość zastygnie w koleżeństwie.`
       };
     }
     if (obs >= 72 && comm <= 52) {
       return {
         hasParadox: true,
         code: 'OBSESSION_VS_COMM',
-        bridgeSentence: `Zmysły wyprzedzają tu słowa o kilka kroków, dlatego w trudniejszej chwili tak łatwo uwierzyć w domysł zamiast zapytać wprost. Im śmielej ${both} nazywacie granice, tym mniej miejsca zostaje na zazdrość.`
+        bridgeSentence: `Pragnienie wyprzedza tu słowa o kilka kroków, dlatego w gorszej chwili tak łatwo uwierzyć w domysł zamiast zapytać wprost. Im odważniej ${both} nazywacie swoje granice, tym mniej miejsca zostaje na zazdrość.`
       };
     }
     return { hasParadox: false, code: 'BALANCED', bridgeSentence: '' };

@@ -78,20 +78,20 @@
   ];
 
   const COMP_ASPECT_NOTES = {
-    'moon-sun': { h: 'Kierunek życia i nastrój domu idą tu zgodnie, dzięki czemu ważne decyzje zapadają bez długiego tarcia.', c: 'Plany na zewnątrz zderzają się z potrzebą spokoju w domu — wyraźnie oddzielcie czas pracy od wieczorów we dwoje.' },
-    'sun-venus': { h: 'Związek niesie naturalną życzliwość, łatwość wśród ludzi i dużo ciepła bez wymuszonego wysiłku.', c: 'Inne oczekiwania wobec okazywania uczuć oraz wydatków wychodzą na jaw, gdy mija pierwszy zachwyt.' },
-    'mars-sun': { h: 'Ten układ daje odwagę do wspólnych przedsięwzięć i szybkich decyzji bez długiego wahania.', c: 'Rozmach zamienia się w przeciąganie liny o rację, dopóki nie ustalicie jasnego podziału ról.' },
-    'saturn-sun': { h: 'Relacja buduje mocny kręgosłup i daje pewne oparcie także w trudniejszych latach.', c: 'Obowiązki i terminy potrafią przykryć zwykłą bliskość — pilnujcie wolnego wieczoru tylko dla siebie.' },
-    'moon-venus': { h: 'W mieszkaniu łatwo tu o czułość, uważny dotyk i zrzucenie zmęczenia po powrocie z pracy.', c: 'Różne nawyki dbania o porządek i bliskość wymagają prostych umów zamiast zgadywania w milczeniu.' },
-    'mars-moon': { h: 'Uczucia szybko przechodzą w konkretny czyn, dzięki czemu w tym związku rzadko osiada chłód.', c: 'Napięty nastrój potrafi odpalić ostre zdanie; pięć minut oddechu przed odpowiedzią ratuje cały wieczór.' },
-    'moon-saturn': { h: 'Wspólne nawyki budują trwałe oparcie oraz lojalność odporną na gorszy tydzień.', c: 'Zmęczenie zamyka rozmowę na zasuwkę, dlatego lepiej mówić wprost, na ile ma się siły danego dnia.' },
-    'mars-venus': { h: 'Między Wami stale pracuje wyraźne przyciąganie i chęć wychodzenia sobie naprzeciw.', c: 'Inny zegar pragnienia powoduje zgrzyt dopiero wtedy, gdy każda ze stron liczy na domyślność.' },
-    'saturn-venus': { h: 'Uczucie z biegiem miesięcy nabiera powagi, trwałości i trzyma się danego słowa.', c: 'Ostrożność chłodzi spontaniczny gest — wracajcie do randek poza domowym grafikiem.' },
-    'mars-saturn': { h: 'Wspólna wytrzymałość przekłada się na długi dystans i cierpliwe dowożenie trudnych celów.', c: 'Zderzenie pędu z hamulcem budzi zniecierpliwienie, dopóki nie umówicie wspólnego tempa.' },
-    'jupiter-sun': { h: 'Związek rozszerza horyzonty i sprzyja wspólnym wyjazdom oraz śmiałym planom.', c: 'Łatwo obiecać za dużo w dobrym humorze — większe kroki podpierajcie konkretnym budżetem.' },
-    'pluto-sun': { h: 'Więź schodzi głęboko pod powierzchnię uprzejmości i nie znosi gładkich półprawd.', c: 'Walka o wpływ bywa ostra, więc szanujcie własną przestrzeń i prawo do odrębnego zdania.' },
-    'moon-pluto': { h: 'Emocjonalna pamięć sięga tu głęboko i nie zostawia miejsca na letnią obojętność.', c: 'Podejrzliwość rośnie w ciszy; otwarte nazwanie obaw rozbraja ją szybciej niż ciche sprawdzanie.' },
-    'venus-pluto': { h: 'Przyciąganie ma mocny ładunek i zostaje w pamięci znacznie dłużej niż przelotne zauroczenie.', c: 'Silne emocje łatwo mieszają bliskość z chęcią kontroli bez prostych granic zaufania.' }
+    'moon-sun': { h: 'Kierunek życiowy pary i domowy nastrój idą w jedną stronę — ważne wybory zapadają bez długiego siłowania się.', c: 'Ambicje na zewnątrz kolidują z głodem spokoju pod dachem; pilnujcie wyraźnej granicy między pracą a wieczorem we dwoje.' },
+    'sun-venus': { h: 'Związek niesie naturalną lekkość przy ludziach, życzliwość i serdeczność bez wymuszonej kurtuazji.', c: 'Rozbieżność w potrzebie gestów oraz wydatkach wychodzi na stół w chwili, gdy opada startowe zauroczenie.' },
+    'mars-sun': { h: 'Ten układ daje odwagę do wspólnych przedsięwzięć i szybkich decyzji bez kręcenia się w miejscu.', c: 'Wspólna energia zmienia się w przeciąganie steru o to, kto rządzi, dopóki nie wyznaczycie jasnych ról.' },
+    'saturn-sun': { h: 'Relacja daje solidne oparcie, także w chudszych, cięższych latach.', c: 'Terminy i obowiązki potrafią przykryć zwykłą serdeczność — rezerwujcie wolny wieczór poza kalendarzem.' },
+    'moon-venus': { h: 'W czterech ścianach łatwo tu o ciepło, uważny dotyk i łatwe odreagowanie zmęczenia po powrocie.', c: 'Różne przyzwyczajenia przy porządku i okazywaniu czułości proszą o proste ustalenia zamiast cichego zgadywania.' },
+    'mars-moon': { h: 'Uczucie szybko przechodzi w żywy odzew, dzięki czemu w tym domu rzadko zalega lodowate milczenie.', c: 'Rozdrażnienie natychmiast podnosi ton głosu; kilkuminutowa pauza przed odpowiedzią ratuje cały wieczór.' },
+    'moon-saturn': { h: 'Stałe przyzwyczajenia budują ciche zaufanie i wierność sprawdzoną w najgorszych tygodniach.', c: 'Przemęczenie zamyka rozmowę na kłódkę, lepiej więc od progu powiedzieć uczciwie, na ile ma się siły.' },
+    'mars-venus': { h: 'W powietrzu stale utrzymuje się wyraźna iskra i ochota wychodzenia sobie naprzeciw.', c: 'Odmienne tempo pragnienia uwiera dopiero wtedy, gdy zamiast prostego słowa czekacie na cudzą domyślność.' },
+    'saturn-venus': { h: 'Uczucie z biegiem miesięcy nabiera powagi, spokoju i szacunku do obietnic.', c: 'Nadmierna ostrożność mrozi spontaniczny odruch — wracajcie czasem do randek bez listy spraw.' },
+    'mars-saturn': { h: 'Wspólna wytrzymałość pozwala cierpliwie dowozić trudne plany.', c: 'Zderzenie pośpiesznego zrywu z hamulcem budzi zniecierpliwienie, dopóki nie zgracie wspólnego kroku.' },
+    'jupiter-sun': { h: 'Układ budzi ciekawość świata, sprzyja podróżom oraz śmiałemu wychodzeniu z ciasnych ram.', c: 'Łatwo składać deklaracje ponad miarę w dobrym nastroju — większe plany zawsze konfrontujcie z portfelem.' },
+    'pluto-sun': { h: 'Więź sięga głębiej niż zwykła uprzejmość i nie toleruje letnich uników ani półprawd.', c: 'Walka o wpływ bywa ostra, dlatego pilnujcie granic prywatności i prawa do osobnego zdania.' },
+    'moon-pluto': { h: 'Pamięć emocjonalna sięga tu głęboko i nie zostawia ani grama miejsca na obojętność.', c: 'Nieufność rośnie po cichu; nazwanie lęków wprost gasi ją szybciej niż ukradkowe sprawdzanie nastroju.' },
+    'venus-pluto': { h: 'Przyciąganie jest tu silne i pamięta się je latami, nie przez jeden sezon.', c: 'Gwałtowne przywiązanie łatwo myli czułość z pilnowaniem bez prostych zasad zaufania.' }
   };
 
   function computeCompositeAspects(dos) {
@@ -120,7 +120,7 @@
           const pk = [a.key, b.key].sort().join('-');
           const harm = ad.tone === 'harmony' || ad.tone === 'intense';
           const entry = COMP_ASPECT_NOTES[pk];
-          const text = entry ? (harm ? entry.h : entry.c) : (harm ? 'Te dwie siły w Kompozycie wspierają się i ułatwiają dogadywanie się na co dzień.' : 'To wewnętrzne napięcie w Kompozycie wymaga jasnego podziału wspólnych zadań.');
+          const text = entry ? (harm ? entry.h : entry.c) : (harm ? 'Te dwie siły wewnątrz Kompozytu wspierają się i ułatwiają zgodę w zwykłym tygodniu.' : 'To wewnętrzne spięcie w Kompozycie wymaga jasnego podziału wspólnych zadań.');
           hits.push({ a, b, asp: ad, orb, text });
           break;
         }
@@ -130,26 +130,26 @@
     const top = hits.slice(0, 6);
     const harmCnt = top.filter((x) => x.asp.tone === 'harmony' || x.asp.tone === 'intense').length;
     const summary = !top.length
-      ? 'Wewnątrz Kompozytu planety nie tworzą ciasnych kątów, dzięki czemu związek idzie równym tempem bez gwałtownych szarpnięć.'
+      ? 'W rdzeniu Kompozytu planety nie tworzą ciasnych kątów — związek utrzymuje równy krok bez gwałtownych wstrząsów.'
       : (harmCnt >= Math.ceil(top.length / 2)
-        ? 'Główne punkty Kompozytu współpracują ze sobą zgodnie. Nawet po słabszym dniu łatwiej wracacie do rozmowy bez długiego noszenia urazy.'
-        : 'Rdzeń Kompozytu stawia przed Wami wyraźne progi tarcia. Ta relacja krzepnie wtedy, gdy nazywacie różnice wprost, zanim urosną w milczeniu.');
+        ? 'Główne osie Kompozytu pracują spójnie. Nawet po trudniejszym dniu szybciej wracacie do stołu bez pielęgnowania urazy.'
+        : 'W Kompozycie widać wyraźne punkty tarcia. Ta relacja dojrzewa wtedy, gdy nazywacie różnice od razu, zanim urosną w ciszy.');
     return { aspects: top, summary };
   }
 
   const COMP_HOUSE_MIRROR_12 = {
-    1: 'Ten układ zmienia sposób, w jaki stajecie na własnych nogach. Bliskość służy tu wtedy, gdy nikt nie gubi własnego głosu.',
-    2: 'Relacja uczy twardego szacunku do własnej wartości i spokojnego liczenia budżetu. Ostrożność chroni przed uporem przy zakupach.',
-    3: 'Więź otwiera głowę na żywą rozmowę, humor i szybkie ustalenia. Najtrudniejsze bywa słuchanie drugiej strony do końca zdania.',
-    4: 'Ten układ dotyka fundamentów domu, korzeni i własnego kąta. Pilnujcie równowagi między spokojem ścian a sprawami na zewnątrz.',
-    5: 'Związek zapala radość, spontaniczny gest i chęć wyjścia poza grafik. Z czasem pilnujcie tylko, żeby zabawa nie przykryła trudnych tematów.',
-    6: 'Wspólnota przekłada uczucie na konkretny porządek tygodnia, zakupy i zdrowie. Drobna pomoc na co dzień znaczy tu więcej niż wielkie hasła.',
-    7: 'Więź ustawia partnerstwo i równe zasady na pierwszym planie. Uczy przejścia od samodzielnego biegu do uczciwego kompromisu.',
-    8: 'Układ otwiera drzwi do głębokiego zaufania, intymności i wspólnych finansów. Spokój wraca wtedy, gdy odpuszczacie ciche sprawdziany.',
-    9: 'Relacja rozszerza światopogląd, popycha w drogę i uczy odwagi. Zostawiajcie sobie prawo do różnych opinii bez przekonywania się na siłę.',
-    10: 'Ta wspólnota wpływa na kierunek pracy, pozycję i nazwisko przed ludźmi. Pamiętajcie tylko, by dom nie zamienił się w drugi etat.',
-    11: 'Układ otwiera na grono przyjaciół, świeże pomysły i wspólne plany na jutro. Chłód pojawia się tylko wtedy, gdy dystans wygrywa z czułością.',
-    12: 'Więź dotyka cichych pragnień i potrzeby odpoczynku z dala od gwaru. Pomaga tu prosta szczerość wobec własnego zmęczenia.'
+    1: 'Ten układ zmienia to, jak każde z Was stoi na własnych nogach. Bliskość służy wtedy, gdy nikt nie traci własnego zdania.',
+    2: 'Więź uczy trzeźwego szacunku do własnej wartości oraz spokojnego liczenia budżetu. Ostrożność chroni przed uporem przy wydatkach.',
+    3: 'Relacja otwiera umysł na bystrą rozmowę, lekki dowcip i szybkie decyzje. Prawdziwą lekcją bywa słuchanie rozmówcy aż do kropki.',
+    4: 'Ten kontakt dotyka korzeni, poczucia bezpieczeństwa i prywatnego kąta. Pilnujcie równowagi między spokojem mieszkania a naciskiem z zewnątrz.',
+    5: 'Związek zapala radość, śmiały gest i potrzebę wyjścia poza grafik. Z czasem warto pilnować, by zabawa nie przykrywała trudniejszych tematów.',
+    6: 'Więź zamienia uczucie w konkretny porządek tygodnia, zakupy i troskę o ciało. Mała przysługa w środę waży tu więcej niż deklaracje.',
+    7: 'Na pierwszy plan wychodzi tu równe partnerstwo i jasne reguły. Uczy przejścia od samotnego biegu do uczciwej umowy.',
+    8: 'Więź otwiera sferę głębokiego zaufania, namiętności i wspólnych zasobów. Spokój wraca natychmiast, gdy odpuszczacie ciche testy wierności.',
+    9: 'Relacja poszerza horyzont, wyciąga w drogę i uczy odwagi myślenia. Zostawiajcie sobie prawo do osobnych wniosków bez nawracania się na siłę.',
+    10: 'Ta wspólnota wpływa na kierunek pracy, reputację i pozycję wobec świata. Pamiętajcie jedynie, żeby dom nie zmienił się w dodatkowy etat.',
+    11: 'Układ otwiera na grono przyjaciół, świeże pomysły i odważniejsze plany na przyszłość. Chłód pojawia się wtedy, gdy dystans wypycha czułość.',
+    12: 'Więź dotyka cichych pragnień i potrzeby wytchnienia z dala od zgiełku. Najlepiej leczy ją szczerość wobec własnego zmęczenia.'
   };
   function buildAsymmetricMirror(d, dos, angA, angB) {
     const anonSame = (!d.nameA || d.nameA === 'Ona' || d.nameA === 'On') && (!d.nameB || d.nameB === 'Ona' || d.nameB === 'On') && d.genderA === d.genderB;
@@ -160,24 +160,24 @@
       if (ang && ang.cusps) {
         const hSun = getHouseOf(compSunLon, ang.cusps);
         const hMoon = getHouseOf(compMoonLon, ang.cusps);
-        const role = hSun === 1 || hSun === 5 || hSun === 9 || hSun === 10 ? 'Impuls Kierunku' : (hSun === 4 || hSun === 2 || hSun === 6 || hSun === 7 ? 'Filar Stałości' : 'Głębia Przemiany');
+        const role = hSun === 1 || hSun === 5 || hSun === 9 || hSun === 10 ? 'Oś Decyzji' : (hSun === 4 || hSun === 2 || hSun === 6 || hSun === 7 ? 'Kotwica Domu' : 'Punkt Przemiany');
         return {
           who: ref.nom,
           meta: `☉ Kompozytu w ${hSun}. Domu • ☽ Kompozytu w ${hMoon}. Domu • Rola: ${role}`,
-          body: `Dla ${ref.gen} ciężar tej więzi pada na sprawy ${hSun}. Domu. ${COMP_HOUSE_MIRROR_12[hSun]} Emocje najszybciej zahaczają tu o tematy ${hMoon}. Domu, więc tam rozstrzyga się poczucie oparcia.`
+          body: `Dla ${ref.gen} główny ciężar tej relacji pada na sferę ${hSun}. Domu. ${COMP_HOUSE_MIRROR_12[hSun]} Emocje skupiają się na sprawach ${hMoon}. Domu, więc tam rozstrzyga się prawdziwe oparcie.`
         };
       }
       const elMap = {
-        Ogień: `Ten układ budzi u ${ref.gen} chęć ruchu, otwartych kart oraz szybszych decyzji bez długiego krążenia wokół tematu.`,
-        Ziemia: `Ta relacja uczy ${ref.acc} spokojnego budowania oparcia na konkretach, słowności oraz wspólnych planach budżetu.`,
-        Powietrze: `To spotkanie otwiera ${ref.acc} na żywą wymianę myśli oraz układanie przyszłości przez rozmowę.`,
-        Woda: `Ten kontakt porusza u ${ref.gen} głęboką pamięć serca oraz pragnienie cichej lojalności w gorszych dniach.`
+        Ogień: `Ten układ budzi u ${ref.gen} głód ruchu, otwartych kart oraz szybkich decyzji bez długiego krążenia w kółko.`,
+        Ziemia: `Ta więź uczy ${ref.acc} spokojnego budowania fundamentu na konkretach, słowności i trzeźwym planowaniu jutra.`,
+        Powietrze: `To spotkanie otwiera ${ref.acc} na żywą wymianę myśli oraz układanie wspólnej przyszłości słowem.`,
+        Woda: `Ten kontakt porusza u ${ref.gen} głęboką pamięć serca i potrzebę cichej lojalności w słabszym czasie.`
       };
-      const role = (pos.mars.element === 'Ogień' || pos.mars.element === 'Powietrze') ? 'Katalizator Zmiany' : 'Kotwica Stabilności';
+      const role = (pos.mars.element === 'Ogień' || pos.mars.element === 'Powietrze') ? 'Inicjator Zmian' : 'Strażnik Stabilności';
       return {
         who: ref.nom,
         meta: `Słońce Kompozytu: ${dos.compSun.name} • Rola: ${role}`,
-        body: `${elMap[pos.moon.element] || elMap.Ziemia} Wspólny kierunek Słońca Kompozytu w znaku ${dos.compSun.gen} wymaga tu od ${ref.gen} oparcia się na żywiole ${window.SynPlMorphology ? window.SynPlMorphology.elemGen(sunEl) : sunEl}.`
+        body: `${elMap[pos.moon.element] || elMap.Ziemia} Słońce Kompozytu (${dos.compSun.name}) wymaga od ${ref.gen} sięgnięcia po mocne strony żywiołu ${window.SynPlMorphology ? window.SynPlMorphology.elemGen(sunEl) : sunEl}.`
       };
     };
     return {
@@ -187,11 +187,11 @@
   }
 
   const ANGLE_TEXTS = {
-    ac: 'Planeta dotyka pierwszego wrażenia, sposobu bycia i tego, co widać na progu spotkania. Od razu tworzy poczucie silnego rozpoznania.',
-    dc: 'Klasyczny podpis długiego partnerstwa i wspólnego domu. Druga osoba naturalnie zajmuje miejsce kogoś wybranego na stałe.',
-    mc: 'Kontakt pobudza ambicję, kierunek pracy i wspólne cele przed światem. Chętnie wspieracie swój dorobek oraz pozycję.',
-    ic: 'Głębokie dotknięcie sfery domu, korzeni i miękkości za zamkniętymi drzwiami. Daje silne wrażenie powrotu do swojego miejsca.',
-    vx: 'Ścisły punkt przecięcia dróg w zachodniej części horoskopu. Niesie poczucie mocnego zwrotu i trudnego do przeoczenia przyciągania.'
+    ac: 'Planeta zahacza o pierwsze wrażenie, sposób wejścia do pokoju oraz wzajemny odbiór od pierwszego spojrzenia. Rozpoznanie przychodzi natychmiast.',
+    dc: 'Wyraźny znak poważnego związku i wspólnego życia. Partner wchodzi tu w miejsce kogoś wybranego na długą drogę, nie na jeden sezon.',
+    mc: 'Kontakt rozpala ambicję, wspólny kierunek zawodowy oraz pozycję przed światem. Chętnie wspieracie swój status i dorobek.',
+    ic: 'Silny kontakt ze sferą domu i korzeni. Daje poczucie powrotu do własnego miejsca.',
+    vx: 'Kontakt z Vertexem daje wrażenie ważnego zwrotu w życiu i przyciągania trudnego do zignorowania.'
   };
 
   function buildAngleContacts(d, dos, angA, angB) {
@@ -232,18 +232,18 @@
   }
 
   const CHIRON_SIGNS_12 = [
-    'Chiron w Baranie zostawia stary lęk przed tym, że własna decyzja wywoła cudzy sprzeciw. Najbardziej leczy partner, który nie gasi inicjatywy i nie każe prosić o zgodę w każdej sprawie.',
-    'Ułożenie Chirona w Byku wiąże się z obawą przed nagłą utratą gruntu i czułości fizycznej. Spokój wraca wtedy, gdy słowa zgadzają się z czynami i nikt nie wywraca ustaleń z godziny na godzinę.',
-    'Chiron w Bliźniętach rani przekonanie, że własny głos nikogo nie obchodzi albo zostaje przerwany w pół zdania. Odwaga do mówienia rośnie przy kimś, kto słucha do końca bez kpiącego uśmieszku.',
-    'W znaku Raka dawna rysa dotyczy poczucia bezpieczeństwa w domu i lęku przed emocjonalnym chłodem. Napięcie odpuszcza, kiedy w trudnym dniu nie spotyka Cię zamknięta ściana milczenia.',
-    'Chiron w Lwie boi się pozostania niezauważonym i niedocenionym w chwili, gdy daje z siebie najwięcej. Dawna niepewność znika przy partnerze, który umie okazać szacunek na co dzień, nie tylko od święta.',
-    'Obecność Chirona w Pannie napędza surowy krytycyzm wobec siebie i lęk przed popełnieniem błędu. Największą ulgę przynosi bliskość wolna od poprawiania każdego drobiazgu.',
-    'W znaku Wagi stary ślad dotyczy nierównego wkładu i obawy, że każda ostra kłótnia oznacza koniec relacji. Zaufanie krzepnie wtedy, gdy widzisz, że różnica zdań nie przekreśla więzi.',
-    'Chiron w Skorpionie trzyma w pogotowiu strach przed zdradą, manipulacją albo cichą grą o kontrolę. Czujność opada wyłącznie przy otwartych kartach bez półprawd i niedopowiedzeń.',
-    'Dla Chirona w Strzelcu najtrudniejsze jest poczucie utraty sensu i życia zamkniętego w ciasnym schemacie. Oddychasz spokojniej wtedy, gdy związek nie ogranicza rozwoju i dalekich planów.',
-    'Chiron w Koziorożcu niesie nawyk dźwigania całego ciężaru w pojedynkę z obawy przed zawodem. Napięcie mięknie przy kimś, kto przejmuje połowę odpowiedzialności bez czekania na prośbę.',
-    'Z Chironem w Wodniku wraca lęk przed odrzuceniem za inność albo wtłoczeniem w cudzą rolę. Najlepszą odpowiedzią partnera jest szacunek dla Twojego prywatnego rytmu i odrębności.',
-    'Chiron w Rybach sprawia, że łatwo brać na siebie cudze napięcie i chować rozczarowania w ciszy. Zdrowsze granice buduje łagodna szczerość zamiast uciekania w domysły.'
+    'Chiron w Baranie nosi stary lęk, że śmiała decyzja wywoła natychmiastowy opór. Najmocniej koi partner, który nie gasi zapału i nie każe prosić o zgodę na każdy krok.',
+    'Chiron w Byku wiąże się z obawą o utratę stałego gruntu oraz fizycznej czułości. Spokój wraca wtedy, gdy słowa zgadzają się z czynem, a ustaleń nie wywraca się w ostatniej chwili.',
+    'Chiron w Bliźniętach otwiera ranę bycia niesłuchanym albo przerywanym w pół zdania. Pewność głosu wraca przy osobie, która słucha do końca bez drwiącego uśmieszku.',
+    'Chiron w Raku dotyka dawnej tęsknoty za bezpiecznym domem i lęku przed emocjonalnym chłodem. Napięcie puszcza, gdy po ciężkim dniu nie trafiasz na zamknięte drzwi.',
+    'Chiron w Lwie boi się pozostania w cieniu i przeoczenia wysiłku, gdy daje z siebie najwięcej. Dawna nieufność topnieje przy kimś, kto umie okazać szacunek zwykłym gestem.',
+    'Chiron w Pannie wzmacnia surowego wewnętrznego krytyka oraz paniczny lęk przed potknięciem. Prawdziwą ulgę przynosi bliskość wolna od nieustannego poprawiania detali.',
+    'Chiron w Wadze niesie pamięć nierównego wkładu i obawę, że każda kłótnia oznacza rozstanie. Zaufanie wraca, gdy widzisz, że różnica zdań nie niszczy przymierza.',
+    'Chiron w Skorpionie trzyma w pogotowiu lęk przed zdradą, półprawdą i ukrytą grą o władzę. Czujność ustępuje wyłącznie przy otwartych kartach bez niedopowiedzeń.',
+    'Chiron w Strzelcu najmocniej reaguje na uwięzienie w ciasnym schemacie bez perspektywy. Oddychasz swobodnie przy kimś, kto nie ogranicza Twoich planów.',
+    'Chiron w Koziorożcu niesie stary nawyk dźwigania świata na własnych barkach z obawy przed zawodem. Napięcie słabnie przy partnerze, który przejmuje swoją połowę ciężaru bez proszenia.',
+    'Chiron w Wodniku budzi lęk przed odrzuceniem za inność albo wepchnięciem w sztywną szufladę. Najlepszą odpowiedzią jest szacunek dla Twojego prywatnego rytmu.',
+    'Chiron w Rybach sprawia, że łatwo chłonąć cudze emocje i dusić rozczarowanie w ciszy. Zdrowsze granice buduje łagodna prawda zamiast uciekania w ciche domysły.'
   ];
   function classifyAttachment(moonLon, satLon, urLon, neLon, chiLon) {
     const hardMoon = (lon, orb) => {
@@ -255,15 +255,15 @@
     const waterOrCardinal = [3, 6, 7, 11].includes(moonSign);
     const earthOrAir = [0, 1, 2, 9, 10].includes(moonSign);
     if (hardMoon(satLon, 7) && (hardMoon(urLon, 7) || earthOrAir)) {
-      return { style: 'Strażnik Przestrzeni', tone: 'avoidant', desc: 'Pod wysokim napięciem odruchowo cofa się o krok, milknie i potrzebuje godziny osobno przed powrotem do rozmowy.' };
+      return { style: 'Potrzeba Dystansu', tone: 'avoidant', desc: 'Pod ostrym napięciem robi krok w tył, milknie i potrzebuje godziny w samotności przed powrotem do rozmowy.' };
     }
     if (hardMoon(chiLon, 6) || hardMoon(neLon, 7) || (waterOrCardinal && hardMoon(satLon, 7))) {
-      return { style: 'Czujnik Bliskości', tone: 'anxious', desc: 'W napięciu od razu wyłapuje zmianę tonu i potrzebuje prostego sygnału, że nic złego nie pękło.' };
+      return { style: 'Czujność na Chłód', tone: 'anxious', desc: 'W chwili spięcia natychmiast wyłapuje zmianę tonu i potrzebuje jasnego sygnału, że nic między Wami nie pękło.' };
     }
     if (hardMoon(urLon, 7)) {
-      return { style: 'Niezależny Rytm', tone: 'freedom', desc: 'Wybiera bliskość z własnej chęci, dlatego sztywne nakazy i pilnowanie zegarka od razu budzą opór.' };
+      return { style: 'Potrzeba Swobody', tone: 'freedom', desc: 'Wybiera obecność z własnej chęci, dlatego kontrola zegarka i narzucone ramy od razu budzą opór.' };
     }
-    return { style: 'Bezpieczna Kotwica', tone: 'secure', desc: 'Trzyma równą temperaturę w sporze, słucha bez trzaskania drzwiami i jasno prosi o chwilę na oddech.' };
+    return { style: 'Bezpieczna Więź', tone: 'secure', desc: 'Trzyma stałą temperaturę w sporze, słucha bez trzaskania drzwiami i wprost prosi o kwadrans oddechu.' };
   }
 
   function buildAttachmentAndChiron(d, dos) {
@@ -284,13 +284,13 @@
     const attA = classifyAttachment(dos.posA.moon.lon, dos.posA.saturn.lon, urA, neA, chiLonA);
     const attB = classifyAttachment(dos.posB.moon.lon, dos.posB.saturn.lon, urB, neB, chiLonB);
 
-    let loopNote = `U ${refA.gen} i u ${refB.gen} styl bliskości pozwala wracać do rozmowy bez długiej obrazy, dopóki trzymacie się faktów zamiast zgadywania.`;
+    let loopNote = `U ${refA.gen} oraz u ${refB.gen} styl bliskości pozwala wracać do stołu bez długiego obrażania się, dopóki opieracie się na faktach zamiast cichych domysłów.`;
     if ((attA.tone === 'anxious' && (attB.tone === 'avoidant' || attB.tone === 'freedom')) || (attB.tone === 'anxious' && (attA.tone === 'avoidant' || attA.tone === 'freedom'))) {
       const pursuer = attA.tone === 'anxious' ? refA : refB;
       const distancer = attA.tone === 'anxious' ? refB : refA;
-      loopNote = `Pod presją odpala się tu pętla pogoni i wycofania: ${pursuer.nom} szuka zapewnienia od razu, a ${distancer.nom} potrzebuje chwili oddechu za drzwiami. Z góry umówione pół godziny przerwy z godziną powrotu zdejmuje lęk obu stron.`;
+      loopNote = `Pod napięciem uruchamia się tu pętla pogoni i wycofania: ${pursuer.nom} szuka jasnego sygnału natychmiast, a ${distancer.nom} potrzebuje godziny samotności za drzwiami. Z góry umówione trzydzieści minut pauzy z godziną powrotu zdejmuje ciężar z Was obojga.`;
     } else if (attA.tone === 'avoidant' && attB.tone === 'avoidant') {
-      loopNote = `W gorszych dniach ${both} możecie zgodnie chować urazę pod grzecznym chłodem. Lepiej wyznaczyć krótki kwadrans wieczorem na nazwanie drobnych zadr wprost.`;
+      loopNote = `W trudniejszych dniach ${both} możecie zgodnie chować urazę pod uprzejmym dystansem. Lepiej umówić krótki kwadrans wieczorem na nazwanie drobnych zadr bez uników.`;
     }
 
     const chiHits = [];
@@ -307,24 +307,24 @@
           const harm = ad.tone === 'harmony' || ad.tone === 'intense';
           const chiMap = {
             sun: harm
-              ? 'Pewność drugiej strony pomaga wyjść ze starego zwątpienia i przestać chować własne ambicje.'
-              : 'Łatwo tu przypadkiem dotknąć dumy albo wrażliwości na krytykę — uważajcie na ton przy ocenach.',
+              ? 'Spokojna pewność partnera pomaga wyjść z dawnego zwątpienia i przestać chować własne ambicje w cieniu.'
+              : 'Łatwo tu niechcący dotknąć dumy albo wrażliwości na ocenę — pilnujcie taktu w krytycznym momencie.',
             moon: harm
-              ? 'Emocjonalne ciepło daje poczucie oparcia dokładnie tam, gdzie dawniej pojawiało się napięcie i nieufność.'
-              : 'Zwykła zmiana nastroju potrafi uruchomić dawny lęk przed odrzuceniem — warto uspokoić sytuację wprost.',
+              ? 'Czułe przyjęcie daje oparcie dokładnie w miejscu, gdzie dawniej pojawiał się chłód i ostrożność.'
+              : 'Nagła zmiana nastroju potrafi odpalić dawny lęk przed odrzuceniem — nazwijcie sytuację wprost zamiast milczeć.',
             mercury: harm
-              ? 'Rozmowa działa tu kojąco: nazwanie trudnych spraw słowem zdejmuje z nich ciężar domysłów.'
-              : 'Szybka uwaga albo żart rzucony w nerwach potrafią trafić głębiej, niż widać po minie partnera.',
+              ? 'Rozmowa przynosi ulgę: nazwanie bolesnych spraw słowem zdejmuje ciężar domysłów.'
+              : 'Szybka uwaga albo żart rzucony w nerwach potrafią ukłuć głębiej, niż widać po wyrazie twarzy.',
             venus: harm
-              ? 'Czułość i akceptacja rozbrajają dawną ostrożność wobec bliskości bez wymuszonych deklaracji.'
-              : 'Napięcie dotyka poczucia własnej atrakcyjności i obawy przed brakiem wzajemności — oszczędzajcie dwuznacznych uwag.',
+              ? 'Ciepło i akceptacja rozbrajają starą ostrożność wobec bliskości bez wymuszonych obietnic.'
+              : 'Napięcie uderza w poczucie własnej wartości i lęk przed chłodem — unikajcie dwuznacznych żartów.',
             mars: harm
-              ? 'Zdecydowane wsparcie dodaje odwagi w miejscu dawnego wahania i uczy bronić własnych granic.'
-              : 'Impuls i pośpiech łatwo rozdrapują dawną ranę; w sporze powstrzymajcie pierwszy ostry odruch.'
+              ? 'Zdecydowane oparcie dodaje śmiałości w miejscu dawnego wahania i uczy stawiać jasne granice.'
+              : 'Ostry impuls i złość bez hamulca łatwo rozdrapują starą ranę; powstrzymajcie pierwszy cios.'
           };
           const note = chiMap[pk] || (harm
-            ? 'Bezpośrednie wsparcie drugiej osoby stopniowo zmniejsza ostrożność i uczy większego zaufania.'
-            : 'Ten kontakt zahacza o dawną wrażliwość, więc w nerwach pilnujcie prostego, uczciwego tonu.');
+            ? 'Wyraźna obecność partnera stopniowo zdejmuje nieufność i buduje swobodniejszą bliskość.'
+            : 'Ten punkt dotyka dawnej wrażliwości, więc w sporze trzymajcie czysty, spokojny ton.');
           chiHits.push({ pOwner, cOwner, body: bm, pSign: p.name, chiSign: chiPos.name, asp: ad, orb, note });
         });
       });

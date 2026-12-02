@@ -36,24 +36,24 @@
     p.id = 'syn-sample-portal';
     p.className = 'syn-no-print';
     p.setAttribute('role', 'dialog');
-    p.setAttribute('aria-label', 'Prawdziwy podgląd raportu synastrii');
+    p.setAttribute('aria-label', 'Przykładowy podgląd raportu synastrii');
     p.innerHTML = `
       <div class="syn-sp-head">
         <div>
-          <span class="syn-sp-kicker">PRAWDZIWY PODGLĄD RAPORTU &bull; PRZYKŁADOWA PARA</span>
-          <div class="syn-sp-title" id="syn-sp-title">Zofia &times; Jakub (7 Rozdziałów &bull; Ekran + PDF A4)</div>
+          <span class="syn-sp-kicker">PODGLĄD PEŁNEJ ANALIZY &bull; PRZYKŁADOWA PARA</span>
+          <div class="syn-sp-title" id="syn-sp-title">Zofia &times; Jakub (7 Rozdziałów &bull; Ekran i PDF A4)</div>
         </div>
         <button type="button" class="syn-sp-close" id="syn-sp-close" aria-label="Zamknij">&times;</button>
       </div>
       <div class="syn-sample-viewport" id="syn-sp-viewport">
-        <div class="syn-sp-loading">Wczytywanie podglądu raportu...</div>
+        <div class="syn-sp-loading">Ładowanie kadrów raportu...</div>
       </div>
       <div class="syn-sp-foot">
         <div class="syn-sp-foot-left">
           <button type="button" class="syn-sp-toggle" id="syn-sp-toggle">Pauza</button>
-          <span class="syn-sp-hint">Najedź lub przewijaj ręcznie</span>
+          <span class="syn-sp-hint">Zatrzymaj kursorem albo przewiń ręcznie</span>
         </div>
-        <button type="button" class="syn-sp-cta" id="syn-sp-cta">Odblokuj taki raport dla Was — 39 zł &rarr;</button>
+        <button type="button" class="syn-sp-cta" id="syn-sp-cta">Otwórz taki raport dla Was — 39 zł &rarr;</button>
       </div>`;
     document.body.appendChild(bd);
     document.body.appendChild(p);
@@ -106,10 +106,10 @@
     function renderImagesIfNeeded() {
       if (vp.dataset.loaded === '1') { vp.scrollTop = 0; return Promise.resolve(); }
       return loadManifest().then((m) => {
-        if (titleEl && m.couple) titleEl.textContent = `${m.couple} (7 Rozdziałów • Ekran + PDF A4)`;
+        if (titleEl && m.couple) titleEl.textContent = `${m.couple} (7 Rozdziałów • Ekran i PDF A4)`;
         const w = m.width || 940;
         vp.innerHTML = m.files.map((f, idx) =>
-          `<img class="syn-sample-reel-img" src="${BASE}${f.file}" width="${w}" height="${f.height}" ${idx > 1 ? 'loading="lazy"' : ''} decoding="async" alt="Przykładowy raport synastrii — strona ${idx + 1}" />`
+          `<img class="syn-sample-reel-img" src="${BASE}${f.file}" width="${w}" height="${f.height}" ${idx > 1 ? 'loading="lazy"' : ''} decoding="async" alt="Przykładowa karta raportu synastrii — strona ${idx + 1}" />`
         ).join('');
         vp.dataset.loaded = '1';
         vp.scrollTop = 0;
