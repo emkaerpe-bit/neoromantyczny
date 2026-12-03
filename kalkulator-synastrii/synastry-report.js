@@ -976,7 +976,7 @@
               </p>
             </div>
 
-            <div class="syn-report-chapter" style="border-color:rgba(201,169,110,0.5);background:rgba(201,169,110,0.05);">
+            <div class="syn-report-chapter" id="syn-gift-chapter" style="border-color:rgba(201,169,110,0.5);background:rgba(201,169,110,0.05);">
               <div class="syn-chapter-num">ROZDZIAŁ VII • ZŁOTY KOD PREZENTOWY I ZMYSŁOWY KLUCZ WENUS</div>
               <h4 class="syn-chapter-title">Który gest i prezent trafia prosto w gust?</h4>
               <div class="syn-grid-2" style="margin-bottom:0;">
@@ -1359,6 +1359,105 @@
     if (window.__synStickyScrollFn) {
       window.removeEventListener('scroll', window.__synStickyScrollFn);
       window.__synStickyScrollFn = null;
+    }
+
+    if (window.__synGiftObserver) {
+      window.__synGiftObserver.disconnect();
+      window.__synGiftObserver = null;
+    }
+    const giftChapter = document.getElementById('syn-gift-chapter');
+    if (isReportUnlocked && giftChapter) {
+      const GIFT_KEY = 'neo_syn_gift_slidein_seen_v1';
+      const COOLDOWN_MS = 24 * 60 * 60 * 1000;
+      let inCooldown = false;
+      try {
+        const raw = localStorage.getItem(GIFT_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        inCooldown = Boolean(parsed && typeof parsed.ts === 'number' && (Date.now() - parsed.ts) < COOLDOWN_MS);
+      } catch (_e) {}
+
+      if (!inCooldown && 'IntersectionObserver' in window) {
+        if (!document.getElementById('neo-gift-popup-css')) {
+          const link = document.createElement('link');
+          link.id = 'neo-gift-popup-css';
+          link.rel = 'stylesheet';
+          link.href = '/blog/gift-popup.css?v=1';
+          document.head.appendChild(link);
+        }
+        const recordGiftSeen = (action) => {
+          try { localStorage.setItem(GIFT_KEY, JSON.stringify({ ts: Date.now(), action, slug: '/kalkulator-synastrii/' })); } catch (_e) {}
+        };
+        const showSynGiftSlidein = () => {
+          const cookieBanner = document.getElementById('neo-cookie-banner');
+          if (cookieBanner && !cookieBanner.hidden && cookieBanner.offsetParent !== null) return;
+          if (!document.getElementById('neo-gift-slidein')) {
+            const backdrop = document.createElement('div');
+            backdrop.id = 'neo-gift-backdrop';
+            backdrop.className = 'syn-no-print';
+            backdrop.setAttribute('aria-hidden', 'true');
+
+            const box = document.createElement('aside');
+            box.id = 'neo-gift-slidein';
+            box.className = 'syn-no-print';
+            box.setAttribute('data-nosnippet', '');
+            box.setAttribute('role', 'complementary');
+            box.setAttribute('aria-label', 'Zodiakalny Prezentownik');
+            box.innerHTML = `
+              <button type="button" class="neo-gs-close" aria-label="Zamknij propozycję">&times;</button>
+              <div class="neo-gs-body">
+                <div class="neo-gs-cover-wrap"><div class="neo-gs-cover-frame"><img class="neo-gs-cover" src="/hero_mockup.webp" alt="Okładka e-booka Zodiakalny Prezentownik" width="128" height="200" loading="lazy"></div></div>
+                <div class="neo-gs-copy">
+                  <p class="neo-gs-kicker">Zodiakalny Prezentownik &bull; 136 stron PDF</p>
+                  <h4 class="neo-gs-title">Chcesz wkraść się do głowy bliskiej osoby?</h4>
+                  <p class="neo-gs-desc">Odkryj Zodiakalny Prezentownik i naucz się dawać dokładnie to, czego naprawdę pragnie.</p>
+                </div>
+                <div class="neo-gs-actions">
+                  <a class="neo-gs-cta" href="https://buy.stripe.com/dRmaEQbv34rJa4mdKWcwg07?utm_source=synastria_slidein&amp;utm_medium=cta" rel="nofollow noopener" data-luxe-checkout="prezentownik">Odbierz Prezentownik &bull; 37 zł &rarr;</a>
+                  <p class="neo-gs-meta">Natychmiastowy dostęp PDF &bull; 7 dni gwarancji</p>
+                </div>
+              </div>`;
+            document.body.append(backdrop, box);
+
+            const setVis = (v) => {
+              box.classList.toggle('is-visible', v);
+              backdrop.classList.toggle('is-visible', v);
+              document.body.classList.toggle('neo-gift-popup-open', v);
+            };
+            const dismiss = (act = 'dismissed') => { setVis(false); recordGiftSeen(act); };
+            box.querySelector('.neo-gs-close').addEventListener('click', () => dismiss('dismissed'));
+            backdrop.addEventListener('click', () => dismiss('dismissed'));
+            box.querySelector('.neo-gs-cta').addEventListener('click', () => dismiss('clicked'));
+            if (!window.__synGiftEscBound) {
+              window.__synGiftEscBound = true;
+              document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && box.classList.contains('is-visible')) dismiss('dismissed');
+              });
+            }
+          }
+          const b = document.getElementById('neo-gift-slidein');
+          const d = document.getElementById('neo-gift-backdrop');
+          if (b && d) {
+            requestAnimationFrame(() => {
+              b.classList.add('is-visible');
+              d.classList.add('is-visible');
+              document.body.classList.add('neo-gift-popup-open');
+            });
+            recordGiftSeen('shown');
+          }
+        };
+
+        window.__synGiftObserver = new IntersectionObserver((entries, obs) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              obs.disconnect();
+              window.__synGiftObserver = null;
+              showSynGiftSlidein();
+              break;
+            }
+          }
+        }, { threshold: 0.28 });
+        window.__synGiftObserver.observe(giftChapter);
+      }
     }
 
     const triggerPrint = () => {
