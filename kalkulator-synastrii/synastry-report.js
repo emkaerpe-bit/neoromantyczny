@@ -1412,7 +1412,7 @@
                   <p class="neo-gs-desc">Odkryj Zodiakalny Prezentownik i naucz się dawać dokładnie to, czego naprawdę pragnie.</p>
                 </div>
                 <div class="neo-gs-actions">
-                  <a class="neo-gs-cta" href="https://buy.stripe.com/dRmaEQbv34rJa4mdKWcwg07?utm_source=synastria_slidein&amp;utm_medium=cta" rel="nofollow noopener" data-luxe-checkout="prezentownik">Odbierz Prezentownik &bull; 37 zł &rarr;</a>
+                  <a class="neo-gs-cta" href="https://buy.stripe.com/dRmaEQbv34rJa4mdKWcwg07?utm_source=synastria_slidein&amp;utm_medium=cta" rel="nofollow noopener" data-luxe-checkout="prezentownik">Odbierz Prezentownik &bull; 47 zł &rarr;</a>
                   <p class="neo-gs-meta">Natychmiastowy dostęp PDF &bull; 7 dni gwarancji</p>
                 </div>
               </div>`;

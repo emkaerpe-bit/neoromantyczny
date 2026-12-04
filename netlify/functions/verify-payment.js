@@ -4,7 +4,7 @@ import crypto from 'crypto';
 const STRIPE_SECRET_KEY = process.env.STRIPE_SECRET_KEY;
 
 const EXPECTED_AMOUNTS = {
-  prezentownik: 3700,
+  prezentownik: 4700,
   synastria: 3900,
   astrokartografia: 3900,
   dyspozytorzy: 2900,

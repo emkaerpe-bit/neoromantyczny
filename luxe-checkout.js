@@ -215,8 +215,8 @@
       tag: 'NATYCHMIASTOWY DOSTĘP (PDF)',
       title: 'Zodiakalny Prezentownik',
       sub: 'Praktyczny podręcznik trafionych prezentów dla 12 znaków zodiaku.',
-      price: '37,00 PLN',
-      btn: 'Zapłać 37,00 PLN i Odbierz E-book &rarr;',
+      price: '47,00 PLN',
+      btn: 'Zapłać 47,00 PLN i Odbierz E-book &rarr;',
       successHeading: 'Płatność zakończona pomyślnie!',
       successSub: 'Twój e-book Zodiakalny Prezentownik jest gotowy do pobrania.',
       // biome-ignore lint/security/noSecrets: public Stripe Payment Link URL
@@ -314,7 +314,7 @@
               <span class="luxe-onetime-pill">JEDNORAZOWO &bull; ZERO SUBSKRYPCJI</span>
             </div>
             <div class="luxe-order-right">
-              <span class="luxe-badge-price" id="luxe-modal-price">37,00 PLN</span>
+              <span class="luxe-badge-price" id="luxe-modal-price">47,00 PLN</span>
             </div>
           </div>
 
@@ -912,7 +912,7 @@
       cta.dataset.neoPromoBound = '1';
       const pre = document.createElement('div');
       pre.style.cssText = 'margin:0 auto 0.75rem;text-align:center;font-family:Inter,sans-serif;font-size:0.84rem;color:#F5E4A0;line-height:1.45;';
-      pre.innerHTML = '<strong style="color:#FAF8F5;">37 zł</strong> &bull; Natychmiastowy dostęp PDF';
+      pre.innerHTML = '<strong style="color:#FAF8F5;">47 zł</strong> &bull; Natychmiastowy dostęp PDF';
       cta.parentNode.insertBefore(pre, cta);
     };
     decorate();
