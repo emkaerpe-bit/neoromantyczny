@@ -131,11 +131,22 @@
     });
 
     if (typeof IntersectionObserver === 'function') {
-      var pwSelector = '[data-luxe-checkout], .js-open-checkout, .paywall-blur, .lock-overlay, #paywall, .locked-section, a[href*="stripe.com"], #syn-loss-gate, #syn-paywall-checkout-btn, .syn-btn-paywall, #syn-locked-dossier';
+      var isSynastry = (slug === 'kalkulator-synastrii');
+      var pwSelector = isSynastry
+        ? '#syn-paywall-checkout-btn'
+        : '[data-luxe-checkout], .js-open-checkout, .paywall-blur, .lock-overlay, #paywall, .locked-section, a[href*="stripe.com"], #syn-loss-gate, #syn-paywall-checkout-btn, .syn-btn-paywall, #syn-locked-dossier';
+      var pwThreshold = isSynastry ? 0.75 : 0.25;
       var observedSet = new WeakSet();
       var obs = new IntersectionObserver(function (entries) {
         for (var i = 0; i < entries.length; i++) {
-          if (entries[i].isIntersecting && !paywallSent) {
+          var ent = entries[i];
+          if (ent.isIntersecting && !paywallSent) {
+            if (isSynastry) {
+              var rect = ent.boundingClientRect;
+              if (!rect || rect.height <= 0 || ent.intersectionRatio < 0.75 || ent.target.closest('.is-unlocked')) {
+                continue;
+              }
+            }
             paywallSent = true;
             if (typeof window.clarity === 'function') window.clarity('set', 'saw_paywall', 'true');
             fire('paywall_view', { page_slug: slug });
@@ -144,7 +155,7 @@
             break;
           }
         }
-      }, { threshold: 0.25 });
+      }, { threshold: pwThreshold });
 
       function attachPaywallTargets() {
         if (paywallSent) return;
