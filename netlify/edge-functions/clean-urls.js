@@ -1,13 +1,9 @@
 import { getStore } from "https://esm.sh/@netlify/blobs@8.1.0";
 
 const STORE_NAME = "blog-live-cms";
+const RATE_LIMIT_STORE = "neo-rate-limits";
 const COOKIE_NAME = "neo_cms_session";
-const ADMIN_HTML = `<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Neoromantyczny Live CMS</title><meta name="robots" content="noindex,nofollow"/>
-<style>body{margin:0;background:#0D0D12;color:#FAF8F5;font-family:system-ui,-apple-system,sans-serif;padding:32px 20px}.wrap{max-width:880px;margin:0 auto}h1{font-family:Georgia,serif;color:#C9A84C;margin:0 0 8px}p.sub{color:rgba(250,248,245,.6);margin:0 0 24px}.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:20px;margin-bottom:16px}input{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18);color:#FAF8F5;padding:10px 14px;border-radius:10px;width:100%;box-sizing:border-box;font-size:14px}button,a.btn{background:#C9A84C;color:#0D0D12;border:none;padding:9px 16px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}.ghost{background:rgba(255,255,255,.08);color:#FAF8F5;border:1px solid rgba(255,255,255,.15)}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07)}.badge{font-size:10px;padding:3px 8px;border-radius:999px;background:rgba(201,168,76,.18);color:#C9A84C;border:1px solid rgba(201,168,76,.4);margin-left:8px}</style></head>
-<body><div class="wrap"><h1>Neoromantyczny • Live CMS (0s Redeploy)</h1><p class="sub">Edycja artykułów blogowych na żywo w pamięci Netlify Blobs + Edge SSR. Na dowolnym artykule możesz też użyć skrótu Ctrl+Shift+E.</p>
-<div id="auth" class="card"><div style="display:flex;gap:10px"><input id="pw" type="password" placeholder="Hasło administratora"/><button id="login">Zaloguj</button></div><div id="err" style="color:#f87171;font-size:13px;margin-top:8px"></div></div>
-<div id="panel" style="display:none"><div class="card" style="display:flex;gap:10px;align-items:center"><input id="q" placeholder="Szukaj artykułu po tytule lub adresie..."/><button id="logout" class="ghost">Wyloguj</button></div><div id="list" class="card">Ładowanie listy artykułów...</div></div></div>
-<script>(function(){
+const ADMIN_JS = `(function(){
 const auth=document.getElementById('auth'),panel=document.getElementById('panel'),list=document.getElementById('list'),err=document.getElementById('err'),pw=document.getElementById('pw'),q=document.getElementById('q');
 localStorage.removeItem('neo_admin_token');let posts=[],overrides=new Set();
 async function load(){
@@ -24,11 +20,17 @@ function render(){
   list.innerHTML=rows.map(p=>'<div class="row"><div><div style="font-weight:600">'+esc(p.title)+(overrides.has(p.slug)?'<span class="badge">LIVE</span>':'')+'</div><div style="font-size:12px;opacity:.5">'+esc(p.href)+'</div></div><div style="display:flex;gap:8px">'+(overrides.has(p.slug)?'<button class="ghost reset-btn" data-slug="'+esc(p.slug)+'">Przywróć oryginał</button>':'')+'<a class="btn" href="'+esc(p.href)+'?edit=1">Edytuj na żywo →</a></div></div>').join('')||'Brak wyników.';
 }
 list.onclick=async function(e){const b=e.target.closest('.reset-btn');if(!b)return;const s=b.dataset.slug;if(!confirm('Przywrócić oryginalny plik HTML dla '+s+'?'))return;await fetch('/api/live-cms?slug='+encodeURIComponent(s),{method:'DELETE',credentials:'same-origin'});load();};
-document.getElementById('login').onclick=async()=>{const r=await fetch('/api/live-cms/login',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({password:pw.value.trim()})});if(!r.ok){err.textContent='Nieprawidłowe hasło.';return;}await load();};
+document.getElementById('login').onclick=async()=>{const r=await fetch('/api/live-cms/login',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({password:pw.value.trim()})});if(!r.ok){err.textContent=r.status===429?'Zbyt wiele prób. Odczekaj 10 minut.':'Nieprawidłowe hasło.';return;}await load();};
 pw.onkeydown=e=>{if(e.key==='Enter')document.getElementById('login').click();};
 document.getElementById('logout').onclick=async()=>{await fetch('/api/live-cms/logout',{method:'POST',credentials:'same-origin'});localStorage.removeItem('neo_cms_ui');location.reload();};
 q.oninput=render;load();
-})();</script></body></html>`;
+})();`;
+const ADMIN_HTML = `<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Neoromantyczny Live CMS</title><meta name="robots" content="noindex,nofollow"/>
+<style>body{margin:0;background:#0D0D12;color:#FAF8F5;font-family:system-ui,-apple-system,sans-serif;padding:32px 20px}.wrap{max-width:880px;margin:0 auto}h1{font-family:Georgia,serif;color:#C9A84C;margin:0 0 8px}p.sub{color:rgba(250,248,245,.6);margin:0 0 24px}.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:20px;margin-bottom:16px}input{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18);color:#FAF8F5;padding:10px 14px;border-radius:10px;width:100%;box-sizing:border-box;font-size:14px}button,a.btn{background:#C9A84C;color:#0D0D12;border:none;padding:9px 16px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}.ghost{background:rgba(255,255,255,.08);color:#FAF8F5;border:1px solid rgba(255,255,255,.15)}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07)}.badge{font-size:10px;padding:3px 8px;border-radius:999px;background:rgba(201,168,76,.18);color:#C9A84C;border:1px solid rgba(201,168,76,.4);margin-left:8px}</style></head>
+<body><div class="wrap"><h1>Neoromantyczny • Live CMS (0s Redeploy)</h1><p class="sub">Edycja artykułów blogowych na żywo w pamięci Netlify Blobs + Edge SSR. Na dowolnym artykule możesz też użyć skrótu Ctrl+Shift+E.</p>
+<div id="auth" class="card"><div style="display:flex;gap:10px"><input id="pw" type="password" placeholder="Hasło administratora"/><button id="login">Zaloguj</button></div><div id="err" style="color:#f87171;font-size:13px;margin-top:8px"></div></div>
+<div id="panel" style="display:none"><div class="card" style="display:flex;gap:10px;align-items:center"><input id="q" placeholder="Szukaj artykułu po tytule lub adresie..."/><a class="btn" href="/admin/ewidencja/">Ewidencja sprzedaży &rarr;</a><button id="logout" class="ghost">Wyloguj</button></div><div id="list" class="card">Ładowanie listy artykułów...</div></div></div>
+<script src="/api/live-cms/app.js" defer></script></body></html>`;
 
 const jsonRes = (data, status = 200, extra = {}) => new Response(JSON.stringify(data), {
   status,
@@ -50,19 +52,51 @@ function getClientIp(request) {
   return raw.split(",")[0].trim();
 }
 
-function isLoginLocked(ip) {
-  const now = Date.now();
-  const rec = cmsLoginFails.get(ip);
-  if (!rec) return false;
-  if (now - rec.start > CMS_FAIL_WINDOW_MS) { cmsLoginFails.delete(ip); return false; }
-  return rec.count >= CMS_MAX_FAILS;
+async function hashIpKey(ip) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("neo_rl:" + ip));
+  return "login_" + Array.from(new Uint8Array(buf)).slice(0, 16).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-function recordLoginFail(ip) {
+async function isLoginLocked(ip) {
   const now = Date.now();
   const rec = cmsLoginFails.get(ip);
-  if (!rec || now - rec.start > CMS_FAIL_WINDOW_MS) cmsLoginFails.set(ip, { start: now, count: 1 });
-  else rec.count += 1;
+  if (rec) {
+    if (now - rec.start > CMS_FAIL_WINDOW_MS) cmsLoginFails.delete(ip);
+    else if (rec.count >= CMS_MAX_FAILS) return true;
+  }
+  try {
+    const key = await hashIpKey(ip);
+    const bRec = await getStore(RATE_LIMIT_STORE).get(key, { type: "json" });
+    if (bRec && now - bRec.start <= CMS_FAIL_WINDOW_MS && bRec.count >= CMS_MAX_FAILS) {
+      cmsLoginFails.set(ip, bRec);
+      return true;
+    }
+  } catch (_e) {}
+  return false;
+}
+
+async function recordLoginFail(ip) {
+  const now = Date.now();
+  if (cmsLoginFails.size > 500) {
+    for (const [k, v] of cmsLoginFails.entries()) {
+      if (now - v.start > CMS_FAIL_WINDOW_MS) cmsLoginFails.delete(k);
+    }
+  }
+  const rec = cmsLoginFails.get(ip);
+  const next = (!rec || now - rec.start > CMS_FAIL_WINDOW_MS) ? { start: now, count: 1 } : { start: rec.start, count: rec.count + 1 };
+  cmsLoginFails.set(ip, next);
+  try {
+    const key = await hashIpKey(ip);
+    await getStore(RATE_LIMIT_STORE).setJSON(key, next);
+  } catch (_e) {}
+}
+
+async function clearLoginFail(ip) {
+  cmsLoginFails.delete(ip);
+  try {
+    const key = await hashIpKey(ip);
+    await getStore(RATE_LIMIT_STORE).delete(key);
+  } catch (_e) {}
 }
 
 function timingSafeEqualStr(a, b) {
@@ -105,7 +139,9 @@ function getCookie(req, name) {
 }
 
 function decodeHtmlEntities(str) {
+  const named = { colon: ":", tab: "\t", newline: "\n", amp: "&", lt: "<", gt: ">", quot: "\"", apos: "'", nbsp: " " };
   return String(str || "")
+    .replace(/&([a-z]+);/gi, (m, name) => named[name.toLowerCase()] ?? m)
     .replace(/&#(\d+);?/g, (_, d) => String.fromCharCode(Number(d)))
     .replace(/&#x([0-9a-f]+);?/gi, (_, h) => String.fromCharCode(parseInt(h, 16)));
 }
@@ -122,7 +158,8 @@ function sanitizeCmsHtml(html) {
   out = out.replace(/(\b(?:href|src|xlink:href|action|formaction)\s*=\s*)(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi, (m, pfx, q1, q2, q3) => {
     const rawVal = q1 ?? q2 ?? q3 ?? "";
     const norm = decodeHtmlEntities(rawVal).replace(/[\u0000-\u0020]+/g, "").toLowerCase();
-    if (/^(javascript|vbscript):|^data:\s*text\/html/.test(norm)) return `${pfx}"#blocked"`;
+    const isSafe = norm === "" || /^(https?:\/\/|mailto:|tel:|\/(?!\/)|\.\/|\.\.\/|#)/.test(norm);
+    if (!isSafe) return `${pfx}"#blocked"`;
     return m;
   });
   return out.replace(/javascript:|vbscript:|data:\s*text\/html/gi, "");
@@ -165,6 +202,17 @@ export default async (request, context) => {
       url.pathname = path === "/index.html" ? "/" : path.endsWith("/index.html") ? path.slice(0, -10) + "/" : path.slice(0, -5);
       return Response.redirect(url.toString(), 301);
     }
+    if (path === "/api/live-cms/app.js" && request.method === "GET") {
+      return new Response(ADMIN_JS, {
+        status: 200,
+        headers: {
+          "Content-Type": "application/javascript; charset=utf-8",
+          "Cache-Control": "no-store",
+          "X-Content-Type-Options": "nosniff",
+          "Referrer-Policy": "no-referrer"
+        }
+      });
+    }
     if (path === "/admin" || path === "/admin/") {
       return new Response(ADMIN_HTML, {
         status: 200,
@@ -177,7 +225,7 @@ export default async (request, context) => {
           "Referrer-Policy": "no-referrer",
           "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
           "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
-          "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none';"
+          "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none';"
         }
       });
     }
@@ -194,13 +242,13 @@ export default async (request, context) => {
       if (!expected) return jsonRes({ error: "CMS not configured" }, 503);
       if (!isAllowedOrigin(request)) return jsonRes({ error: "Forbidden origin" }, 403);
       const ip = getClientIp(request);
-      if (isLoginLocked(ip)) return jsonRes({ error: "Too many login attempts. Try again later." }, 429);
+      if (await isLoginLocked(ip)) return jsonRes({ error: "Too many login attempts. Try again later." }, 429);
       const body = await request.json().catch(() => ({}));
       if (!timingSafeEqualStr(String(body.password || ""), expected)) {
-        recordLoginFail(ip);
+        await recordLoginFail(ip);
         return jsonRes({ error: "Unauthorized" }, 401);
       }
-      cmsLoginFails.delete(ip);
+      await clearLoginFail(ip);
       const tok = await signSessionToken(expected, 86400);
       return jsonRes({ ok: true }, 200, { "Set-Cookie": `${COOKIE_NAME}=${tok}; Path=/; HttpOnly; SameSite=Lax; Max-Age=86400${secFlag}` });
     }

@@ -1,0 +1,319 @@
+import http from 'http';
+import https from 'https';
+import crypto from 'crypto';
+
+const STRIPE_WEBHOOK_SECRET = process.env.STRIPE_WEBHOOK_SECRET;
+const RESEND_API_KEY = process.env.RESEND_API_KEY;
+const SALES_NOTIFY_EMAIL = process.env.SALES_NOTIFY_EMAIL || 'kontakt@neoromantyczny.pl';
+const SALES_FROM_EMAIL = process.env.SALES_FROM_EMAIL || 'Neoromantyczny <kontakt@neoromantyczny.pl>';
+const WEBHOOK_TOLERANCE_SEC = 300;
+
+function escHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function verifyStripeSignature(rawBody, sigHeader, secret) {
+  if (!sigHeader || !secret) return false;
+  const parts = String(sigHeader).split(',');
+  let timestamp = '';
+  const signatures = [];
+  for (const part of parts) {
+    const [k, v] = part.split('=');
+    if (k === 't' && v) timestamp = v.trim();
+    if (k === 'v1' && v) signatures.push(v.trim());
+  }
+  const tsNum = Number(timestamp);
+  if (!timestamp || !Number.isFinite(tsNum) || signatures.length === 0) return false;
+  const ageSec = Math.abs(Math.floor(Date.now() / 1000) - tsNum);
+  if (ageSec > WEBHOOK_TOLERANCE_SEC) return false;
+
+  const expected = crypto
+    .createHmac('sha256', secret.trim())
+    .update(`${timestamp}.${rawBody}`, 'utf8')
+    .digest('hex');
+  const expectedBuf = Buffer.from(expected, 'hex');
+
+  return signatures.some((sig) => {
+    if (!/^[a-f0-9]{64}$/i.test(sig)) return false;
+    const sigBuf = Buffer.from(sig.toLowerCase(), 'hex');
+    return sigBuf.length === expectedBuf.length && crypto.timingSafeEqual(sigBuf, expectedBuf);
+  });
+}
+
+function formatWarsawDateTime(unixSec) {
+  const dateObj = new Date(unixSec ? unixSec * 1000 : Date.now());
+  const parts = new Intl.DateTimeFormat('pl-PL', {
+    timeZone: 'Europe/Warsaw',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false
+  }).formatToParts(dateObj);
+  const map = {};
+  for (const p of parts) {
+    if (p.type !== 'literal') map[p.type] = p.value;
+  }
+  const dateOnly = `${map.day}.${map.month}.${map.year}`;
+  const full = `${dateOnly}, ${map.hour}:${map.minute}:${map.second}`;
+  return { dateOnly, full };
+}
+
+function resolvePaymentMethod(pi) {
+  const charge = (pi && typeof pi.latest_charge === 'object' && pi.latest_charge)
+    ? pi.latest_charge
+    : (pi && pi.charges && Array.isArray(pi.charges.data) && pi.charges.data[0]) || null;
+  const fromCharge = charge && charge.payment_method_details && charge.payment_method_details.type;
+  if (fromCharge) return String(fromCharge);
+  if (pi && Array.isArray(pi.payment_method_types) && pi.payment_method_types[0]) {
+    return String(pi.payment_method_types[0]);
+  }
+  return 'nieznana';
+}
+
+function resolveCustomerEmail(pi) {
+  const charge = (pi && typeof pi.latest_charge === 'object' && pi.latest_charge) ? pi.latest_charge : null;
+  const meta = (pi && pi.metadata && typeof pi.metadata === 'object') ? pi.metadata : {};
+  return pi?.receipt_email
+    || charge?.billing_details?.email
+    || meta.email
+    || meta.customer_email
+    || 'brak – płatność BLIK/anonimowa';
+}
+
+function buildSaleEmail(pi) {
+  const amountStr = ((Number(pi?.amount) || 0) / 100).toFixed(2);
+  const currency = String(pi?.currency || 'pln').toUpperCase();
+  const meta = (pi && pi.metadata && typeof pi.metadata === 'object') ? pi.metadata : {};
+  const productDesc = pi?.description || meta.product || 'Produkt Neoromantyczny';
+  const productKey = meta.product || 'brak';
+  const { dateOnly, full: dateTimeFull } = formatWarsawDateTime(pi?.created);
+  const method = resolvePaymentMethod(pi);
+  const customerEmail = resolveCustomerEmail(pi);
+  const piId = pi?.id || 'brak';
+  const stripeUrl = `https://dashboard.stripe.com/payments/${encodeURIComponent(piId)}`;
+  const ledgerLine = `${dateOnly} | ${amountStr} ${currency} | ${productDesc} | ${piId}`;
+  const subject = `💰 Nowa sprzedaż: ${amountStr} ${currency} – ${productDesc}`;
+
+  const metaEntries = Object.entries(meta);
+  const metaText = metaEntries.length
+    ? metaEntries.map(([k, v]) => `- ${k}: ${v}`).join('\n')
+    : '(brak metadanych)';
+  const metaHtml = metaEntries.length
+    ? metaEntries.map(([k, v]) => `<tr><td style="padding:6px 10px;border:1px solid #e5e7eb;font-family:monospace;">${escHtml(k)}</td><td style="padding:6px 10px;border:1px solid #e5e7eb;font-family:monospace;word-break:break-all;">${escHtml(v)}</td></tr>`).join('')
+    : '<tr><td colspan="2" style="padding:8px;border:1px solid #e5e7eb;">(brak metadanych)</td></tr>';
+
+  const text = [
+    `NOWA SPRZEDAŻ — NEOROMANTYCZNY.PL`,
+    `====================================`,
+    `Kwota i waluta: ${amountStr} ${currency}`,
+    `Data i godzina (Europe/Warsaw): ${dateTimeFull}`,
+    `Produkt (description): ${productDesc}`,
+    `Produkt (metadata.product): ${productKey}`,
+    `Metoda płatności: ${method}`,
+    `E-mail klienta: ${customerEmail}`,
+    `Payment Intent ID: ${piId}`,
+    `Podgląd w Stripe: ${stripeUrl}`,
+    ``,
+    `DANE DO ODTWORZENIA RAPORTU (METADATA)`,
+    `--------------------------------------`,
+    metaText,
+    ``,
+    `KOPIUJ DO EWIDENCJI SPRZEDAŻY`,
+    `-----------------------------`,
+    ledgerLine
+  ].join('\n');
+
+  const html = `
+  <div style="font-family:Inter,Arial,sans-serif;max-width:640px;margin:0 auto;color:#111827;line-height:1.5;">
+    <h2 style="margin:0 0 16px;color:#0D0D12;">💰 Nowa sprzedaż: ${escHtml(amountStr)} ${escHtml(currency)}</h2>
+    <table style="width:100%;border-collapse:collapse;margin-bottom:20px;font-size:14px;">
+      <tr><td style="padding:7px 10px;border:1px solid #e5e7eb;font-weight:600;width:40%;">Kwota i waluta</td><td style="padding:7px 10px;border:1px solid #e5e7eb;">${escHtml(amountStr)} ${escHtml(currency)}</td></tr>
+      <tr><td style="padding:7px 10px;border:1px solid #e5e7eb;font-weight:600;">Data (Europe/Warsaw)</td><td style="padding:7px 10px;border:1px solid #e5e7eb;">${escHtml(dateTimeFull)}</td></tr>
+      <tr><td style="padding:7px 10px;border:1px solid #e5e7eb;font-weight:600;">Produkt</td><td style="padding:7px 10px;border:1px solid #e5e7eb;">${escHtml(productDesc)}<br><small style="color:#6b7280;">metadata.product: ${escHtml(productKey)}</small></td></tr>
+      <tr><td style="padding:7px 10px;border:1px solid #e5e7eb;font-weight:600;">Metoda płatności</td><td style="padding:7px 10px;border:1px solid #e5e7eb;">${escHtml(method)}</td></tr>
+      <tr><td style="padding:7px 10px;border:1px solid #e5e7eb;font-weight:600;">E-mail klienta</td><td style="padding:7px 10px;border:1px solid #e5e7eb;">${escHtml(customerEmail)}</td></tr>
+      <tr><td style="padding:7px 10px;border:1px solid #e5e7eb;font-weight:600;">Payment Intent ID</td><td style="padding:7px 10px;border:1px solid #e5e7eb;font-family:monospace;">${escHtml(piId)}<br><a href="${escHtml(stripeUrl)}" target="_blank" rel="noopener noreferrer" style="color:#9a7b2c;">Otwórz transakcję w Stripe &rarr;</a></td></tr>
+    </table>
+    <h3 style="margin:20px 0 8px;font-size:15px;">Dane do odtworzenia raportu (metadata)</h3>
+    <table style="width:100%;border-collapse:collapse;margin-bottom:20px;font-size:13px;">
+      ${metaHtml}
+    </table>
+    <h3 style="margin:20px 0 8px;font-size:15px;">Kopiuj do ewidencji sprzedaży</h3>
+    <pre style="background:#f3f4f6;padding:10px 12px;border-radius:6px;font-family:monospace;font-size:12px;overflow-x:auto;">${escHtml(ledgerLine)}</pre>
+  </div>`;
+
+  return { subject, text, html };
+}
+
+function fetchChargeSafe(chargeId) {
+  const secretKey = process.env.STRIPE_SECRET_KEY;
+  if (!secretKey || !chargeId || typeof chargeId !== 'string') return Promise.resolve(null);
+  return new Promise((resolve) => {
+    const req = https.request({
+      hostname: 'api.stripe.com',
+      port: 443,
+      path: `/v1/charges/${encodeURIComponent(chargeId)}`,
+      method: 'GET',
+      headers: { Authorization: 'Bearer ' + secretKey.trim() }
+    }, (res) => {
+      let body = '';
+      res.on('data', (c) => { body += c; });
+      res.on('end', () => {
+        try {
+          resolve(res.statusCode >= 200 && res.statusCode < 300 ? JSON.parse(body) : null);
+        } catch (_e) {
+          resolve(null);
+        }
+      });
+    });
+    req.on('error', () => resolve(null));
+    req.end();
+  });
+}
+
+function sendResendEmail({ subject, text, html }) {
+  if (!RESEND_API_KEY) {
+    console.warn('[stripe-webhook] Brak RESEND_API_KEY – pominięto wysyłkę maila. Treść:\n' + text);
+    return Promise.resolve({ skipped: true });
+  }
+  const payload = JSON.stringify({
+    from: SALES_FROM_EMAIL,
+    to: [SALES_NOTIFY_EMAIL],
+    subject,
+    text,
+    html
+  });
+  return new Promise((resolve, reject) => {
+    const req = https.request({
+      hostname: 'api.resend.com',
+      port: 443,
+      path: '/emails',
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer ' + RESEND_API_KEY.trim(),
+        'Content-Type': 'application/json',
+        'Content-Length': Buffer.byteLength(payload)
+      }
+    }, (res) => {
+      let body = '';
+      res.on('data', (c) => { body += c; });
+      res.on('end', () => {
+        if (res.statusCode >= 200 && res.statusCode < 300) {
+          resolve({ sent: true, statusCode: res.statusCode });
+        } else {
+          reject(new Error(`Resend HTTP ${res.statusCode}: ${body.slice(0, 200)}`));
+        }
+      });
+    });
+    req.on('error', reject);
+    req.write(payload);
+    req.end();
+  });
+}
+
+function recordSaleToLedger(pi, event) {
+  const secret = (STRIPE_WEBHOOK_SECRET || process.env.ADMIN_PASSWORD || '').trim();
+  if (!secret) return Promise.resolve({ skipped: true });
+  const host = event?.headers?.host || 'neoromantyczny.pl';
+  const proto = /^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(host) ? 'http' : 'https';
+  const baseUrl = process.env.URL || `${proto}://${host}`;
+  const target = new URL('/api/sales-ledger/record', baseUrl);
+  const meta = (pi && pi.metadata && typeof pi.metadata === 'object') ? pi.metadata : {};
+  const bodyStr = JSON.stringify({
+    id: pi?.id || '',
+    created: pi?.created || Math.floor(Date.now() / 1000),
+    amount: Number(pi?.amount) || 0,
+    currency: String(pi?.currency || 'pln').toUpperCase(),
+    product: pi?.description || meta.product || 'Produkt Neoromantyczny',
+    productKey: meta.product || '',
+    method: resolvePaymentMethod(pi),
+    email: resolveCustomerEmail(pi),
+    chartHash: meta.chart_hash || '',
+    chartParams: meta.chart_params || ''
+  });
+  const ts = String(Math.floor(Date.now() / 1000));
+  const sig = crypto.createHmac('sha256', `${secret}:neo_ledger_v1`).update(`${ts}.${bodyStr}`, 'utf8').digest('hex');
+  const transport = target.protocol === 'http:' ? http : https;
+  return new Promise((resolve) => {
+    const req = transport.request(target, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Content-Length': Buffer.byteLength(bodyStr),
+        'x-neo-ledger-ts': ts,
+        'x-neo-ledger-sig': sig
+      }
+    }, (res) => {
+      let out = '';
+      res.on('data', (c) => { out += c; });
+      res.on('end', () => resolve({ statusCode: res.statusCode, out: out.slice(0, 120) }));
+    });
+    req.on('error', (err) => {
+      console.error('[stripe-webhook] Błąd zapisu do ewidencji:', err?.message || err);
+      resolve({ error: true });
+    });
+    req.write(bodyStr);
+    req.end();
+  });
+}
+
+export async function handler(event) {
+  if (event.httpMethod !== 'POST') {
+    return { statusCode: 405, body: JSON.stringify({ error: 'Method Not Allowed' }) };
+  }
+  if (!STRIPE_WEBHOOK_SECRET) {
+    console.error('[stripe-webhook] Brak zmiennej STRIPE_WEBHOOK_SECRET');
+    return { statusCode: 500, body: JSON.stringify({ error: 'Webhook secret not configured' }) };
+  }
+
+  const rawBody = event.isBase64Encoded
+    ? Buffer.from(event.body || '', 'base64').toString('utf8')
+    : (event.body || '');
+  const sigHeader = event.headers?.['stripe-signature'] || event.headers?.['Stripe-Signature'] || '';
+
+  if (!verifyStripeSignature(rawBody, sigHeader, STRIPE_WEBHOOK_SECRET)) {
+    return { statusCode: 400, body: JSON.stringify({ error: 'Invalid Stripe signature' }) };
+  }
+
+  let stripeEvent;
+  try {
+    stripeEvent = JSON.parse(rawBody);
+  } catch (_e) {
+    return { statusCode: 400, body: JSON.stringify({ error: 'Invalid JSON payload' }) };
+  }
+
+  if (stripeEvent.type === 'payment_intent.succeeded') {
+    try {
+      const pi = stripeEvent.data?.object || {};
+      if (typeof pi.latest_charge === 'string') {
+        const expandedCharge = await fetchChargeSafe(pi.latest_charge);
+        if (expandedCharge) pi.latest_charge = expandedCharge;
+      }
+      const emailData = buildSaleEmail(pi);
+      await Promise.allSettled([
+        sendResendEmail(emailData).catch((err) => {
+          console.error('[stripe-webhook] Błąd wysyłki e-maila:', err?.message || err);
+        }),
+        recordSaleToLedger(pi, event).catch((err) => {
+          console.error('[stripe-webhook] Błąd zapisu do ewidencji:', err?.message || err);
+        })
+      ]);
+    } catch (err) {
+      console.error('[stripe-webhook] Błąd obsługi powiadomienia e-mail:', err?.message || err);
+    }
+  }
+
+  return {
+    statusCode: 200,
+    headers: { 'Content-Type': 'application/json; charset=utf-8' },
+    body: JSON.stringify({ received: true })
+  };
+}

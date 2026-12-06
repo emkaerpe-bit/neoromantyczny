@@ -93,6 +93,7 @@ export async function handler(event, context) {
 
   let productKey = 'synastria';
   let chartHash = '';
+  let chartParams = '';
   if (event.body) {
     try {
       const payload = JSON.parse(event.body);
@@ -106,6 +107,9 @@ export async function handler(event, context) {
       }
       if (payload.chartHash) {
         chartHash = String(payload.chartHash).replace(/[^a-zA-Z0-9_|:.,-]/g, '').slice(0, 140);
+      }
+      if (payload.chartParams) {
+        chartParams = String(payload.chartParams).replace(/[\r\n\t]+/g, ' ').trim().slice(0, 450);
       }
     } catch (e) {
       return { statusCode: 400, headers: corsHeaders, body: JSON.stringify({ error: 'Nieprawidłowy format JSON.' }) };
@@ -129,6 +133,9 @@ export async function handler(event, context) {
     };
     if (chartHash) {
       params['metadata[chart_hash]'] = chartHash;
+    }
+    if (chartParams) {
+      params['metadata[chart_params]'] = chartParams;
     }
     const postData = new URLSearchParams(params).toString();
 

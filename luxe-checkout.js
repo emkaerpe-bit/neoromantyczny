@@ -13,6 +13,7 @@
   let activeCallback = null;
   let activeChartHash = '';
   let activePairLabel = '';
+  let activeChartParams = '';
   let modalEventsBound = false;
   let lastFocusedEl = null;
 
@@ -174,7 +175,7 @@
             unlockToken: entry.token
           })
         }).then((r) => {
-          if (r.status === 402) {
+          if (r.status === 400 || r.status === 402 || r.status === 403) {
             const st = this.readStore();
             if (st[productKey]) {
               delete st[productKey][chartHash];
@@ -185,6 +186,15 @@
           }
           return r.ok ? r.json() : null;
         }).then((data) => {
+          if (data && data.verified === false) {
+            const st = this.readStore();
+            if (st[productKey]) {
+              delete st[productKey][chartHash];
+              this.writeStore(st);
+            }
+            window.location.reload();
+            return;
+          }
           if (data && data.verified && data.unlockToken && data.unlockTs) {
             this.markUnlocked(productKey, chartHash, data);
             this._verifiedCache.add(`${productKey}|${chartHash}|${data.unlockToken}`);
@@ -378,11 +388,42 @@
     if (submitBtn) submitBtn.addEventListener('click', handleSubmit);
   }
 
+  function getCompactChartParams(productKey, opts) {
+    if (opts && opts.chartParams) return String(opts.chartParams).slice(0, 420);
+    try {
+      const readJson = (k) => { const r = localStorage.getItem(k); return r ? JSON.parse(r) : null; };
+      if (productKey === 'synastria') {
+        const d = readJson('neoromantyczny_synastry_v5');
+        if (d && d.dateA && d.dateB) {
+          return `A:${d.dateA} ${d.timeA || '12:00'} ${d.cityA || ''} | B:${d.dateB} ${d.timeB || '12:00'} ${d.cityB || ''}`.slice(0, 420);
+        }
+      } else if (productKey === 'dyspozytorzy') {
+        const d = readJson('neo_dispositor_last_input');
+        if (d && d.date) return `${d.date} ${d.time || '12:00'} ${d.city || ''}`.slice(0, 420);
+      } else if (productKey === 'saturn') {
+        const d = readJson('neo_saturn_last_input');
+        if (d && d.date) return `${d.date} ${d.time || '12:00'} ${d.city || ''}`.slice(0, 420);
+      } else if (productKey === 'astrokartografia') {
+        const d = readJson('neo_acg_last_input');
+        if (d && d.date) return `${d.date} ${d.time || '12:00'} ${d.cityName || d.birthText || ''}`.slice(0, 420);
+      } else if (productKey === 'solariusz') {
+        const d = readJson('neo_solar_last_input');
+        if (d && d.birthDate) {
+          const bc = d.birthCity && (d.birthCity.name || d.birthCity);
+          const rc = d.relocCity && (d.relocCity.name || d.relocCity);
+          return `${d.birthDate} ${d.birthTime || '12:00'} ${bc || ''} | rok:${d.targetYear || ''}${rc ? ' reloc:' + rc : ''}`.slice(0, 420);
+        }
+      }
+    } catch (_e) {}
+    return '';
+  }
+
   function openModal(productKey = 'prezentownik', callback = null, opts = null) {
     activeProduct = productKey || 'prezentownik';
     activeCallback = callback;
     activeChartHash = (opts && opts.chartHash) ? String(opts.chartHash).slice(0, 140) : `${activeProduct}|default`;
     activePairLabel = (opts && opts.pair) ? String(opts.pair).slice(0, 80) : '';
+    activeChartParams = getCompactChartParams(activeProduct, opts);
 
     ensureModalMounted();
 
@@ -552,7 +593,7 @@
       const res = await fetch('/api/create-payment-intent', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ product: productKey, chartHash: activeChartHash, pair: activePairLabel })
+        body: JSON.stringify({ product: productKey, chartHash: activeChartHash, pair: activePairLabel, chartParams: activeChartParams })
       });
       const data = await res.json();
       if (!res.ok || data.error) {

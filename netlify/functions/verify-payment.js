@@ -12,6 +12,14 @@ const EXPECTED_AMOUNTS = {
   solariusz: 3900
 };
 
+const CHECK_TOKEN_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+
+function getUnlockHmacKey() {
+  const custom = process.env.UNLOCK_HMAC_SECRET;
+  if (custom && custom.trim()) return custom.trim();
+  return crypto.createHmac('sha256', STRIPE_SECRET_KEY.trim()).update('neo_unlock_hmac_v2').digest();
+}
+
 const ipRateBuckets = new Map();
 const RATE_WINDOW_MS = 60000;
 const RATE_MAX_REQ = 20;
@@ -123,9 +131,11 @@ export async function handler(event) {
     return respond(headers, 400, { verified: false, error: 'Nieznany lub brakujący produkt.' });
   }
 
-  if (mode === 'check_token' && clientUnlockTs > 0 && /^[a-f0-9]{64}$/i.test(clientUnlockToken)) {
+  const nowMs = Date.now();
+  const tokenFresh = clientUnlockTs > 0 && clientUnlockTs <= nowMs + 60000 && (nowMs - clientUnlockTs) <= CHECK_TOKEN_MAX_AGE_MS;
+  if (mode === 'check_token' && tokenFresh && /^[a-f0-9]{64}$/i.test(clientUnlockToken)) {
     const boundFast = cleanChartHash || productKey;
-    const expectedHex = crypto.createHmac('sha256', STRIPE_SECRET_KEY.trim())
+    const expectedHex = crypto.createHmac('sha256', getUnlockHmacKey())
       .update(`${productKey}|${boundFast}|${paymentIntentId}|${clientUnlockTs}`)
       .digest('hex');
     const aBuf = Buffer.from(clientUnlockToken.toLowerCase(), 'hex');
@@ -175,7 +185,7 @@ export async function handler(event) {
           const boundHash = metaHash || cleanChartHash || productKey;
           const unlockTs = Date.now();
           const unlockToken = verified
-            ? crypto.createHmac('sha256', STRIPE_SECRET_KEY.trim()).update(`${productKey}|${boundHash}|${paymentIntentId}|${unlockTs}`).digest('hex')
+            ? crypto.createHmac('sha256', getUnlockHmacKey()).update(`${productKey}|${boundHash}|${paymentIntentId}|${unlockTs}`).digest('hex')
             : '';
 
           const responsePayload = {
