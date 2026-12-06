@@ -218,7 +218,7 @@ document.getElementById('saveManual').onclick=async()=>{
 document.getElementById('exportCsv').onclick=()=>{
   const hdr=['Data','Tydzien','Produkt','Kwota_PLN','Metoda','Email','PaymentIntent_ID','Dane_PDF'];
   const lines=[hdr.join(';')].concat(currentRows.map(r=>[r.dateTimeStr,r.weekLabel,r.product,(Number(r.amount||0)/100).toFixed(2),r.method,r.email,r.id,r.chartParams||r.chartHash].map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')));
-  const blob=new Blob(['\uFEFF'+lines.join('\n')],{type:'text/csv;charset=utf-8;'});
+  const blob=new Blob(['\\uFEFF'+lines.join('\\n')],{type:'text/csv;charset=utf-8;'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ewidencja-sprzedazy-'+currentMonth+'.csv';a.click();
 };
 load();
