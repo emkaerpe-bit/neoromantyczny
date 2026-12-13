@@ -38,10 +38,6 @@
     const old = document.getElementById('syn-exp-banners');
     if (old) old.remove();
     let html = '';
-    if (!d.cA.hasTime || !d.cB.hasTime) {
-      const who = (!d.cA.hasTime && !d.cB.hasTime) ? 'obu osób' : (!d.cA.hasTime ? esc(d.nameA) : esc(d.nameB));
-      html += `<div style="margin-bottom:1rem;padding:0.85rem 1.15rem;border-radius:0.9rem;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.38);color:#FDE68A;font-size:0.84rem;line-height:1.55;"><strong>Brak godziny urodzenia (${who}):</strong> osie AC/DC/MC/IC i siatka 12 domów zostają schowane, a pozycja Księżyca może przesunąć się o &plusmn;6&deg;.</div>`;
-    }
     if (Math.abs(d.cA.city.lat) >= 66.55 || Math.abs(d.cB.city.lat) >= 66.55) {
       html += `<div style="margin-bottom:1rem;padding:0.85rem 1.15rem;border-radius:0.9rem;background:rgba(52,211,153,0.09);border:1px solid rgba(52,211,153,0.35);color:#A7F3D0;font-size:0.84rem;line-height:1.55;"><strong>Szerokość okołobiegunowa (&ge; 66.55&deg;):</strong> dla dalekiej północy przełączono automatycznie system domów na <em>Whole Sign</em> zamiast podziału Placidusa.</div>`;
     }

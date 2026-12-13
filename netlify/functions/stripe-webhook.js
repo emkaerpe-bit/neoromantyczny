@@ -6,6 +6,8 @@ const STRIPE_WEBHOOK_SECRET = process.env.STRIPE_WEBHOOK_SECRET;
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
 const SALES_NOTIFY_EMAIL = process.env.SALES_NOTIFY_EMAIL || 'kontakt@neoromantyczny.pl';
 const SALES_FROM_EMAIL = process.env.SALES_FROM_EMAIL || 'Neoromantyczny <kontakt@neoromantyczny.pl>';
+const META_CAPI_TOKEN = process.env.META_CAPI_TOKEN;
+const META_PIXEL_ID = process.env.META_PIXEL_ID || '2083061389142070';
 const WEBHOOK_TOLERANCE_SEC = 300;
 
 function escHtml(str) {
@@ -219,6 +221,68 @@ function sendResendEmail({ subject, text, html }) {
   });
 }
 
+function sendMetaCapiPurchase(pi) {
+  const token = META_CAPI_TOKEN && META_CAPI_TOKEN.trim();
+  const meta = (pi && pi.metadata && typeof pi.metadata === 'object') ? pi.metadata : {};
+  if (!token || meta.meta_consent !== '1' || !pi?.id) {
+    return Promise.resolve({ skipped: true });
+  }
+  const userData = {};
+  if (meta.meta_fbp) userData.fbp = String(meta.meta_fbp).slice(0, 120);
+  if (meta.meta_fbc) userData.fbc = String(meta.meta_fbc).slice(0, 120);
+  const email = resolveCustomerEmail(pi);
+  if (email && email.includes('@')) {
+    userData.em = [crypto.createHash('sha256').update(email.trim().toLowerCase()).digest('hex')];
+  }
+  const productKey = meta.product || 'prezentownik';
+  const eventObj = {
+    event_name: 'Purchase',
+    event_time: Number(pi?.created) || Math.floor(Date.now() / 1000),
+    event_id: pi.id,
+    action_source: 'website',
+    user_data: userData,
+    custom_data: {
+      currency: String(pi?.currency || 'pln').toUpperCase(),
+      value: Number(((Number(pi?.amount) || 0) / 100).toFixed(2)),
+      content_name: pi?.description || productKey,
+      content_ids: [productKey],
+      content_type: 'product',
+      num_items: 1
+    }
+  };
+  if (meta.meta_source_url && /^https:\/\/(www\.)?neoromantyczny\.pl\//i.test(meta.meta_source_url)) {
+    eventObj.event_source_url = String(meta.meta_source_url).slice(0, 300);
+  }
+  const payload = JSON.stringify({ data: [eventObj] });
+  return new Promise((resolve) => {
+    const req = https.request({
+      hostname: 'graph.facebook.com',
+      port: 443,
+      path: `/v21.0/${encodeURIComponent(META_PIXEL_ID)}/events?access_token=${encodeURIComponent(token)}`,
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Content-Length': Buffer.byteLength(payload)
+      }
+    }, (res) => {
+      let body = '';
+      res.on('data', (c) => { body += c; });
+      res.on('end', () => {
+        if (res.statusCode < 200 || res.statusCode >= 300) {
+          console.error(`[stripe-webhook] Meta CAPI HTTP ${res.statusCode}: ${body.slice(0, 160)}`);
+        }
+        resolve({ statusCode: res.statusCode });
+      });
+    });
+    req.on('error', (err) => {
+      console.error('[stripe-webhook] Błąd połączenia Meta CAPI:', err?.message || 'network');
+      resolve({ error: true });
+    });
+    req.write(payload);
+    req.end();
+  });
+}
+
 function recordSaleToLedger(pi, event) {
   const secret = (STRIPE_WEBHOOK_SECRET || process.env.ADMIN_PASSWORD || '').trim();
   if (!secret) return Promise.resolve({ skipped: true });
@@ -304,6 +368,9 @@ export async function handler(event) {
         }),
         recordSaleToLedger(pi, event).catch((err) => {
           console.error('[stripe-webhook] Błąd zapisu do ewidencji:', err?.message || err);
+        }),
+        sendMetaCapiPurchase(pi).catch((err) => {
+          console.error('[stripe-webhook] Błąd Meta CAPI:', err?.message || 'error');
         })
       ]);
     } catch (err) {

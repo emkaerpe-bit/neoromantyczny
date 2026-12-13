@@ -44,28 +44,38 @@
   function boot(c) {
     if (window.__neoHasInlineTracking) return;
     bootClarity(c);
-    if (c && c.marketing && !fbDone) {
+    var isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    if (!isLocal && c && c.marketing && !fbDone) {
       fbDone = true;
       !function (f, b, e, v, n, t, s) {
         if (f.fbq) return; n = f.fbq = function () {
           n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
         };
         if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
-        n.queue = []; t = b.createElement(e); t.defer = !0; t.src = v;
+        n.queue = []; t = b.createElement(e); t.async = !0; t.src = v;
         s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
       }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+      var pvId = 'pv-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10);
       window.fbq('init', '2083061389142070');
-      window.fbq('track', 'PageView');
+      window.fbq('track', 'PageView', {}, { eventID: pvId });
+      window.pixelPageViewId = pvId;
+      try { window.dispatchEvent(new CustomEvent('neo:fbq-ready')); } catch (_e) {}
     }
   }
 
   document.addEventListener('click', function (e) {
-    var cta = e.target.closest('a[href*="stripe.com"]:not([data-luxe-checkout]):not(.js-open-checkout)');
+    var cta = e.target.closest('a[href*="stripe.com"]:not([data-luxe-checkout]):not(.js-open-checkout):not(#luxe-stripe-modal a)');
     if (!cta) return;
     var c = window.neoConsent ? window.neoConsent.get() : null;
-    var prod = cta.getAttribute('data-luxe-checkout') || 'prezentownik';
-    if (c && c.marketing && typeof window.fbq === 'function') {
-      window.fbq('track', 'InitiateCheckout', { content_name: prod, currency: 'PLN' });
+    var prod = cta.getAttribute('data-luxe-checkout') || cta.getAttribute('data-product') || 'prezentownik';
+    var isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    if (!isLocal && c && c.marketing && typeof window.fbq === 'function') {
+      window.fbq('track', 'InitiateCheckout', {
+        content_name: prod,
+        content_ids: [prod],
+        content_type: 'product',
+        currency: 'PLN'
+      });
     }
     if (typeof window.gtag === 'function') {
       window.gtag('event', 'begin_checkout', { currency: 'PLN', item_id: prod });
@@ -78,7 +88,7 @@
 
   if (window.neoConsent) {
     bootClarity(window.neoConsent.get());
-    window.neoConsent.onChange(boot);
+    window.neoConsent.onChange(boot, { priority: true });
   }
 
   function bindMicroConversions() {
@@ -97,6 +107,15 @@
       if (typeof window.clarity === 'function') window.clarity('event', name);
     }
 
+    function fireMeta(method, eventName, params, eventId) {
+      var isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      if (isLocal) return;
+      var c = window.neoConsent && typeof window.neoConsent.get === 'function' ? window.neoConsent.get() : null;
+      if (!c || !c.marketing || typeof window.fbq !== 'function') return;
+      if (eventId) window.fbq(method, eventName, params || {}, { eventID: eventId });
+      else window.fbq(method, eventName, params || {});
+    }
+
     document.addEventListener('submit', function (e) {
       var form = e.target;
       if (isCalc || (form && form.id === 'hero-quick-form')) {
@@ -108,6 +127,19 @@
         }
         fire('calculator_submit', { calculator: calcName, run_number: calcCount });
         if (form && form.id === 'hero-quick-form') fire('hero_chart_calculated', { run_number: calcCount });
+        if (slug === 'kalkulator-synastrii') {
+          if (calcCount === 1) {
+            fireMeta('track', 'ViewContent', {
+              content_name: 'Raport Synastrii Partnerskiej',
+              content_ids: ['synastria'],
+              content_type: 'product',
+              content_category: 'kalkulator-synastrii',
+              value: 39.0,
+              currency: 'PLN'
+            }, 'vc-syn-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8));
+          }
+          fireMeta('trackCustom', 'SynastryCalculated', { content_ids: ['synastria'], run_number: calcCount });
+        }
       }
     }, true);
 
@@ -150,6 +182,16 @@
             paywallSent = true;
             if (typeof window.clarity === 'function') window.clarity('set', 'saw_paywall', 'true');
             fire('paywall_view', { page_slug: slug });
+            if (isSynastry) {
+              fireMeta('trackCustom', 'PaywallView', {
+                content_name: 'Raport Synastrii Partnerskiej',
+                content_ids: ['synastria'],
+                content_type: 'product',
+                value: 39.0,
+                currency: 'PLN',
+                page_slug: slug
+              });
+            }
             obs.disconnect();
             if (mutObs) mutObs.disconnect();
             break;

@@ -94,6 +94,10 @@ export async function handler(event, context) {
   let productKey = 'synastria';
   let chartHash = '';
   let chartParams = '';
+  let metaConsent = false;
+  let metaFbp = '';
+  let metaFbc = '';
+  let metaSourceUrl = '';
   if (event.body) {
     try {
       const payload = JSON.parse(event.body);
@@ -110,6 +114,18 @@ export async function handler(event, context) {
       }
       if (payload.chartParams) {
         chartParams = String(payload.chartParams).replace(/[\r\n\t]+/g, ' ').trim().slice(0, 450);
+      }
+      if (payload.metaConsent === true) {
+        metaConsent = true;
+        if (typeof payload.fbp === 'string') {
+          metaFbp = payload.fbp.replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 120);
+        }
+        if (typeof payload.fbc === 'string') {
+          metaFbc = payload.fbc.replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 120);
+        }
+        if (typeof payload.sourceUrl === 'string' && /^https:\/\/(www\.)?neoromantyczny\.pl\//i.test(payload.sourceUrl)) {
+          metaSourceUrl = payload.sourceUrl.trim().slice(0, 300);
+        }
       }
     } catch (e) {
       return { statusCode: 400, headers: corsHeaders, body: JSON.stringify({ error: 'Nieprawidłowy format JSON.' }) };
@@ -136,6 +152,12 @@ export async function handler(event, context) {
     }
     if (chartParams) {
       params['metadata[chart_params]'] = chartParams;
+    }
+    if (metaConsent) {
+      params['metadata[meta_consent]'] = '1';
+      if (metaFbp) params['metadata[meta_fbp]'] = metaFbp;
+      if (metaFbc) params['metadata[meta_fbc]'] = metaFbc;
+      if (metaSourceUrl) params['metadata[meta_source_url]'] = metaSourceUrl;
     }
     const postData = new URLSearchParams(params).toString();
 

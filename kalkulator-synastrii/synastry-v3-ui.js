@@ -20,7 +20,36 @@
     }) || null;
   }
 
-  function drawCoupleCardCanvas(canvas, d, dos) {
+  function fillRoundRect(ctx, x, y, w, h, r) {
+    if (w <= 0) return;
+    const rad = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.lineTo(x + w - rad, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+    ctx.lineTo(x + w, y + h - rad);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+    ctx.lineTo(x + rad, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+    ctx.lineTo(x, y + rad);
+    ctx.quadraticCurveTo(x, y, x + rad, y);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function getBiWheelDataUrl() {
+    const svgEl = document.querySelector('#syn-wheel-container svg');
+    if (!svgEl) return null;
+    const clone = svgEl.cloneNode(true);
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    clone.setAttribute('width', '540');
+    clone.setAttribute('height', '540');
+    clone.setAttribute('style', "font-family:Arial,'Segoe UI Symbol','Apple Symbols',sans-serif;");
+    const xml = new XMLSerializer().serializeToString(clone);
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+  }
+
+  function drawCoupleCardCanvas(canvas, d, dos, onReady) {
     const ctx = canvas.getContext('2d');
     const W = 1080, H = 1920;
     canvas.width = W; canvas.height = H;
@@ -39,69 +68,115 @@
     ctx.lineWidth = 1.5;
     ctx.strokeRect(66, 66, W - 132, H - 132);
 
+    const nA = String(d.rawNameA || d.nameA || 'Osoba A');
+    const nB = String(d.rawNameB || d.nameB || 'Osoba B');
+
     ctx.textAlign = 'center';
     ctx.fillStyle = '#C9A96E';
-    ctx.font = '600 28px "JetBrains Mono", monospace';
-    ctx.fillText('NEOROMANTYCZNY • PROFIL RELACJI', W / 2, 160);
-
-    ctx.fillStyle = '#FAF8F5';
-    ctx.font = '700 84px "Playfair Display", Georgia, serif';
-    ctx.fillText(`${d.nameA}  ×  ${d.nameB}`, W / 2, 320);
-
-    ctx.fillStyle = 'rgba(250, 248, 245, 0.68)';
-    ctx.font = '400 32px Inter, sans-serif';
-    ctx.fillText(`Słońce wspólnego horoskopu: ${dos.compSun.name}`, W / 2, 395);
-
-    ctx.beginPath();
-    ctx.arc(W / 2, 680, 185, 0, Math.PI * 2);
-    ctx.strokeStyle = 'rgba(201, 169, 110, 0.52)';
-    ctx.lineWidth = 3;
-    ctx.stroke();
-
-    ctx.fillStyle = '#C9A96E';
-    ctx.font = '700 116px "Playfair Display", Georgia, serif';
-    ctx.fillText(`${dos.totalIndex}%`, W / 2, 705);
-    ctx.fillStyle = 'rgba(250, 248, 245, 0.72)';
     ctx.font = '600 24px "JetBrains Mono", monospace';
-    ctx.fillText('SPÓJNOŚĆ UKŁADU PARY', W / 2, 765);
+    ctx.fillText('NEOROMANTYCZNY • PROFIL RELACJI', W / 2, 128);
+
+    let titleSize = 66;
+    const titleTxt = `${nA}  ×  ${nB}`;
+    ctx.font = `700 ${titleSize}px "Playfair Display", Georgia, serif`;
+    while (ctx.measureText(titleTxt).width > W - 180 && titleSize > 38) {
+      titleSize -= 4;
+      ctx.font = `700 ${titleSize}px "Playfair Display", Georgia, serif`;
+    }
+    ctx.fillStyle = '#FAF8F5';
+    ctx.fillText(titleTxt, W / 2, 206);
+
+    ctx.fillStyle = 'rgba(250, 248, 245, 0.74)';
+    ctx.font = '400 26px Inter, sans-serif';
+    ctx.fillText(`Słońce wspólnego horoskopu: ${dos.compSun.name}  •  Spójność: ${dos.totalIndex}%`, W / 2, 258);
+
+    ctx.fillStyle = 'rgba(250, 248, 245, 0.65)';
+    ctx.font = '400 22px Inter, sans-serif';
+    ctx.fillText(`Biel: ${nA}   •   Złoto: ${nB}`, W / 2, 858);
+
+    ctx.strokeStyle = 'rgba(201, 169, 110, 0.2)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(115, 890); ctx.lineTo(W - 115, 890); ctx.stroke();
 
     const drawCol = (x, title, sun, moon, ven) => {
+      ctx.textAlign = 'center';
       ctx.fillStyle = '#C9A96E';
-      ctx.font = '700 34px "Playfair Display", Georgia, serif';
-      ctx.fillText(title, x, 995);
+      ctx.font = '700 30px "Playfair Display", Georgia, serif';
+      ctx.fillText(title, x, 935);
       ctx.fillStyle = '#FAF8F5';
-      ctx.font = '400 30px Inter, sans-serif';
-      ctx.fillText(`☉ Słońce: ${sun}`, x, 1055);
-      ctx.fillText(`☽ Księżyc: ${moon}`, x, 1105);
-      ctx.fillText(`♀ Wenus: ${ven}`, x, 1155);
+      ctx.font = '400 25px Inter, sans-serif';
+      ctx.fillText(`☉ Słońce: ${sun}`, x, 980);
+      ctx.fillText(`☽ Księżyc: ${moon}`, x, 1018);
+      ctx.fillText(`♀ Wenus: ${ven}`, x, 1056);
     };
-    drawCol(300, d.nameA, d.sunA.name, d.moonA.name, d.venA.name);
-    drawCol(780, d.nameB, d.sunB.name, d.moonB.name, d.venB.name);
+    drawCol(300, nA, d.sunA.name, d.moonA.name, d.venA.name);
+    drawCol(780, nB, d.sunB.name, d.moonB.name, d.venB.name);
+
+    ctx.strokeStyle = 'rgba(201, 169, 110, 0.2)';
+    ctx.beginPath(); ctx.moveTo(115, 1094); ctx.lineTo(W - 115, 1094); ctx.stroke();
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#C9A96E';
+    ctx.font = '600 22px "JetBrains Mono", monospace';
+    ctx.fillText('WSKAŹNIKI TEMPERAMENTU PARY', 115, 1142);
+
+    const zTag = (window.__SYN_EXPAND_PANELS__ && window.__SYN_EXPAND_PANELS__.zoneTag) || ((s, isF) => {
+      if (isF) return s >= 76 ? 'Ostre spięcie' : s >= 56 ? 'Wyraźne tarcie' : s >= 45 ? 'Umiarkowany zgrzyt' : 'Spokojny przebieg';
+      return s >= 76 ? 'Główny filar' : s >= 56 ? 'Silne wsparcie' : s >= 45 ? 'Równowaga sił' : 'Cichszy ton';
+    });
 
     const bars = [
-      { label: 'CHEMIA I PRZYCIĄGANIE', val: d.syn.chemistry, color: '#C9A96E' },
-      { label: 'OPARCIE EMOCJONALNE', val: d.syn.security, color: '#34D399' },
-      { label: 'TRWAŁOŚĆ W CZASIE', val: dos.saturnFinal, color: '#A78BFA' }
+      { label: 'Chemia i Przyciąganie (Wenus–Mars)', val: d.syn.chemistry, c1: '#C9A96E', c2: '#FDE68A', tc: '#C9A96E', isF: false },
+      { label: 'Bezpieczeństwo i Oparcie (Księżyc–Słońce)', val: d.syn.security, c1: '#059669', c2: '#34D399', tc: '#34D399', isF: false },
+      { label: 'Napięcie i Tarcie (Mars–Księżyc)', val: d.syn.friction, c1: '#E11D48', c2: '#FB7185', tc: '#FB7185', isF: true },
+      { label: 'Wspólny Język i Humor (Merkury)', val: dos.commFinal, c1: '#2563EB', c2: '#60A5FA', tc: '#60A5FA', isF: false },
+      { label: 'Słowność i Próba Czasu (Saturn / Węzły)', val: dos.saturnFinal, c1: '#7C3AED', c2: '#A78BFA', tc: '#A78BFA', isF: false }
     ];
+    const barX = 115, barW = W - 230;
     bars.forEach((b, idx) => {
-      const y = 1310 + idx * 128;
+      const y = 1200 + idx * 116;
       ctx.textAlign = 'left';
-      ctx.fillStyle = 'rgba(250, 248, 245, 0.85)';
-      ctx.font = '600 25px "JetBrains Mono", monospace';
-      ctx.fillText(b.label, 140, y);
+      ctx.fillStyle = '#FAF8F5';
+      ctx.font = '600 25px Inter, sans-serif';
+      ctx.fillText(b.label, barX, y);
+
+      const pctTxt = `${b.val}%`;
       ctx.textAlign = 'right';
-      ctx.fillStyle = b.color;
-      ctx.fillText(`${b.val}%`, W - 140, y);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
-      ctx.fillRect(140, y + 22, W - 280, 18);
-      ctx.fillStyle = b.color;
-      ctx.fillRect(140, y + 22, Math.round(((W - 280) * b.val) / 100), 18);
+      ctx.fillStyle = b.tc;
+      ctx.font = '700 27px "JetBrains Mono", monospace';
+      ctx.fillText(pctTxt, W - barX, y);
+      const pctW = ctx.measureText(pctTxt).width;
+
+      ctx.fillStyle = 'rgba(250, 248, 245, 0.65)';
+      ctx.font = '400 21px Inter, sans-serif';
+      ctx.fillText(`(${zTag(b.val, b.isF)})`, W - barX - pctW - 14, y - 1);
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.09)';
+      fillRoundRect(ctx, barX, y + 20, barW, 18, 9);
+      const bGrad = ctx.createLinearGradient(barX, 0, barX + barW, 0);
+      bGrad.addColorStop(0, b.c1);
+      bGrad.addColorStop(1, b.c2);
+      ctx.fillStyle = bGrad;
+      fillRoundRect(ctx, barX, y + 20, Math.round((barW * b.val) / 100), 18, 9);
     });
 
     ctx.textAlign = 'center';
-    ctx.fillStyle = 'rgba(250, 248, 245, 0.56)';
-    ctx.font = '400 26px "JetBrains Mono", monospace';
-    ctx.fillText('NEOROMANTYCZNY.PL/KALKULATOR-SYNASTRII', W / 2, 1790);
+    ctx.fillStyle = 'rgba(250, 248, 245, 0.54)';
+    ctx.font = '400 23px "JetBrains Mono", monospace';
+    ctx.fillText('NEOROMANTYCZNY.PL/KALKULATOR-SYNASTRII', W / 2, 1808);
+
+    const svgUrl = getBiWheelDataUrl();
+    if (svgUrl) {
+      const img = new Image();
+      img.onload = () => {
+        ctx.drawImage(img, 270, 290, 540, 540);
+        if (onReady) onReady();
+      };
+      img.onerror = () => { if (onReady) onReady(); };
+      img.src = svgUrl;
+    } else if (onReady) {
+      onReady();
+    }
   }
 
   function openCoupleCardModal(d, dos) {
@@ -129,9 +204,12 @@
       mod.addEventListener('click', (e) => { if (e.target === mod) mod.classList.remove('is-active'); });
     }
     const cvs = mod.querySelector('#syn-c916-canvas');
-    drawCoupleCardCanvas(cvs, d, dos);
     const dl = mod.querySelector('#syn-c916-dl');
-    if (dl) dl.href = cvs.toDataURL('image/png');
+    const syncDl = () => {
+      try { if (dl) dl.href = cvs.toDataURL('image/png'); } catch (_) {}
+    };
+    drawCoupleCardCanvas(cvs, d, dos, syncDl);
+    syncDl();
     mod.classList.add('is-active');
   }
 
@@ -290,7 +368,7 @@
       const sec = document.getElementById('syn-dossier-section');
       const isUnl = Boolean(sec && sec.classList.contains('is-unlocked'));
       if (window.__SYNASTRY_BUILD_DOSSIER__) {
-        const safeD = { ...d, nameA: esc(d.nameA), nameB: esc(d.nameB) };
+        const safeD = { ...d, nameA: esc(d.nameA), nameB: esc(d.nameB), rawNameA: d.nameA, rawNameB: d.nameB };
         const dos = window.__SYNASTRY_BUILD_DOSSIER__(safeD);
         injectCoupleCardButton(safeD, dos);
         if (isUnl) injectProCore(safeD, dos);

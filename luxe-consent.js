@@ -75,7 +75,8 @@
     if (document.getElementById('neo-tracking-js')) return;
     var s = document.createElement('script');
     s.id = 'neo-tracking-js';
-    s.src = '/luxe-tracking.js?v=1.4';
+    s.src = '/luxe-tracking.js?v=1.5';
+    s.async = true;
     document.head.appendChild(s);
   }
 
@@ -181,9 +182,10 @@
     get: readConsent,
     save: saveConsent,
     openSettings: openSettings,
-    onChange: function (cb) {
+    onChange: function (cb, opts) {
       if (typeof cb !== 'function') return;
-      listeners.push(cb);
+      if (opts && opts.priority) listeners.unshift(cb);
+      else listeners.push(cb);
       var cur = readConsent();
       if (cur) cb(cur);
     }
@@ -262,6 +264,7 @@
   }
 
   bootGoogleTag();
+  ensureTrackingLoaded();
 
   function init() {
     var cur = readConsent();

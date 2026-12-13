@@ -547,6 +547,20 @@
     const personNomB = isAnonB ? (d.genderB === 'f' ? 'partnerka' : 'partner') : d.nameB;
     const personGenB = isAnonB ? (d.genderB === 'f' ? 'partnerki' : 'partnera') : genB;
 
+    const pairLabel = (d.nameA && d.nameB) ? `${d.nameA} × ${d.nameB}` : 'Waszej pary';
+    let lossTitle = 'Pierwsza iskra to zaledwie 14% obrazu. Co wyjdzie między Wami, gdy opadnie startowe napięcie?';
+    let lossDesc = 'Silne przyciąganie potrafi uśpić uwagę nawet u trzeźwo myślących ludzi. Zanim przeoczysz ciche znaki ostrzegawcze pod wspólnym dachem, odczytaj <strong>pełną, zamkniętą część analizy</strong>:';
+    if (dos.obsessionFinal >= 75) {
+      lossTitle = `Indeks Tabu i Obsesji wynosi u Was aż ${dos.obsessionFinal}%. Kto w tym układzie trzyma przewagę emocjonalną?`;
+      lossDesc = `Tak wysoki ładunek Plutona i Lilith (${pairLabel}) rzadko bywa obojętny. Sprawdź w zamkniętej części raportu, kto goni mocniej, gdzie pojawia się zazdrość i co chroni Was przed grą o władzę:`;
+    } else if (d.syn.chemistry >= 75 && d.syn.friction >= 58) {
+      lossTitle = `Chemia ${d.syn.chemistry}% przy napięciu ${d.syn.friction}% to wybuchowa mieszanka. Co zamyka serce, gdy opadnie zachwyt?`;
+      lossDesc = `Przy takim zderzeniu temperamentów (${pairLabel}) zachwyt szybko miesza się z tarciem. Odczytaj ciche zapalniki, 3 zdania przerywające impas oraz twardy test trwałości na lata:`;
+    } else if (dos.commFinal < 58 || d.syn.security < 58) {
+      lossTitle = `Przyciąganie działa, ale porozumienie w stresie spada do ${dos.commFinal}%. Jak rozbroić chłód bez cichych dni?`;
+      lossDesc = `Gdy pojawia się zmęczenie, różne żywioły (${pairLabel}) zaczynają mówić w dwóch językach. Odsłoń gotowe klucze do rozmowy, ukryty kod Wenus i prognozę na 12 miesięcy:`;
+    }
+
     return `
       ${unlocked ? `
       <!-- ROZDZIAŁ I (WIDOCZNY WSTĘP) -->
@@ -610,9 +624,9 @@
           <span class="syn-loss-dot"></span>
           <span><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0 0.28em 0 0" aria-hidden="true"><path d="M16 5.2L26.8 25.5H5.2L16 5.2Z" stroke-width="1.55"/><line x1="16" y1="12.2" x2="16" y2="19.2" stroke-width="1.35"/><circle cx="16" cy="22.3" r="1.05" stroke="none" fill="currentColor"/></svg>ZAMKNIĘTE 86% RAPORTU WASZEJ RELACJI</span>
         </div>
-        <h4 class="syn-loss-title">Pierwsza iskra to zaledwie 14% obrazu. Co wyjdzie między Wami, gdy opadnie startowe napięcie?</h4>
+        <h4 class="syn-loss-title">${lossTitle}</h4>
         <p class="syn-loss-desc">
-          Silne przyciąganie potrafi uśpić uwagę nawet u trzeźwo myślących ludzi. Zanim przeoczysz ciche znaki ostrzegawcze pod wspólnym dachem, odczytaj <strong>pełną, zamkniętą część analizy</strong> — od ukrytych zapalników i układu sił po twardy sprawdzian lojalności na lata:
+          ${lossDesc}
         </p>
         <div class="syn-loss-meter">
           <div class="syn-loss-meter-labels">
@@ -630,15 +644,7 @@
           </div>
           <div class="syn-loss-item">
             <span class="syn-loss-icon"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg></span>
-            <div><strong>Czego w bliskości naprawdę szuka ${personNomB}? <span class="syn-loss-planet">(Wenus ♀ ${d.venB.name} i Oś 12M)</span></strong><p>Język miłości i klucz do trafionych prezentów dla Wenus (${dos.posB.venus.name}), ważne tranzyty na najbliższy rok i pięć pytań na wieczór.</p></div>
-          </div>
-          <div class="syn-loss-item">
-            <span class="syn-loss-icon"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg></span>
             <div><strong>Indeks Tabu i Obsesji <span style="color:#FB7185;">${dos.obsessionFinal}%</span> — <span class="syn-loss-planet">Wpływy Plutona i Lilith</span></strong><p>Skryte pragnienia, zazdrość, układ sił i jasna odpowiedź, kogo ta więź przyciąga mocniej (${dos.posA.lilith.name} &times; ${dos.posB.lilith.name}).</p></div>
-          </div>
-          <div class="syn-loss-item">
-            <span class="syn-loss-icon"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg></span>
-            <div><strong>Czy ten układ zda próbę 1, 3 i 7 lat? <span class="syn-loss-planet">(Aspekty Saturna ♄)</span></strong><p>Zobacz, czy macie fundament odporny na chudszy czas, czy tylko gorący rozbieg gasnący przy pierwszym twardym kryzysie.</p></div>
           </div>
           <div class="syn-loss-item">
             <span class="syn-loss-icon"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg></span>
@@ -646,14 +652,21 @@
           </div>
           <div class="syn-loss-item">
             <span class="syn-loss-icon"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg></span>
-            <div><strong>Życie pod wspólnym dachem bez złudzeń <span class="syn-loss-planet">(12 Domów i Kompozyt)</span></strong><p>Finanse, mieszkanie, podział obowiązków oraz bliskość wtedy, gdy mija zauroczenie i wchodzi zwykły tydzień.</p></div>
+            <div><strong>Czego w bliskości naprawdę szuka ${personNomB}? <span class="syn-loss-planet">(Wenus ♀ ${d.venB.name}${d.cB && d.cB.hasTime ? ' i Oś 12M' : ''})</span></strong><p>Język miłości i klucz do trafionych prezentów dla Wenus (${dos.posB.venus.name}), ważne tranzyty na najbliższy rok i pięć pytań na wieczór.</p></div>
           </div>
         </div>
+        <div class="syn-loss-extra-note">+ W pełnym raporcie także: wspólny Kompozyt pary, próba Saturna (1, 3 i 7 lat), pełna tabela aspektów oraz gotowy PDF A4.</div>
         <div class="syn-sample-trigger-wrap">
           <button type="button" class="syn-sample-trigger" id="syn-sample-preview-trigger" aria-haspopup="dialog" aria-expanded="false">
-            <span class="syn-sample-trigger-dot" aria-hidden="true"></span>
-            <span class="syn-sample-trigger-text">Zobacz przykład gotowego raportu</span>
-            <span class="syn-sample-trigger-hint">Najedź lub kliknij &bull; podgląd 7 rozdziałów</span>
+            <span class="syn-sample-thumbs" aria-hidden="true">
+              <img src="/kalkulator-synastrii/sample-report-1.jpg" alt="" width="28" height="40" loading="lazy" />
+              <img src="/kalkulator-synastrii/sample-report-2.jpg" alt="" width="28" height="40" loading="lazy" />
+              <img src="/kalkulator-synastrii/sample-report-3.jpg" alt="" width="28" height="40" loading="lazy" />
+            </span>
+            <span class="syn-sample-trigger-copy">
+              <span class="syn-sample-trigger-text">Zobacz przykład gotowego raportu (PDF A4)</span>
+              <span class="syn-sample-trigger-hint">~12 stron analizy &bull; kliknij, aby podejrzeć 7 rozdziałów</span>
+            </span>
           </button>
         </div>
         <div class="syn-steps-3" aria-label="Jak przebiega odblokowanie">
@@ -662,6 +675,7 @@
           <div class="syn-step-item"><strong>3. Czytasz natychmiast</strong><span>Na ekranie i w pliku PDF A4</span></div>
         </div>
         <div style="margin-top:1.15rem;text-align:center;">
+          <div class="syn-price-anchor">Konsultacja synastrii 1:1 u astrologa to koszt 350–500 zł. Tu otwierasz pełną księgę Waszej relacji od razu za <strong>${priceDisplay}</strong>.</div>
           <button type="button" class="syn-btn-paywall syn-loss-cta" id="syn-paywall-checkout-btn">
             <span>Odblokuj Pełną Analizę (${priceDisplay} jednorazowo) &rarr;</span>
           </button>
@@ -1353,12 +1367,45 @@
       });
     }
 
-    // Usunięto dolny pasek sticky — na stronie pozostaje jedno główne CTA w paywallu
+    // Inteligentny pasek sticky: pojawia się po minięciu paywalla (scroll_90 lub powrót w górę), znika gdy główne CTA jest w kadrze
     const oldSticky = document.getElementById('syn-sticky-bar');
     if (oldSticky) oldSticky.remove();
     if (window.__synStickyScrollFn) {
       window.removeEventListener('scroll', window.__synStickyScrollFn);
       window.__synStickyScrollFn = null;
+    }
+    if (!isReportUnlocked && paywallBtn) {
+      const bar = document.createElement('div');
+      bar.id = 'syn-sticky-bar';
+      bar.className = 'syn-sticky-bar syn-no-print';
+      bar.innerHTML = `
+        <div class="syn-sticky-text">
+          <span class="syn-sticky-title">${_neoEsc(d.nameA)} &times; ${_neoEsc(d.nameB)} &bull; Pełny Raport (7 Rozdziałów)</span>
+          <span class="syn-sticky-sub">Jednorazowo 39 zł &bull; BLIK / Karta &bull; PDF A4</span>
+        </div>
+        <div class="syn-sticky-actions">
+          <button type="button" class="syn-sticky-cta" id="syn-sticky-cta-btn">Odblokuj &rarr;</button>
+          <button type="button" class="syn-sticky-close" id="syn-sticky-close-btn" aria-label="Ukryj pasek">&times;</button>
+        </div>`;
+      document.body.appendChild(bar);
+      let stickyDismissed = false;
+      let hasPassedPaywall = false;
+      const syncSticky = () => {
+        if (stickyDismissed || isReportUnlocked) { bar.classList.remove('is-visible'); return; }
+        const rect = paywallBtn.getBoundingClientRect();
+        const vh = window.innerHeight || 700;
+        const inView = rect.top < vh - 40 && rect.bottom > 40;
+        if (rect.top < vh) hasPassedPaywall = true;
+        bar.classList.toggle('is-visible', hasPassedPaywall && !inView);
+      };
+      bar.querySelector('#syn-sticky-cta-btn').addEventListener('click', () => paywallBtn.click());
+      bar.querySelector('#syn-sticky-close-btn').addEventListener('click', () => {
+        stickyDismissed = true;
+        bar.classList.remove('is-visible');
+      });
+      window.__synStickyScrollFn = syncSticky;
+      window.addEventListener('scroll', syncSticky, { passive: true });
+      syncSticky();
     }
 
     if (window.__synGiftObserver) {

@@ -298,7 +298,7 @@
     { t: 'Chemia i Iskra Zmysłów (Wenus–Mars)', c: '#C9A96E', d: 'Wylicza siłę fizycznego przyciągania, temperaturę flirtu oraz napięcie między Wenus, Marsem a Słońcem.' },
     { t: 'Poczucie Domu i Ukojenia (Księżyc–Słońce)', c: '#34D399', d: 'Pokazuje zgodność domowego rytmu, czułość oraz łatwość powrotu do zgody po gorszym dniu.' },
     { t: 'Próg Napięcia i Sporu (Mars–Księżyc)', c: '#FB7185', d: 'Wskazuje częstotliwość ostrych zgrzytów, różnice w reakcjach pod presją oraz miejsca proszące o jasne granice.' },
-    { t: 'Płynność Rozmów i Humor (Merkury)', c: '#60A5FA', d: 'Ocenia lekkość wymiany myśli, dowcip oraz umiejętność wygaszania nieporozumień bez cichych dni.' },
+    { t: 'Wspólny Język i Humor (Merkury)', c: '#60A5FA', d: 'Ocenia lekkość wymiany myśli, dowcip oraz umiejętność wygaszania nieporozumień bez cichych dni.' },
     { t: 'Słowność i Próba Czasu (Saturn / Węzły)', c: '#A78BFA', d: 'Bada wytrzymałość więzi po pierwszym zauroczeniu, wierność umowom oraz rezonans Osi Małżeństwa (☉/☽).' }
   ];
   const getMoonElementAndModality = (nm) => ({

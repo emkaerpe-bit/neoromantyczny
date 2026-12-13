@@ -569,6 +569,15 @@
     return typeof window.Stripe !== 'undefined';
   }
 
+  function readCookieVal(name) {
+    try {
+      const m = document.cookie.match(new RegExp('(?:^|;\\s*)' + name + '=([^;]+)'));
+      return m ? decodeURIComponent(m[1]).slice(0, 140) : '';
+    } catch (_e) {
+      return '';
+    }
+  }
+
   async function initStripe(productKey) {
     const loader = document.getElementById('luxe-stripe-loader');
     const errorBox = document.getElementById('luxe-stripe-error');
@@ -590,10 +599,21 @@
         stripeInstance = window.Stripe(STRIPE_PK, { locale: 'pl' });
       }
 
+      const consent = window.neoConsent && typeof window.neoConsent.get === 'function' ? window.neoConsent.get() : null;
+      const intentPayload = { product: productKey, chartHash: activeChartHash, pair: activePairLabel, chartParams: activeChartParams };
+      if (consent && consent.marketing === true) {
+        intentPayload.metaConsent = true;
+        const fbpVal = readCookieVal('_fbp');
+        const fbcVal = readCookieVal('_fbc');
+        if (fbpVal) intentPayload.fbp = fbpVal;
+        if (fbcVal) intentPayload.fbc = fbcVal;
+        intentPayload.sourceUrl = window.location.href.slice(0, 300);
+      }
+
       const res = await fetch('/api/create-payment-intent', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ product: productKey, chartHash: activeChartHash, pair: activePairLabel, chartParams: activeChartParams })
+        body: JSON.stringify(intentPayload)
       });
       const data = await res.json();
       if (!res.ok || data.error) {
@@ -756,7 +776,15 @@
         window.clarity('event', 'begin_checkout');
       }
       if (c.marketing && typeof window.fbq === 'function') {
-        window.fbq('track', 'InitiateCheckout', { content_name: productKey, value: numericPrice, currency: 'PLN' });
+        const icId = 'ic-' + productKey + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+        window.fbq('track', 'InitiateCheckout', {
+          content_name: prod.title || productKey,
+          content_ids: [productKey],
+          content_type: 'product',
+          num_items: 1,
+          value: numericPrice,
+          currency: 'PLN'
+        }, { eventID: icId });
       }
     } catch (_e) {}
   }
@@ -779,8 +807,10 @@
     function tryFire(consentOverride) {
       let doneGads = false;
       const c = consentOverride || (window.neoConsent && typeof window.neoConsent.get === 'function' ? window.neoConsent.get() : null);
-      let doneGa = Boolean(c && !c.analytics);
-      let doneFb = Boolean(!c || !c.marketing);
+      const hasDecision = Boolean(c && typeof c.marketing === 'boolean');
+      const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      let doneGa = Boolean(hasDecision && !c.analytics);
+      let doneFb = Boolean(isLocal || (hasDecision && !c.marketing));
 
       try {
         if (typeof window.gtag === 'function') {
@@ -813,29 +843,44 @@
           }
           doneGa = true;
         }
-        if (c && c.marketing && typeof window.fbq === 'function') {
+        if (!isLocal && c && c.marketing && typeof window.fbq === 'function') {
           const fbKey = 'neo_fb_tx_' + paymentIntentId;
           if (!sessionStorage.getItem(fbKey)) {
             sessionStorage.setItem(fbKey, '1');
-            window.fbq('track', 'Purchase', { value: numericPrice, currency: 'PLN', content_name: productKey }, { eventID: paymentIntentId });
+            window.fbq('track', 'Purchase', {
+              content_name: prod.title || productKey,
+              content_ids: [productKey],
+              content_type: 'product',
+              num_items: 1,
+              value: numericPrice,
+              currency: 'PLN'
+            }, { eventID: paymentIntentId });
           }
           doneFb = true;
         }
       } catch (_e) {}
 
-      if (doneGads && doneGa) {
+      if (doneGads && doneGa && doneFb) {
         try { sessionStorage.removeItem(PENDING_PURCHASE_KEY); } catch (_e) {}
       }
       return doneGads && doneGa && doneFb;
+    }
+
+    if (typeof window.addEventListener === 'function') {
+      window.addEventListener('neo:fbq-ready', () => { tryFire(null); }, { once: true });
     }
 
     let tries = 0;
     (function poll() {
       if (!consentBound && window.neoConsent && typeof window.neoConsent.onChange === 'function') {
         consentBound = true;
-        window.neoConsent.onChange(function (st) { tryFire(st); });
+        window.neoConsent.onChange(function (st) {
+          if (!tryFire(st) && st && st.marketing) {
+            setTimeout(() => { tryFire(st); }, 300);
+          }
+        });
       }
-      if (!tryFire(null) && ++tries < 16) {
+      if (!tryFire(null) && ++tries < 40) {
         setTimeout(poll, 250);
       }
     })();
