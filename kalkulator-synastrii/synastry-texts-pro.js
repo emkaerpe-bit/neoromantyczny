@@ -28,184 +28,184 @@
   const rLoc = (ctx) => !ctx.reactor.nom ? 'drugiej osobie' : (isAnon(ctx.reactor.nom) ? (ctx.reactor.gender === 'f' ? 'partnerce' : 'partnerze') : ctx.reactor.loc);
 
   P['sun-sun'] = (ctx, h) => h
-    ? `Dwa wyraziste charaktery, które idą obok siebie bez ciągłej walki o głos. Pewność ${aGen(ctx)} wzmacnia u ${rGen(ctx)} odwagę do własnych decyzji.`
+    ? `Dwa wyraziste charaktery, które idą obok siebie bez ciągłej walki o decydujący głos. Pewność ${aGen(ctx)} wzmacnia u ${rGen(ctx)} odwagę do własnych decyzji.`
     : `Dwa mocne ego pod jednym dachem zaczynają mierzyć, czyje zdanie waży więcej. Pomaga jasny podział ról: każde z Was potrzebuje pola, na którym prowadzi bez kontroli drugiego.`;
 
   P['moon-sun'] = (ctx, h) => h
-    ? `Zgodność celu z nastrojem domu. Kierunek obrany przez ${aAcc(ctx)} daje ${rDat(ctx)} spokojne oparcie nawet w niepewnym tygodniu.`
-    : `Plany ${aGen(ctx)} pędzą do przodu, a nastrój ${rGen(ctx)} zostaje z tyłu bez słowa wyjaśnienia. Jedno krótkie zdanie o wspólnym kierunku zdejmuje z domu chłód.`;
+    ? `Zgodność wspólnych zamiarów z emocjonalnymi potrzebami. Kierunek obrany przez ${aAcc(ctx)} daje ${rDat(ctx)} spokój nawet w cięższych chwilach.`
+    : `Plany ${aGen(ctx)} pędzą do przodu, a uczucia ${rGen(ctx)} potrafią zostać z boku. Rozmowa o wspólnym kierunku i potrzebach rozbraja ryzyko napięć.`;
 
   P['mercury-sun'] = (ctx, h) => h
-    ? `Słowa ${aGen(ctx)} porządkują to, co u ${rGen(ctx)} dopiero dojrzewa w myślach. Wspólna rozmowa skraca wahanie szybciej niż samotne namysły.`
-    : `Uwagi ${aGen(ctx)} brzmią surowo i oceniająco, choć miały być pomocą. Zanim padnie rada, warto zapytać, czy druga osoba chce rozwiązania, czy tylko wysłuchania.`;
+    ? `Słowa ${aGen(ctx)} porządkują to, co u ${rGen(ctx)} dopiero dojrzewa w myślach. Wspólna rozmowa skraca niepewność i pozwala osiągnąć wspólne cele.`
+    : `Uwagi ${aGen(ctx)} brzmią surowo i oceniająco, choć są podyktowane troską. Warto najpierw zapytać, czy druga osoba chce rozwiązania, czy tylko wysłuchania.`;
 
   P['sun-venus'] = (ctx, h) => h
-    ? `Naturalna serdeczność bez pozy na pokaz. Przy ${aLoc(ctx)} ${rN(ctx)} łatwiej rozluźnia gardę i chętniej okazuje czułość w zwykły wieczór.`
-    : `Pokusa utrzymania miłego pozoru kosztem przemilczanych drobiazgów. Krótka uwaga powiedziana od razu kosztuje mniej niż cichy rachunek wystawiony po miesiącach.`;
+    ? `Naturalna serdeczność bez udawania niczego. Przy ${aLoc(ctx)} ${rN(ctx)} łatwiej rozluźnia się, chętniej okazuje czułość i mówi o uczuciach.`
+    : `Pokusa utrzymania pozorów, że wszystko jest w porządku, kosztem przemilczanych drobiazgów. Krótka uwaga powiedziana od razu kosztuje mniej niż tygodnie tłumionego gniewu.`;
 
   P['mars-sun'] = (ctx, h) => h
-    ? `Ożywcza iskra, która popycha do czynu zamiast męczyć. Rozmach ${aGen(ctx)} budzi u ${rGen(ctx)} odwagę do spraw odkładanych od dawna.`
-    : `Temperatura między Wami rośnie błyskawicznie i łatwo zmienia rozmowę w spór o rację. Dobrze robi wspólny ruch lub projekt poza domem, który spala nadmiar napięcia.`;
+    ? `Ożywcza iskra, która popycha do działania. Entuzjazm ${aGen(ctx)} budzi u ${rGen(ctx)} zapał do działania.`
+    : `Temperatura między Wami rośnie błyskawicznie i łatwo zmienia rozmowę w spory o racje. Dobrze robi wspólna aktywność fizyczna, która spala nadmiar napięcia.`;
 
   P['jupiter-sun'] = (ctx, h) => h
-    ? `Przy ${aLoc(ctx)} rośnie rozmach i wiara w śmielsze plany. Zaufanie ${aGen(ctx)} pomaga ${rDat(ctx)} przestać zaniżać własne ambicje.`
-    : `Obietnice wyprzedzają tu kalendarz oraz budżet. Wielkie zamysły wymagają twardej daty i jednej osoby, która dopilnuje szczegółów.`;
+    ? `Przy ${aLoc(ctx)} rośnie rozmach i wiara w śmielsze plany. Wiara ${aGen(ctx)} pomaga ${rDat(ctx)} przestać zaniżać własne ambicje.`
+    : `Obietnice bywają bez pokrycia. Wspólne plany wymagają dokładnego wyliczenia i dopilnowania wszystkich szczegółów.`;
 
   P['saturn-sun'] = (ctx, h) => h
-    ? `Słowo dane w tym układzie ma wagę obietnicy na lata. Spokojna konsekwencja ${aGen(ctx)} daje ${rDat(ctx)} oparcie przy trudnych wyborach.`
-    : `Surowa rzeczowość ${aGen(ctx)} szybko studzi zapał u ${rGen(ctx)}. Ten układ krzepnie wtedy, gdy obok wymagań pada szczere uznanie.`;
+    ? `Słowo dane w tym układzie ma wagę złota. Konsekwencja ${aGen(ctx)} daje ${rDat(ctx)} oparcie przy wyzwaniach stawianych przez życie.`
+    : `Surowa rzeczowość ${aGen(ctx)} szybko studzi zapał u ${rGen(ctx)}. Ten układ wymaga szacunku do innego tempa i wstrzymania się od krzywdzących ocen.`;
 
   P['node-sun'] = (ctx, h) => h
-    ? `Kontakt, który wpływa na Wasze wybory na lata. Przy boku ${aGen(ctx)} łatwiej zostawić wygodne wymówki i wybrać dojrzały kurs.`
-    : `Relacja z ${aIns(ctx)} wybija ze starych nawyków szybciej, niż się spodziewacie. Wewnętrzny opór oznacza tu ważny próg zmiany, a nie pomyłkę.`;
+    ? `Kontakt, który wpływa na Wasze wybory na lata. Przy boku ${aGen(ctx)} łatwiej porzucić wygodne wymówki i wybrać dojrzały kurs.`
+    : `Relacja z ${aIns(ctx)} wybija ze starych nawyków szybciej, niż się spodziewacie. Związek, który wymusza porzucenie strefy komfortu.`;
 
   P['pluto-sun'] = (ctx, h) => h
-    ? `Więź zrywająca uprzejme maski już na starcie. Obecność ${aGen(ctx)} pozwala ${rDat(ctx)} odkryć wewnętrzną siłę, po którą trudno było sięgnąć wcześniej.`
-    : `Intensywność ${aGen(ctx)} naciska na dumę ${rGen(ctx)} mocniej, niż łatwo to wyznać. Zamiast cichej próby wpływu potrzebujecie otwartej umowy o granicach.`;
+    ? `Więź posiadająca ogromny potencjał transformacji. Obecność ${aGen(ctx)} pozwala ${rDat(ctx)} odkryć wewnętrzną siłę, po którą trudno było sięgnąć wcześniej.`
+    : `Intensywność ${aGen(ctx)} naciska na ${rGen(ctx)} mocniej, niż jest to w stanie przyznać. Zamiast zmieniania siebie na siłę potrzebujecie otwartej umowy o granicach.`;
 
   P['lilith-sun'] = (ctx, h) => h
-    ? `Łączy Was wspólna niechęć do grzecznych scenariuszy pod publikę. Razem łatwiej wybierać prawdę, nawet gdy otoczenie kręci nosem.`
-    : `Podskórne prowokowanie dumy i sprawdzanie, ile druga osoba wytrzyma przed wybuchem. Nazwanie tego, co uwiera, przecina napięcie lepiej niż milczenie.`;
+    ? `Łączy Was wspólna niechęć do odgrywania ról pod publikę. Razem stajecie się tym, kim naprawdę jesteście, nawet gdy otoczenie kręci nosem.`
+    : `Podprogowe prowokowanie i sprawdzanie, ile druga osoba wytrzyma, zanim wybuchnie. Nazwanie tego, co Was gryzie, jest kluczem do przetrwania.`;
 
   P['moon-moon'] = (ctx, h) => h
-    ? `Podobny rytm ciszy i regeneracji po pracy. Bez długich wstępów wyczuwacie, kiedy pora porozmawiać, a kiedy lepiej pomilczeć ramię przy ramieniu.`
-    : `Dwa różne sposoby radzenia sobie ze stresem: ${aN(ctx)} chce wyjaśniać wszystko od razu, a ${rN(ctx)} potrzebuje najpierw godziny spokoju. Umówiona krótka pauza chroni przed ostrymi zdaniami.`;
+    ? `Podobny rytm ciszy i regeneracji po pracy. Bez długich wstępów wyczuwacie, kiedy pora porozmawiać, a kiedy lepiej razem pomilczeć.`
+    : `Dwa różne sposoby radzenia sobie ze stresem: ${aN(ctx)} chce wyjaśniać wszystko od razu, a ${rN(ctx)} potrzebuje czasu. Gdy to zrozumiecie, unikniecie setki jałowych sporów.`;
 
   P['mercury-moon'] = (ctx, h) => h
-    ? `Rzadka umiejętność nazywania nastrojów bez ranienia. Słowa ${aGen(ctx)} trafiają prosto w to, co czuje ${rN(ctx)}, bez długich tłumaczeń.`
-    : `Logika ${aGen(ctx)} szuka szybkiej recepty, podczas gdy ${rN(ctx)} potrzebuje najpierw zwykłego wysłuchania. Proste pytanie „czego teraz potrzebujesz?” otwiera tu znacznie więcej.`;
+    ? `Rzadka umiejętność nazywania swoich uczuć bez ranienia się. Słowa ${aGen(ctx)} trafiają prosto w to, co czuje ${rN(ctx)}, bez długich wyjaśnień.`
+    : `Logika ${aGen(ctx)} szuka szybkich rozwiązań, podczas gdy ${rN(ctx)} potrzebuje najpierw zwykłego wysłuchania. Proste pytanie „czego teraz potrzebujesz?” pozwala wejść rozmowie na właściwe tory.`;
 
   P['moon-venus'] = (ctx, h) => h
-    ? `Ciepło, przy którym zmęczenie tygodnia znika już w progu. Czułość ${aGen(ctx)} daje ${rDat(ctx)} spokój bez wielkich słów na pokaz.`
-    : `Rozbieżne potrzeby gestu: jedno pragnie prostego przytulenia, drugie ładnej oprawy i odrobiny przestrzeni. Pomaga nazwanie wprost, co naprawdę cieszy oboje.`;
+    ? `Ciepło, przy którym można poczuć się naprawdę sobą. Czułość ${aGen(ctx)} daje ${rDat(ctx)} poczucie emocjonalnego zaopiekowania.`
+    : `Rozbieżne potrzeby: jedno pragnie prostego przytulenia, drugie osobistej przestrzeni. Pomaga spokojne określenie potrzeb i szanowanie swoich granic.`;
 
   P['mars-moon'] = (ctx, h) => h
-    ? `Żywe pożądanie splecione z instynktem obrony bliskich. Energia ${aGen(ctx)} daje ${rDat(ctx)} pewność wsparcia w trudnej chwili.`
-    : `Ostre słowo rzucone w nerwach przez ${aAcc(ctx)} zostawia u ${rGen(ctx)} ślad dłuższy, niż widać po minie. Chwila oddechu przed odpowiedzią oszczędza dni cichego żalu.`;
+    ? `Silne pożądanie splecione z gotowością do obrony w każdej sytuacji. Energia ${aGen(ctx)} daje ${rDat(ctx)} pewność wsparcia w trudnej chwili.`
+    : `Ostre słowo rzucone w nerwach przez ${aAcc(ctx)} zostaje u ${rGen(ctx)} dłużej, niż się spodziewasz. Chwila oddechu przed wyładowaniem frustracji oszczędza dni cichego żalu.`;
 
   P['jupiter-moon'] = (ctx, h) => h
-    ? `Hojna wyrozumiałość bez wracania do starych błędów. Przy ${aLoc(ctx)} łatwiej odpuścić napięcie z całego dnia i odpocząć.`
-    : `Nadmiar dobrych rad zalewa rozmowę, zanim wybrzmi prawdziwa prośba. Troska przestaje koić, kiedy zagłusza uważne słuchanie.`;
+    ? `Wielkie zrozumienie wzajemnych emocji. Przy ${aLoc(ctx)} łatwiej odpuścić napięcie z całego dnia i odpocząć. Aspekt wybitnie szczęśliwy.`
+    : `Emocje rozdmuchane i pełne przesady. Konieczny jest umiar i dojrzała komunikacja wolna od dramatów.`;
 
   P['moon-saturn'] = (ctx, h) => h
-    ? `Pewna kotwica na słabszy czas. Gdy wokół robi się nerwowo, spokój ${aGen(ctx)} daje ${rDat(ctx)} poczucie bezpieczeństwa w domu.`
-    : `Obowiązki potrafią tu wygrywać z czułością, a potrzeba bliskości ${rGen(ctx)} odbija się od chłodu ${aGen(ctx)}. Dystans mięknie wtedy, gdy mówicie o zmęczeniu przed irytacją.`;
+    ? `Jesteście dla siebie oparciem w trudnych chwilach. Gdy wokół robi się nerwowo, spokój ${aGen(ctx)} daje ${rDat(ctx)} poczucie bezpieczeństwa.`
+    : `Obowiązki potrafią tu wygrywać z czułością, a potrzeba bliskości ${rGen(ctx)} potrafi się odbijać od chłodu ${aGen(ctx)}. Dystans maleje, gdy mówicie o potrzebach bez irytacji.`;
 
   P['moon-node'] = (ctx, h) => h
-    ? `Szybkie poczucie swojskości od pierwszych spotkań, jakbyście znali swoje odruchy od lat. Ta relacja wyraźnie popycha Was ku dojrzalszym decyzjom.`
-    : `Dawne nawyki wyniesione z rodzinnego domu wracają z całą mocą. Bywa to niewygodne, lecz wyjście ze starego schematu buduje trwałe zaufanie.`;
+    ? `Poczucie, jakbyście się znali od dziecka. Ta relacja wyraźnie popycha Was ku dojrzalszym decyzjom.`
+    : `Dawne nawyki wyniesione z rodzinnego domu wracają z całą mocą. Aspekt wymusza naukę innego podejścia, lecz wyjście ze starego schematu przynosi ulgę.`;
 
   P['moon-pluto'] = (ctx, h) => h
-    ? `Wyczuwanie nastroju drugiej osoby szybsze niż jakiekolwiek pytanie. Rozumiecie swoje lęki, zanim zdążą narosnąć w ciszy.`
-    : `Pragnienie pełnej wyłączności popycha ${aAcc(ctx)} ku podejrzliwości zamiast szczerej rozmowy. Bezpieczeństwo daje tu jasność faktów, nie sprawdzanie.`;
+    ? `Wyczuwanie nastroju drugiej osoby jest błyskawiczne. Rozumiecie swoje emocje, zanim zdążą obrać destrukcyjną formę.`
+    : `Pragnienie pełnej wyłączności popycha ${aAcc(ctx)} ku podejrzliwości zamiast szczerej rozmowy. Bezpieczeństwo daje szczere zaufanie, a nie próby kontroli.`;
 
   P['lilith-moon'] = (ctx, h) => h
-    ? `Wolność mówienia o trudnych uczuciach i słabości bez maski siły. Przy sobie nie musicie obawiać się, że zwierzenie wróci jako broń w kłótni.`
-    : `Tęsknota za spokojnym domem ściera się z dawną obawą przed odrzuceniem. Wypowiedzenie tego lęku na głos od razu odbiera mu moc.`;
+    ? `Swoboda mówienia o trudnych uczuciach i słabościach. Przy sobie nie musicie obawiać się, że to, co sobie wyznajecie, zostanie użyte przeciwko Wam.`
+    : `Potrzeba autentyczności ściera się z dawną obawą przed odrzuceniem. Wypowiedzenie tego lęku na głos od razu odbiera mu moc.`;
 
   P['mercury-mercury'] = (ctx, h) => h
-    ? `Podobny refleks w żarcie i rozmowy ciągnące się bez patrzenia na zegar. Rozumiecie swoje aluzje po dwóch słowach.`
-    : `W sporze przerzucacie się złośliwymi szpilami, a ostrość tonu zasłania prawdziwy żal pod spodem. Zasada jednego tematu na rozmowę chroni przed niepotrzebnymi ranami.`;
+    ? `Podobne poczucie humoru i rozmowy ciągnące się bez patrzenia na zegar. Rozumiecie się bez słów.`
+    : `W sporze przerzucacie się złośliwymi szpilami, a ostrość tonu maskuje prawdziwy żal. Mówienie wprost o tym, co się czuje, bez agresji chroni przed niepotrzebnymi zranieniami.`;
 
   P['mercury-venus'] = (ctx, h) => h
-    ? `Słowa niosące ciepło i pamiętane długo po spotkaniu. Sposób mówienia ${aGen(ctx)} od razu rozładowuje napięcie ${u(ctx)}.`
-    : `Trudne sprawy bywają owijane w gładką uprzejmość, żeby nie psuć atmosfery. Takt działa tu dobrze tylko wtedy, gdy idzie z nim szczery konkret.`;
+    ? `Słowa niosące ciepło, które zostają długo po spotkaniu. Sposób mówienia ${aGen(ctx)} od razu rozładowuje napięcie ${u(ctx)}.`
+    : `Trudne tematy bywają owijane w bawełnę, żeby nie psuć atmosfery. Takt działa tu dobrze tylko wtedy, gdy idzie z nim w parze szczerość.`;
 
   P['mars-mercury'] = (ctx, h) => h
-    ? `Cięty dowcip i pomysł zamieniany w czyn bez zwlekania. Zapał ${aGen(ctx)} szybko włącza u ${rGen(ctx)} ochotę do działania.`
-    : `Złośliwa ironia ${aGen(ctx)} w złości rani mocniej niż otwarty krzyk. Kąśliwą uwagę trudno cofnąć, więc w nerwach lepiej stawiać sprawę prosto.`;
+    ? `Wspólne pomysły zamieniane w czyny bez zwlekania. Zapał ${aGen(ctx)} szybko włącza u ${rGen(ctx)} ochotę do działania.`
+    : `Kąśliwe uwagi ${aGen(ctx)} ranią mocniej niż krzyk. Drobne uszczypliwości na co dzień mogą niszczyć między Wami bliskość.`;
 
   P['jupiter-mercury'] = (ctx, h) => h
-    ? `Rozmowy otwierające szeroki horyzont planów i pomysłów. Przy ${aLoc(ctx)} łatwiej odpuścić małostkowe spory o drobiazgi.`
-    : `Wielkie teorie przesłaniają proste fakty, a spór o rację zagłusza słuchanie. Pomaga jedno pytanie o to, co dokładnie druga osoba ma na myśli.`;
+    ? `Rozmowy otwierają szeroki horyzont planów i pomysłów. Przy ${aLoc(ctx)} łatwiej jest uwierzyć w świetlaną przyszłość.`
+    : `Wielkie słowa z łatwością rzucane na wiatr. Konieczna jest odpowiedzialność za dane słowo.`;
 
   P['mercury-saturn'] = (ctx, h) => h
-    ? `Dane słowo ma tu wagę umowy. Trzeźwe spojrzenie ${aGen(ctx)} wzmacnia zaufanie do wspólnych planów.`
-    : `Chłodne wytykanie pomyłek przez ${aAcc(ctx)} gasi zapał ${rGen(ctx)}. Rzeczowość pomaga relacji dopiero wtedy, gdy obok korekty pojawia się docenienie.`;
+    ? `Dane słowo jest tu na wagę złota. Rzeczowa analiza ${aGen(ctx)} wzmacnia zaufanie do wspólnych planów.`
+    : `Chłodne wytykanie pomyłek przez ${aAcc(ctx)} gasi zapał ${rGen(ctx)}. Wspólny rozwój może zaistnieć tylko wtedy, gdy istnieje między Wami przestrzeń na błędy.`;
 
   P['mercury-node'] = (ctx, h) => h
-    ? `Jedna celna uwaga ${aGen(ctx)} potrafi przestawić kurs całego roku. Wasze rozmowy otwierają zupełnie nowe drogi myślenia.`
-    : `Słowa ${aGen(ctx)} początkowo budzą opór, bo naruszają wygodny nawyk. Z czasem właśnie ta szorstkość porządkuje ważny temat.`;
+    ? `Jedna celna uwaga ${aGen(ctx)} potrafi całkowicie zmienić perspektywę. Wasze rozmowy otwierają zupełnie nowe drogi myślenia.`
+    : `Słowa ${aGen(ctx)} początkowo budzą opór, bo naruszają strefę komfortu. To napięcie ma potencjał Was rozwinąć, gdy uszanujecie swoje granice.`;
 
   P['venus-venus'] = (ctx, h) => h
-    ? `Bliski gust, tempo wieczoru i wspólne rozumienie czułości. Od pierwszego spotkania trafiacie w podobny klimat bez długich negocjacji.`
-    : `Odmienna miara bliskości i ciche porównywanie, kto dostaje więcej starań. Zamiast zgadywać, lepiej nazwać wprost gesty budzące ciepło.`;
+    ? `Harmonia gustu, smaku i potrzeby czułości. Od pierwszego spotkania łapiecie wspólny język.`
+    : `Odmienne gusta i języki czułości. Zamiast zgadywać, lepiej nazwać wprost to, co lubicie, i to, czego nie.`;
 
   P['mars-venus'] = (ctx, h) => h
-    ? `Żywe, bezwysiłkowe przyciąganie. Inicjatywa ${aGen(ctx)} i otwartość ${rGen(ctx)} podkręcają chemię bez zbędnej gry.`
-    : `Mocne napięcie zmysłów splata się tu z zazdrością oraz sporem o inicjatywę. Iskra przestaje parzyć wtedy, gdy potrzeby i granice nazywacie otwarcie.`;
+    ? `Silna chemia i przyciąganie. Styl bycia ${aGen(ctx)} i otwartość ${rGen(ctx)} podkręcają wzajemne pożądanie od pierwszych chwil.`
+    : `Czasami trudno Wam się porozumieć w kwestii bliskości fizycznej i wzajemnych oczekiwań. Jest między Wami coś, co Was równocześnie wkurza i pociąga.`;
 
   P['jupiter-venus'] = (ctx, h) => h
-    ? `Hojność gestu i radość wspólnego świętowania. Przy ${aLoc(ctx)} ${rN(ctx)} szybciej zrzuca spięcie i cieszy się chwilą.`
-    : `Łatwo tu zastępować rozmowę o finansach rozrzutnym gestem ponad stan. Jasny limit na przyjemności chroni przed późniejszym żalem.`;
+    ? `Czujecie się razem szczęśliwi i pełno między Wami hojnych gestów. Przy ${aLoc(ctx)} ${rN(ctx)} łatwo zapomina o zmartwieniach i cieszy się chwilą. Możliwa wspólna rozrzutność na przyjemności.`
+    : `Możliwa rozrzutność na wspólne przyjemności. Jasny limit chroni przed późniejszymi konsekwencjami.`;
 
   P['saturn-venus'] = (ctx, h) => h
-    ? `Przywiązanie odporne na gorsze lata. Stałość ${aGen(ctx)} nadaje uczuciom ciężar danego słowa i spokój na przyszłość.`
-    : `Rezerwa ${aGen(ctx)} z zewnątrz przypomina chłód, przez co ${rDat(ctx)} brakuje wyraźnych znaków czułości. Zaufanie buduje się tu przez drobne, dotrzymane gesty.`;
+    ? `Więź na lata. Stałość w uczuciach ${aGen(ctx)} daje poczucie spokoju o wspólną przyszłość.`
+    : `Ciężkość z wyrażaniem uczuć ${aGen(ctx)} z zewnątrz przypomina chłód, przez co ${rDat(ctx)} może brakować czułości. Warto omówić kwestię tego, jak okazujecie sobie uczucia, by uniknąć nieporozumień.`;
 
   P['node-venus'] = (ctx, h) => h
-    ? `Spotkanie odświeżające wiarę w bliskość po długiej ostrożności. Przy ${aLoc(ctx)} ${rN(ctx)} odważa się odłożyć dystans.`
-    : `Dawny głód miłości łatwo pomylić z dojrzałym wyborem. Ten układ uczy odróżniać tęsknotę od tego, co partner realnie wnosi w tygodniu.`;
+    ? `Zetknięcie Wenus z Węzłem daje poczucie, że jesteście sobie pisani. Przy ${aLoc(ctx)} ${rN(ctx)} staje się tym, kim naprawdę jest.`
+    : `Czasami ciężko może być Wam pogodzić to, czego chcecie od życia. Dojrzała i szczera rozmowa może przynieść ulgę.`;
 
   P['pluto-venus'] = (ctx, h) => h
-    ? `Intensywna bliskość, która szybko burzy bezpieczny dystans. Ten kontakt mocno zmienia Wasze oczekiwania wobec wierności i pragnień.`
-    : `Duża wrażliwość na punkcie wyłączności i wpływu. Namiętność buduje tu więź dopiero wtedy, gdy stoją przy niej uczciwe granice.`;
+    ? `Intensywne pragnienie burzące dotychczasowy porządek w życiu. Transformujący związek.`
+    : `Duża wrażliwość na punkcie wyłączności i możliwa zazdrość. Namiętność buduje tu więź dopiero wtedy, gdy stoją przy niej jasne granice.`;
 
   P['lilith-venus'] = (ctx, h) => h
-    ? `Swobodny dostęp do skrywanych pragnień. Sam na sam szybko opada skrępowanie oraz udawanie grzecznych ról.`
-    : `Poprawność na pokaz ściera się z nienazwanym głodem uwagi. Szczere nazwanie pragnień zmysłowych rozbraja napięcie lepiej niż czekanie.`;
+    ? `W życiu, jak i podczas zbliżenia, nie boicie się spełniać swoich nawet najbardziej skrywanych pragnień.`
+    : `Czasami warto nie forsować swoich pragnień na siłę, jeśli druga strona wyraźnie czegoś nie chce. Szczere granice w sypialni i wzajemny szacunek są tutaj kluczem.`;
 
   P['mars-mars'] = (ctx, h) => h
-    ? `Podobny refleks i szybkie przechodzenie od pomysłu do ruchu. Gdy gracie razem, tempo działania nie ma sobie równych.`
-    : `Dwa uparte temperamenty idą na czołowe zderzenie. Ten napęd wymaga wspólnego wyzwania poza domem, żeby nie obracał się przeciw Wam.`;
+    ? `Jesteście niebywale zgrani. Świetnie się wzajemnie uzupełniacie i razem możecie osiągnąć naprawdę wiele, jeśli nie pokłócicie się o to, czyje musi być zawsze na wierzchu.`
+    : `Dwa uparte temperamenty idą na czołowe zderzenie. Ten aspekt wymaga jasnego wyznaczenia przestrzeni, gdzie jedna strona uszanuje prymat drugiej, żeby nie obracało się to przeciw Wam.`;
 
   P['jupiter-mars'] = (ctx, h) => h
-    ? `Razem macie więcej odwagi. We dwoje śmielej podejmujecie ryzyko i rzadziej zamyka Was wahanie.`
-    : `W gniewie albo ryzykownych decyzjach łatwo zaryzykować więcej, niż możecie stracić. Krótka pauza przed ruchem chroni przed drogim błędem.`;
+    ? `Razem macie więcej odwagi. We dwoje śmielej podejmujecie ryzyko i osiągacie sukces.`
+    : `Możecie mieć skłonność do impulsywnych decyzji; warto też uważać, by Wasze zachowanie nie przytłaczało którejś ze stron.`;
 
   P['mars-saturn'] = (ctx, h) => h
-    ? `Rozmach dostaje konkretny plan oraz wytrzymałość na lata. Razem dowozicie sprawy, przy których inni odpadają po tygodniu.`
-    : `Zapał ${aGen(ctx)} zderza się z hamulcem ${rGen(ctx)}, co budzi zniecierpliwienie obu stron. Zamiast ścigać się o tempo, warto podzielić etapy pracy.`;
+    ? `Wasza wspólna odwaga i determinacja mogą przenosić góry. Razem dowozicie sprawy, przy których inni odpadają po tygodniu.`
+    : `Zapał ${aGen(ctx)} zderza się z hamulcem ${rGen(ctx)}, co budzi irytację obu stron. Jeśli macie się wzajemnie hamować, lepiej róbcie pewne rzeczy osobno.`;
 
   P['mars-node'] = (ctx, h) => h
-    ? `Wyraźny impuls przełamujący zastój odkładany od miesięcy. Energia ${aGen(ctx)} pomaga ${rDat(ctx)} wreszcie ruszyć naprzód.`
-    : `Ostre starcia uczą stawiać wyraźne „nie” bez chowania urazy za uprzejmością. Po każdej uczciwej konfrontacji rośnie tu szacunek.`;
+    ? `Wasza relacja pomaga przełamać życiowy impas. Energia ${aGen(ctx)} pomaga ${rDat(ctx)} wreszcie ruszyć naprzód.`
+    : `Ostre starcia uczą stawiać wyraźne „nie” bez chowania urazy. Po każdej uczciwej konfrontacji rośnie tu szacunek.`;
 
   P['mars-pluto'] = (ctx, h) => h
     ? `Mocne pożądanie i żelazna odporność w trudnych chwilach. Pod presją zachowujecie zimną krew tam, gdzie inni się poddają.`
-    : `Dwie silne wole mocują się o przewagę w domu oraz sypialni. Bez otwartej rozmowy namiętność łatwo osuwa się w ciche próby sił.`;
+    : `Możliwa walka o dominację. Bez otwartej rozmowy i wyznaczenia granic trudno o spokój.`;
 
   P['lilith-mars'] = (ctx, h) => h
-    ? `Surowa chemia bez dyplomatycznych wstępów. Pożądanie budzi się od razu tam, gdzie nikt nie gra grzeczniejszego niż jest.`
-    : `Bunt ze strony ${aGen(ctx)} wybucha wtedy, gdy sztywny grafik odbiera swobodę wyboru. Świeży impuls w planach wycisza go szybciej niż kłótnia.`;
+    ? `Olbrzymia wzajemna chemia. Wiecie, czego chcecie, i nikt nie gra grzeczniejszego, niż jest.`
+    : `Sprzeciw ze strony ${aGen(ctx)} wybucha wtedy, gdy sztywne zasady formułowane są tylko przez jedną stronę.`;
 
   P['jupiter-jupiter'] = (ctx, h) => h
-    ? `Zbieżna skala ambicji i wolności. Podobne zasady życiowe łączą Was mocniej niż samo wspólne spędzanie weekendów.`
-    : `Każde broni własnego światopoglądu z poczuciem nieomylności. Spojrzenie na sprawę z miejsca drugiej osoby natychmiast otwiera porozumienie.`;
+    ? `Zbieżna skala życiowych ambicji i możliwości. Przynosicie sobie wzajemnie szczęście.`
+    : `Każde broni własnego światopoglądu z poczuciem nieomylności. Spojrzenie na sprawę z innej perspektywy hamuje spory i wraca radość.`;
 
   P['jupiter-saturn'] = (ctx, h) => h
-    ? `Jedno otwiera horyzont, drugie pilnuje fundamentu. Rzadka równowaga śmiałej wizji oraz trzeźwego wykonania.`
-    : `Przeciąganie liny między rozmachem a ostrożnością wyczerpuje cierpliwość. Najlepiej działa jeden odważny krok na kwartał zabezpieczony finansowym buforem.`;
+    ? `Jedno działa z rozmachem, drugie pilnuje fundamentów. Rzadka równowaga śmiałej wizji oraz trzeźwego spojrzenia.`
+    : `Przeciąganie liny między rozmachem a ostrożnością może Was męczyć. Najlepiej działa jeden odważny krok na kwartał zabezpieczony finansowym buforem.`;
 
   P['jupiter-node'] = (ctx, h) => h
     ? `Obecność ${aGen(ctx)} przyciąga przed ${rAcc(ctx)} nowych ludzi oraz lepsze okazje. Szczęście przychodzi tu przez wspólne kontakty.`
-    : `Pokusa zdania się na łut szczęścia bez konsekwentnej pracy. Dobre szanse tego układu wymagają konkretnego wysiłku, inaczej uciekają z rąk.`;
+    : `Pokusa zdania się na łut szczęścia bez konsekwentnej pracy. Dobre szanse tego układu wymagają konkretnego wysiłku, inaczej uciekają.`;
 
   P['saturn-saturn'] = (ctx, h) => h
-    ? `Jednakowy szacunek dla czasu, rzetelności i danego słowa bez świadków. Budujecie dla siebie bardzo trwałe oparcie.`
-    : `Podwójne poczucie obowiązku łatwo zamienia związek w listę zadań do odhaczenia. Potrzebujecie stałego wieczoru na lekkość i odpoczynek na równi z pracą.`;
+    ? `Jednakowy szacunek dla tego, kim jesteście, i swojego czasu. Budujecie dla siebie bardzo trwałe oparcie.`
+    : `Wasze wzajemne obowiązki mogą wchodzić ze sobą w konflikt i pozbawiać czasu dla siebie. Warto wziąć razem dłuższy urlop i nacieszyć się sobą.`;
 
   P['node-saturn'] = (ctx, h) => h
     ? `Więź zahartowana przez czas i konsekwencję. Lata wyraźnie oddzielają tu przelotne emocje od prawdziwej wierności.`
-    : `Ciężar starych zobowiązań zmusza do dorosłych wyborów bez skrótów. Z każdą domkniętą sprawą spada z Was dawny balast.`;
+    : `Ciężar starych zobowiązań zmusza do dorosłych wyborów. By być w pełni szczęśliwymi razem, trzeba odciąć ciągnącą w dół przeszłość.`;
 
   P['node-node'] = (ctx, h) => h
-    ? `Podobne doświadczenie pokolenia i wspólny kierunek zmian. Bez długich wyjaśnień czujecie, od czego chcecie odejść i dokąd iść.`
-    : `To, co dla jednej osoby jest bezpiecznym nawykiem, dla drugiej staje się progiem rozwoju. Warto uczyć się nawzajem zamiast ciągnąć w przeciwne strony.`;
+    ? `Podobne doświadczenie i wspólny kierunek zmian. Bez długich wyjaśnień czujecie, od czego chcecie odejść i dokąd iść.`
+    : `To, co dla jednej osoby jest bezpiecznym nawykiem, dla drugiej staje się progiem rozwoju. Warto uczyć się siebie nawzajem zamiast ciągnąć w przeciwne strony.`;
 
   P['lilith-pluto'] = (ctx, h) => h
     ? `Szczerość bez zasłon i udawania. Możecie otwarcie rozmawiać o najgłębszych pragnieniach bez strachu przed oceną.`
-    : `Niedopowiedzenia nakręcają tu napięcie, które wciąga, ale szybko męczy nerwy. Ciężar opada wtedy, gdy domysł zastępuje proste pytanie.`;
+    : `Jedna strona może czuć się silniejsza i próbować narzucić drugiej swoją wolę. Nie każdego da się ujarzmić. Czasami trzeba dać komuś przestrzeń, w której nas nie ma, by związek mógł kwitnąć.`;
 })();
 
 // 2. Kompozyt, Werdykt i Domy (Rozdzial III & IV-C)
