@@ -307,7 +307,7 @@
       allowedFor: ['synastria'],
       kicker: 'JEDNORAZOWY DODATEK DO ZAMÓWIENIA • OSZCZĘDZASZ 20 ZŁ',
       title: 'Dodaj e-book „Zodiakalny Prezentownik” (PDF, 136 str.)',
-      desc: 'Trafione prezenty, kody Wenus i pułapki dla wszystkich 12 znaków — idealne uzupełnienie Rozdziału VII.',
+      desc: 'Naucz się wręczać udane prezenty z Zodiakalnym Prezentownikiem. Przestań zgadywać zacznij trafiać.',
       cover: '/hero_mockup.webp',
       amountGrosze: 2700,
       oldPrice: '47,00 PLN',
