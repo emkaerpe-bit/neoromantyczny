@@ -955,13 +955,13 @@
           </div>
         </div>
         ${hasPrezentownikBump && bumpDownloadUrl ? `
-        <div id="syn-bump-fulfillment-card" class="syn-no-print" style="margin:0 0 1.5rem;padding:1.15rem 1.25rem;border-radius:1.1rem;background:linear-gradient(155deg,rgba(201,168,76,0.14) 0%,rgba(22,22,32,0.92) 100%);border:1px solid rgba(201,168,76,0.55);display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap;">
-          <img src="/hero_mockup.webp" alt="Okładka Zodiakalnego Prezentownika" width="54" height="80" style="border-radius:8px;border:1px solid rgba(201,168,76,0.45);object-fit:cover;flex-shrink:0;" />
-          <div style="flex:1;min-width:210px;">
-            <div class="syn-card-tag" style="color:#34D399;margin-bottom:0.2rem;">&#10003; DODATEK ODBLOKOWANY &bull; ZODIAKALNY PREZENTOWNIK (PDF)</div>
-            <div style="font-family:'Playfair Display',Georgia,serif;font-size:1.12rem;font-weight:700;color:#FAF8F5;margin-bottom:0.2rem;">Twój e-book (136 stron) jest gotowy do pobrania</div>
+        <div id="syn-bump-fulfillment-card" class="syn-no-print" style="margin:0 0 1rem;padding:0.55rem 0.9rem;border-radius:0.75rem;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.35);display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+          <img src="/hero_mockup.webp" alt="Okładka Zodiakalnego Prezentownika" width="28" height="40" style="border-radius:4px;border:1px solid rgba(201,168,76,0.4);object-fit:cover;flex-shrink:0;" />
+          <div style="flex:1;min-width:190px;">
+            <div class="syn-card-tag" style="color:#34D399;font-size:9.5px;margin-bottom:0.08rem;">&#10003; DODATEK ODBLOKOWANY &bull; ZODIAKALNY PREZENTOWNIK (PDF)</div>
+            <div style="font-family:'Playfair Display',Georgia,serif;font-size:0.9rem;font-weight:600;color:#FAF8F5;margin:0;">Twój e-book (136 stron) jest gotowy do pobrania</div>
           </div>
-          <a href="${_neoEsc(bumpDownloadUrl)}" target="_blank" rel="noopener noreferrer" class="syn-btn-main" style="text-decoration:none;white-space:nowrap;">
+          <a href="${_neoEsc(bumpDownloadUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;padding:0.46rem 0.95rem;border-radius:9999px;background:rgba(201,168,76,0.18);border:1px solid rgba(201,168,76,0.6);color:#E8D399;font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none;white-space:nowrap;">
             <span>⤓ Pobierz Prezentownik (PDF)</span>
           </a>
         </div>
