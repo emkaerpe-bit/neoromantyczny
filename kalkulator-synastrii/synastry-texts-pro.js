@@ -703,33 +703,107 @@
   "Mówi obrazami i potrzebuje czasu, żeby nazwać to, co czuje. Szorstki ton w chwili zmęczenia kończy rozmowę długim milczeniem."
 ];
   const MARS_12 = [
-  "Wchodzi w akcję od pierwszego impulsu. W kryzysie chwyta ster, wybucha krótko i równie szybko wraca do stołu bez zbierania starych żalów.",
-  "Rozpędza się powoli. Raz obrany cel dowozi jednak uparcie do końca, a przekroczenie granic pamięta długo po opadnięciu kurzu.",
-  "Ciągnie kilka wątków równolegle, rozładowując złość ostrą wymianą zdań. Po godzinie złość mija i myśli już o czymś innym.",
-  "Rzadko uderza otwarcie. Swojego domu i bliskich broni zawzięcie, lecz pod presją ucieka w wymowną ciszę albo kłuje uwagą rzuconą bokiem.",
-  "Działa z rozmachem, dumą i mocą. W kryzysie broni swojej godności, a złość stygnie natychmiast po uczciwym uznaniu zasług.",
-  "Duży problem rozkłada na listę małych zadań. Pod stresem wytyka usterki wokół siebie, próbując przywrócić ład w mieszkaniu.",
-  "Zanim wykona ruch, bada nastrój i szuka równowagi. Unika wrzasku, wybiera negocjacje, lecz gruby przymus zamyka sprawę na amen.",
-  "Pracuje po cichu i na pełnych obrotach. Gniew trzyma pod pokrywą, nie wybucha od razu, ale nielojalność zapisuje w pamięci na stałe.",
-  "Pakuje torbę i rusza w nieznane bez ociągania. Kiedy napięcie rośnie, pomaga trening, długi spacer albo wyjście z domu.",
-  "Idzie pod górę miarowym krokiem i nie zawraca po pierwszym potknięciu. W ciężkim tygodniu spala napięcie pracą i konkretnym wysiłkiem.",
-  "Często reaguje inaczej, niż wszyscy się spodziewają. Na nacisk odpowiada chłodnym dystansem i wraca dopiero wtedy, gdy znika przymus.",
-  "Kieruje się wyczuciem chwili, omijając czołowe zderzenia. Po ostrej kłótni potrzebuje cichego kąta, żeby zebrać siły."
-];
+  {
+    "m": "Działa impulsywnie. W kryzysie przejmuje inicjatywę, wybucha nagle i równie szybko wraca do rozmowy, zapominając o sprawie.",
+    "f": "Działa impulsywnie. W kryzysie przejmuje inicjatywę, wybucha nagle i równie szybko wraca do rozmowy, zapominając o sprawie."
+  },
+  {
+    "m": "Rozpędza się powoli. Raz obrany cel dowozi jednak uparcie do końca, a przekroczenie granic pamięta długo.",
+    "f": "Rozpędza się powoli. Raz obrany cel dowozi jednak uparcie do końca, a przekroczenie granic pamięta długo."
+  },
+  {
+    "m": "Ciągnie kilka wątków równolegle, rozładowując złość ostrą wymianą zdań. Po godzinie złość mija i myśli już o czymś innym.",
+    "f": "Ciągnie kilka wątków równolegle, rozładowując złość ostrą wymianą zdań. Po godzinie złość mija i myśli już o czymś innym."
+  },
+  {
+    "m": "Rzadko uderza otwarcie. Swojego domu i bliskich broni zawzięcie, lecz pod presją ucieka w wymowną ciszę albo rzuca coś mimochodem.",
+    "f": "Rzadko uderza otwarcie. Swojego domu i bliskich broni zawzięcie, lecz pod presją ucieka w wymowną ciszę albo rzuca coś mimochodem."
+  },
+  {
+    "m": "Działa z rozmachem, dumą i mocą. Zaatakowany broni swojej godności, a złość stygnie natychmiast, gdy podkreślisz, ile dla Ciebie znaczy.",
+    "f": "Działa z rozmachem, dumą i mocą. Zaatakowana broni swojej godności, a złość stygnie natychmiast, gdy podkreślisz, ile dla Ciebie znaczy."
+  },
+  {
+    "m": "Problem rozkłada na listę małych zadań. W stresie staje się kąśliwy i czepialski, aż do czasu, gdy odzyska kontrolę.",
+    "f": "Problem rozkłada na listę małych zadań. W stresie staje się kąśliwa i czepialska, aż do czasu, gdy odzyska kontrolę."
+  },
+  {
+    "m": "Zanim wykona ruch, bada nastrój i szuka równowagi. Unika wrzasku, wybiera spokojną rozmowę, lecz zwykłe chamstwo zamyka go na amen.",
+    "f": "Zanim wykona ruch, bada nastrój i szuka równowagi. Unika wrzasku, wybiera spokojną rozmowę, lecz zwykłe chamstwo zamyka ją na amen."
+  },
+  {
+    "m": "Pracuje po cichu i na pełnych obrotach. Gniew kumuluje w sobie i nie wybucha od razu. Wyprowadzony z równowagi bywa przykry dla otoczenia.",
+    "f": "Pracuje po cichu i na pełnych obrotach. Gniew kumuluje w sobie i nie wybucha od razu. Wyprowadzona z równowagi bywa przykra dla otoczenia."
+  },
+  {
+    "m": "Pakuje torbę i rusza w nieznane bez ociągania. Kiedy napięcie rośnie, pomaga trening, długi spacer albo wyjście z domu.",
+    "f": "Pakuje torbę i rusza w nieznane bez ociągania. Kiedy napięcie rośnie, pomaga trening, długi spacer albo wyjście z domu."
+  },
+  {
+    "m": "Idzie po swoje miarowym krokiem i nie zawraca po pierwszym potknięciu. Gdy mu ciężko, rzuca się w wir pracy i ma problem z odpoczywaniem.",
+    "f": "Idzie po swoje miarowym krokiem i nie zawraca po pierwszym potknięciu. Gdy jej ciężko, rzuca się w wir pracy i ma problem z odpoczywaniem."
+  },
+  {
+    "m": "Często reaguje inaczej, niż wszyscy się spodziewają. Na próby nacisku odpowiada chłodnym dystansem i wraca dopiero wtedy, gdy przestaje się go do tego zmuszać.",
+    "f": "Często reaguje inaczej, niż wszyscy się spodziewają. Na próby nacisku odpowiada chłodnym dystansem i wraca dopiero wtedy, gdy przestaje się ją do tego zmuszać."
+  },
+  {
+    "m": "Działa intuicyjnie, często na przekór otoczeniu, które uważa to za nieracjonalne. Prawdziwa sprawczość budzi się po odrzuceniu społecznych oczekiwań.",
+    "f": "Działa intuicyjnie, często na przekór otoczeniu, które uważa to za nieracjonalne. Prawdziwa sprawczość budzi się po odrzuceniu społecznych oczekiwań."
+  }
+  ];
   const VENUS_12 = [
-  "Bliskość okazuje śmiało i bez asekuracji. Przewidywalny wieczór bez iskry szybko gasi tu zapał.",
-  "Bliskość buduje dotykiem, spokojnym wieczorem i drobnymi gestami. Nerwowe tempo psuje nawet najlepiej zaplanowany wieczór.",
-  "Zakochuje się w rozmowie: dowcip, szybka riposta i krótka wiadomość w środku dnia działają mocniej niż komplementy. Sztywna powaga gasi ciekawość szybciej niż sprzeczka.",
-  "Potrzebuje bezpiecznego domu z dala od cudzych oczu. Drwina z czułości albo lodowaty chłód po powrocie zamykają serce na kilka dni.",
-  "Lubi gest z klasą, podziw w oczach partnera i wieczór z odpowiednią oprawą. Najdotkliwiej rani obojętność oraz tygodnie spędzone wyłącznie przy obowiązkach.",
-  "Uczucie okazuje czynem, pamięcią o drobiazgach i ciepłym dotykiem. Puste obietnice oraz bałagan wokół gaszą ochotę na zbliżenie.",
-  "Szuka taktu, ładu i kultury w każdym wspólnym wyjściu. Krzyk i prostacka szorstkość gaszą pożądanie szybciej niż sam powód kłótni.",
-  "Chce wyłączności, szczerego spojrzenia i bliskości bez uników. Letnie, ostrożne układy nudzą jeszcze przed pierwszą randką.",
-  "Łączy czułość ze śmiechem, podróżami i wspólną ciekawością świata. Zazdrość i pilnowanie zegarka od razu wywołują odruch ucieczki.",
-  "Przywiązanie okazuje lojalnością, spokojem i wsparciem w chudszych miesiącach. Lekkomyślne traktowanie wspólnych planów szybko podkopuje zaufanie.",
-  "W miłości szuka partnerstwa myśli, swobody i rozmowy bez cenzury. Narzucona rola i wymuszone wyznania mrożą bliskość natychmiast.",
-  "Buduje bliskość nastrojem, muzyką i łagodnością w słabszy dzień. Chłodny pragmatyzm bez odrobiny czułości rani tu mocniej niż głośna awantura."
-];
+  {
+    "m": "Uczucie okazuje śmiało i bez ceregieli. Przewidywalność i rutyna potrafią gasić zapał.",
+    "f": "Uczucie okazuje śmiało i bez ceregieli. Przewidywalność i rutyna potrafią gasić zapał."
+  },
+  {
+    "m": "Bliskość buduje spokojem, zmysłowością i brakiem pośpiechu. Rozkosz rozłożona na raty sprzyja intensywności doznań.",
+    "f": "Bliskość buduje spokojem, zmysłowością i brakiem pośpiechu. Rozkosz rozłożona na raty sprzyja intensywności doznań."
+  },
+  {
+    "m": "Zakochuje się w rozmowie: dowcip, szybka riposta i krótka wiadomość w środku dnia działają mocniej niż komplementy. Sztywna powaga gasi ciekawość szybciej niż sprzeczka.",
+    "f": "Zakochuje się w rozmowie: dowcip, szybka riposta i krótka wiadomość w środku dnia działają mocniej niż komplementy. Sztywna powaga gasi ciekawość szybciej niż sprzeczka."
+  },
+  {
+    "m": "Potrzebuje bezpiecznego domu z dala od cudzych spojrzeń. Drwina z emocjonalnej natury potrafi przekreślić długie starania.",
+    "f": "Potrzebuje bezpiecznego domu z dala od cudzych spojrzeń. Drwina z emocjonalnej natury potrafi przekreślić długie starania."
+  },
+  {
+    "m": "Lubi czuć się w centrum uwagi. Okazany podziw i kilka przemyślanych komplementów otwierają drogę do jego namiętnego, ognistego temperamentu.",
+    "f": "Lubi czuć się w centrum uwagi. Okazany podziw i kilka przemyślanych komplementów otwierają drogę do jej namiętnego, ognistego temperamentu."
+  },
+  {
+    "m": "Uczucie okazuje czynem, pamięcią o drobiazgach i szczerym oddaniem. Puste obietnice oraz bałagan wokół gaszą ochotę na zbliżenie.",
+    "f": "Uczucie okazuje czynem, pamięcią o drobiazgach i szczerym oddaniem. Puste obietnice oraz bałagan wokół gaszą ochotę na zbliżenie."
+  },
+  {
+    "m": "Szuka taktu, ładu i kultury w każdym wspólnym wyjściu. Krzyk i prostackie zachowanie gaszą pożądanie szybciej niż sam powód kłótni.",
+    "f": "Szuka taktu, ładu i kultury w każdym wspólnym wyjściu. Krzyk i prostackie zachowanie gaszą pożądanie szybciej niż sam powód kłótni."
+  },
+  {
+    "m": "Chce wyłączności, szczerego spojrzenia i bliskości bez uników. Intensywność pragnień otwiera się tylko przy całkowitej szczerości.",
+    "f": "Chce wyłączności, szczerego spojrzenia i bliskości bez uników. Intensywność pragnień otwiera się tylko przy całkowitej szczerości."
+  },
+  {
+    "m": "Łączy czułość ze śmiechem, podróżami i wspólną ciekawością świata. Zazdrość i pilnowanie zegarka od razu wywołują odruch ucieczki.",
+    "f": "Łączy czułość ze śmiechem, podróżami i wspólną ciekawością świata. Zazdrość i pilnowanie zegarka od razu wywołują odruch ucieczki."
+  },
+  {
+    "m": "Przywiązanie okazuje lojalnością, spokojem i wsparciem w cięższych chwilach. Lekkomyślne traktowanie wspólnych planów szybko podkopuje zaufanie.",
+    "f": "Przywiązanie okazuje lojalnością, spokojem i wsparciem w cięższych chwilach. Lekkomyślne traktowanie wspólnych planów szybko podkopuje zaufanie."
+  },
+  {
+    "m": "W miłości szuka wspólnej myśli, swobody i rozmowy bez cenzury. Narzucona rola i wymuszone wyznania mrożą bliskość natychmiast.",
+    "f": "W miłości szuka wspólnej myśli, swobody i rozmowy bez cenzury. Narzucona rola i wymuszone wyznania mrożą bliskość natychmiast."
+  },
+  {
+    "m": "Buduje bliskość nastrojem, łagodnością i głębokim połączeniem dusz. Chłodny pragmatyzm bez odrobiny czułości szybko gasi pragnienie.",
+    "f": "Buduje bliskość nastrojem, łagodnością i głębokim połączeniem dusz. Chłodny pragmatyzm bez odrobiny czułości szybko gasi pragnienie."
+  }
+  ];
+
+  const pick12 = (arr, idx, g) => { const v = arr[idx]; return typeof v === 'string' ? v : (v && (v[g] || v.m || v.f)) || ''; };
 
   function pairBridge(dos, key, sameMsg, mixMsg) {
     const pA = dos.posA[key], pB = dos.posB[key];
@@ -756,8 +830,8 @@
         title: 'Rozmowa i temperatura sporu',
         signA: mA.name,
         signB: mB.name,
-        textA: MERC_12[mA.idx],
-        textB: MERC_12[mB.idx],
+        textA: pick12(MERC_12, mA.idx, gA),
+        textB: pick12(MERC_12, mB.idx, gB),
         bridge: pairBridge(
           dos,
           'mercury',
@@ -770,8 +844,8 @@
         title: 'Impuls działania i granica gniewu',
         signA: rA.name,
         signB: rB.name,
-        textA: MARS_12[rA.idx],
-        textB: MARS_12[rB.idx],
+        textA: pick12(MARS_12, rA.idx, gA),
+        textB: pick12(MARS_12, rB.idx, gB),
         bridge: pairBridge(
           dos,
           'mars',
@@ -784,8 +858,8 @@
         title: 'Czułość i prywatny kod bliskości',
         signA: vA.name,
         signB: vB.name,
-        textA: VENUS_12[vA.idx],
-        textB: VENUS_12[vB.idx],
+        textA: pick12(VENUS_12, vA.idx, gA),
+        textB: pick12(VENUS_12, vB.idx, gB),
         bridge: pairBridge(
           dos,
           'venus',
