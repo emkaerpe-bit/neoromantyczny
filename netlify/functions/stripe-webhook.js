@@ -206,8 +206,11 @@ function buildCustomerEbookEmail(pi, downloadUrl) {
   const html = `
   <div style="background:#0D0D12;color:#FAF8F5;font-family:Inter,Arial,sans-serif;padding:32px 18px;">
     <div style="max-width:560px;margin:0 auto;background:#15151E;border:1px solid rgba(201,168,76,0.42);border-radius:18px;padding:30px 26px;">
-      <div style="font-family:monospace;font-size:11px;letter-spacing:0.14em;color:#C9A84C;text-transform:uppercase;margin-bottom:10px;">NEOROMANTYCZNY &bull; NATYCHMIASTOWY DOSTĘP PDF</div>
-      <h1 style="font-family:Georgia,serif;font-size:24px;line-height:1.25;margin:0 0 14px;color:#FAF8F5;">Twój <em>Zodiakalny Prezentownik</em> jest gotowy</h1>
+      <div style="font-family:monospace;font-size:11px;letter-spacing:0.14em;color:#C9A84C;text-transform:uppercase;margin-bottom:16px;text-align:center;">NEOROMANTYCZNY &bull; NATYCHMIASTOWY DOSTĘP PDF</div>
+      <div style="text-align:center;margin:0 0 18px;">
+        <img src="https://neoromantyczny.pl/hero_mockup.png" alt="Okładka e-booka Zodiakalny Prezentownik" width="140" style="display:inline-block;width:140px;max-width:100%;height:auto;border-radius:10px;border:1px solid rgba(201,168,76,0.45);" />
+      </div>
+      <h1 style="font-family:Georgia,serif;font-size:24px;line-height:1.25;margin:0 0 14px;color:#FAF8F5;text-align:center;">Twój <em>Zodiakalny Prezentownik</em> jest gotowy</h1>
       <p style="font-size:15px;line-height:1.6;color:rgba(250,248,245,0.82);margin:0 0 22px;">Dziękujemy za zamówienie. Kliknij przycisk poniżej, aby pobrać pełne wydanie e-booka (136 stron PDF):</p>
       <div style="text-align:center;margin:24px 0;">
         <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#C9A84C;color:#0D0D12;font-weight:700;font-size:15px;text-decoration:none;padding:14px 28px;border-radius:999px;">Pobierz Zodiakalny Prezentownik (PDF) &rarr;</a>
