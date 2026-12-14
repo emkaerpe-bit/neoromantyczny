@@ -11,6 +11,14 @@ const PRODUCTS = {
   'solariusz': { amount: '3900', description: 'Pełny Raport Solariusza (6 Rozdziałów + PDF A4)' }
 };
 
+const ORDER_BUMPS = {
+  'prezentownik_bump': {
+    amount: 2700,
+    allowedFor: ['synastria'],
+    description: 'Zodiakalny Prezentownik (E-book PDF — Order Bump)'
+  }
+};
+
 const ipRateBuckets = new Map();
 const RATE_WINDOW_MS = 60000;
 const RATE_MAX_REQ = 15;
@@ -92,6 +100,8 @@ export async function handler(event, context) {
   }
 
   let productKey = 'synastria';
+  let orderBumpKey = '';
+  let customerEmail = '';
   let chartHash = '';
   let chartParams = '';
   let metaConsent = false;
@@ -108,6 +118,21 @@ export async function handler(event, context) {
         productKey = payload.product;
       } else if (payload.pair) {
         productKey = 'synastria';
+      }
+      if (payload.orderBump !== undefined && payload.orderBump !== null && String(payload.orderBump).trim() !== '') {
+        const candidateBump = String(payload.orderBump).trim();
+        const bumpCfg = ORDER_BUMPS[candidateBump];
+        if (!bumpCfg || !bumpCfg.allowedFor.includes(productKey)) {
+          return { statusCode: 400, headers: corsHeaders, body: JSON.stringify({ error: 'Nieprawidłowy dodatek do zamówienia.' }) };
+        }
+        orderBumpKey = candidateBump;
+      }
+      if (payload.customerEmail !== undefined && payload.customerEmail !== null && String(payload.customerEmail).trim() !== '') {
+        const candidateEmail = String(payload.customerEmail).trim().slice(0, 120);
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(candidateEmail)) {
+          return { statusCode: 400, headers: corsHeaders, body: JSON.stringify({ error: 'Nieprawidłowy adres e-mail.' }) };
+        }
+        customerEmail = candidateEmail;
       }
       if (payload.chartHash) {
         chartHash = String(payload.chartHash).replace(/[^a-zA-Z0-9_|:.,-]/g, '').slice(0, 140);
@@ -138,15 +163,24 @@ export async function handler(event, context) {
 
   return new Promise((resolve) => {
     const prod = PRODUCTS[productKey] || PRODUCTS['synastria'];
-    const description = prod.description;
+    const bump = orderBumpKey ? ORDER_BUMPS[orderBumpKey] : null;
+    const totalAmount = Number(prod.amount) + (bump ? bump.amount : 0);
+    const description = bump ? `${prod.description} + ${bump.description}` : prod.description;
 
     const params = {
-      amount: prod.amount,
+      amount: String(totalAmount),
       currency: 'pln',
       'automatic_payment_methods[enabled]': 'true',
       description: description,
       'metadata[product]': productKey
     };
+    if (orderBumpKey) {
+      params['metadata[order_bump]'] = orderBumpKey;
+    }
+    if (customerEmail) {
+      params.receipt_email = customerEmail;
+      params['metadata[customer_email]'] = customerEmail;
+    }
     if (chartHash) {
       params['metadata[chart_hash]'] = chartHash;
     }
@@ -187,7 +221,8 @@ export async function handler(event, context) {
                 clientSecret: parsed.client_secret,
                 amount: parsed.amount,
                 currency: parsed.currency,
-                product: productKey
+                product: productKey,
+                orderBump: orderBumpKey || ''
               })
             });
           } else {

@@ -904,9 +904,12 @@
     });
   }
 
-  function renderChaptersFiveToSevenAndPaywall(d, dos, verdict, unlocked = false, rawD = null) {
+  function renderChaptersFiveToSevenAndPaywall(d, dos, verdict, unlocked = false, rawD = null, lockEntry = null) {
     const mailD = rawD || d;
     const priceDisplay = '39 zł';
+    const hasPrezentownikBump = Boolean(unlocked && lockEntry && lockEntry.orderBump === 'prezentownik_bump');
+    const isLocalHost = typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname);
+    const bumpDownloadUrl = (lockEntry && lockEntry.downloadUrl) || (isLocalHost ? '/test-download/zodiakalny-prezentownik-preview.html' : '');
     const isFemA = d.genderA === 'f';
     const isFemB = d.genderB === 'f';
     const profSunA = d.sunA.profile[isFemA ? 'f' : 'm'];
@@ -951,6 +954,18 @@
             </button>
           </div>
         </div>
+        ${hasPrezentownikBump && bumpDownloadUrl ? `
+        <div id="syn-bump-fulfillment-card" class="syn-no-print" style="margin:0 0 1.5rem;padding:1.15rem 1.25rem;border-radius:1.1rem;background:linear-gradient(155deg,rgba(201,168,76,0.14) 0%,rgba(22,22,32,0.92) 100%);border:1px solid rgba(201,168,76,0.55);display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap;">
+          <img src="/hero_mockup.webp" alt="Okładka Zodiakalnego Prezentownika" width="54" height="80" style="border-radius:8px;border:1px solid rgba(201,168,76,0.45);object-fit:cover;flex-shrink:0;" />
+          <div style="flex:1;min-width:210px;">
+            <div class="syn-card-tag" style="color:#34D399;margin-bottom:0.2rem;">&#10003; DODATEK ODBLOKOWANY &bull; ZODIAKALNY PREZENTOWNIK (PDF)</div>
+            <div style="font-family:'Playfair Display',Georgia,serif;font-size:1.12rem;font-weight:700;color:#FAF8F5;margin-bottom:0.2rem;">Twój e-book (136 stron) jest gotowy do pobrania</div>
+          </div>
+          <a href="${_neoEsc(bumpDownloadUrl)}" target="_blank" rel="noopener noreferrer" class="syn-btn-main" style="text-decoration:none;white-space:nowrap;">
+            <span>⤓ Pobierz Prezentownik (PDF)</span>
+          </a>
+        </div>
+        ` : ''}
         ` : ''}
 
         <div class="syn-teaser-body">
@@ -1009,6 +1024,11 @@
                 <button type="button" id="syn-print-pdf-bottom" class="syn-btn-main" style="padding:0.95rem 2.2rem;font-size:0.85rem;">
                   <span>⤓ Zapisz Pełny Raport Synastrii (PDF / Druk A4)</span>
                 </button>
+                ${hasPrezentownikBump && bumpDownloadUrl ? `
+                <a href="${_neoEsc(bumpDownloadUrl)}" target="_blank" rel="noopener noreferrer" class="syn-btn-secondary" style="border-color:rgba(201,168,76,0.65);color:#F5E4A0;">
+                  <span>⤓ Pobierz Zodiakalny Prezentownik (PDF)</span>
+                </a>
+                ` : ''}
                 <a href="mailto:kontakt@neoromantyczny.pl?subject=Indywidualna%20Analiza%20Synastrii" class="syn-btn-secondary">
                   <span>✦ Zamów Konsultację Indywidualną 1:1 z Astrologiem &rarr;</span>
                 </a>
@@ -1113,11 +1133,17 @@
     lastSynMountEl = mountEl;
     lastSynRawData = d;
     currentSynHash = getSynChartHash(d);
-    isReportUnlocked = Boolean(forceUnlock || (window.NeoChartLock && window.NeoChartLock.isUnlocked('synastria', currentSynHash)));
+    const lockEntry = (window.NeoChartLock && typeof window.NeoChartLock.getEntry === 'function')
+      ? window.NeoChartLock.getEntry('synastria', currentSynHash)
+      : null;
+    isReportUnlocked = Boolean(forceUnlock || lockEntry || (window.NeoChartLock && window.NeoChartLock.isUnlocked('synastria', currentSynHash)));
+    if (lockEntry && window.NeoChartLock) {
+      window.NeoChartLock.verifyIntegrityAsync('synastria', currentSynHash, lockEntry);
+    }
     const safeD = { ...d, nameA: _neoEsc(d.nameA), nameB: _neoEsc(d.nameB) };
     const dos = window.__SYNASTRY_BUILD_DOSSIER__(safeD);
     const verdict = window.__SYNASTRY_NARRATIVES__.getVerdict(safeD, dos);
-    mountEl.innerHTML = renderChaptersFiveToSevenAndPaywall(safeD, dos, verdict, isReportUnlocked, d);
+    mountEl.innerHTML = renderChaptersFiveToSevenAndPaywall(safeD, dos, verdict, isReportUnlocked, d, lockEntry);
 
     const section = document.getElementById('syn-dossier-section');
     const paywallBtn = document.getElementById('syn-paywall-checkout-btn');
@@ -1413,7 +1439,8 @@
       window.__synGiftObserver = null;
     }
     const giftChapter = document.getElementById('syn-gift-chapter');
-    if (isReportUnlocked && giftChapter) {
+    const hasPrezentownikBump = Boolean(isReportUnlocked && lockEntry && lockEntry.orderBump === 'prezentownik_bump');
+    if (isReportUnlocked && giftChapter && !hasPrezentownikBump) {
       const GIFT_KEY = 'neo_syn_gift_slidein_seen_v1';
       const COOLDOWN_MS = 24 * 60 * 60 * 1000;
       let inCooldown = false;

@@ -10,6 +10,8 @@
   let isStripeLoading = false;
   let isStripeReady = false;
   let activeProduct = 'prezentownik';
+  let activeOrderBump = '';
+  let isDeferredMode = false;
   let activeCallback = null;
   let activeChartHash = '';
   let activePairLabel = '';
@@ -127,6 +129,19 @@
       delete st[productKey];
       this.writeStore(st);
     },
+    getEntry(productKey, chartHash) {
+      if (!productKey || !chartHash) return null;
+      const st = this.readStore();
+      const entry = st[productKey] && st[productKey][chartHash];
+      const validShape = Boolean(
+        entry &&
+        typeof entry.pi === 'string' && /^pi_[a-zA-Z0-9_]+$/.test(entry.pi) &&
+        typeof entry.token === 'string' && /^[a-f0-9]{64}$/i.test(entry.token) &&
+        !/^([a-f0-9])\1+$/i.test(entry.token) &&
+        typeof entry.ts === 'number' && entry.ts > 0 && entry.ts <= Date.now() + 60000
+      );
+      return validShape ? entry : null;
+    },
     isUnlocked(productKey, chartHash) {
       try {
         const sp = new URLSearchParams(window.location.search);
@@ -141,26 +156,17 @@
           return false;
         }
       } catch (e) {}
-      if (!productKey || !chartHash) return false;
-      const st = this.readStore();
-      const entry = st[productKey] && st[productKey][chartHash];
-      const validShape = Boolean(
-        entry &&
-        typeof entry.pi === 'string' && /^pi_[a-zA-Z0-9_]+$/.test(entry.pi) &&
-        typeof entry.token === 'string' && /^[a-f0-9]{64}$/i.test(entry.token) &&
-        !/^([a-f0-9])\1+$/i.test(entry.token) &&
-        typeof entry.ts === 'number' && entry.ts > 0 && entry.ts <= Date.now() + 60000
-      );
-      if (validShape) {
+      const entry = this.getEntry(productKey, chartHash);
+      if (entry) {
         this.verifyIntegrityAsync(productKey, chartHash, entry);
       }
-      return validShape;
+      return Boolean(entry);
     },
     _verifiedCache: new Set(),
     verifyIntegrityAsync(productKey, chartHash, entry) {
       try {
         if (['localhost', '127.0.0.1'].includes(window.location.hostname)) return;
-        const cacheKey = `${productKey}|${chartHash}|${entry.token}`;
+        const cacheKey = `${productKey}|${chartHash}|${entry.token}|${entry.orderBump || ''}`;
         if (this._verifiedCache.has(cacheKey)) return;
         this._verifiedCache.add(cacheKey);
         fetch('/api/verify-payment', {
@@ -170,6 +176,7 @@
             mode: 'check_token',
             paymentIntentId: entry.pi,
             product: productKey,
+            orderBump: entry.orderBump || '',
             chartHash,
             unlockTs: entry.ts,
             unlockToken: entry.token
@@ -197,7 +204,7 @@
           }
           if (data && data.verified && data.unlockToken && data.unlockTs) {
             this.markUnlocked(productKey, chartHash, data);
-            this._verifiedCache.add(`${productKey}|${chartHash}|${data.unlockToken}`);
+            this._verifiedCache.add(`${productKey}|${chartHash}|${data.unlockToken}|${data.orderBump || ''}`);
           }
         }).catch(() => {});
       } catch (_e) {}
@@ -207,12 +214,17 @@
       if (!productKey || !targetHash || !verifyData || !verifyData.verified) return false;
       if (!/^pi_[a-zA-Z0-9_]+$/.test(verifyData.paymentIntentId || '')) return false;
       if (!/^[a-f0-9]{64}$/i.test(verifyData.unlockToken || '')) return false;
+      const rawDl = String(verifyData.downloadUrl || '');
+      const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+      const safeDl = (/^https:\/\//i.test(rawDl) || (isLocalHost && /^\/test-download\//.test(rawDl))) ? rawDl : '';
       const st = this.readStore();
       if (!st[productKey] || typeof st[productKey] !== 'object') st[productKey] = {};
       st[productKey][targetHash] = {
         pi: verifyData.paymentIntentId,
         token: verifyData.unlockToken,
-        ts: Number(verifyData.unlockTs) || Date.now()
+        ts: Number(verifyData.unlockTs) || Date.now(),
+        orderBump: verifyData.orderBump || '',
+        downloadUrl: safeDl
       };
       this.writeStore(st);
       return true;
@@ -290,6 +302,41 @@
     }
   };
 
+  const ORDER_BUMPS_CONFIG = {
+    'prezentownik_bump': {
+      allowedFor: ['synastria'],
+      kicker: 'JEDNORAZOWY DODATEK DO ZAMÓWIENIA • OSZCZĘDZASZ 20 ZŁ',
+      title: 'Dodaj e-book „Zodiakalny Prezentownik” (PDF, 136 str.)',
+      desc: 'Trafione prezenty, kody Wenus i pułapki dla wszystkich 12 znaków — idealne uzupełnienie Rozdziału VII.',
+      cover: '/hero_mockup.webp',
+      amountGrosze: 2700,
+      oldPrice: '47,00 PLN',
+      price: '27,00 PLN',
+      omnibus: 'Najniższa cena e-booka z ostatnich 30 dni przed obniżką: 47,00 PLN.',
+      shortLabel: 'Zodiakalny Prezentownik (PDF)'
+    }
+  };
+
+  function getProductAmountGrosze(productKey) {
+    const prod = PRODUCTS_CONFIG[productKey] || PRODUCTS_CONFIG['prezentownik'];
+    const num = parseFloat(String(prod.price || '0').replace(',', '.')) || 0;
+    return Math.round(num * 100);
+  }
+
+  function getActiveBumpConfig() {
+    const cfg = activeOrderBump ? ORDER_BUMPS_CONFIG[activeOrderBump] : null;
+    return (cfg && cfg.allowedFor.includes(activeProduct)) ? cfg : null;
+  }
+
+  function getCurrentTotalGrosze() {
+    const bump = getActiveBumpConfig();
+    return getProductAmountGrosze(activeProduct) + (bump ? bump.amountGrosze : 0);
+  }
+
+  function formatPln(grosze) {
+    return (Number(grosze || 0) / 100).toFixed(2).replace('.', ',') + ' PLN';
+  }
+
   function ensureModalCssLoaded() {
     if (document.querySelector('link[href*="luxe-checkout.css"]') || document.getElementById('neo-luxe-checkout-css')) return;
     const l = document.createElement('link');
@@ -322,10 +369,19 @@
             <div class="luxe-order-left">
               <div id="luxe-modal-pair" class="luxe-modal-pair" style="display:none;"></div>
               <span class="luxe-onetime-pill">JEDNORAZOWO &bull; ZERO SUBSKRYPCJI</span>
+              <div id="luxe-order-breakdown" class="luxe-order-lines" style="display:none;"></div>
             </div>
             <div class="luxe-order-right">
               <span class="luxe-badge-price" id="luxe-modal-price">47,00 PLN</span>
             </div>
+          </div>
+
+          <div id="luxe-order-bump-slot" style="display:none;"></div>
+
+          <div id="luxe-email-wrap" class="luxe-email-wrap" style="display:none;">
+            <label for="luxe-customer-email" class="luxe-email-label">E-mail do kopii e-booka PDF (opcjonalnie)</label>
+            <input type="email" id="luxe-customer-email" class="luxe-email-input" placeholder="np. anna@example.com" autocomplete="email" inputmode="email" maxlength="120" />
+            <div class="luxe-email-hint">Link PDF wyświetli się od razu po płatności — jeśli podasz adres, wyślemy też kopię na maila.</div>
           </div>
 
           <div id="luxe-stripe-loader" class="luxe-stripe-loader">
@@ -339,6 +395,12 @@
           <button type="button" id="luxe-stripe-submit-btn" class="luxe-btn-submit" style="display:none;">
             <span id="luxe-submit-label">Zapłać i Odbierz &rarr;</span>
           </button>
+          <div id="luxe-local-sim-box" class="luxe-test-env-banner" style="display:none;">
+            <div class="luxe-test-env-pill">TRYB TESTOWY LOCALHOST &bull; ZERO OPŁATY</div>
+            <button type="button" id="luxe-local-sim-pay" class="luxe-btn-test">
+              Symuluj płatność testową 0 zł &rarr;
+            </button>
+          </div>
           <div id="luxe-modal-omnibus" style="display:none;margin-top:0.45rem;text-align:center;font-size:10.5px;color:rgba(250,248,245,0.46);"></div>
 
           <div class="luxe-antifear-box">
@@ -359,6 +421,9 @@
           <p class="luxe-card-sub" id="luxe-success-sub" style="margin-bottom:1.5rem;">Twój dostęp został aktywowany.</p>
           <a href="/success" id="luxe-success-download-btn" class="luxe-btn-download">
             Pobierz Materiały &rarr;
+          </a>
+          <a href="#" id="luxe-success-bump-btn" class="luxe-btn-download" style="display:none;margin-top:0.75rem;background:transparent;color:#C9A84C;border:1px solid rgba(201,168,76,0.55);box-shadow:none;">
+            Pobierz Zodiakalny Prezentownik (PDF) &darr;
           </a>
         </div>
       </div>
@@ -386,6 +451,8 @@
       if (e.key === 'Escape' && m && m.classList.contains('is-active')) closeModal();
     });
     if (submitBtn) submitBtn.addEventListener('click', handleSubmit);
+    const simBtn = document.getElementById('luxe-local-sim-pay');
+    if (simBtn) simBtn.addEventListener('click', runLocalSimulatedCheckout);
   }
 
   function getCompactChartParams(productKey, opts) {
@@ -418,8 +485,113 @@
     return '';
   }
 
+  function syncModalTotals() {
+    const prod = PRODUCTS_CONFIG[activeProduct] || PRODUCTS_CONFIG['prezentownik'];
+    const bump = getActiveBumpConfig();
+    const totalGrosze = getCurrentTotalGrosze();
+    const totalLabel = formatPln(totalGrosze);
+
+    const priceEl = document.getElementById('luxe-modal-price');
+    const breakdownEl = document.getElementById('luxe-order-breakdown');
+    const labelEl = document.getElementById('luxe-submit-label');
+    const omniEl = document.getElementById('luxe-modal-omnibus');
+    const simBtn = document.getElementById('luxe-local-sim-pay');
+
+    if (priceEl) {
+      priceEl.innerHTML = (!bump && prod.oldPrice)
+        ? `<s style="opacity:0.52;color:rgba(250,248,245,0.7);font-weight:400;margin-right:6px;">${_neoEsc(prod.oldPrice)}</s>${_neoEsc(totalLabel)}`
+        : _neoEsc(totalLabel);
+    }
+    if (breakdownEl) {
+      if (bump) {
+        breakdownEl.innerHTML =
+          `<div class="luxe-order-line"><span>${_neoEsc(prod.title)}</span><strong>${_neoEsc(prod.price)}</strong></div>` +
+          `<div class="luxe-order-line"><span>+ ${_neoEsc(bump.shortLabel)}</span><strong>+${_neoEsc(bump.price)}</strong></div>`;
+        breakdownEl.style.display = 'flex';
+      } else {
+        breakdownEl.innerHTML = '';
+        breakdownEl.style.display = 'none';
+      }
+    }
+    if (labelEl) {
+      labelEl.innerHTML = bump
+        ? `Zapłać ${_neoEsc(totalLabel)} i Odblokuj Pakiet &rarr;`
+        : prod.btn;
+    }
+    if (omniEl) {
+      const omniText = (bump && bump.omnibus) ? bump.omnibus : (prod.omnibus || '');
+      omniEl.textContent = omniText;
+      omniEl.style.display = omniText ? 'block' : 'none';
+    }
+    if (simBtn) {
+      simBtn.innerHTML = `Symuluj płatność testową 0 zł (${_neoEsc(totalLabel)}) &rarr;`;
+    }
+    const emailWrap = document.getElementById('luxe-email-wrap');
+    if (emailWrap) {
+      const needsEbookEmail = activeProduct === 'prezentownik' || activeOrderBump === 'prezentownik_bump';
+      emailWrap.style.display = needsEbookEmail ? 'block' : 'none';
+    }
+  }
+
+  function getValidatedCustomerEmail() {
+    const emailWrap = document.getElementById('luxe-email-wrap');
+    const input = document.getElementById('luxe-customer-email');
+    if (!emailWrap || emailWrap.style.display === 'none' || !input) return '';
+    input.classList.remove('is-invalid');
+    const val = String(input.value || '').trim().slice(0, 120);
+    if (!val) return '';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {
+      input.classList.add('is-invalid');
+      input.focus();
+      throw new Error('Podaj poprawny adres e-mail albo zostaw pole puste.');
+    }
+    return val;
+  }
+
+  function renderOrderBumpSlot(productKey) {
+    const slot = document.getElementById('luxe-order-bump-slot');
+    if (!slot) return;
+    const entry = Object.entries(ORDER_BUMPS_CONFIG).find(([, cfg]) => cfg.allowedFor.includes(productKey));
+    if (!entry) {
+      slot.innerHTML = '';
+      slot.style.display = 'none';
+      return;
+    }
+    const [bumpKey, cfg] = entry;
+    slot.innerHTML = `
+      <label class="luxe-bump-card" id="luxe-bump-card" for="luxe-bump-checkbox">
+        <div class="luxe-bump-row">
+          <input type="checkbox" class="luxe-bump-check" id="luxe-bump-checkbox" />
+          <img class="luxe-bump-thumb" src="${_neoEsc(cfg.cover)}" alt="" width="42" height="62" />
+          <div class="luxe-bump-copy">
+            <div class="luxe-bump-kicker">${_neoEsc(cfg.kicker)}</div>
+            <div class="luxe-bump-title">${_neoEsc(cfg.title)}</div>
+            <div class="luxe-bump-desc">${_neoEsc(cfg.desc)}</div>
+            <div class="luxe-bump-price-row">
+              <span class="luxe-bump-old">${_neoEsc(cfg.oldPrice)}</span>
+              <span class="luxe-bump-new">+${_neoEsc(cfg.price)} jednorazowo</span>
+            </div>
+          </div>
+        </div>
+      </label>`;
+    slot.style.display = 'block';
+    const cb = document.getElementById('luxe-bump-checkbox');
+    const card = document.getElementById('luxe-bump-card');
+    if (cb) {
+      cb.addEventListener('change', () => {
+        activeOrderBump = cb.checked ? bumpKey : '';
+        if (card) card.classList.toggle('is-checked', cb.checked);
+        syncModalTotals();
+        if (isDeferredMode && stripeElementsInstance && typeof stripeElementsInstance.update === 'function') {
+          stripeElementsInstance.update({ amount: getCurrentTotalGrosze() });
+        }
+      });
+    }
+  }
+
   function openModal(productKey = 'prezentownik', callback = null, opts = null) {
     activeProduct = productKey || 'prezentownik';
+    activeOrderBump = '';
     activeCallback = callback;
     activeChartHash = (opts && opts.chartHash) ? String(opts.chartHash).slice(0, 140) : `${activeProduct}|default`;
     activePairLabel = (opts && opts.pair) ? String(opts.pair).slice(0, 80) : '';
@@ -433,18 +605,17 @@
     // Reset view
     const cBody = document.getElementById('luxe-checkout-body');
     const sBody = document.getElementById('luxe-checkout-success');
+    const sBumpBtn = document.getElementById('luxe-success-bump-btn');
     if (cBody) cBody.style.display = 'block';
     if (sBody) sBody.style.display = 'none';
+    if (sBumpBtn) sBumpBtn.style.display = 'none';
 
     // Apply Product Text
     const prod = PRODUCTS_CONFIG[activeProduct] || PRODUCTS_CONFIG['prezentownik'];
     const tagEl = document.getElementById('luxe-modal-tag');
     const headEl = document.getElementById('luxe-modal-heading');
     const subEl = document.getElementById('luxe-modal-sub');
-    const priceEl = document.getElementById('luxe-modal-price');
-    const labelEl = document.getElementById('luxe-submit-label');
     const promoEl = document.getElementById('luxe-modal-promo');
-    const omniEl = document.getElementById('luxe-modal-omnibus');
     const pairEl = document.getElementById('luxe-modal-pair');
 
     if (tagEl) tagEl.innerText = prod.tag;
@@ -459,20 +630,12 @@
         pairEl.style.display = 'none';
       }
     }
-    if (priceEl) {
-      priceEl.innerHTML = prod.oldPrice
-        ? `<s style="opacity:0.52;color:rgba(250,248,245,0.7);font-weight:400;margin-right:6px;">${_neoEsc(prod.oldPrice)}</s>${_neoEsc(prod.price)}`
-        : _neoEsc(prod.price);
-    }
     if (promoEl) {
       promoEl.textContent = prod.promoNote || '';
       promoEl.style.display = prod.promoNote ? 'block' : 'none';
     }
-    if (omniEl) {
-      omniEl.textContent = prod.omnibus || '';
-      omniEl.style.display = prod.omnibus ? 'block' : 'none';
-    }
-    if (labelEl) labelEl.innerHTML = prod.btn;
+    renderOrderBumpSlot(activeProduct);
+    syncModalTotals();
 
     lastFocusedEl = document.activeElement;
     modal.setAttribute('aria-hidden', 'false');
@@ -507,14 +670,28 @@
     const sHead = document.getElementById('luxe-success-heading');
     const sSub = document.getElementById('luxe-success-sub');
     const sBtn = document.getElementById('luxe-success-download-btn') || document.getElementById('luxe-download-btn');
+    const sBumpBtn = document.getElementById('luxe-success-bump-btn');
 
     if (prod.unlockKey) {
-      NeoChartLock.markUnlocked(activeProduct, activeChartHash, verifyData);
+      NeoChartLock.markUnlocked(activeProduct, activeChartHash, Object.assign({}, verifyData, { downloadUrl: verifiedDownloadUrl || (verifyData && verifyData.downloadUrl) || '' }));
     }
 
-    const dlUrl = (verifiedDownloadUrl && /^https:\/\//i.test(verifiedDownloadUrl)) ? verifiedDownloadUrl : '';
-    if (sHead) sHead.innerText = prod.successHeading;
-    if (sSub) sSub.innerText = prod.successSub;
+    const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+    const dlUrl = (verifiedDownloadUrl && (/^https:\/\//i.test(verifiedDownloadUrl) || (isLocalHost && /^\/test-download\//.test(verifiedDownloadUrl)))) ? verifiedDownloadUrl : '';
+    const hasBump = Boolean(verifyData && verifyData.orderBump === 'prezentownik_bump');
+
+    if (sHead) sHead.innerText = hasBump ? 'Pakiet został odblokowany!' : prod.successHeading;
+    if (sSub) sSub.innerText = hasBump ? `${prod.successSub} Dodatek Zodiakalny Prezentownik (PDF) jest gotowy do pobrania poniżej.` : prod.successSub;
+    if (sBumpBtn) {
+      if (prod.unlockKey && hasBump && dlUrl) {
+        sBumpBtn.href = dlUrl;
+        sBumpBtn.setAttribute('target', '_blank');
+        sBumpBtn.setAttribute('rel', 'noopener noreferrer');
+        sBumpBtn.style.display = 'inline-flex';
+      } else {
+        sBumpBtn.style.display = 'none';
+      }
+    }
     if (sBtn) {
       sBtn.innerHTML = prod.unlockKey ? 'Przejdź do Raportu &rarr;' : 'Pobierz Zodiakalny Prezentownik (PDF) &darr;';
       sBtn.href = dlUrl || '/success';
@@ -578,17 +755,85 @@
     }
   }
 
+  function buildIntentPayload(productKey, orderBumpKey, customerEmail) {
+    const consent = window.neoConsent && typeof window.neoConsent.get === 'function' ? window.neoConsent.get() : null;
+    const intentPayload = {
+      product: productKey,
+      chartHash: activeChartHash,
+      pair: activePairLabel,
+      chartParams: activeChartParams
+    };
+    if (orderBumpKey) intentPayload.orderBump = orderBumpKey;
+    if (customerEmail) intentPayload.customerEmail = customerEmail;
+    if (consent && consent.marketing === true) {
+      intentPayload.metaConsent = true;
+      const fbpVal = readCookieVal('_fbp');
+      const fbcVal = readCookieVal('_fbc');
+      if (fbpVal) intentPayload.fbp = fbpVal;
+      if (fbcVal) intentPayload.fbc = fbcVal;
+      intentPayload.sourceUrl = window.location.href.slice(0, 300);
+    }
+    return intentPayload;
+  }
+
+  async function createPaymentIntentOnServer(productKey, orderBumpKey, customerEmail) {
+    const res = await fetch('/api/create-payment-intent', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(buildIntentPayload(productKey, orderBumpKey, customerEmail))
+    });
+    const data = await res.json();
+    if (!res.ok || data.error) {
+      throw new Error(data.error || 'Nie udało się nawiązać bezpiecznego połączenia ze Stripe.');
+    }
+    return data;
+  }
+
+  async function runLocalSimulatedCheckout() {
+    const simBtn = document.getElementById('luxe-local-sim-pay');
+    const errorBox = document.getElementById('luxe-stripe-error');
+    if (errorBox) errorBox.innerHTML = '';
+    let customerEmail = '';
+    try {
+      customerEmail = getValidatedCustomerEmail();
+    } catch (valErr) {
+      if (errorBox) errorBox.textContent = valErr.message;
+      return;
+    }
+    if (simBtn) {
+      simBtn.disabled = true;
+      simBtn.textContent = 'Symulowanie płatności testowej...';
+    }
+    try {
+      const intentData = await createPaymentIntentOnServer(activeProduct, activeOrderBump, customerEmail);
+      const piId = intentData.paymentIntentId || String(intentData.clientSecret || '').split('_secret_')[0] || ('pi_sim_' + Date.now());
+      const verifyData = await verifyPaymentOnServer(piId, activeProduct, activeChartHash, activeOrderBump);
+      showSuccess(verifyData && verifyData.downloadUrl, verifyData);
+    } catch (err) {
+      if (errorBox) errorBox.textContent = 'Błąd symulacji: ' + (err && err.message ? err.message : 'nieznany');
+    } finally {
+      if (simBtn) {
+        simBtn.disabled = false;
+        syncModalTotals();
+      }
+    }
+  }
+
   async function initStripe(productKey) {
     const loader = document.getElementById('luxe-stripe-loader');
     const errorBox = document.getElementById('luxe-stripe-error');
     const submitBtn = document.getElementById('luxe-stripe-submit-btn');
+    const simBox = document.getElementById('luxe-local-sim-box');
     const mount = document.getElementById('luxe-payment-element-mount');
+    const isLocalPreview = ['localhost', '127.0.0.1'].includes(window.location.hostname);
 
     if (loader) loader.style.display = 'flex';
     if (errorBox) errorBox.innerHTML = '';
     if (submitBtn) submitBtn.style.display = 'none';
+    if (simBox) simBox.style.display = 'none';
     if (mount) mount.innerHTML = '';
     isStripeReady = false;
+    isDeferredMode = false;
 
     try {
       await ensureStripeLoaded();
@@ -599,29 +844,11 @@
         stripeInstance = window.Stripe(STRIPE_PK, { locale: 'pl' });
       }
 
-      const consent = window.neoConsent && typeof window.neoConsent.get === 'function' ? window.neoConsent.get() : null;
-      const intentPayload = { product: productKey, chartHash: activeChartHash, pair: activePairLabel, chartParams: activeChartParams };
-      if (consent && consent.marketing === true) {
-        intentPayload.metaConsent = true;
-        const fbpVal = readCookieVal('_fbp');
-        const fbcVal = readCookieVal('_fbc');
-        if (fbpVal) intentPayload.fbp = fbpVal;
-        if (fbcVal) intentPayload.fbc = fbcVal;
-        intentPayload.sourceUrl = window.location.href.slice(0, 300);
-      }
-
-      const res = await fetch('/api/create-payment-intent', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(intentPayload)
-      });
-      const data = await res.json();
-      if (!res.ok || data.error) {
-        throw new Error(data.error || 'Nie udało się nawiązać bezpiecznego połączenia ze Stripe.');
-      }
-
+      isDeferredMode = true;
       stripeElementsInstance = stripeInstance.elements({
-        clientSecret: data.clientSecret,
+        mode: 'payment',
+        amount: getCurrentTotalGrosze(),
+        currency: 'pln',
         appearance: {
           theme: 'night',
           variables: {
@@ -644,11 +871,19 @@
       paymentElement.on('ready', () => {
         if (loader) loader.style.display = 'none';
         if (submitBtn) submitBtn.style.display = 'flex';
+        if (simBox && isLocalPreview) {
+          simBox.style.display = 'block';
+          syncModalTotals();
+        }
         isStripeReady = true;
       });
       paymentElement.on('loaderror', () => {
         if (loader) loader.style.display = 'none';
         if (submitBtn) submitBtn.style.display = 'none';
+        if (simBox && isLocalPreview) {
+          simBox.style.display = 'block';
+          syncModalTotals();
+        }
         const prod = PRODUCTS_CONFIG[productKey] || PRODUCTS_CONFIG['prezentownik'];
         if (errorBox) {
           errorBox.innerHTML = `
@@ -724,21 +959,14 @@
         const freeBtn = document.getElementById('luxe-local-free-unlock');
         if (freeBtn) {
           freeBtn.addEventListener('click', () => {
-            const fakeVerify = {
-              verified: true,
-              paymentIntentId: 'pi_localhost_test_0pln',
-              unlockToken: '1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef',
-              unlockTs: Date.now(),
-              chartHash: activeChartHash
-            };
-            showSuccess('', fakeVerify);
+            runLocalSimulatedCheckout();
           });
         }
       }
     }
   }
 
-  function buildReturnUrl(productKey, chartHash) {
+  function buildReturnUrl(productKey, chartHash, orderBump) {
     if (productKey === 'prezentownik') {
       return `${window.location.origin}/success?product=prezentownik`;
     }
@@ -748,6 +976,8 @@
     url.searchParams.delete('redirect_status');
     url.searchParams.set('luxe_product', productKey);
     if (chartHash) url.searchParams.set('luxe_chart', chartHash);
+    if (orderBump) url.searchParams.set('luxe_bump', orderBump);
+    else url.searchParams.delete('luxe_bump');
     return url.toString();
   }
 
@@ -791,17 +1021,31 @@
 
   const PENDING_PURCHASE_KEY = 'neo_pending_purchase_v1';
 
-  function queuePendingPurchase(paymentIntentId, productKey) {
+  function queuePendingPurchase(paymentIntentId, productKey, amountGrosze, orderBump) {
     if (!paymentIntentId || !productKey) return;
     try {
-      sessionStorage.setItem(PENDING_PURCHASE_KEY, JSON.stringify({ paymentIntentId, productKey }));
+      sessionStorage.setItem(PENDING_PURCHASE_KEY, JSON.stringify({
+        paymentIntentId,
+        productKey,
+        amountGrosze: Number(amountGrosze) || 0,
+        orderBump: orderBump || ''
+      }));
     } catch (_e) {}
   }
 
-  function trackGa4Purchase(paymentIntentId, productKey) {
+  function trackGa4Purchase(paymentIntentId, productKey, amountGrosze, orderBump) {
     if (!paymentIntentId) return;
     const prod = PRODUCTS_CONFIG[productKey] || PRODUCTS_CONFIG['prezentownik'];
-    const numericPrice = parseFloat(String(prod.price || '0').replace(',', '.')) || 0;
+    const basePrice = parseFloat(String(prod.price || '0').replace(',', '.')) || 0;
+    const bumpCfg = orderBump ? ORDER_BUMPS_CONFIG[orderBump] : null;
+    const bumpPrice = bumpCfg ? Number((bumpCfg.amountGrosze / 100).toFixed(2)) : 0;
+    const numericPrice = (Number(amountGrosze) > 0) ? Number((Number(amountGrosze) / 100).toFixed(2)) : (basePrice + bumpPrice);
+    const items = [{ item_id: productKey, item_name: prod.title || productKey, price: basePrice, quantity: 1 }];
+    const contentIds = [productKey];
+    if (bumpCfg) {
+      items.push({ item_id: orderBump, item_name: bumpCfg.shortLabel || orderBump, price: bumpPrice, quantity: 1 });
+      contentIds.push(orderBump);
+    }
     let consentBound = false;
 
     function tryFire(consentOverride) {
@@ -834,10 +1078,10 @@
               transaction_id: paymentIntentId,
               value: numericPrice,
               currency: 'PLN',
-              items: [{ item_id: productKey, item_name: prod.title || productKey, price: numericPrice, quantity: 1 }]
+              items: items
             });
             if (typeof window.clarity === 'function') {
-              window.clarity('set', 'purchased_product', productKey);
+              window.clarity('set', 'purchased_product', bumpCfg ? `${productKey}+${orderBump}` : productKey);
               window.clarity('event', 'purchase');
             }
           }
@@ -849,9 +1093,9 @@
             sessionStorage.setItem(fbKey, '1');
             window.fbq('track', 'Purchase', {
               content_name: prod.title || productKey,
-              content_ids: [productKey],
+              content_ids: contentIds,
               content_type: 'product',
-              num_items: 1,
+              num_items: contentIds.length,
               value: numericPrice,
               currency: 'PLN'
             }, { eventID: paymentIntentId });
@@ -892,24 +1136,30 @@
       if (!raw) return;
       const parsed = JSON.parse(raw);
       if (parsed && parsed.paymentIntentId && parsed.productKey) {
-        trackGa4Purchase(parsed.paymentIntentId, parsed.productKey);
+        trackGa4Purchase(parsed.paymentIntentId, parsed.productKey, parsed.amountGrosze, parsed.orderBump);
       }
     } catch (_e) {}
   }
 
-  async function verifyPaymentOnServer(paymentIntentId, productKey, chartHash, deferTrackUntilReload) {
+  async function verifyPaymentOnServer(paymentIntentId, productKey, chartHash, orderBump, deferTrackUntilReload) {
     const res = await fetch('/api/verify-payment', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ paymentIntentId, product: productKey, chartHash: chartHash || '' })
+      body: JSON.stringify({
+        paymentIntentId,
+        product: productKey,
+        orderBump: orderBump || '',
+        chartHash: chartHash || ''
+      })
     });
     const data = await res.json();
     if (!res.ok || !data.verified) {
       throw new Error(data.error || 'Płatność nie została jeszcze potwierdzona przez Stripe.');
     }
-    queuePendingPurchase(paymentIntentId, productKey);
+    const verifiedBump = data.orderBump || orderBump || '';
+    queuePendingPurchase(paymentIntentId, productKey, data.amount, verifiedBump);
     if (!deferTrackUntilReload) {
-      trackGa4Purchase(paymentIntentId, productKey);
+      trackGa4Purchase(paymentIntentId, productKey, data.amount, verifiedBump);
     }
     return data;
   }
@@ -918,19 +1168,38 @@
     if (!stripeInstance || !stripeElementsInstance) return;
     const submitBtn = document.getElementById('luxe-stripe-submit-btn');
     const errorBox = document.getElementById('luxe-stripe-error');
-    const prod = PRODUCTS_CONFIG[activeProduct] || PRODUCTS_CONFIG['prezentownik'];
 
     if (submitBtn) {
       submitBtn.disabled = true;
       // biome-ignore lint/security/noSecrets: inline SVG spinner markup
-      submitBtn.innerHTML = '<span><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0 0.28em 0 0" aria-hidden="true"><path d="M8.5 5.2h15M8.5 26.8h15" stroke-width="1.65"/><path d="M9.8 5.2v21.6M22.2 5.2v21.6" stroke-width="0.8" opacity="0.45"/><path d="M11.8 5.2c0 5.4 4.2 8.2 4.2 10.8c0-2.6 4.2-5.4 4.2-10.8" stroke-width="1.45"/><path d="M11.8 26.8c0-5.4 4.2-8.2 4.2-10.8c0 2.6 4.2 5.4 4.2 10.8" stroke-width="1.45"/><path d="M13.5 26.8L16 23.2l2.5 3.6Z" stroke="none" fill="currentColor" fill-opacity="0.42"/></svg>Autoryzacja płatności...</span>';
+      submitBtn.innerHTML = '<span id="luxe-submit-label"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0 0.28em 0 0" aria-hidden="true"><path d="M8.5 5.2h15M8.5 26.8h15" stroke-width="1.65"/><path d="M9.8 5.2v21.6M22.2 5.2v21.6" stroke-width="0.8" opacity="0.45"/><path d="M11.8 5.2c0 5.4 4.2 8.2 4.2 10.8c0-2.6 4.2-5.4 4.2-10.8" stroke-width="1.45"/><path d="M11.8 26.8c0-5.4 4.2-8.2 4.2-10.8c0 2.6 4.2 5.4 4.2 10.8" stroke-width="1.45"/><path d="M13.5 26.8L16 23.2l2.5 3.6Z" stroke="none" fill="currentColor" fill-opacity="0.42"/></svg>Autoryzacja płatności...</span>';
     }
     if (errorBox) errorBox.innerHTML = '';
 
     try {
+      const customerEmail = getValidatedCustomerEmail();
+      const { error: submitError } = await stripeElementsInstance.submit();
+      if (submitError) {
+        if (errorBox) errorBox.innerHTML = `<svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0 0.28em 0 0" aria-hidden="true"><path d="M16 5.2L26.8 25.5H5.2L16 5.2Z" stroke-width="1.55"/><line x1="16" y1="12.2" x2="16" y2="19.2" stroke-width="1.35"/><circle cx="16" cy="22.3" r="1.05" stroke="none" fill="currentColor"/></svg>${_neoEsc(submitError.message)}`;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          syncModalTotals();
+        }
+        return;
+      }
+
+      const intentData = await createPaymentIntentOnServer(activeProduct, activeOrderBump, customerEmail);
+      if (intentData.simulated) {
+        const piId = intentData.paymentIntentId || String(intentData.clientSecret || '').split('_secret_')[0];
+        const verifyData = await verifyPaymentOnServer(piId, activeProduct, activeChartHash, activeOrderBump, false);
+        showSuccess(verifyData && verifyData.downloadUrl, verifyData);
+        return;
+      }
+
       const { error, paymentIntent } = await stripeInstance.confirmPayment({
         elements: stripeElementsInstance,
-        confirmParams: { return_url: buildReturnUrl(activeProduct, activeChartHash) },
+        clientSecret: intentData.clientSecret,
+        confirmParams: { return_url: buildReturnUrl(activeProduct, activeChartHash, activeOrderBump) },
         redirect: 'if_required'
       });
 
@@ -938,10 +1207,10 @@
         if (errorBox) errorBox.innerHTML = `<svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0 0.28em 0 0" aria-hidden="true"><path d="M16 5.2L26.8 25.5H5.2L16 5.2Z" stroke-width="1.55"/><line x1="16" y1="12.2" x2="16" y2="19.2" stroke-width="1.35"/><circle cx="16" cy="22.3" r="1.05" stroke="none" fill="currentColor"/></svg>${_neoEsc(error.message)}`;
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.innerHTML = `<span>${prod.btn}</span>`;
+          syncModalTotals();
         }
       } else if (paymentIntent && paymentIntent.status === 'succeeded') {
-        const verifyData = await verifyPaymentOnServer(paymentIntent.id, activeProduct, activeChartHash);
+        const verifyData = await verifyPaymentOnServer(paymentIntent.id, activeProduct, activeChartHash, activeOrderBump, false);
         showSuccess(verifyData && verifyData.downloadUrl, verifyData);
       } else if (paymentIntent && paymentIntent.status === 'processing') {
         // biome-ignore lint/security/noSecrets: inline SVG waiting status markup
@@ -951,7 +1220,7 @@
       if (errorBox) errorBox.innerHTML = `<svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0 0.28em 0 0" aria-hidden="true"><path d="M16 5.2L26.8 25.5H5.2L16 5.2Z" stroke-width="1.55"/><line x1="16" y1="12.2" x2="16" y2="19.2" stroke-width="1.35"/><circle cx="16" cy="22.3" r="1.05" stroke="none" fill="currentColor"/></svg>Błąd: ${_neoEsc(err.message)}`;
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = `<span>${prod.btn}</span>`;
+        syncModalTotals();
       }
     }
   }
@@ -962,6 +1231,7 @@
     const redirectStatus = params.get('redirect_status');
     const productKey = params.get('luxe_product');
     const chartHashParam = params.get('luxe_chart') || '';
+    const bumpParam = params.get('luxe_bump') || '';
     if (!paymentIntentId || !productKey || redirectStatus !== 'succeeded') {
       flushPendingPurchase();
       return;
@@ -970,7 +1240,7 @@
     try {
       const prod = PRODUCTS_CONFIG[productKey];
       const willReload = Boolean(prod && prod.unlockKey);
-      const verifyData = await verifyPaymentOnServer(paymentIntentId, productKey, chartHashParam, willReload);
+      const verifyData = await verifyPaymentOnServer(paymentIntentId, productKey, chartHashParam, bumpParam, willReload);
       if (prod && prod.unlockKey) {
         NeoChartLock.markUnlocked(productKey, verifyData.chartHash || chartHashParam, verifyData);
       }
@@ -980,6 +1250,7 @@
       cleanUrl.searchParams.delete('redirect_status');
       cleanUrl.searchParams.delete('luxe_product');
       cleanUrl.searchParams.delete('luxe_chart');
+      cleanUrl.searchParams.delete('luxe_bump');
       window.history.replaceState({}, '', cleanUrl.toString());
       if (willReload) {
         try { sessionStorage.setItem('neo_just_unlocked', productKey); } catch (e) {}

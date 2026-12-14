@@ -6,6 +6,7 @@ const STRIPE_WEBHOOK_SECRET = process.env.STRIPE_WEBHOOK_SECRET;
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
 const SALES_NOTIFY_EMAIL = process.env.SALES_NOTIFY_EMAIL || 'kontakt@neoromantyczny.pl';
 const SALES_FROM_EMAIL = process.env.SALES_FROM_EMAIL || 'Neoromantyczny <kontakt@neoromantyczny.pl>';
+const EBOOK_URL = process.env.EBOOK_URL || '';
 const META_CAPI_TOKEN = process.env.META_CAPI_TOKEN;
 const META_PIXEL_ID = process.env.META_PIXEL_ID || '2083061389142070';
 const WEBHOOK_TOLERANCE_SEC = 300;
@@ -181,18 +182,59 @@ function fetchChargeSafe(chargeId) {
   });
 }
 
-function sendResendEmail({ subject, text, html }) {
+function buildCustomerEbookEmail(pi, downloadUrl) {
+  const meta = (pi && pi.metadata && typeof pi.metadata === 'object') ? pi.metadata : {};
+  const productKey = meta.product || '';
+  const bumpKey = meta.order_bump || '';
+  const includesEbook = productKey === 'prezentownik' || bumpKey === 'prezentownik_bump';
+  const email = resolveCustomerEmail(pi);
+  if (!includesEbook || !downloadUrl || !email || !email.includes('@')) {
+    return null;
+  }
+  const safeUrl = escHtml(downloadUrl);
+  const subject = 'Twój e-book: Zodiakalny Prezentownik (PDF) — Neoromantyczny';
+  const text = [
+    'Dziękujemy za zakup w Neoromantyczny.pl!',
+    '',
+    'Twój e-book „Zodiakalny Prezentownik” (136 stron PDF) jest gotowy do pobrania:',
+    downloadUrl,
+    '',
+    'Jeśli przycisk lub link nie działa, odpisz na tego maila lub napisz na kontakt@neoromantyczny.pl.',
+    'Pozdrawiamy, Michał Krupiński / Neoromantyczny'
+  ].join('\n');
+
+  const html = `
+  <div style="background:#0D0D12;color:#FAF8F5;font-family:Inter,Arial,sans-serif;padding:32px 18px;">
+    <div style="max-width:560px;margin:0 auto;background:#15151E;border:1px solid rgba(201,168,76,0.42);border-radius:18px;padding:30px 26px;">
+      <div style="font-family:monospace;font-size:11px;letter-spacing:0.14em;color:#C9A84C;text-transform:uppercase;margin-bottom:10px;">NEOROMANTYCZNY &bull; NATYCHMIASTOWY DOSTĘP PDF</div>
+      <h1 style="font-family:Georgia,serif;font-size:24px;line-height:1.25;margin:0 0 14px;color:#FAF8F5;">Twój <em>Zodiakalny Prezentownik</em> jest gotowy</h1>
+      <p style="font-size:15px;line-height:1.6;color:rgba(250,248,245,0.82);margin:0 0 22px;">Dziękujemy za zamówienie. Kliknij przycisk poniżej, aby pobrać pełne wydanie e-booka (136 stron PDF):</p>
+      <div style="text-align:center;margin:24px 0;">
+        <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#C9A84C;color:#0D0D12;font-weight:700;font-size:15px;text-decoration:none;padding:14px 28px;border-radius:999px;">Pobierz Zodiakalny Prezentownik (PDF) &rarr;</a>
+      </div>
+      <p style="font-size:12px;line-height:1.55;color:rgba(250,248,245,0.58);margin:18px 0 0;word-break:break-all;">Bezpośredni link: <a href="${safeUrl}" style="color:#C9A84C;">${safeUrl}</a></p>
+      <hr style="border:0;border-top:1px solid rgba(255,255,255,0.08);margin:22px 0;">
+      <p style="font-size:12px;color:rgba(250,248,245,0.55);margin:0;">W razie pytań odpisz na tego maila lub napisz na <a href="mailto:kontakt@neoromantyczny.pl" style="color:#C9A84C;">kontakt@neoromantyczny.pl</a>.</p>
+    </div>
+  </div>`;
+
+  return { to: [email], replyTo: SALES_NOTIFY_EMAIL, subject, text, html };
+}
+
+function sendResendEmail({ to = [SALES_NOTIFY_EMAIL], replyTo, subject, text, html }) {
   if (!RESEND_API_KEY) {
     console.warn('[stripe-webhook] Brak RESEND_API_KEY – pominięto wysyłkę maila. Treść:\n' + text);
     return Promise.resolve({ skipped: true });
   }
-  const payload = JSON.stringify({
+  const payloadObj = {
     from: SALES_FROM_EMAIL,
-    to: [SALES_NOTIFY_EMAIL],
+    to,
     subject,
     text,
     html
-  });
+  };
+  if (replyTo) payloadObj.reply_to = replyTo;
+  const payload = JSON.stringify(payloadObj);
   return new Promise((resolve, reject) => {
     const req = https.request({
       hostname: 'api.resend.com',
@@ -235,6 +277,7 @@ function sendMetaCapiPurchase(pi) {
     userData.em = [crypto.createHash('sha256').update(email.trim().toLowerCase()).digest('hex')];
   }
   const productKey = meta.product || 'prezentownik';
+  const bumpKey = meta.order_bump ? String(meta.order_bump).slice(0, 60) : '';
   const eventObj = {
     event_name: 'Purchase',
     event_time: Number(pi?.created) || Math.floor(Date.now() / 1000),
@@ -245,9 +288,9 @@ function sendMetaCapiPurchase(pi) {
       currency: String(pi?.currency || 'pln').toUpperCase(),
       value: Number(((Number(pi?.amount) || 0) / 100).toFixed(2)),
       content_name: pi?.description || productKey,
-      content_ids: [productKey],
+      content_ids: bumpKey ? [productKey, bumpKey] : [productKey],
       content_type: 'product',
-      num_items: 1
+      num_items: bumpKey ? 2 : 1
     }
   };
   if (meta.meta_source_url && /^https:\/\/(www\.)?neoromantyczny\.pl\//i.test(meta.meta_source_url)) {
@@ -362,7 +405,8 @@ export async function handler(event) {
         if (expandedCharge) pi.latest_charge = expandedCharge;
       }
       const emailData = buildSaleEmail(pi);
-      await Promise.allSettled([
+      const customerEmailData = buildCustomerEbookEmail(pi, EBOOK_URL);
+      const tasks = [
         sendResendEmail(emailData).catch((err) => {
           console.error('[stripe-webhook] Błąd wysyłki e-maila:', err?.message || err);
         }),
@@ -372,7 +416,15 @@ export async function handler(event) {
         sendMetaCapiPurchase(pi).catch((err) => {
           console.error('[stripe-webhook] Błąd Meta CAPI:', err?.message || 'error');
         })
-      ]);
+      ];
+      if (customerEmailData) {
+        tasks.push(
+          sendResendEmail(customerEmailData).catch((err) => {
+            console.error('[stripe-webhook] Błąd wysyłki e-booka do klienta:', err?.message || err);
+          })
+        );
+      }
+      await Promise.allSettled(tasks);
     } catch (err) {
       console.error('[stripe-webhook] Błąd obsługi powiadomienia e-mail:', err?.message || err);
     }

@@ -12,6 +12,21 @@ const EXPECTED_AMOUNTS = {
   solariusz: 3900
 };
 
+const EXPECTED_BUMP_AMOUNTS = {
+  prezentownik_bump: 2700
+};
+
+const ALLOWED_BUMPS_FOR = {
+  prezentownik_bump: ['synastria']
+};
+
+function signUnlockToken(productKey, boundHash, paymentIntentId, ts, bumpKey) {
+  const payload = bumpKey
+    ? `${productKey}|${boundHash}|${paymentIntentId}|${ts}|${bumpKey}`
+    : `${productKey}|${boundHash}|${paymentIntentId}|${ts}`;
+  return crypto.createHmac('sha256', getUnlockHmacKey()).update(payload).digest('hex');
+}
+
 const CHECK_TOKEN_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 
 function getUnlockHmacKey() {
@@ -102,6 +117,7 @@ export async function handler(event) {
 
   let paymentIntentId = '';
   let productKey = '';
+  let orderBump = '';
   let chartHash = '';
   let mode = '';
   let clientUnlockTs = 0;
@@ -112,6 +128,7 @@ export async function handler(event) {
       const body = JSON.parse(event.body);
       paymentIntentId = body.paymentIntentId || body.payment_intent || '';
       productKey = body.product || '';
+      orderBump = String(body.orderBump || '').trim();
       chartHash = body.chartHash || '';
       mode = String(body.mode || '');
       clientUnlockTs = Number(body.unlockTs) || 0;
@@ -131,13 +148,18 @@ export async function handler(event) {
     return respond(headers, 400, { verified: false, error: 'Nieznany lub brakujący produkt.' });
   }
 
+  if (orderBump) {
+    const allowedBumps = ALLOWED_BUMPS_FOR[orderBump];
+    if (!EXPECTED_BUMP_AMOUNTS[orderBump] || !allowedBumps || !allowedBumps.includes(productKey)) {
+      return respond(headers, 400, { verified: false, error: 'Nieprawidłowy dodatek do zamówienia.' });
+    }
+  }
+
   const nowMs = Date.now();
   const tokenFresh = clientUnlockTs > 0 && clientUnlockTs <= nowMs + 60000 && (nowMs - clientUnlockTs) <= CHECK_TOKEN_MAX_AGE_MS;
   if (mode === 'check_token' && tokenFresh && /^[a-f0-9]{64}$/i.test(clientUnlockToken)) {
     const boundFast = cleanChartHash || productKey;
-    const expectedHex = crypto.createHmac('sha256', getUnlockHmacKey())
-      .update(`${productKey}|${boundFast}|${paymentIntentId}|${clientUnlockTs}`)
-      .digest('hex');
+    const expectedHex = signUnlockToken(productKey, boundFast, paymentIntentId, clientUnlockTs, orderBump);
     const aBuf = Buffer.from(clientUnlockToken.toLowerCase(), 'hex');
     const bBuf = Buffer.from(expectedHex, 'hex');
     if (aBuf.length === bBuf.length && crypto.timingSafeEqual(aBuf, bBuf)) {
@@ -145,6 +167,7 @@ export async function handler(event) {
         verified: true,
         hmacValid: true,
         product: productKey,
+        orderBump: orderBump || '',
         chartHash: boundFast,
         paymentIntentId,
         unlockTs: clientUnlockTs,
@@ -178,14 +201,20 @@ export async function handler(event) {
 
           const metaProduct = parsed.metadata && parsed.metadata.product;
           const metaHash = (parsed.metadata && parsed.metadata.chart_hash) || '';
+          const metaBump = (parsed.metadata && parsed.metadata.order_bump) || '';
+          const effectiveBump = (metaBump && EXPECTED_BUMP_AMOUNTS[metaBump] && ALLOWED_BUMPS_FOR[metaBump] && ALLOWED_BUMPS_FOR[metaBump].includes(productKey))
+            ? metaBump
+            : '';
+          const bumpMatch = !orderBump || effectiveBump === orderBump;
           const productMatch = metaProduct ? metaProduct === productKey : productKey === 'prezentownik';
           const hashMatch = productKey === 'prezentownik' || Boolean(metaHash && cleanChartHash && metaHash === cleanChartHash);
-          const amountValid = parsed.amount >= expectedAmount && parsed.currency === 'pln';
-          const verified = parsed.status === 'succeeded' && amountValid && productMatch && hashMatch;
+          const expectedTotal = expectedAmount + (effectiveBump ? EXPECTED_BUMP_AMOUNTS[effectiveBump] : 0);
+          const amountValid = parsed.amount >= expectedTotal && parsed.currency === 'pln';
+          const verified = parsed.status === 'succeeded' && amountValid && productMatch && hashMatch && bumpMatch;
           const boundHash = metaHash || cleanChartHash || productKey;
           const unlockTs = Date.now();
           const unlockToken = verified
-            ? crypto.createHmac('sha256', getUnlockHmacKey()).update(`${productKey}|${boundHash}|${paymentIntentId}|${unlockTs}`).digest('hex')
+            ? signUnlockToken(productKey, boundHash, paymentIntentId, unlockTs, effectiveBump)
             : '';
 
           const responsePayload = {
@@ -194,12 +223,14 @@ export async function handler(event) {
             amount: parsed.amount,
             currency: parsed.currency,
             product: productKey,
+            orderBump: effectiveBump,
+            bumpedProducts: effectiveBump === 'prezentownik_bump' ? ['prezentownik'] : [],
             chartHash: boundHash,
             paymentIntentId,
             unlockTs,
             unlockToken
           };
-          if (verified && productKey === 'prezentownik' && process.env.EBOOK_URL) {
+          if (verified && (productKey === 'prezentownik' || effectiveBump === 'prezentownik_bump') && process.env.EBOOK_URL) {
             responsePayload.downloadUrl = process.env.EBOOK_URL;
           }
           return resolve(respond(headers, verified ? 200 : 402, responsePayload));
