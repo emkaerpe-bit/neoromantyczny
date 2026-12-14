@@ -3,194 +3,194 @@
   'use strict';
   window.__JUNGIAN_PROFILES__ = window.__JUNGIAN_PROFILES__ || {};
   window.__JUNGIAN_PROFILES__[0] = {
-    sign: 'Baran',
-    m: {
-      conflict: 'Idzie wprost na zwarcie i nienawidzi uników. Dwa dni lodowatej ciszy odbiera gorzej niż ostrą sprzeczkę, bo w milczeniu traci wpływ na sytuację. Krótka, uczciwa wymiana zdań przywraca mu grunt pod nogami.',
-      sensory: 'Budzi go otwarte spojrzenie i partnerka, która potrafi powiedzieć twarde „nie”. Gładka uległość studzi jego zapał jak kubeł zimnej wody. Lubi wyraźny kontur charakteru i szczerość bez podchodów.',
-      disarm: 'Odłóż ciche fochy i ostry ton. Nazwij wprost jedną rzecz, która zabolała, i wyznacz granicę. Jasny fakt gasi w nim złość szybciej niż długie tłumaczenia.',
-      forbidden: 'Podważanie jego decyzji przy znajomych, foch bez słowa wyjaśnienia i bliskość wydawana jak nagroda za dobre sprawowanie.'
+    "sign": "Baran",
+    "m": {
+      "conflict": "Idzie wprost na zwarcie i nienawidzi uników. Dwa dni lodowatej ciszy odbiera gorzej niż ostrą sprzeczkę, bo w milczeniu traci wpływ na sytuację. Krótka, uczciwa wymiana zdań przywraca mu grunt pod nogami.",
+      "sensory": "Budzi go otwarte spojrzenie i partnerka, która potrafi powiedzieć twarde „nie”. Gładka uległość studzi jego zapał jak kubeł zimnej wody. Ceni silny charakter i szczerość bez podchodów.",
+      "disarm": "Odłóż ciche fochy i ostry ton. Nazwij wprost jedną rzecz, która zabolała, i wyznacz granicę. Jasne postawienie sprawy gasi w nim złość szybciej niż długie tłumaczenia.",
+      "forbidden": "Podważanie jego decyzji przy znajomych, foch bez słowa wyjaśnienia i bliskość wydawana jak nagroda za dobre sprawowanie."
     },
-    f: {
-      conflict: 'Zapala się od jednego lekceważącego gestu. Gdy czuje zbywanie tematu, wykłada całą złość naraz, bez oglądania się na konsekwencje. Milczenie partnera odbiera za ucieczkę z rozmowy.',
-      sensory: 'Ceni odwagę pierwszego kroku i żywe tempo wieczoru. Nudzi ją przewidywalny scenariusz, w którym nikt nie mówi, czego naprawdę chce. Pociąga ją partner obecny tu i teraz.',
-      disarm: 'Schowaj pouczający ton i nie mów, że przesadza. Stań obok, wysłuchaj bez przerywania i nie cofaj się przed jej złością. Kiedy widzi oparcie, napięcie opada błyskawicznie.',
-      forbidden: 'Przewracanie oczami, złośliwy sarkazm i wychodzenie z pokoju w połowie ważnego zdania.'
+    "f": {
+      "conflict": "Zapala się od jednego lekceważącego gestu. Gdy czuje zbywanie tematu, reaguje złością, bez oglądania się na konsekwencje. Milczenie partnera odbiera jako ucieczkę.",
+      "sensory": "Ceni odwagę, inicjatywę i żywe tempo. Nudzi ją przewidywalny scenariusz i to, gdy nikt nie mówi, czego naprawdę chce. Pociąga ją partner obecny tu i teraz.",
+      "disarm": "Schowaj pouczający ton i nie mów, że przesadza. Stań obok, wysłuchaj bez przerywania i nie cofaj się przed jej złością. Kiedy widzi oparcie, napięcie opada błyskawicznie.",
+      "forbidden": "Przewracanie oczami, złośliwy sarkazm i wychodzenie z pokoju w połowie ważnego zdania."
     }
   };
 
   window.__JUNGIAN_PROFILES__[1] = {
-    sign: 'Byk',
-    m: {
-      conflict: 'Im mocniej ktoś go naciska, tym twardziej zapiera się na swoim miejscu. Przy stole milknie jak głaz i zamyka się na wszelkie argumenty. Poganianie odbiera jako lekceważenie jego rytmu.',
-      sensory: 'Przywiązuje się przez dotyk, spokój i powtarzalne przyjemności. Ciepła kolacja, miękki dotyk i dotrzymana obietnica ważą u niego więcej niż najładniejsze deklaracje. Ufa temu, co trwałe i wypróbowane.',
-      disarm: 'Przenieś trudną rozmowę z późnej nocy na spokojny poranek. Zacznij od życzliwego gestu w zwykłych domowych sprawach. Bez presji czasu opór mięknie jak wosk.',
-      forbidden: 'Lekkomyślne wydawanie wspólnych pieniędzy, grożenie rozstaniem w nerwach i wyśmiewanie jego potrzeby domowej ciszy.'
+    "sign": "Byk",
+    "m": {
+      "conflict": "Im mocniej ktoś go naciska, tym mocniej upiera się przy swoim. Przy stole milknie jak głaz i zamyka się na wszelkie argumenty. Poganianie odbiera jako lekceważenie jego tempa.",
+      "sensory": "Przywiązuje się przez dotyk, spokój i powtarzalne przyjemności. Ciepła kolacja, miękki dotyk i dotrzymana obietnica ważą u niego więcej niż najwynioślejsze deklaracje. Ufa temu, co trwałe i wypróbowane.",
+      "disarm": "Przenieś trudną rozmowę z późnej nocy na spokojny poranek. Zacznij od życzliwego gestu w zwykłych domowych sprawach. Bez presji czasu opór mięknie jak wosk.",
+      "forbidden": "Lekkomyślne wydawanie wspólnych pieniędzy, grożenie rozstaniem w nerwach i wyśmiewanie jego potrzeby spokoju i regeneracji."
     },
-    f: {
-      conflict: 'Chowa chłód za bez zarzutu uprzejmym tonem. Zamiast scen wybiera dystans i rozmawia wyłącznie o rachunkach oraz zakupach. Czeka, czy zauważysz, że między Wami pękło zaufanie.',
-      sensory: 'Otwiera się przy dobrym smaku, zapachu i dotyku bez pośpiechu. Potrzebuje partnera słownego, który robi dokładnie to, co zapowiedział. Spokojna stałość daje jej poczucie bezpieczeństwa.',
-      disarm: 'Przejmij jedną żmudną sprawę tygodnia i dopilnuj jej bez przypominania. Dotrzymaj drobiazgu obiecanego kilka dni wcześniej. Czyn mówi tu głośniej niż przeprosiny.',
-      forbidden: 'Łamanie drobnych obietnic, gonitwa w sypialni i bagatelizowanie jej lęku o finansową równowagę.'
+    "f": {
+      "conflict": "Chowa urazę za uprzejmym tonem. Zamiast scen wybiera dystans i rozmawia wyłącznie na formalne tematy. Czeka, czy zauważysz, że między Wami coś pękło.",
+      "sensory": "Otwiera się przy poczuciu komfortu, pięknym zapachu i dotyku bez pośpiechu. Potrzebuje partnera słownego, który robi dokładnie to, co obiecał. Twarde stąpanie po ziemi daje jej poczucie bezpieczeństwa.",
+      "disarm": "Obiecaj odciążyć ją w żmudnym zadaniu i dopilnuj tego bez przypominania się. Dotrzymaj drobnej obietnicy danej kilka dni wcześniej. Czyny mówią tu głośniej niż słowa.",
+      "forbidden": "Łamanie drobnych obietnic, gonitwa w sypialni i bagatelizowanie jej lęku o finansową równowagę."
     }
   };
 
   window.__JUNGIAN_PROFILES__[2] = {
-    sign: 'Bliźnięta',
-    m: {
-      conflict: 'Zamiast mówić o bólu, ucieka w dowcip i łapie za słowa. Rozbiera cudze argumenty na kawałki, dopóki rozmowa nie straci ciężaru emocji. Pod tą błyskotliwością kryje obawę przed przytłoczeniem.',
-      sensory: 'Pociąga go żywy umysł, szybka riposta i wiadomość wysłana bez powodu w środku dnia. Potrzebuje zmienności w rozmowie i lekkości przy kolacji. W dusznej powadze szybko traci ciekawość.',
-      disarm: 'Wyjdźcie z domu na krótki spacer zamiast urządzać przesłuchanie w czterech ścianach. Mów zwięźle i lekko. Gdy zniknie ton oskarżenia, sam wróci do tematu.',
-      forbidden: 'Kontrolowanie telefonu, śmiertelna powaga przy każdym drobiazgu i planowanie życia sztywno na dekadę naprzód.'
+    "sign": "Bliźnięta",
+    "m": {
+      "conflict": "Zamiast mówić o bólu, ucieka w dowcip i łapie za słowa. Rozbiera cudze argumenty na kawałki, dopóki rozmowa nie straci ciężaru emocji. Pod tą błyskotliwością kryje obawę przed przytłoczeniem.",
+      "sensory": "Pociąga go żywy umysł, szybka riposta i wiadomość wysłana bez powodu w środku dnia. Potrzebuje zmienności w rozmowie i lekkości przy kolacji. W duszącej go ciągłej powadze szybko traci swą iskrę.",
+      "disarm": "Wyjdźcie z domu na krótki spacer zamiast urządzać przesłuchanie. Mów zwięźle i lekko. Gdy zniknie ton oskarżenia, sam wróci do tematu.",
+      "forbidden": "Kontrolowanie telefonu, gaszenie jego entuzjazmu i sztywno ułożone plany bez krzty spontaniczności."
     },
-    f: {
-      conflict: 'Gdy atmosfera gęstnieje, chowa się za pracą, telefonem i tysiącem drobnych spraw. Nie znosi rozliczania z każdej godziny poza domem. Im ciaśniejsza klatka, tym szybciej odsuwa uwagę.',
-      sensory: 'Zdobywa ją bystre poczucie humoru i partner z własnym światem poza związkiem. Lubi niespodziewany wyjazd i długie dyskusje bez narzuconych ról. Świeżość trzyma ją blisko.',
-      disarm: 'Odłóż rozliczanie dawnych potknięć. Daj jej chwilę luzu albo zaproponuj coś zaskakującego na wieczór, a spór rozejdzie się po kościach. Ciekawość otwiera ją od ręki.',
-      forbidden: 'Jednostajny grafik bez odmiany, podejrzliwość o znajomych i zamykanie jej w ciasnym schemacie oczekiwań.'
+    "f": {
+      "conflict": "Gdy atmosfera gęstnieje, chowa się za pracą, telefonem i tysiącem drobnych spraw. Nie znosi rozliczania z każdej godziny poza domem. Im mniej przestrzeni jej dajesz, tym szybciej zacznie rozważać ucieczkę.",
+      "sensory": "Zdobywa ją bystre poczucie humoru i partner z własnym światem poza związkiem. Lubi niespodziewany wyjazd i długie dyskusje na wszystkie tematy. Świeżość i pobudzanie jej ciekawości traktuje jak bliskość.",
+      "disarm": "Odłóż rozliczanie dawnych potknięć. Daj jej chwilę luzu albo zaproponuj coś zaskakującego na wieczór, a spór rozejdzie się po kościach. Ciekawość otwiera ją od razu.",
+      "forbidden": "Jednostajny grafik bez odmiany, podejrzliwość o znajomych i zamykanie jej w utartych rolach i społecznych oczekiwaniach."
     }
   };
 
   window.__JUNGIAN_PROFILES__[3] = {
-    sign: 'Rak',
-    m: {
-      conflict: 'Wycofuje się w ciszę i obserwuje z boku. Zranienie pamięta tygodniami, więc pod naciskiem zamyka wrażliwość i odpowiada półsłówkami. Najbardziej boi się wyśmiania w słabszej chwili.',
-      sensory: 'Otwiera się w prywatnym cieple, bez gry pozorów. Uważne słuchanie, czułość w domu i zwykła bliskość ciała znaczą więcej niż wielkie gesty na pokaz. Kwitnie przy pełnym zaufaniu.',
-      disarm: 'Nie wyciągaj sporu przy innych ludziach. Usiądź blisko, zapytaj cicho o źródło dystansu i zapewnij, że zostajesz. Spokojna obecność szybko kruszy lód.',
-      forbidden: 'Żarty z jego wrażliwości przy znajomych, zimny cynizm i złośliwe komentarze pod adresem jego bliskich.'
+    "sign": "Rak",
+    "m": {
+      "conflict": "Milknie i obserwuje z boku. Zranienie pamięta tygodniami, a ignorowanie tego, co czuje, pogłębia zamknięcie się w sobie. Najbardziej boi się wyśmiania, podczas gdy mówi o swoich emocjach i wyznaje miłość.",
+      "sensory": "Otwiera się w emocjonalnym cieple, bez gry pozorów. Uważne słuchanie, czułość w domu i zwykła cielesna bliskość znaczą więcej niż wielkie gesty na pokaz. Kwitnie przy pełnym zaufaniu.",
+      "disarm": "Nie wyciągaj sporu przy innych ludziach. Szczerze z nim porozmawiaj o tym, co go zraniło, i zapewnij, że zostajesz. Spokojna obecność i zrozumienie jego wrażliwości uspokajają go.",
+      "forbidden": "Żarty z jego wrażliwości przy znajomych, zimny cynizm i złośliwe komentarze pod adresem jego bliskich."
     },
-    f: {
-      conflict: 'Milknie tak wyraźnie, że nastrój w całym mieszkaniu staje się ciężki. Nie urządza głośnych awantur, tylko cofa ciepło i nosi żal w środku. Szorstkie słowo pamięta dłużej, niż się wydaje.',
-      sensory: 'Pragnie wyłączności, uważności na drobiazgi i spokojnego tempa we dwoje. Porusza ją partner, na którym można oprzeć się w trudniejszym tygodniu. Najlepiej czuje się w zaciszu domu.',
-      disarm: 'Pokaż w drobnym geście, że pamiętasz jej sprawę sprzed kilku dni. Powiedz jasno, że nigdzie nie odchodzisz. Wierność w małych rzeczach koi nieufność lepiej niż drogi upominek.',
-      forbidden: 'Krzyk w kłótni, lekceważenie jej przeczuć i niedotrzymywanie drobnych obietnic.'
+    "f": {
+      "conflict": "Zraniona sprawia, że nastrój w całym mieszkaniu staje się ciężki. Nie urządza głośnych awantur, lecz gaśnie pielęgnując urazę. Oschłość pamięta dłużej, niż się wydaje.",
+      "sensory": "Pragnie wyłączności i wspólnego tempa w każdej sferze życia. Porusza ją partner, na którym można oprzeć się w trudniejszych chwilach. Najlepiej czuje się w zaciszu domu.",
+      "disarm": "Drobny gest może załagodzić jej złość. Rozbudź jej sentymentalność, zabierając ją w miejsce pierwszej randki lub wspominając, jak się poznaliście.",
+      "forbidden": "Krzyk, lekceważenie jej przeczuć i niedotrzymywanie drobnych obietnic."
     }
   };
 
   window.__JUNGIAN_PROFILES__[4] = {
-    sign: 'Lew',
-    m: {
-      conflict: 'Gdy wyczuje chłód lub pobłażliwy ton, chowa ranę za dumą. Prostuje plecy i milknie z rezerwą, bo w głębi obawia się utraty ważności. Zraniona duma potrzebuje uznania, nie wykładu.',
-      sensory: 'Lubi wyrazisty gest, klasę wieczoru i partnerkę dumną z ich wspólnej obecności. Potrzebuje wyraźnego podziwu oraz śmiałej namiętności bez letniej ostrożności. Docenienie rozpala go natychmiast.',
-      disarm: 'Odkładaj złośliwą ironię. Powiedz w cztery oczy, co naprawdę w nim cenisz, zanim nazwiesz problem. Szczere uznanie rozbraja go w minutę.',
-      forbidden: 'Wyśmiewanie go w towarzystwie, obojętność w sypialni i zdawkowe pochwały bez przekonania.'
+    "sign": "Lew",
+    "m": {
+      "conflict": "Gdy wyczuje chłód lub pobłażliwy ton, maskuje zranienie dumnym spojrzeniem. Zmienia się i przyjmuje teatralne zachowania, lecz skrycie zaczyna się bać, że przestaje być ważny.",
+      "sensory": "Lubi wielkie gesty i drogie prezenty oraz łechtanie ego. Potrzebuje kogoś, kto go docenia i akceptuje potrzeby jego ego. W zamian oferuje szczodrość i ognisty temperament.",
+      "disarm": "Odrzuć złośliwą ironię. Powiedz w cztery oczy, co naprawdę w nim cenisz, zanim nazwiesz problem. Szczere uznanie rozbraja jego humory.",
+      "forbidden": "Wyśmiewanie go w towarzystwie, obojętność w sypialni i nieszczere komplementy."
     },
-    f: {
-      conflict: 'Wybucha wtedy, gdy czuje się zepchnięta na margines Twojego dnia. Chce jasnego znaku uwagi od razu, bo boi się utraty pierwszego miejsca. Zbywanie rozmowy tylko podsyca ogień.',
-      sensory: 'Uwodzi ją przemyślana oprawa wieczoru i komplement powiedziany z przekonaniem. Szuka partnera o mocnym kręgosłupie, który staje obok z równą pewnością. Lubi czuć się wybrana.',
-      disarm: 'Odsuń ekran telefonu i zrób osobisty gest bez okazji. Niepodzielona uwaga wycisza jej złość szybciej niż najspokojniejsze argumenty. Pokaż jej, że ma w Tobie pełne oparcie.',
-      forbidden: 'Skąpienie czułości, uciekanie w telefon przy kolacji i traktowanie jej obecności jak powietrze.'
+    "f": {
+      "conflict": "Wybucha wtedy, gdy czuje się zepchnięta na margines. Chce szczerej uwagi, bo boi się utraty pierwszego miejsca. Zbywanie rozmowy tylko podsyca ogień.",
+      "sensory": "Uwodzi ją przemyślana oprawa wieczoru i komplement powiedziany z przekonaniem. Szuka partnera o mocnym charakterze, który nie boi się jej blasku.",
+      "disarm": "Zrób coś z rozmachem. Wielki bukiet róż lub gest rodem z filmu szybko rozbraja jej złość. Pokaż jej, ile dla Ciebie znaczy.",
+      "forbidden": "Zdawkowe wyznania uczuć, uciekanie w telefon przy kolacji i traktowanie jej obecności jak powietrze."
     }
   };
 
   window.__JUNGIAN_PROFILES__[5] = {
-    sign: 'Panna',
-    m: {
-      conflict: 'Napięcie chowa za suchymi faktami. Zamiast przyznać, co zabolało, wylicza spóźnienia, usterki i niedociągnięcia tygodnia, żeby odzyskać poczucie ładu. Pod tą surowością kryje się troska o wspólne sprawy.',
-      sensory: 'Pociąga go dyskretna klasa, porządek i uważność na drobne sygnały. Czysta forma oraz spokój działają na niego mocniej niż głośne obietnice. Chaos odbiera mu ochotę w chwilę.',
-      disarm: 'Nie wchodź w licytację na argumenty. Załatw jedną zaległą rzecz z listy i podziękuj za konkret z ostatnich dni. Realne odciążenie uspokaja go natychmiast.',
-      forbidden: 'Ciągłe spóźnienia, bałagan we wspólnym mieszkaniu, puste deklaracje i teatralne sceny.'
+    "sign": "Panna",
+    "m": {
+      "conflict": "Urazę chowa za suchymi faktami. Zamiast przyznać, co zabolało, wylicza spóźnienia, usterki i inne niedociągnięcia, żeby odzyskać poczucie kontroli. Pod tą surowością kryje się troska o wspólne sprawy.",
+      "sensory": "Pociąga go dyskretna klasa, porządek i uważność na drobne szczegóły. Czysta forma oraz spokój działają na niego mocniej niż głośne obietnice. Chaotyczność gasi jego pożądanie.",
+      "disarm": "Nie wchodź w licytacje, kto bardziej się angażuje. Załatw jedną zaległą rzecz z listy i podziękuj za jego wkład we wspólne życie. Realne odciążenie uspokaja go natychmiast.",
+      "forbidden": "Ciągłe spóźnienia, bałagan we wspólnym mieszkaniu, puste deklaracje i teatralne sceny."
     },
-    f: {
-      conflict: 'Zaczyna wytykać drobiazgi i poprawiać słowa, bo od dawna ciągnie cały domowy grafik na swoich barkach. Za każdą uwagą stoi zmęczenie i prośba o odciążenie.',
-      sensory: 'Otwiera ją prostota i uważny dotyk. Pragnie partnera rzetelnego, przy którym nie musi pilnować każdego rachunku ani terminu. Spokojna zaradność przyciąga ją jak magnes.',
-      disarm: 'Przejmij jedno zadanie od startu do końca, bez zadawania co pięć minut pytań o instrukcję. Czynne wsparcie przynosi jej większą ulgę niż najpiękniejsze słowa.',
-      forbidden: 'Niedotrzymane obietnice, udawana bezradność przy obowiązkach i lekceważenie jej wysiłku.'
+    "f": {
+      "conflict": "Zaczyna wytykać drobiazgi i poprawiać słowa, gdy zaczyna czuć, że wszystko jest na jej głowie. Za wszystkim stoi brak poczucia wspólnej odpowiedzialności.",
+      "sensory": "Otwiera ją prostota i uważność. Pragnie partnera rzetelnego, przy którym nie musi pilnować każdego rachunku ani terminu. Sprawczość i zaradność przyciąga ją jak magnes.",
+      "disarm": "Przejmij jedno zadanie od A do Z, bez zadawania co pięć minut pytań o instrukcję. Czynne wsparcie przynosi jej większą ulgę niż najpiękniejsze słowa.",
+      "forbidden": "Niedotrzymane obietnice, udawana bezradność przy obowiązkach i lekceważenie jej wysiłku."
     }
   };
 
   window.__JUNGIAN_PROFILES__[6] = {
-    sign: 'Waga',
-    m: {
-      conflict: 'Ustępuje w drobiazgach, byle nie dopuścić do wrzasku. Przy stole przytakuje dla pozornej zgody, ale pod spodem wycofuje bliskość za grzeczny chłód. Obawia się ostrej awantury, po której trudno będzie wrócić do dawnej lekkości.',
-      sensory: 'Lubi smak, kulturę rozmowy i ładnie podany wieczór. Miękkość dotyku i cierpliwe tempo rozbudzają go mocniej niż pośpiech. Wulgarność oraz krzyk zniechęcają go w sekundę.',
-      disarm: 'Zanim rzucisz zarzut, obniż ton i zaproponuj wyjście z klasą. Kiedy nikt nie traci twarzy, chęć porozumienia wraca sama. Szacunek otwiera tu każdą rozmowę.',
-      forbidden: 'Publiczne docinki, trzaskanie drzwiami i wymuszanie decyzji sztywnym ultimatum.'
+    "sign": "Waga",
+    "m": {
+      "conflict": "Ustępuje w drobiazgach, byle nie dopuścić do wrzasku. Przy stole przytakuje dla pozornej zgody, ale pod spodem kipi ze złości. Obawia się ostrej awantury, po której trudno będzie wrócić do bliskości.",
+      "sensory": "Lubi smak, kulturę rozmowy i ładnie podany posiłek. Subtelny dotyk i cierpliwe tempo rozbudzają go mocniej niż pośpiech. Wulgarność oraz brak klasy zniechęcają go w sekundę.",
+      "disarm": "Zanim coś mu zarzucisz, zwróć uwagę na swój ton głosu i słownictwo. Kiedy nikomu nie puszczają nerwy, chęć porozumienia wraca sama. Szacunek otwiera tu każdą rozmowę.",
+      "forbidden": "Publiczne docinki, trzaskanie drzwiami i wymuszanie decyzji szantażem."
     },
-    f: {
-      conflict: 'Chowa złość za bezbłędną uprzejmością. Krótkie odpowiedzi i chłodny dystans pokazują, że szale wysiłku przechyliły się w jedną stronę. Długo znosi zgrzyty, zanim postawi wyraźną granicę.',
-      sensory: 'Przyciąga ją urok, takt i dbałość o detal spotkania. Potrzebuje partnera, który potrafi rozmawiać na poziomie nawet w trudniejszej chwili. Harmonijna oprawa otwiera ją bardzo szybko.',
-      disarm: 'Przyznaj się otwarcie do braku wyczucia bez szukania wymówek. Zadbaj o spokojne miejsce i zapytaj, czego teraz potrzebuje. Równe traktowanie od razu rozbraja jej rezerwę.',
-      forbidden: 'Niesmaczny żart przy ludziach, głośna awantura na ulicy i skąpienie uwagi przy wspólnej kolacji.'
+    "f": {
+      "conflict": "Chowa złość za chłodną uprzejmością. Krótkie odpowiedzi i dystans pokazują, że czuje się zraniona. Długo znosi zgrzyty, zanim postawi wyraźną granicę.",
+      "sensory": "Przyciąga ją urok, takt i dbałość o każdy detal spotkania. Potrzebuje partnera, który potrafi rozmawiać na poziomie nawet w trudniejszej chwili. Harmonijna oprawa otwiera ją bardzo szybko.",
+      "disarm": "Przyznaj się otwarcie do braku wyczucia bez szukania wymówek. Zadbaj o spokojne miejsce i zapytaj, czego teraz potrzebuje. Równe traktowanie od razu rozbraja jej złość.",
+      "forbidden": "Niesmaczny żart przy ludziach, głośna awantura na ulicy i brak poszanowania jej wrażliwości na sprawy wyższe."
     }
   };
 
   window.__JUNGIAN_PROFILES__[7] = {
-    sign: 'Skorpion',
-    m: {
-      conflict: 'Cichnie i zaczyna uważnie obserwować spójność Twoich słów. Wyłapuje wahanie w głosie i zadaje celne pytania, żeby sprawdzić czystość intencji. Pod tą czujnością kryje się głęboki lęk przed zdradą.',
-      sensory: 'Pociąga go intensywność i zaufanie bez półprawd. Głębokie spojrzenie oraz lojalność utrzymana w gorszym czasie budzą w nim oddanie na lata. Powierzchowne flirty męczą go bardzo szybko.',
-      disarm: 'Nie upiększaj faktów i nie kręć w drobnych sprawach. Przyznaj się wprost do potknięcia albo obawy, wytrzymując jego wzrok. Goła prawda natychmiast rozbraja podejrzliwość.',
-      forbidden: 'Drobne kłamstwa w błahych sprawach, kokietowanie przy innych i zbywanie pytań gładkim ogólnikiem.'
+    "sign": "Skorpion",
+    "m": {
+      "conflict": "Cichnie i zaczyna uważnie obserwować spójność Twoich słów. Wyłapuje wahanie w głosie i zadaje celne pytania, żeby sprawdzić czystość intencji. Pod tą czujnością kryje się głęboki lęk przed zdradą.",
+      "sensory": "Pociąga go intensywność i szczerość bez półprawd. Głębokie rozmowy i trwanie z nim w ciężkich chwilach budzą w nim oddanie na lata. Powierzchowność męczy go bardzo szybko.",
+      "disarm": "Nie upiększaj faktów i pod żadnym pozorem nie kłam w drobnych sprawach. Przyznaj się wprost do potknięcia, wytrzymując jego wzrok. Naga prawda natychmiast rozbraja podejrzliwość.",
+      "forbidden": "Drobne kłamstwa w błahych sprawach, wyjawienie sekretów i zbywanie pytań ogólnikami."
     },
-    f: {
-      conflict: 'Wycofuje ciepło bez jednej sceny przy gościach. Błyskawicznie wyczuwa fałszywą nutę w tłumaczeniu i spokojnie czeka, czy stać Cię na uczciwość. Kiedy traci zaufanie, zamyka dostęp do swoich spraw.',
-      sensory: 'Pragnie partnera mocnego wewnętrznie i bezpośredniego. Pociągają ją szczere rozmowy w cztery oczy o pragnieniach, granicach oraz zazdrości. Ceni wyłączność bez udawania.',
-      disarm: 'Odłóż gładkie wymówki. Powiedz jej jedną niewygodną prawdę prosto w oczy. Odwaga i czysta szczerość ważą tu więcej niż sto obietnic bez pokrycia.',
-      forbidden: 'Uciekanie spojrzeniem, zatajanie drobiazgów, wymuszony uśmiech i lekceważenie jej pytań.'
+    "f": {
+      "conflict": "Wycofuje się powoli. Błyskawicznie wyczuwa fałsz w tłumaczeniach i kiedy złapie Cię na kłamstwie, zamyka się. Gdy ją zranisz, powroty są trudne.",
+      "sensory": "Pragnie partnera bezpośredniego, który nie boi się jej emocjonalnej głębi. Pociągają ją szczere rozmowy w cztery oczy o pragnieniach, żądzach i tabu.",
+      "disarm": "Uszanuj jej głęboką emocjonalność i wrażliwość. Wyznaj jej prawdę prosto w oczy i pozwól jej odbudować zaufanie.",
+      "forbidden": "Uciekanie wzrokiem, zatajanie drobiazgów, wymuszony uśmiech i lekceważenie jej."
     }
   };
 
   window.__JUNGIAN_PROFILES__[8] = {
-    sign: 'Strzelec',
-    m: {
-      conflict: 'Wyrzuca prawdę jak strzałę, bez dyplomacji, i wychodzi przewietrzyć głowę. Gdy dusi go ciężar wyrzutów albo pilnowanie zegarka, odcina telefon na parę godzin. Boi się związku, w którym nie ma miejsca na własne życie.',
-      sensory: 'Nakręca go spontaniczność, śmiech i wspólny wyjazd z jedną torbą. Lubi partnerkę z własnym światem, która nie sprawdza mu czasu co kwadrans. Swoboda podtrzymuje tu namiętność.',
-      disarm: 'Nie zasypuj go pytaniami, gdy jest w nerwach. Daj mu godzinę dla siebie, a później wróć do rozmowy krótko i lekko. Bez poczucia kontroli wraca sam.',
-      forbidden: 'Śledzenie każdego kroku, zakazy z zazdrości i gaszenie planów wiecznym narzekaniem.'
+    "sign": "Strzelec",
+    "m": {
+      "conflict": "Bez pardonu mówi to, co go zabolało. Gdy czuje się osaczony i kontrolowany, potrzebuje dojść do siebie sam na sam.",
+      "sensory": "Nakręca go spontaniczność, śmiech i wspólny wyjazd na weekend. Lubi partnerkę z własnym światem, która rozumie jego potrzebę niezależności. Swoboda podtrzymuje tu namiętność.",
+      "disarm": "Nie zasypuj go pytaniami, gdy jest zdenerwowany. Daj mu godzinę dla siebie, a później wróć do rozmowy. Bez poczucia kontroli wraca sam.",
+      "forbidden": "Śledzenie każdego kroku, kontrola z zazdrości i gaszenie entuzjazmu wiecznym narzekaniem."
     },
-    f: {
-      conflict: 'Chowa niepokój za tonem mentorki. Kiedy przytłacza ją sztywny rytm obowiązków, zaczyna szukać pretekstu do wyjścia z domu. W nerwach potrafi rzucić o dwa ostre zdania za dużo.',
-      sensory: 'Przyciąga ją ruch, ciekawość świata i dystans do drobiazgów. Potrzebuje związku, przy którym życie idzie naprzód zamiast kręcić się wyłącznie wokół zakupów. Humor rozbraja ją od razu.',
-      disarm: 'Zaskocz ją zmianą utartego planu na weekend. Rozmowa o dalekiej drodze albo nowym pomyśle wraca jej energię i gasi napięcie. Daj jej poczuć szeroki horyzont.',
-      forbidden: 'Zamykanie jej w samych obowiązkach, zazdrość o przyjaciół i ciągłe narzekanie na brak czasu.'
+    "f": {
+      "conflict": "Chowa niepokój za moralizatorskim tonem. Kiedy przytłacza ją sztywny rytm i rutyna, zaczyna szukać pretekstu do wyjścia z domu. W nerwach potrafi rzucić o dwa ostre zdania za dużo.",
+      "sensory": "Przyciąga ją ruch, ciekawość świata i dystans. Potrzebuje związku, przy którym życie idzie naprzód zamiast kręcić się wyłącznie wokół codziennych obowiązków. Humor rozbraja ją od razu.",
+      "disarm": "Zaskocz ją czymś spontanicznym. Rozmowa na abstrakcyjne tematy albo o nowatorskich pomysłach przywraca jej energię i gasi napięcie. Daj jej poczuć, że może przy Tobie oddychać pełną piersią.",
+      "forbidden": "Zamykanie jej w domowych obowiązkach, zazdrość o przyjaciół i ciągłe narzekanie."
     }
   };
 
   window.__JUNGIAN_PROFILES__[9] = {
-    sign: 'Koziorożec',
-    m: {
-      conflict: 'Przechodzi na chłodny, rzeczowy ton. Odsunie czułość i weźmie nadgodziny, żeby pokazać samowystarczalność zamiast poprosić o pomoc. Pod opanowaniem siedzi obawa przed zawodem na kimś bliskim.',
-      sensory: 'Szuka dyskrecji, jakości i partnerki z mocnym charakterem. Ceni wierność w trudniejszym miesiącu i spokój, przy którym nie musi wciąż pilnować tyłów. Lubi klasę bez krzyku.',
-      disarm: 'Nie wyciągaj na siłę spowiedzi z emocji. Przejmij jedną zwykłą sprawę organizacyjną i pokaż w czynie, że może na Tobie polegać. Konkret buduje zaufanie szybciej niż słowa.',
-      forbidden: 'Rozrzutność wobec wspólnego budżetu, głośne sceny przy ludziach i niedotrzymane słowo.'
+    "sign": "Koziorożec",
+    "m": {
+      "conflict": "Przechodzi na chłodny, rzeczowy ton. Odsunie czułość i weźmie nadgodziny, żeby pokazać samowystarczalność zamiast poprosić o pomoc. Pod opanowaniem siedzi obawa przed zawodem na kimś bliskim.",
+      "sensory": "Szuka dyskrecji, jakości i partnerki z mocnym charakterem. Ceni wierność w trudnych chwilach i spokój, przy którym nie musi wciąż pilnować tyłów. Lubi klasę pozbawioną krzykliwości.",
+      "disarm": "Nie wyciągaj na siłę wyznań miłosnych. Przejmij jedną zwykłą sprawę organizacyjną i dowiedź, że może na Tobie polegać. Konkret buduje zaufanie szybciej niż słowa.",
+      "forbidden": "Rozrzutność we wspólnym budżecie, głośne sceny przy ludziach i niedotrzymana obietnica."
     },
-    f: {
-      conflict: 'Milknie bez podnoszenia głosu. Nie znosi prosić trzy razy o to samo, więc gdy traci oparcie, ucina wątek rzeczowym zdaniem i wraca do pracy. Boi się dźwigania całego domu w pojedynkę.',
-      sensory: 'Wybiera jakość ponad pokaz. Pociąga ją spokojna słowność partnera i zgodność obietnic z czynami, na której można budować dom. Szanuje dyskretną elegancję.',
-      disarm: 'Dopilnuj ważnej sprawy, zanim zdąży o niej przypomnieć. Zakomunikuj efekt krótko i spokojnie. Konsekwencja wiąże ją mocniej niż najpiękniejsze wyznania.',
-      forbidden: 'Puste deklaracje bez pokrycia, wymówki w kryzysie i uciekanie przed odpowiedzialnością.'
+    "f": {
+      "conflict": "Nie znosi prosić trzy razy o to samo, więc gdy traci oparcie, ucina wątek i wraca do pracy. Boi się dźwigania całego domu w pojedynkę.",
+      "sensory": "Wybiera jakość ponad pokaz. Pociąga ją spokojna słowność partnera i zgodność obietnic z czynami, na której można budować dom. Szanuje dyskretną elegancję.",
+      "disarm": "Dopilnuj ważnej sprawy, zanim zdąży o niej przypomnieć. Zakomunikuj efekt krótko i spokojnie. Konsekwencja wiąże ją mocniej niż najpiękniejsze wyznania.",
+      "forbidden": "Puste deklaracje bez pokrycia, wymówki w trudnych chwilach i uciekanie przed odpowiedzialnością."
     }
   };
 
   window.__JUNGIAN_PROFILES__[10] = {
-    sign: 'Wodnik',
-    m: {
-      conflict: 'Odcina gorące emocje w ułamku sekundy. Przygląda się sporowi z boku, na chłodno, a im głośniej ktoś wymusza łzy, tym dalej cofa się w dystans. Tak broni swojej niezależności.',
-      sensory: 'Budzi go nietuzinkowy humor, przyjaźń i brak zazdrosnych gier o przewagę. Nocna rozmowa o szalonych pomysłach działa na niego lepiej niż sztywne zaloty. Ceni świeżość poza schematem.',
-      disarm: 'Zrezygnuj z ciężkiego dramatu. Rzuć trzeźwą uwagę, uszanuj pół godziny osobno i rozmawiaj po partnersku bez kontroli. Gdy znika presja, wraca do stołu sam.',
-      forbidden: 'Awantury z zazdrości, wymuszanie czułości szantażem i wciskanie w sztywne role.'
+    "sign": "Wodnik",
+    "m": {
+      "conflict": "Odcina emocje w ułamku sekundy. Przygląda się sprawie z boku, na chłodno, a im głośniej ktoś wymusza łzy, tym dalej się cofa. Broni swojej niezależności przed emocjonalnymi szantażami.",
+      "sensory": "Budzi go nietuzinkowy humor, przyjaźń i brak zazdrosnych gier. Nocna rozmowa o szalonych pomysłach działa na niego lepiej niż sztywne zaloty. Ceni świeżość i brak utartych schematów.",
+      "disarm": "Zrezygnuj z dramatu. Wykaż się trzeźwym osądem sprawy, uszanuj pół godziny osobno i rozmawiaj jak równy z równym. Gdy znika presja, sam wraca do rozmowy.",
+      "forbidden": "Awantury z zazdrości, wymuszanie czułości szantażem i wciskanie w sztywne role."
     },
-    f: {
-      conflict: 'Zamyka się za uprzejmą oszczędnością słów. Fizycznie siedzi obok, ale myślami dawno wyszła, bo boi się relacji zabierającej własne tempo. Przymus zatrzaskuje ją natychmiast.',
-      sensory: 'Pragnie partnera i przyjaciela w jednej osobie. Pociąga ją niezależny umysł, szacunek do jej planów i brak grania ról na pokaz. Otwiera się przy prawdziwej swobodzie.',
-      disarm: 'Zaproponuj wieczór wyłamujący się ze zwykłego planu. Uczciwa rozmowa bez kontroli zdejmuje napięcie i przywraca bliskość od razu. Wolność i zaufanie stoją tu razem.',
-      forbidden: 'Pouczenia o tym, co „wypada” w związku, oraz sprawdzanie jej znajomych.'
+    "f": {
+      "conflict": "Zamyka się za lakonicznymi odpowiedzami. Fizycznie siedzi obok, ale myślami dawno wyszła, bo boi się relacji zabierającej jej tożsamość. Przymus zatrzaskuje ją natychmiast.",
+      "sensory": "Pragnie partnera i przyjaciela w jednej osobie. Pociąga ją niezależny umysł, szacunek do jej planów i brak odgrywania ról. Otwiera się, gdy czuje prawdziwą wolność.",
+      "disarm": "Zaproponuj wieczór wyrywający ją z szarej rzeczywistości. Uczciwa rozmowa i brak kontroli przywracają bliskość od razu. Wolność i zaufanie są tu nieodłączne.",
+      "forbidden": "Pouczenia o tym, co „wypada” w związku, oraz ocenianie jej znajomych."
     }
   };
 
   window.__JUNGIAN_PROFILES__[11] = {
-    sign: 'Ryby',
-    m: {
-      conflict: 'Ucieka w muzykę, sen albo ciche milczenie. Kiedy spór robi się szorstki, nie umie odpłacać tym samym, więc odsuwa się w swoje myśli przed twardym tonem. Brutalna kłótnia zostawia w nim długi ślad.',
-      sensory: 'Potrzebuje delikatności wolnej od oceniania. Uważny dotyk po długim dniu i prywatna czułość bez masek rozbrajają jego rezerwę. Najpełniej otwiera się w spokoju we dwoje.',
-      disarm: 'Ścisz głos i nie zasypuj go pytaniami w nerwach. Przytul spokojnie i pozwól odetchnąć bez presji szybkiej odpowiedzi. Łagodność zawsze przywraca tu więź.',
-      forbidden: 'Cyniczne przytyki, drwiny z jego przeczuć i chłodna kalkulacja wobec wspólnych marzeń.'
+    "sign": "Ryby",
+    "m": {
+      "conflict": "Zamyka się w sobie. Kiedy jest się dla niego szorstkim, trudno mu odpłacać tym samym, więc odsuwa się, pogrążając w smutku. Brutalna kłótnia zostawia w nim długi ślad.",
+      "sensory": "Potrzebuje delikatności. Uważny i subtelny dotyk sprawia, że czuje się bezpiecznie. Najłatwiej otwiera się we dwoje.",
+      "disarm": "Ścisz głos i uszanuj jego emocje. Przytul spokojnie i pozwól odetchnąć bez presji szybkiej odpowiedzi. Łagodność zawsze przywraca tu więź.",
+      "forbidden": "Cyniczne przytyki, drwiny z jego przeczuć i sprowadzanie na ziemię w kwestii wspólnych marzeń."
     },
-    f: {
-      conflict: 'Zalewa ją cichy smutek zamiast głośnej złości. Nie rzuca ostrych słów, lecz po trochu gaśnie i wycofuje obecność, gdy usłyszy oschłość w głosie. Twardy chłód rani ją bardzo łatwo.',
-      sensory: 'Szuka połączenia czułości ze spokojnym oparciem. Pociąga ją partner delikatny w dotyku i opanowany wobec chaosu świata. Klimat chwili liczy się tu bardziej niż wielkie słowa.',
-      disarm: 'Obejmij ją, zanim zaczniesz wyliczać racje. Wysłuchaj bez przerywania i zostaw drobny, osobisty znak pamięci. Ciepło zdejmuje z niej lęk skuteczniej niż logika.',
-      forbidden: 'Lodowata oschłość głosu, wyśmiewanie jej emocji i brak zwykłej wyrozumiałości.'
+    "f": {
+      "conflict": "Zalewa ją cichy smutek. Nie rzuca ostrych słów, lecz po trochu gaśnie i wycofuje się, gdy usłyszy oschłość w głosie. Agresja rani ją bardzo łatwo.",
+      "sensory": "Szuka połączenia czułości i głębokiego pojednania. Pociąga ją partner delikatny i opanowany wobec jej wewnętrznego chaosu.",
+      "disarm": "Obejmij ją i odrzuć rozliczanie jej z tego, co robi, gdy poczuje się urażona. Wysłuchaj bez przerywania i pozwól jej się uspokoić. Ciepło i czułość przywracają jej uśmiech, a nie bezduszna logika.",
+      "forbidden": "Lodowata oschłość i cynizm, wyśmiewanie jej emocji i brak zwykłej wyrozumiałości."
     }
   };
 
