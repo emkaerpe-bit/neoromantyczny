@@ -211,18 +211,18 @@
 // 2. Kompozyt, Werdykt i Domy (Rozdzial III & IV-C)
 (function () {
   const COMPOSITE_ARCHETYPES = [
-    'Jako duet ruszacie od razu i mówicie wprost, bez gry na czas. Gdy w tygodniu zabraknie wspólnego celu, napięcie szuka ujścia w sprzeczce o drobiazg — potrzebujecie świeżych wyzwań.',
-    'Siła tej więzi siedzi w zmysłach, dobrym jedzeniu i lojalności sprawdzanej czynem. Wszystko dojrzewa tu bez gonitwy, lecz raz zbudowane zaufanie trzyma wyjątkowo mocno.',
-    'Łączy Was żywa ciekawość tego, co druga osoba myśli i powie przed zaśnięciem. Lekki humor i ruch chronią ogień, dopóki błyskotliwość nie zasłoni zwykłego ciepła.',
-    'Tworzycie własną, bezpieczną przystań z dala od cudzego hałasu. Najmocniej wiąże Was pamięć o małych gestach, pod warunkiem że urazy nazywacie na bieżąco.',
-    'Ten związek rozkwita przez dumę z bycia razem, szczodrość i wyraźne wsparcie przy innych ludziach. Działa świetnie, dopóki nie skąpicie sobie uznania w zwykły wtorek.',
-    'Uczucie przekłada się u Was na konkretną pomoc w ciągu tygodnia i troskę o detale domu. Uważajcie tylko, by poprawianie szczegółów nie zgasiło spontanicznego dotyku.',
-    'Relacja oparta na takcie, równej wymianie starań i rozmowie bez ostrego tonu. Zgoda przychodzi lekko, jeśli żadne z Was nie połyka pretensji dla spokoju.',
-    'Układ bez półprawd i grzecznych masek. Zaufanie krzepnie tu przez twardą szczerość w cztery oczy, a największym wrogiem są ciche sprawdziany wierności.',
-    'Ten duet potrzebuje horyzontu większego niż zakupy i domowy grafik. Ożywia Was droga, poczucie humoru oraz wspólne poznawanie nieznanych miejsc.',
-    'Związek obliczony na długi dystans, bez głośnych obietnic na pokaz. Z biegiem lat liczy się tu prosta zgodność słowa z wykonaniem.',
-    'Fundamentem jest przyjaźń, podobny dystans do cudzych oczekiwań i szacunek do prywatności. Oddychacie swobodnie wtedy, gdy żadne nie próbuje układać drugiego pod siebie.',
-    'Wyczuwacie swoje zmęczenie, zanim jeszcze przekroczycie próg mieszkania. Dajecie sobie głębokie ukojenie, jeśli pamiętacie o jasnych granicach wobec oczekiwań świata.'
+    "Działacie impulsywnie i mówicie wprost, bez kręcenia. Gdy brakuje Wam wspólnego celu, napięcie szybko przeradza się w sprzeczki o drobiazgi.",
+    "Siła tej relacji opiera się na zmysłowości, spokojnym tempie i lojalności. Nic tu nie dzieje się na siłę, ale raz zbudowane zaufanie trzyma bardzo mocno.",
+    "Łączy Was ciągła ciekawość siebie i rozmowy bez końca. Humor chroni bliskość, dopóki błyskotliwość nie zastępuje prawdziwych uczuć.",
+    "Tworzycie własną, bezpieczną przystań z dala od zgiełku świata. Najmocniej wiąże Was pamięć o gestach i czułość, dopóki nie chowacie urazy w milczeniu.",
+    "Ten związek rozkwita przez dumę z bycia razem, szczodrość i wsparcie przy innych ludziach. Działa świetnie, dopóki okazujecie sobie podziw i nie skąpicie uwagi na co dzień.",
+    "Uczucie okazujecie przez konkretną pomoc i uważność na detale. Uważajcie tylko, żeby ciągłe poprawianie szczegółów nie zgasiło spontaniczności i bliskości.",
+    "Relacja oparta na takcie, równej wymianie starań i spokojnej rozmowie. Harmonia utrzymuje się tak długo, jak długo żadne z Was nie dusi pretensji pod uprzejmością.",
+    "Związek bez półprawd i udawania. Zaufanie buduje się tu przez bezwzględną szczerość w cztery oczy, a niszczą je ciche testy wierności i zazdrość.",
+    "Ten związek potrzebuje przestrzeni większej niż rutyna dnia. Ożywiają Was wspólne wyjazdy, humor i odkrywanie nowych miejsc.",
+    "Relacja budowana na lata, bez pustych obietnic na pokaz. Najważniejsza jest tu zgodność słów z czynami i oparcie w trudniejszych chwilach.",
+    "Fundamentem jest tu przyjaźń, własny styl i szacunek do niezależności. Oddychacie swobodnie wtedy, gdy żadne nie próbuje kontrolować ani zmieniać drugiego.",
+    "Wyczuwacie swoje emocje bez słów. Dajecie sobie głębokie zrozumienie i ukojenie, jeśli tylko pilnujecie własnych granic."
   ];
   function getVerdict(d, dos) {
     return window.__SYNASTRY_FREE_TEXTS__ ? window.__SYNASTRY_FREE_TEXTS__.getVerdict(d, dos) : { title: '', summary: '' };
@@ -314,18 +314,18 @@
     ]
   };
   const HOUSE_MEANINGS = {
-    1: 'Od pierwszych minut działa wyraźne przyciąganie osobiste: obecność tej osoby od razu skupia uwagę i wzmacnia pewność siebie.',
-    2: 'Dotyka poczucia własnej wartości, komfortu zmysłów oraz wspólnego podejścia do wydatków i bezpieczeństwa.',
-    3: 'Rozmowy płyną swobodnie do późna — przybywa wiadomości, żartów i ciekawości zwykłych spraw dnia.',
-    4: 'Budzi poczucie zadomowienia i spokoju po powrocie z pracy; łatwiej tu zrzucić zewnętrzne napięcie.',
-    5: 'Podkręca flirt, spontaniczny śmiech oraz apetyt na randki nawet po wielu latach razem.',
-    6: 'Przekłada się na wzajemną opiekę w tygodniu, dzielenie domowej roboty i troskę o zdrowie w praktyce.',
-    7: 'Wyraźny znak poważnego partnerstwa — naturalnie szukacie tu równego głosu i stałej deklaracji.',
-    8: 'Sięga głęboko w sypialnię, wspólny majątek i pełne zaufanie; nic ważnego nie zostaje na powierzchni.',
-    9: 'Poszerza horyzont wspólnymi wyjazdami, rozmową o sensie i odwagą wyjścia poza znane koleiny.',
-    10: 'Łączy ambicje przed światem — wspieracie swój dorobek, nazwisko oraz pozycję zawodową.',
-    11: 'Wzmacnia przyjaźń, wspólne towarzystwo oraz śmiałe plany na kolejne lata przy dużej swobodzie.',
-    12: 'Pracuje po cichu za kulisami, wyostrzając intuicję wobec nastroju partnera i prosząc o wyraźne granice.'
+    "1": "Od pierwszych minut działa wyraźne przyciąganie osobiste: obecność tej osoby od razu skupia uwagę i wzmacnia pewność siebie.",
+    "2": "Dotyka poczucia własnej wartości, komfortu zmysłów oraz wspólnego podejścia do wydatków i bezpieczeństwa.",
+    "3": "Rozmowy płyną tu swobodnie i bez wysiłku — jest między Wami dużo lekkości, żartów i ciekawości siebie.",
+    "4": "Budzi poczucie bezpieczeństwa i spokoju; przy tej osobie łatwiej zrzucić pancerz i być sobą.",
+    "5": "Podkręca flirt, spontaniczność i namiętność — między Wami długo utrzymuje się iskra.",
+    "6": "Przekłada się na wzajemną pomoc, wsparcie na co dzień i realne odciążanie się w obowiązkach.",
+    "7": "Wyraźny znak poważnego partnerstwa — naturalnie szukacie tu równego głosu i stałej deklaracji.",
+    "8": "Sięga głęboko w sypialnię, wspólny majątek i pełne zaufanie; nic ważnego nie zostaje na powierzchni.",
+    "9": "Poszerza horyzonty przez wspólne wyjazdy, rozmowy o sensie i odwagę wychodzenia ze schematów.",
+    "10": "Łączy ambicje przed światem — wzajemnie wspieracie swój rozwój, status i wspólne cele.",
+    "11": "Wzmacnia przyjaźń, wspólne towarzystwo oraz śmiałe plany na kolejne lata przy dużej swobodzie.",
+    "12": "Działa głęboko pod powierzchnią: wyostrza intuicję wobec nastroju partnera, ale wymaga szczerości, żeby nie uciekać w domysły."
   };
   window.__SYN_COMPOSITE_TEXTS__ = { COMPOSITE_ARCHETYPES, getVerdict, MIDPOINT_SIGN_DESCRIPTIONS, HOUSE_MEANINGS };
 })();
