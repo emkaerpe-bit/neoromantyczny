@@ -797,13 +797,13 @@
             <div class="syn-stat-box" style="border-color:rgba(251,113,133,0.3);">
               <div class="syn-card-tag" style="color:#FB7185;">⚸ KOD LILITH: ${d.nameA} (${dos.posA.lilith.name})</div>
               <p style="font-size:0.86rem;line-height:1.62;margin-top:0.35rem;">
-                Dumna niezależność ${atA} zapisana jest w znaku ${dos.posA.lilith.gen}. Ten instynkt podnosi się natychmiast, gdy partner zaczyna narzucać ciasny regulamin albo ogranicza wolny wybór.
+                Lilith ${atA} jest w znaku ${dos.posA.lilith.gen}. To miejsce, w którym nie znosi kontroli ani narzuconych zasad — próba ograniczenia swobody od razu budzi opór.
               </p>
             </div>
             <div class="syn-stat-box" style="border-color:rgba(251,113,133,0.3);">
               <div class="syn-card-tag" style="color:#FB7185;">⚸ KOD LILITH: ${d.nameB} (${dos.posB.lilith.name})</div>
               <p style="font-size:0.86rem;line-height:1.62;margin-top:0.35rem;">
-                Osobisty punkt pożądania ${atB} (${dos.posB.lilith.name}). Żeby ogień przetrwał długie miesiące wspólnego dachu, zostawcie tu trochę prywatnej tajemnicy i niedopowiedzenia.
+                Lilith ${atB} w znaku ${dos.posB.lilith.gen} pokazuje to, co najbardziej przyciąga i czego nie da się oswoić rutyną. Namiętność zostaje, dopóki jest tu miejsce na własną przestrzeń i nieprzewidywalność.
               </p>
             </div>
           </div>
