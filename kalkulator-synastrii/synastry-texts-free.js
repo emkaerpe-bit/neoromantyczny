@@ -117,7 +117,7 @@
   window.__JUNGIAN_PROFILES__[7] = {
     "sign": "Skorpion",
     "m": {
-      "conflict": "Cichnie i zaczyna uważnie obserwować spójność Twoich słów. Wyłapuje wahanie w głosie i zadaje celne pytania, żeby sprawdzić czystość intencji. Pod tą czujnością kryje się głęboki lęk przed zdradą.",
+      "conflict": "Milknie i zaczyna uważnie obserwować spójność Twoich słów. Wyłapuje wahanie w głosie i zadaje celne pytania, żeby sprawdzić czystość intencji. Pod tą czujnością kryje się głęboki lęk przed zdradą.",
       "sensory": "Pociąga go intensywność i szczerość bez półprawd. Głębokie rozmowy i trwanie z nim w ciężkich chwilach budzą w nim oddanie na lata. Powierzchowność męczy go bardzo szybko.",
       "disarm": "Nie upiększaj faktów i pod żadnym pozorem nie kłam w drobnych sprawach. Przyznaj się wprost do potknięcia, wytrzymując jego wzrok. Naga prawda natychmiast rozbraja podejrzliwość.",
       "forbidden": "Drobne kłamstwa w błahych sprawach, wyjawienie sekretów i zbywanie pytań ogólnikami."
