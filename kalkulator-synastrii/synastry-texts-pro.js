@@ -836,9 +836,9 @@
     const kTxt = karmaHits === 0 ? 'bez ścisłych kontaktów z Węzłami' : (karmaHits === 1 ? 'z jednym ścisłym kontaktem z Węzłem' : `z ${karmaHits} kontaktami z Węzłami`);
     const satTxt = satA === satB ? `Saturn dzielący ten sam znak (${satA})` : `para Saturnów (${satA} i ${satB})`;
     return [
-      score >= 65 ? 'Rok 1 (gdy opada pierwsza gorączka): zaufanie trzyma się bez kontroli; uważajcie jedynie, żeby nie zamienić się w cichych współlokatorów.' : 'Rok 1 (gdy opada pierwsza gorączka): różnica temperamentów wychodzi przy zwykłych decyzjach, więc nazywajcie granice od razu zamiast zgadywać intencje.',
-      `Rok 3 (test zwykłego tygodnia): ${satTxt} sprawdza podział rachunków, domowe obowiązki i to, czy bronicie własnego azylu przed naciskiem z zewnątrz.`,
-      `Rok 7 (dojrzały związek): bilans lojalności (${kTxt}) rozstrzyga, czy wspólny kierunek wciąż wygrywa ze zmęczeniem i przyzwyczajeniem.`
+      score >= 65 ? 'Rok 1: zaufanie trzyma się bez kontroli. Uważajcie tylko, żeby nie zamienić się w samych współlokatorów.' : 'Rok 1: różnice temperamentów wychodzą przy codziennych decyzjach, więc mówcie o granicach od razu zamiast zgadywać.',
+      `Rok 3: ${satTxt} sprawdza podział obowiązków, pieniędzy i to, czy bronicie swojego spokoju przed naciskiem z zewnątrz.`,
+      `Rok 7: bilans lojalności (${kTxt}) pokazuje, czy wspólny kierunek wciąż wygrywa ze zmęczeniem i rutyną.`
     ];
   }
   function getTransitNote(w) {
@@ -1352,16 +1352,16 @@
     const stableMix = earthWater.includes(satA.element) && earthWater.includes(satB.element);
 
     const y1 = score >= 68
-      ? `Pierwszy rok płynie bez ciągłego sprawdzania swojej pozycji — gdy opada startowa gorączka, zaufanie nie słabnie, choć łatwo zsunąć się za wcześnie w układ cichych współlokatorów. ${chem >= 72 ? 'Przy tak wysokim temperamencie uważajcie jedynie, by ze zmęczenia nie strzelać ostrymi uwagami dla samego rozładowania napięcia.' : 'Pilnujcie osobnych wieczorów poza grafikiem obowiązków, aby bliskość nie zmieniła się w czystą administrację.'}`
-      : `Pierwszy rok szybko odsłania różnice tempa i granic pod wspólnym dachem. Zamiast połykać drobne zgrzyty dla pozornego spokoju, ustalcie zasady wydatków i czasu wolnego od razu, zanim rozjadą się oczekiwania.`;
+      ? `Po opadnięciu pierwszych emocji zaufanie zostaje, bez kontroli telefonu i ciągłego wypytywania. ${chem >= 72 ? 'Przy dużym temperamencie uważajcie tylko, żeby nie wyładowywać stresu z pracy na sobie nawzajem.' : 'Zostawcie sobie czas tylko we dwoje, żeby związek nie zamienił się w same obowiązki.'}`
+      : `Pierwszy rok szybko pokazuje różnice w podejściu do słowa, czasu i porządku. Zamiast przemilczać drobne zgrzyty, ustalcie zasady wydatków i wolnego czasu od razu.`;
 
     const y3 = stableMix
-      ? `Saturn w znakach ${satA.gen} oraz ${satB.gen} sprzyja konkretnym decyzjom o mieszkaniu, wspólnym majątku i rezerwie finansowej bez nerwowego szarpania. ${sec >= 68 ? 'Nawet chudszy miesiąc w pracy nie kruszy tu zaufania, dopóki o pieniądzach mówicie otwarcie.' : 'Dzielcie obowiązki na bieżąco, żeby żadne z Was nie czuło, że dźwiga cały dom w pojedynkę.'}`
-      : `Para Saturnów (${satA.name} i ${satB.name}) sprawdza, kto naprawdę pilnuje słowa, gdy wchodzą rachunki, obowiązki i zwykłe zmęczenie. Jeśli ${both} spiszecie proste reguły zamiast liczyć na domyślność, wyjdziecie z tej próby dużo mocniejsi.`;
+      ? `Saturn w znakach ${satA.gen} i ${satB.gen} sprzyja konkretnym decyzjom o mieszkaniu i wspólnych pieniądzach. ${sec >= 68 ? 'Nawet gorszy okres w pracy nie psuje tu zaufania, dopóki mówicie o pieniądzach wprost.' : 'Dzielcie obowiązki na bieżąco, zanim jedna osoba poczuje, że ciągnie wszystko sama.'}`
+      : `Zestawienie Saturna (${satA.name} i ${satB.name}) sprawdza Waszą słowność przy zwykłych, codziennych obowiązkach. Jeśli ${both} ustalicie proste zasady zamiast liczyć na domyślność, ta próba wzmocni związek.`;
 
     const y7 = dos.karmaHits >= 2
-      ? `Ścisłe kontakty z osią Węzłów wskazują więź, która z czasem wyraźnie zmienia Wasze podejście do wierności i granic. Największym wyzwaniem po siedmiu latach przestaje być świat z zewnątrz — staje się nim niedopuszczenie, by przyzwyczajenie zgasiło wzajemną ciekawość.`
-      : `Po siedmiu latach zostaje czysty bilans zwykłych dni: dotrzymywanie małych obietnic, szacunek przy zmęczeniu oraz pamięć o tym, żeby nie spychać bliskości na mityczne „później, jak skończymy robotę”.`;
+      ? `Ścisłe styki z osią Węzłów pokazują relację, która naprawdę zmienia Wasze nawyki na lata. Po siedmiu latach jedynym zagrożeniem jest rutyna, która gasi ciekawość siebie.`
+      : `Po siedmiu latach wygrywają małe rzeczy: dotrzymane słowo, spokój w słabszym tygodniu i pamięć, żeby nie odkładać bliskości na później.`;
 
     return [
       { tag: 'ROK 1 • PO PIERWSZYM OGNIU', body: y1 },
