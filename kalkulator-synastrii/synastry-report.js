@@ -803,7 +803,7 @@
             <div class="syn-stat-box" style="border-color:rgba(251,113,133,0.3);">
               <div class="syn-card-tag" style="color:#FB7185;">⚸ KOD LILITH: ${d.nameB} (${dos.posB.lilith.name})</div>
               <p style="font-size:0.86rem;line-height:1.62;margin-top:0.35rem;">
-                Lilith ${atB} w znaku ${dos.posB.lilith.gen} pokazuje to, co najbardziej przyciąga i czego nie da się oswoić rutyną. Namiętność zostaje, dopóki jest tu miejsce na własną przestrzeń i nieprzewidywalność.
+                Lilith ${atB} w znaku ${dos.posB.lilith.gen} pokazuje to, co najbardziej przyciąga i czego nie da się oswoić. Namiętność zostaje, dopóki jest tu miejsce na własną przestrzeń i nieprzewidywalność.
               </p>
             </div>
           </div>
