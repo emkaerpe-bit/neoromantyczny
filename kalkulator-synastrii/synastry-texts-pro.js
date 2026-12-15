@@ -236,7 +236,7 @@
       "Waszym zadaniem jako pary jest kultywowanie wspólnej autoekspresji i dumy z tego, kim jesteście. Lwia energia dodaje Wam godności, czyniąc z Was niemalże królewską parę.",
       "Archetyp Panny uczy Was, że prawdziwa miłość wyraża się w trosce i drobnych gestach, które zamieniają codzienność w bezpieczną przystań.",
       "Stale szukacie równej miary: harmonii, taktu i uczciwego kompromisu bez dominacji. Świat wzywa Was do stworzenia związku opartego na sprawiedliwym podziale ról.",
-      "Środek Waszej więzi odrzuca grzeczne uniki — łatwiej przetrwacie trudną prawdę w oczy niż półsłówka. Archetyp Skorpiona wskazuje, że Waszym zadaniem jako pary jest wspólna eksploracja Waszej głębi.",
+      "Centrum Waszej więzi odrzuca grzeczne uniki — łatwiej przetrwacie trudną prawdę w oczy niż półsłówka. Archetyp Skorpiona wskazuje, że Waszym zadaniem jako pary jest wspólna eksploracja Waszej głębi.",
       "Wspólną energię napędza ruch, nowe wyzwania i wspólne poznawanie świata. Zmienna natura Strzelca nie znosi stagnacji — Waszym powołaniem jest wspólna podróż, rozwój i nieustanne przekraczanie własnych horyzontów.",
       "Ten związek zyskuje z każdym rokiem jak dobre wino. Waszym powołaniem jest zbudowanie razem czegoś trwałego, co przetrwa próbę czasu.",
       "Tworzycie zgrany duet ludzi, którzy cenią swobodę i nie znoszą narzuconych ról. Waszym zadaniem jako pary jest pokazanie, że prawdziwa bliskość może iść w parze z pełną wolnością i w zgodzie ze sobą.",
@@ -257,28 +257,28 @@
       "Wystarczy spokojny wieczór z muzyką bez zbędnych słów, by zrzucić cały ciężar dnia."
     ],
     "compVenus": [
-      "Czułość wybucha odruchowo: nagły wyjazd, mocny uścisk i zero asekuracji.",
+      "Namiętność wybucha nagle: nagłość, gorące uczucie i robienie razem nowych rzeczy cementuje Waszą relację.",
       "Bliskość budują zmysłowość, cierpliwy dotyk i brak pośpiechu.",
       "Uwodzicie się inteligentnym żartem, słowem i lekkością w ciągu dnia.",
       "Najmocniej wiążą Was chwile z dala od innych i sentyment do wspólnych wspomnień.",
       "Okazujecie uczucie z rozmachem, dumą i gestem niepozostawiającym wątpliwości.",
       "Czułość ujawnia się w celnych detalach i konkretnej trosce na co dzień.",
       "Zmysły budzą takt, estetyka spotkania i spokojne dopasowanie rytmu.",
-      "Bliskość ma tu głęboki, wyłączny ciężar — liczy się pełne oddanie bez półśrodków.",
+      "Bliskość ma tu głęboki ciężar wyłączności — liczy się pełne oddanie bez półśrodków.",
       "Namiętność rośnie w podróży, kiedy zostawiacie codzienną rutynę za sobą.",
       "Stawiacie na trwałe uczucia i konkretne gesty zamiast pustych deklaracji.",
       "Największą radość dają Wam nieoczywiste pomysły wyłamujące się ze schematu.",
       "Wieczory przynoszą Wam ukojenie — w dotyku i bliskości znikają dzienne naciski."
     ],
     "compMars": [
-      "Działacie z rozmachem i nie unikacie starć — byle spór kończył się przed snem.",
+      "Działacie z rozmachem i nie unikacie starć — konflikty łatwo przeradzają się w namiętność.",
       "Macie cierpliwość do wspólnych celów, choć w nerwach każde twardo broni swego.",
       "Napięcie spalacie przez cięty żart i dyskusję zamiast chować urazę w ciszy.",
       "Mobilizujecie się natychmiast wtedy, gdy trzeba obronić dom lub bliskich.",
       "Przy ludziach stoicie za sobą murem, tylko między sobą trudno ustąpić pierwszemu.",
       "Działacie metodycznie, pilnując porządku i konkretnych terminów bez zbędnego hałasu.",
-      "W sporze wolicie negocjować i gasić iskry taktem, dopóki nie pęknie cierpliwość.",
-      "Zarówno w namiętności, jak i w decyzjach idziecie na całość, szybko wyłapując fałsz.",
+      "W sporze wolicie merytoryczną dyskusję, pragniecie sprawiedliwego podziału ról.",
+      "Zarówno w namiętności, jak i w działaniu idziecie na całość, podstawą dla Was jest szczerość.",
       "Wspólny napęd pcha Was ku przygodzie, podróżom i odważnym projektom.",
       "Pod presją zachowujecie zimną krew i potraficie przetrwać cięższe okresy.",
       "Najlepiej współpracujecie tam, gdzie każde ma swobodę działania bez sztywnej kontroli.",
@@ -293,22 +293,22 @@
       "Trwałość buduje słowność sprawdzona w zwykłych, codziennych sytuacjach.",
       "Więź utrzymuje uczciwy podział ról oraz rozmowa z szacunkiem.",
       "Stałość wymaga tu czystych kart — bez sekretów kruszących zaufanie.",
-      "Relacja rośnie zdrowo, gdy wyznaczacie wspólne cele i zostawiacie sobie powietrze.",
+      "Relacja rośnie zdrowo, gdy wyznaczacie wspólne cele i zostawiacie sobie tlen.",
       "Wierność buduje się tu powoli na dotrzymanym słowie i konsekwencji przez lata.",
       "Na długim dystansie wygrywa partnerski układ dwóch niezależnych osób.",
       "Razem trzyma Was czułość i wyrozumiałość, dopóki nie uciekacie przed decyzjami."
     ],
     "desire": [
-      "Namiętność odpala od pierwszej iskry — liczą się śmiałe spojrzenie i brak wahania.",
-      "Pożądanie dojrzewa przez wolny dotyk, zapach skóry i brak pośpiechu.",
-      "Chemia zaczyna się w głowie: od półsłówek, dowcipu i napięcia w rozmowie.",
+      "Namiętność odpala od pierwszej iskry — liczą się śmiałe gesty i brak wahania.",
+      "Pożądanie dojrzewa przez powolny dotyk, zmysłowość i brak pośpiechu.",
+      "Chemia zaczyna się w głowie: od flirtu, dowcipu i napięcia w rozmowie.",
       "Zmysły otwierają się najpełniej tam, gdzie jest zaufanie i prywatność.",
       "Żar rośnie wtedy, gdy nie skąpicie sobie podziwu i wyłącznej uwagi.",
-      "Pociąga Was uważność na sygnał ciała i dyskretna klasa bez popisu.",
+      "Pociąga Was uważność na sygnał ciała i dyskretna klasa.",
       "Bliskość budzi się przy spokojnym uwodzeniu, estetyce i dopasowanym tempie.",
-      "Przyciąganie jest tu głębokie i wyłączne — zaufanie otwiera więcej niż gra.",
+      "Przyciąganie jest tu głębokie i wyłączne — zaufanie otwiera więcej niż cokolwiek innego.",
       "Iskra wraca najszybciej w podróży, w ruchu i poza codzienną rutyną.",
-      "Spokojny wygląd skrywa silny temperament, który odsłania się przy pełnym zaufaniu.",
+      "Pociąga Was sprawczość, status i siła wpływania na rzeczywistość.",
       "Nakręca Was element zaskoczenia, szczerość i łamanie nudnych przyzwyczajeń.",
       "Pragnienie rozbudza miękki nastrój z dala od hałasu i presji obowiązków."
     ]
@@ -512,111 +512,289 @@
   const COMP_INS = { sun: 'ze Słońcem', moon: 'z Księżycem', venus: 'z Wenus', mars: 'z Marsem', Słońce: 'ze Słońcem', Księżyc: 'z Księżycem', Wenus: 'z Wenus', Mars: 'z Marsem' };
 
   const OUTER_PAIRS = {
-    'sun-uranus': { h: 'Przy sobie łatwiej zrzucić cudze scenariusze i pójść własną drogą bez poczucia winy.', c: 'Decyzje zmieniają się nagle w pół kroku, a bunt wybucha od razu pod naciskiem.' },
-    'moon-uranus': { h: 'Czułość zaskakuje w nieoczekiwanej chwili, a celny żart zdejmuje napięcie w domu jak ręką odjął.', c: 'Nagle rośnie głód dystansu i każde z Was chowa się we własnych zajęciach, gdy robi się zbyt ciasno.' },
-    'uranus-venus': { h: 'Magnetyzm pojawia się od pierwszego spotkania, więc ciężka nuda nie ma tu czego szukać.', c: 'Odruch ucieczki w wolność budzi się akurat wtedy, gdy druga osoba czeka na jasną obietnicę.' },
-    'mars-uranus': { h: 'Gorące pożądanie w sypialni i odwaga działania od razu, bez długiego ważenia za i przeciw.', c: 'Wybuch trwa chwilę, lecz rozmowa potrafi urwać się nagle razem z trzaśnięciem drzwiami.' },
-    'mercury-uranus': { h: 'Błyskawiczne skojarzenia, świeże pomysły i dowcip wyciągający z gorszego nastroju.', c: 'Przerywanie sobie nawzajem i przeskakiwanie wątków w chwili, gdy potrzeba spokojnego wysłuchania.' },
-    'neptune-sun': { h: 'Głęboka wrażliwość, czucie klimatu chwili oraz gotowość wybaczenia drobnych potknięć.', c: 'Mgła w ustaleniach i pokusa patrzenia przez marzenia zamiast sprawdzania zwykłych faktów.' },
-    'moon-neptune': { h: 'Nastrój drugiej osoby rozpoznajesz na progu, zanim padnie pierwsze zdanie.', c: 'Granice między Wami łatwo się zacierają, a żal narasta o rzeczy nigdy niepowiedziane na głos.' },
-    'neptune-venus': { h: 'Miękki urok wspólnych wieczorów, muzyki oraz czułości oderwanej od zgiełku dnia.', c: 'Łatwo ulec wyidealizowanemu obrazowi na starcie i rozczarować się w zwykły poniedziałkowy poranek.' },
-    'mars-neptune': { h: 'Zmysłowy, cierpliwy dotyk bez pośpiechu, w którym najważniejszy jest nastrój.', c: 'Unikanie twardej odpowiedzi oraz ciche krążenie wokół tematu zamiast prostego „tak” lub „nie”.' },
-    'mercury-neptune': { h: 'Rozmowy o snach, muzyce i aluzjach rozumianych bez długich wyjaśnień.', c: 'Ważne terminy i umowy łatwo ulatują w powietrzu — konkrety warto powtarzać głośno.' }
-  };
+  "sun-uranus": {
+    "h": "Przy sobie łatwiej wam zrzucić cudze oczekiwania i pójść własną drogą, bez poczucia winy.",
+    "c": "Ciężko masz wybrać jeden wspólny kierunek. Zamiast na siłę naginać się do swojej woli zostawcie sobie przestrzeń gdzie każdy decyduje sam za siebie."
+  },
+  "moon-uranus": {
+    "h": "Czułość zaskakuje w najmniej oczekiwanej chwili, a celny żart zdejmuje nerwowość jak ręką odjął.",
+    "c": "Gdy robi się zbyt duszno, rośnie potrzeba izolacji. Każde z Was chowa się we własnym świecie."
+  },
+  "uranus-venus": {
+    "h": "Magnetyzm pojawia się od pierwszego spotkania. Nuda nie ma tu czego szukać.",
+    "c": "Lęk przed zobowiązaniami budzi się dokładnie wtedy, gdy druga osoba czeka na ustalenie na czym stoicie."
+  },
+  "mars-uranus": {
+    "h": "Pożądanie wybucha gorąco, a odwaga do działania przychodzi od razu, bez ważenia za i przeciw.",
+    "c": "Wybuch trwa chwilę, ale rozmowa potrafi urwać się z trzaskiem drzwi."
+  },
+  "mercury-uranus": {
+    "h": "Błyskawiczne skojarzenia, świeże pomysły i dowcip, który wyciąga z gorszego nastroju.",
+    "c": "Przerywacie sobie i skaczecie z wątku na wątek, gdy jedno z Was potrzebuje, żeby ktoś je wreszcie wysłuchał."
+  },
+  "neptune-sun": {
+    "h": "Głęboka wrażliwość, wyczucie chwili i gotowość wybaczenia drobnych potknięć.",
+    "c": "Mglistość wspólnych ustaleń i pokusa patrzenia przez marzenia zamiast na fakty."
+  },
+  "moon-neptune": {
+    "h": "Nastrój drugiej osoby czujesz, zanim cokolwiek powie.",
+    "c": "Granice się zacierają. Żal rośnie o rzeczy, których nigdy nie powiedzieliście na głos."
+  },
+  "neptune-venus": {
+    "h": "Czułość bez udawania. Wspólne wieczory, po których świat przestaje uwierać.",
+    "c": "Zakochujecie się w wyobrażeniu, nie w człowieku. Rozczarowanie przychodzi, gdy opadnie mgła."
+  },
+  "mars-neptune": {
+    "h": "Zmysłowy, cierpliwy dotyk bez pośpiechu. Łączy was nastrój wspólnie spędzonych chwil.",
+    "c": "Unikacie jasnej odpowiedzi i krążycie wokół tematu zamiast powiedzieć po prostu „tak” albo „nie”."
+  },
+  "mercury-neptune": {
+    "h": "Rozmowy o snach, muzyce i aluzje, które rozumiecie bez tłumaczenia.",
+    "c": "Ustalenia ulatują, bo każde z Was rozumie je po swojemu. Ważne rzeczy mówcie wprost i powtarzajcie."
+  }
+};
 
   const PLANET_HOUSE = {
-    sun: {
-      1: 'Obok tej osoby prostują się plecy — czujesz wyraźne zauważenie i większą pewność we własnym kroku.',
-      4: 'Wieczory pod wspólnym dachem zdejmują napięcie po pracy szybciej niż samotny odpoczynek.',
-      5: 'Flirt, śmiech i naturalna radość pokazywania się razem między ludźmi.',
-      7: 'Uwaga partnera mocno przyciąga; naturalnie szukacie tu stałego przymierza i równego głosu.',
-      8: 'Głębokie zaufanie, intymność oraz wspólne finanse — ten kontakt nie zostaje na powierzchni.',
-      10: 'Wasze ambicje splatają się w jeden kierunek i każde dodaje drugiemu śmiałości przed światem.',
-      12: 'Pod powierzchnią krążą silne przeczucia, łatwo tu jednak zamiatać drobne pretensje pod dywan.'
-    },
-    moon: {
-      1: 'Nastrój partnera wyczuwasz rano w minutę, zanim padnie pierwsze słowo przy stole.',
-      4: 'Mieszkanie staje się prawdziwym azylem — przy sobie nie musicie grać silniejszych niż jesteście.',
-      5: 'Czułość łączy się tu z zabawą i lekkim dotykiem bez sztywnej powagi.',
-      7: 'Klimat całego dnia zależy od zgody między Wami; rośnie potrzeba bliskości oraz wspólnych decyzji.',
-      8: 'Najgłębsze tęsknoty i obawy wychodzą w sypialni, gdzie opadają wszelkie pozory.',
-      10: 'Dobre oparcie wyniesione z domu wzmacnia pewność w sprawach zawodowych i publicznych.',
-      12: 'Cudze zmęczenie przenika błyskawicznie; pilnujcie granic, by nie dźwigać obcego stresu.'
-    },
-    venus: {
-      1: 'Sympatia i fizyczne przyciąganie od pierwszej chwili w jednym pokoju.',
-      4: 'Dbałość o ciepło mieszkania, estetykę wieczorów i spokojną atmosferę w środku.',
-      5: 'Płomień randek utrzymuje się mimo upływu lat, a ciekawość zmysłów nie stygnie.',
-      7: 'Ostre krawędzie łagodnieją — wspólne prowadzenie spraw układa się wyjątkowo płynnie.',
-      8: 'Intensywne pożądanie idzie w parze z głodem wyłączności i pełnego zaufania bez zasłon.',
-      10: 'Naturalny takt przy ludziach i bardzo dobre wrażenie, jakie zostawiacie jako para.',
-      12: 'Cicha czułość przeżywana sam na sam wiąże mocniej niż głośne wyznania na pokaz.'
-    },
-    mars: {
-      1: 'Iskra przeskakuje natychmiast, przynosząc pożądanie oraz chęć rywalizacji o inicjatywę.',
-      4: 'Wspólne prace w domu idą błyskawicznie, ale zmęczenie łatwo wyzwala ostrą wymianę zdań.',
-      5: 'Śmiała namiętność i bezpośrednia inicjatywa w sypialni bez zbędnego czekania.',
-      7: 'Otwarta sprzeczka czyści powietrze zdrowiej niż wielodniowe obrażanie się w ciszy.',
-      8: 'Silne napięcie erotyczne potrafi ponieść, a wokół pieniędzy i zazdrości łatwo o zwarcie.',
-      10: 'Wspólne cele zyskują napęd, dopóki nie walczycie o to, czyje nazwisko idzie pierwsze.',
-      12: 'Zatajona irytacja wraca bokiem; lepiej wypowiedzieć zarzut od razu, zanim przejdzie w dystans.'
-    },
-    lilith: {
-      1: 'Szczerość bez pozy i niechęć do grania grzecznych ról na zawołanie.',
-      4: 'Stare nawyki z domu rodzinnego wracają ze zdwojoną mocą i wymuszają prawdę między domownikami.',
-      5: 'Bezpośredni flirt oraz apetyt na namiętność wolną od sztywnych reguł.',
-      7: 'Błyskawicznie wychodzi na jaw, ile prawdziwej swobody bez kontroli mieści Wasza relacja.',
-      8: 'Zazdrość, tabu i magnetyzm bez hamulców odsłaniają w łóżku to, o czym rzadko się mówi.',
-      10: 'Otoczenie potrafi komentować Wasz styl, a Wy uczycie się stać za sobą bez tłumaczeń.',
-      12: 'Skrywane pragnienia rzadko wybrzmiewają w dzień, lecz wieczorem dochodzą do głosu z pełną siłą.'
-    }
-  };
+  "sun": {
+    "1": "Obok tej osoby wzrastasz. Czujesz się zauważony i pewniej stawiasz kroki.",
+    "2": "Partner podbija Twoje poczucie wartości. Łatwiej Wam rozmawiać o pieniądzach i o tym, co jest dla Was ważne.",
+    "3": "Rozmowy płyną same. Partner pobudza Twój umysł, a Wy lubicie wymieniać się pomysłami i żartami.",
+    "4": "Bliskość tej osoby daje poczucie, że wreszcie jesteś u siebie. Macie szansę stworzyć spokojny dom.",
+    "5": "Śmiejecie się i flirtujecie. Lubicie być razem widziani.",
+    "6": "Partner angażuje się w Twoją codzienność, zdrowie i pracę. Łatwo o wspólne nawyki i pomoc w obowiązkach.",
+    "7": "Ta osoba przyciąga Twoją uwagę. Chcecie stałego związku i równego głosu.",
+    "8": "Szybko robi się głęboko: zaufanie, intymność, sekrety. Powierzchowność nie ma tu racji bytu.",
+    "9": "Partner poszerza Twoje horyzonty. Inspirujecie się w poglądach i ciągnie Was we wspólną podróż.",
+    "10": "Wspieracie swój rozwój i dodajecie sobie odwagi.",
+    "11": "Partner staje się Twoim przyjacielem i wspiera Twoje plany na przyszłość. Dobrze wpasowuje się w Twoje grono.",
+    "12": "Dużo zostaje niewypowiedziane. Drobne pretensje chowacie w sobie zamiast je powiedzieć."
+  },
+  "moon": {
+    "1": "Nastrój partnera czytasz z twarzy, zanim się odezwie.",
+    "2": "Przy partnerze czujesz się bezpiecznie. Jego nastrój wpływa na Twoje poczucie wartości i podejście do pieniędzy.",
+    "3": "Dogadujecie się intuicyjnie. Przy partnerze łatwo mówisz o codziennych sprawach i obawach.",
+    "4": "Przy sobie możecie odpuścić. Nie musicie udawać, że jesteście silniejsi, niż jesteście.",
+    "5": "Czułość miesza się z zabawą. Dotykacie się lekko, bez powagi.",
+    "6": "Nastrój partnera wpływa na Twój rytm dnia i samopoczucie. Gdy trzeba, potrafi się Tobą zaopiekować.",
+    "7": "Humor jednego od razu przenosi się na drugie. Potrzebujecie bliskości i wspólnych decyzji.",
+    "8": "Najgłębsze lęki i tęsknoty wychodzą, kiedy opadają pozory.",
+    "9": "Łączy Was emocjonalne podejście do świata. Wspólne podróże i rozmowy o życiu zbliżają Was.",
+    "10": "Wsparcie partnera daje Ci pewność w pracy i przy ludziach.",
+    "11": "Partner jest dla Ciebie jak przyjaciel z rodziny. Wspiera Twoje marzenia i dobrze czuje się wśród Twoich bliskich.",
+    "12": "Łatwo przejmujesz cudze zmęczenie. Pilnuj, żeby nie nosić jego stresu jak własnego."
+  },
+  "venus": {
+    "1": "Sympatia i przyciąganie od pierwszej chwili.",
+    "2": "Partner sprawia, że czujesz się doceniony. Macie podobne wartości i lubicie razem wydawać na przyjemności.",
+    "3": "Czułe słowa, miłe wiadomości i lekkie rozmowy. Partner uspokaja Twój umysł.",
+    "4": "Razem łatwo o spokój. Dajecie sobie miejsce, do którego chce się wracać.",
+    "5": "Randki nie wygasają z latami. Ciekawość siebie zostaje.",
+    "6": "Partner uprzyjemnia Ci codzienność. Wspólna praca i drobne gesty troski przychodzą naturalnie.",
+    "7": "Ostre kanty się wygładzają. Wspólne decyzje przychodzą łatwo.",
+    "8": "Pożądanie idzie w parze z potrzebą wyłączności i pełnego zaufania.",
+    "9": "Łączy Was ciekawość świata i miłość do podróży. Najmocniej przyciągacie się, gdy odkrywacie coś nowego.",
+    "10": "Przy ludziach dobrze razem wyglądacie. Macie wyczucie i takt.",
+    "11": "Partner jest dla Ciebie kimś więcej niż kochankiem: jest przyjacielem. Dobrze Wam razem w towarzystwie i przy wspólnych planach.",
+    "12": "Cicha czułość sam na sam trzyma Was mocniej niż wyznania na pokaz."
+  },
+  "mars": {
+    "1": "Iskra przeskakuje od razu. Jest pożądanie i walka o to, kto prowadzi.",
+    "2": "Partner pobudza Cię do zarabiania i bronienia swojej wartości. Uważajcie na kłótnie o pieniądze i impulsywne wydatki.",
+    "3": "Rozmowy są żywe, ale łatwo o ostry ton. Partner prowokuje Cię do obrony własnych poglądów.",
+    "4": "Razem szybko działacie, ale zmęczenie kończy się kłótnią.",
+    "5": "Śmiała namiętność. Nie czekacie, aż ktoś zrobi pierwszy krok.",
+    "6": "Partner mobilizuje Cię do działania i porządku w codzienności. Za dużo krytyki i pośpiechu rodzi stres.",
+    "7": "Otwarta kłótnia oczyszcza lepiej niż dni obrażania się w ciszy.",
+    "8": "Napięcie erotyczne bywa silne. Zazdrość i spory o pieniądze łatwo je psują.",
+    "9": "Partner wyrywa Cię ze strefy komfortu, ale spory o poglądy łatwo zamieniają się w kłótnie.",
+    "10": "Wspólne cele dają Wam napęd, dopóki nie zaczynacie walczyć o to, kto ma ostatnie słowo.",
+    "11": "Partner nakręca Twoje plany i życie towarzyskie. W grupie może rywalizować z Twoimi znajomymi.",
+    "12": "Zdławiona złość wraca ze zdwojoną siłą. Powiedz o żalu od razu, zanim zamieni się coś co Was przerośnie."
+  },
+  "lilith": {
+    "1": "Nieujarzmiona samoekspresja. Nie chcecie grać grzecznych ról.",
+    "2": "Partner uruchamia Twoje pragnienia i poczucie wartości. Sporem bywa kontrola nad pieniędzmi i posiadaniem.",
+    "3": "Rozmowy dotykają tego, co zakazane. Słowa potrafią uwodzić, ale też ranić i manipulować.",
+    "4": "Wzorce z domu rodzinnego wracają mocniej, niż chcecie. Prawda wychodzi sama.",
+    "5": "Flirtujecie wprost i chcecie namiętności bez zasad.",
+    "6": "Partner budzi w Tobie opór wobec rutyny i narzuconych zasad. Codzienność bywa naznaczona napięciem.",
+    "7": "Szybko widać, ile swobody naprawdę znosi Wasz związek.",
+    "8": "Zazdrość, tabu i przyciąganie bez hamulców. Wychodzi to, o czym się nie mówi.",
+    "9": "Partner podważa Twoje przekonania i uczy patrzeć szerzej. Łatwo o spór o wartości i światopogląd.",
+    "10": "Ludzie komentują Wasz styl. Uczycie się stać za sobą bez tłumaczenia się.",
+    "11": "Przyciąganie jest silne, ale zostaje poza grupą. Znajomi mogą nie rozumieć Waszej relacji.",
+    "12": "Ukryte pragnienia milczą za dnia. Wieczorem biorą górę."
+  }
+};
   const FALLBACK_SPHERE = {
-    2: 'poczucie własnej wartości, dotyk oraz rozmowy o wspólnym budżecie.',
-    3: 'wymianę zdań przy porannej kawie, wiadomości i spory o drobiazgi.',
-    6: 'wzajemną pomoc w tygodniu, podział obowiązków i troskę o ciało.',
-    9: 'plany dalekich podróży, światopogląd i odwagę wyjścia poza stare przyzwyczajenia.',
-    11: 'grono znajomych, przyjaźń oraz wspólne zamysły na kolejne lata.'
-  };
+  "2": "poczucie własnej wartości, dotyk i rozmowy o wspólnych pieniądzach.",
+  "3": "codzienne rozmowy, wiadomości i drobne spory.",
+  "6": "wzajemną pomoc, podział obowiązków i troskę o ciało.",
+  "9": "marzenia o podróżach, poglądy i odwagę wyjścia poza stare schematy.",
+  "11": "znajomych, przyjaźnie i wspólne plany na przyszłość."
+};
   const FALLBACK_ACT = {
-    sun: 'Wyraźnie oświetla', moon: 'Rozmiękcza i pogłębia', venus: 'Wnosi ciepło oraz urok w',
-    mars: 'Mocno rozpędza, choć czasem zaostrza', lilith: 'Zrywa pozory i sprawdza'
-  };
+  "sun": "Wyraźnie oświetla",
+  "moon": "Uspokaja i pogłębia",
+  "venus": "Zmiękcza i ociepla",
+  "mars": "Mocno rozpędza, choć czasem zaostrza",
+  "lilith": "Zrywa pozory i sprawdza"
+};
   const COMP_SATURN = {
-    Ogień: 'Saturn w tym żywiole utrzymuje trwałość wtedy, gdy duma ustępuje miejsca szacunkowi i odpuszczaniu drobnych starć.',
-    Ziemia: 'Wspólne zobowiązania, mieszkanie i finanse z każdym rokiem nabierają tu twardszego gruntu oraz spokoju.',
-    Powietrze: 'Więź trzyma się na jasnych umowach i rozmowie; chłód wkrada się wtedy, gdy omijacie konkrety.',
-    Woda: 'Dojrzałość uczuć domaga się nazywania lęków wprost, bo milczenie tylko nakręca nieufność.'
-  };
+  "Ogień": "Ta więź przetrwa, jeśli duma ustąpi miejsca szacunkowi. Nie każdą kłótnię trzeba wygrać.",
+  "Ziemia": "Wspólne zobowiązania z każdym rokiem stają się trwalsze i spokojniejsze.",
+  "Powietrze": "Trzymają Was jasne umowy i rozmowa. Chłód wchodzi, gdy unikacie konkretów.",
+  "Woda": "Dojrzałość wymaga nazywania lęków wprost. Milczenie tylko karmi nieufność."
+};
   const DISARM_12 = [
-    ['„Dobra, bez krzyku — powiedz krótko, o co dokładnie poszło.”', '„Nigdzie nie wychodzę. Zróbmy pięć minut przerwy i załatwmy to przy stole.”', '„Powiedz otwarcie, czego teraz potrzebujesz, bez grymasów i zgadywania.”', '„Zostawmy podniesiony ton na boku. Ustalmy, co zmieniamy od rana.”'],
-    ['„Nie musimy rozstrzygać tego przed snem. Wrócimy do sprawy jutro z czystą głową.”', '„Racja, zawaliłem tamten termin — zamknę tę sprawę jeszcze dziś wieczorem.”', '„Możesz na mnie liczyć, nawet gdy w jednej kwestii stoimy po przeciwnych stronach.”', '„Odłóżmy spór do rana, zamiast mielić to samo o pierwszej w nocy.”'],
-    ['„Chodźmy na kwadrans z domu, bo między ścianami tylko kręcimy się w miejscu.”', '„Nie szukam winnego. Powiedz po kolei, od którego słowa zaczęło uwierać.”', '„Każde z nas powie trzy zdania bez przerywania, zgoda?”', '„Złapmy dziesięć minut powietrza i wróćmy do tematu bez uszczypliwości.”'],
-    ['„Nie odwracam się plecami. Powiedz spokojnie, co Cię w tym tak ukłuło.”', '„Zostawmy ostre riposty — nie stoimy tu przeciwko sobie.”', '„Przesadziłem z tonem i nie chcę zostawiać Cię z tym ciężarem na noc.”', '„Pamiętam, jak bardzo Ci zależało. Wrócimy do tego jutro bez nerwów.”'],
-    ['„Widzę, ile wysiłku w to wkładasz. Sprawdźmy razem, gdzie nam się to rozjechało.”', '„Nie mówię tego przeciwko Tobie — chcę tylko domknąć tę jedną sprawę.”', '„Odkładam telefon i słucham. Co w tym tygodniu okazało się najtrudniejsze?”', '„Oboje chcemy spokoju w domu, więc załatwmy to między sobą bez unoszenia się dumą.”'],
-    ['„W tym jednym punkcie masz słuszność. Przejmuję tę rzecz i załatwię ją dziś.”', '„Nie wracajmy do potknięć sprzed miesiąca. Wybierzmy jeden konkret do poprawy od razu.”', '„Widzę, ile dźwigasz od poniedziałku — zakupy i przelewy biorę dziś w całości.”', '„Zamiast punktować stare błędy, zapiszmy trzy proste zasady na ten tydzień.”'],
-    ['„Wyszło za ostro, przepraszam. Pogadajmy tak, żeby żadne z nas nie musiało krzyczeć.”', '„Zatrzymajmy tę wymianę ciosów, zanim padnie o dwa zdania za dużo.”', '„Nie proszę o sztuczny uśmiech pod publikę — powiedz wprost, co Cię uwiera.”', '„Zacznijmy jeszcze raz, ciszej, i poszukajmy wyjścia uczciwego dla nas dwojga.”'],
-    ['„Powiem wprost, bez kluczenia i półsłówek, jak widzę tę sytuację.”', '„Nie uciekam od trudnego pytania i niczego przed Tobą nie chowam.”', '„Wiem, że wyłapujesz każdy fałsz, więc wykładam karty na stół od razu.”', '„Nie testujmy się milczeniem — zapytaj wprost, a usłyszysz całą prawdę.”'],
-    ['„Dajmy sobie godzinę na przewietrzenie głowy i wróćmy bez kazań.”', '„Nie stoję nad Tobą z zegarkiem — daj tylko znać, kiedy planujesz wrócić.”', '„Nie ma sensu psuć całego wieczoru wyścigiem o to, kto miał rację.”', '„Powiedz otwarcie, co Cię dusi w tym układzie, zamiast znikać bez uprzedzenia.”'],
-    ['„Doceniam Twój czas i pracę. Ustalmy jedną twardą zasadę, której pilnujemy wspólnie.”', '„Nie musisz ciągnąć wszystkiego sam — podzielmy te obowiązki uczciwie.”', '„Powiem krótko: zawiodłem w tej sprawie i naprawiam ją bez wymówek.”', '„Zostawmy domowe rachunki na dwadzieścia minut — reszta poczeka do rana.”'],
-    ['„Daję Ci pół godziny ciszy, a potem wrócimy do rozmowy bez presji.”', '„Nie wciskam Cię w żaden sztywny schemat — powiedz po swojemu, co przestało grać.”', '„Zejdźmy z tonu pretensji i ustalmy warunki wygodne dla nas obojga.”', '„Nikt nikomu nie pisze tu roli. Poszukajmy układu, w którym oddychamy swobodnie.”'],
-    ['„Nie naciskam i nie podnoszę tonu. Powiedz tylko, co przygniotło Cię najbardziej.”', '„Widzę, ile Cię to kosztowało — posiedźmy chwilę cicho, nie musisz tłumaczyć wszystkiego od razu.”', '„Traktuję to, co czujesz, zupełnie poważnie. Odpocznij chwilę, jestem tuż obok.”', '„Zatrzaskiwanie się w ciszy nie pomoże, ale też nie musimy naprawiać świata w pięć minut.”']
-  ];
+  [
+    "„Dobra, bez krzyku. Powiedz krótko, o co poszło.”",
+    "„Nigdzie nie idę. Zróbmy pięć minut przerwy i załatwmy to.”",
+    "„Powiedz wprost, czego teraz potrzebujesz. Bez zgadywania.”",
+    "„Przestańmy podnosić głos. Ustalmy, co zmieniamy od jutra.”"
+  ],
+  [
+    "„Nie musimy tego rozstrzygać dziś. Wrócimy do sprawy jutro, na spokojnie.”",
+    "„Masz rację, tego terminu nie dopilnowałem. Zamknę sprawę jeszcze dziś.”",
+    "„Możesz na mnie liczyć, nawet gdy w jednej sprawie się nie zgadzamy.”",
+    "„Odłóżmy spór do rana. Nie ma sensu mielić tego samego w środku nocy.”"
+  ],
+  [
+    "„Wyjdźmy na kwadrans na spacer. Tu tylko kręcimy się w kółko.”",
+    "„Nie szukam winnego. Powiedz po kolei, od jakiego słowa zrobiło się źle.”",
+    "„Każde powie trzy zdania i nikt nikomu nie przerywa. Zgoda?”",
+    "„Weźmy dziesięć minut przerwy i wróćmy do tematu bez złośliwości.”"
+  ],
+  [
+    "„Nie ucieknę. Powiedz spokojnie, co Cię tak zabolało.”",
+    "„Odpuśćmy riposty. Jesteśmy w tym razem, nie przeciwko sobie.”",
+    "„Przesadziłem z tonem i nie chcę zostawiać Cię z tym na noc.”",
+    "„Wiem, jak bardzo Ci na tym zależało. Wrócimy do tego jutro, bez nerwów.”"
+  ],
+  [
+    "„Widzę, ile wysiłku w to wkładasz. Sprawdźmy razem, w którym miejscu się rozjechaliśmy.”",
+    "„Nie mówię tego przeciwko Tobie. Chcę tylko zamknąć jedną sprawę.”",
+    "„Odkładam telefon i słucham. Co było w tym tygodniu najtrudniejsze?”",
+    "„Oboje chcemy spokoju. Załatwmy to między sobą, bez udowadniania, kto ma rację.”"
+  ],
+  [
+    "„W tym jednym masz rację. Biorę to na siebie i zrobię to dziś.”",
+    "„Nie wracajmy do potknięć sprzed miesiąca. Wybierzmy jedną rzecz do poprawy od razu.”",
+    "„Widzę, ile na Ciebie spadło. Dziś biorę to wszystko na siebie.”",
+    "„Zamiast punktować stare błędy, ustalmy trzy proste zasady na ten tydzień.”"
+  ],
+  [
+    "„Wyszło za ostro, przepraszam. Pogadajmy tak, żeby żadne z nas nie musiało krzyczeć.”",
+    "„Stop. Zanim powiemy o dwa zdania za dużo.”",
+    "„Nie proszę o uśmiech dla zasady. Powiedz wprost, co Cię uwiera.”",
+    "„Zacznijmy jeszcze raz, ciszej. Poszukajmy rozwiązania uczciwego dla nas obojga.”"
+  ],
+  [
+    "„Powiem wprost, bez kluczenia, jak to widzę.”",
+    "„Nie uciekam od trudnego pytania i niczego przed Tobą nie ukrywam.”",
+    "„Wiem, że wyczuwasz każdy fałsz, więc od razu mówię, jak jest.”",
+    "„Nie testujmy się milczeniem. Zapytaj wprost, usłyszysz całą prawdę.”"
+  ],
+  [
+    "„Weź godzinę, żeby ochłonąć. Wrócimy do tego bez kazań.”",
+    "„Nie pilnuję Cię z zegarkiem. Daj tylko znać, kiedy wrócisz.”",
+    "„Nie psujmy całego wieczoru walką o to, kto miał rację.”",
+    "„Powiedz wprost, co Cię w tym dusi, zamiast znikać bez słowa.”"
+  ],
+  [
+    "„Doceniam Twoją pracę i czas. Ustalmy jedną twardą zasadę i trzymajmy się jej oboje.”",
+    "„Nie musisz wszystkiego dźwigać sam. Podzielmy obowiązki uczciwie.”",
+    "„Powiem krótko: zawiodłem w tej sprawie i naprawiam to bez wymówek.”",
+    "„Odłóżmy obowiązki na dwadzieścia minut. Reszta poczeka do rana.”"
+  ],
+  [
+    "„Daję Ci pół godziny ciszy. Potem wrócimy do rozmowy, bez presji.”",
+    "„Nie wciskam Cię w żaden schemat. Powiedz po swojemu, co przestało działać.”",
+    "„Odpuśćmy pretensje. Ustalmy warunki dobre dla nas obojga.”",
+    "„Nikt nikomu nie narzuca ról. Znajdźmy układ, w którym obojgu jest swobodnie.”"
+  ],
+  [
+    "„Nie naciskam i nie podnoszę głosu. Powiedz tylko, co Cię przytłoczyło najbardziej.”",
+    "„Widzę, ile Cię to kosztowało. Posiedźmy chwilę w ciszy, nie musisz tłumaczyć wszystkiego od razu.”",
+    "„To, co czujesz, traktuję poważnie. Odpocznij, jestem obok.”",
+    "„Zamykanie się w ciszy nie pomoże, ale nie musimy też naprawiać wszystkiego w pięć minut.”"
+  ]
+];
   const DISARM = { Ogień: DISARM_12[0].slice(0, 3), Ziemia: DISARM_12[1].slice(0, 3), Powietrze: DISARM_12[2].slice(0, 3), Woda: DISARM_12[3].slice(0, 3) };
   const TRIGGERS_12 = [
-    ['Obrażanie się bez wyjaśnienia zamiast otwartego zdania.', 'Hamowanie każdego ruchu i duszenie zapału już na progu.', 'Wyciąganie starych win w środku zwykłej wymiany zdań.', 'Przerywanie wpół słowa z kpiącym uśmiechem.'],
-    ['Poganianie nerwowo po nocy i groźby rzucane tuż przy wyjściu.', 'Niedotrzymywanie drobnych umów i lekka ręka do wspólnych pieniędzy.', 'Wywracanie ustalonego planu w ostatniej chwili.', 'Śmiech z potrzeby spokoju i przewidywalnego wieczoru.'],
-    ['Zaglądanie przez ramię w każdą wiadomość na ekranie.', 'Kamienna powaga bez cienia luzu i dystansu.', 'Rozliczanie co do minuty z każdej nieobecności.', 'Wchodzenie w zdanie, zanim wybrzmi pierwsza myśl.'],
-    ['Krzyk w zwykłym domowym zmęczeniu.', 'Rzucanie groźby odejścia w pierwszym odruchu złości.', 'Lekceważenie troski o dom i najbliższych.', 'Karanie chłodem i brakiem dotyku przez kilka dni.'],
-    ['Kwestionowanie decyzji przy obcych lub znajomych.', 'Prychanie z wyższością i przeoczanie włożonego wysiłku.', 'Stawianie za wzór innych ludzi w krytycznym momencie.', 'Chłodna obojętność wobec sukcesu, który miał cieszyć oboje.'],
-    ['Notoryczne spóźnienia bez jednego sygnału.', 'Gładkie obietnice składane bez planu na wykonanie.', 'Zostawianie rozgrzebanych spraw w połowie roboty.', 'Chaos we wspólnych terminach i lekceważenie ustaleń.'],
-    ['Kłótnia na pełny regulator, trzaskanie drzwiami i brak ogłady.', 'Stawianie przed faktem dokonanym bez pytania o zdanie.', 'Kąśliwe uwagi rzucane w towarzystwie.', 'Zamykanie dyskusji wyższościowym wzruszeniem ramion.'],
-    ['Kręcenie i niedopowiedzenia w błahych sprawach.', 'Głupie aluzje o lojalności przy wspólnym stole.', 'Zbywanie ważnych pytań gładkim frazesem.', 'Przyklejony uśmiech pod publikę, gdy w środku wrze.'],
-    ['Przesłuchania przy drzwiach o dokładną porę powrotu.', 'Czepianie się pojedynczego słowa zamiast sensu rozmowy.', 'Zrzędzenie przed każdym wyjazdem i zmianą otoczenia.', 'Zamykanie związku w sztywnych zasadach.'],
-    ['Łamanie wspólnie zatwierdzonych zasad.', 'Głośny teatr emocji zamiast trzeźwej propozycji.', 'Podcinanie autorytetu w sprawach pracy i finansów.', 'Wracanie do dawnych długów przy świeżym problemie.'],
-    ['Zazdrosne zakazy i próba przypięcia do jednego miejsca.', 'Szantaż winą zamiast krótkiego komunikatu.', 'Wymuszanie zwierzeń na siłę.', 'Cenzurowanie grona znajomych i prywatnych wyjść.'],
-    ['Zimny cynizm w chwili osłabienia.', 'Szydzenie z przeczuć i lęków bliskiej osoby.', 'Nacisk na wielkie deklaracje przy skrajnym wyczerpaniu.', 'Wypominanie każdej słabości bez odrobiny czułości.']
-  ];
+  [
+    "Focha bez wyjaśnienia, zamiast powiedzieć wprost, o co chodzi.",
+    "Hamowanie każdego pomysłu i gaszenie zapału na starcie.",
+    "Wyciąganie starych win w środku zwykłej rozmowy.",
+    "Przerywanie w pół słowa z kpiącym uśmiechem."
+  ],
+  [
+    "Poganianie i ultimatum w ostatniej chwili.",
+    "Łamanie drobnych umów i beztroska ze wspólnymi pieniędzmi.",
+    "Zmiana ustalonego planu w ostatniej chwili.",
+    "Śmiech z potrzeby spokoju i przewidywalności."
+  ],
+  [
+    "Zaglądanie przez ramię w każdą wiadomość.",
+    "Sztywna powaga, bez luzu i dystansu.",
+    "Rozliczanie z każdej minuty nieobecności.",
+    "Wchodzenie w słowo, zanim druga osoba skończy myśl."
+  ],
+  [
+    "Krzyk na kogoś, kto jest po prostu zmęczony.",
+    "Groźba odejścia rzucona w pierwszej złości.",
+    "Lekceważenie troski o bliskich.",
+    "Karanie chłodem i brakiem dotyku przez kilka dni."
+  ],
+  [
+    "Podważanie decyzji przy innych ludziach.",
+    "Prychanie z wyższością i niezauważanie włożonego wysiłku.",
+    "Stawianie za wzór innych ludzi w trudnej chwili.",
+    "Obojętność wobec sukcesu, który miał cieszyć Was oboje."
+  ],
+  [
+    "Ciągłe spóźnienia bez jednego sygnału.",
+    "Piękne obietnice bez planu, jak je spełnić.",
+    "Zostawianie spraw w połowie.",
+    "Bałagan we wspólnych terminach i lekceważenie ustaleń."
+  ],
+  [
+    "Krzyk, trzaskanie drzwiami i brak kultury w sporze.",
+    "Stawianie przed faktem dokonanym, bez pytania o zdanie.",
+    "Złośliwe uwagi rzucane przy ludziach.",
+    "Kończenie rozmowy wzruszeniem ramion."
+  ],
+  [
+    "Kręcenie i niedopowiedzenia nawet w drobnych sprawach.",
+    "Aluzje o lojalności rzucone przy innych.",
+    "Zbywanie ważnych pytań ogólnikiem.",
+    "Uśmiech na pokaz, gdy w środku się gotuje."
+  ],
+  [
+    "Przesłuchania o dokładną godzinę powrotu.",
+    "Czepianie się jednego słowa zamiast sensu rozmowy.",
+    "Narzekanie przed każdym wyjazdem i zmianą planów.",
+    "Zamykanie związku w sztywnych zasadach."
+  ],
+  [
+    "Łamanie wspólnie ustalonych zasad.",
+    "Teatr emocji zamiast rzeczowej propozycji.",
+    "Podważanie autorytetu w sprawach pracy i pieniędzy.",
+    "Wracanie do dawnych długów przy nowym problemie."
+  ],
+  [
+    "Zazdrosne zakazy i próby przypięcia do jednego miejsca.",
+    "Wpędzanie w poczucie winy zamiast powiedzenia wprost, o co chodzi.",
+    "Wymuszanie zwierzeń na siłę.",
+    "Kontrolowanie znajomych i prywatnych wyjść."
+  ],
+  [
+    "Zimny cynizm, gdy ktoś jest osłabiony.",
+    "Wyśmiewanie przeczuć i lęków bliskiej osoby.",
+    "Żądanie wielkich deklaracji od kogoś, kto jest wyczerpany.",
+    "Wypominanie każdej słabości bez odrobiny czułości."
+  ]
+];
   const TRIGGERS = { Ogień: TRIGGERS_12[0].slice(0, 3), Ziemia: TRIGGERS_12[1].slice(0, 3), Powietrze: TRIGGERS_12[2].slice(0, 3), Woda: TRIGGERS_12[3].slice(0, 3) };
   function getConflictScripts(pos, shiftMoon, shiftMars) {
     const mArr = DISARM_12[pos.moon.idx] || DISARM_12[0];
@@ -629,19 +807,19 @@
     };
   }
   const RITUALS = [
-    'Niespodziewany wyjazd za miasto albo kolacja w nieznanej dzielnicy jeszcze przed powrotem do mieszkania.',
-    'Wieczór bez patrzenia na zegarek: telefony w drugim pokoju, ciepłe światło przy łóżku, wytrawne wino i niespieszny dotyk.',
-    'Nocna rozmowa przy stoliku w rogu lokalu o sprawach, na które w tygodniu zabrakło czasu.',
-    'Zasłonięte okna, wspólna kuchnia bez przepisu, ulubiona płyta w tle i spokój tylko dla dwojga.',
-    'Wyjście bez pretekstu w dobrze skrojonym ubraniu, uważny wzrok przez stół i zero patrzenia w ekran aż do rachunku.',
-    'Przejęcie jednego znienawidzonego obowiązku partnera i długi poranek w pościeli bez budzika.',
-    'Półmrok widowni, jazz na żywo albo kameralny spektakl, a potem spacer w ciszy z telefonem głęboko w kieszeni.',
-    'Szczera rozmowa przy zgaszonym świetle, bez telefonu w dłoni.',
-    'Sobota w obcym mieście bez mapy i listy muzeów — tylko boczne ulice i przypadkowa kawiarnia.',
-    'Godzina bez żadnych rozpraszaczy poświęcona jednemu konkretnemu planowi na najbliższy rok.',
-    'Niespodziewany wypad w środku tygodnia, ogłoszony dopiero przy drzwiach z kluczykami w ręku.',
-    'Płyta w tle i zero zbędnych słów: sama fizyczna obecność koi wtedy lepiej niż najdłuższy wykład.'
-  ];
+  "Spontaniczny wyjazd za miasto albo kolacja w miejscu, w którym jeszcze nie byliście.",
+  "Wieczór bez zegarka: telefony w innym pokoju, ciepłe światło i niespieszny dotyk.",
+  "Długa rozmowa w kawiarni o rzeczach, na które w tygodniu zabrakło czasu.",
+  "Wspólne gotowanie bez przepisu, ulubiona muzyka w tle i spokój tylko dla Was.",
+  "Wyjście bez okazji, tylko we dwoje. Patrzycie na siebie, nie w ekran.",
+  "Przejęcie jednego znienawidzonego obowiązku partnera i poranek bez budzika.",
+  "Koncert albo spektakl, a potem spacer w ciszy z telefonem w kieszeni.",
+  "Szczera rozmowa przy zgaszonym świetle, bez telefonu w dłoni.",
+  "Sobota w obcym mieście bez mapy i listy zabytków. Tylko boczne ulice i przypadkowa kawiarnia.",
+  "Godzina bez rozpraszaczy na jeden konkretny plan na najbliższy rok.",
+  "Niespodziewany wypad w środku tygodnia, ogłoszony dopiero przy drzwiach.",
+  "Muzyka w tle i zero zbędnych słów. Sama bliskość koi lepiej niż najdłuższa rozmowa."
+];
   function getSaturnMilestones(score, satA, satB, karmaHits) {
     const kTxt = karmaHits === 0 ? 'bez ścisłych kontaktów z Węzłami' : (karmaHits === 1 ? 'z jednym ścisłym kontaktem z Węzłem' : `z ${karmaHits} kontaktami z Węzłami`);
     const satTxt = satA === satB ? `Saturn dzielący ten sam znak (${satA})` : `para Saturnów (${satA} i ${satB})`;
@@ -908,42 +1086,42 @@
   }
 
   const LIFE_MONEY_PROSE = {
-    'Ogień+Ogień': (p) => `${p.bothCap} płacicie chętnie za przeżycie i dobry stół, a arkusze z wydatkami szybko Was nużą. Osobne kieszonkowe przy jednym wspólnym rachunku na dom ucina tarcia przy kasie.`,
-    'Ziemia+Ziemia': () => `Spokój budują tu konkretna rezerwa, porządna rzecz na lata i brak długów na karcie. Kiedy fundusz awaryjny jest pełny, zostawcie też osobną pulę na przyjemności bez skrupulatnego przeliczania.`,
-    'Powietrze+Powietrze': () => `Środki krążą u Was między biletami, książkami i nagłymi wyjazdami. Jedna krótka rozmowa na początku miesiąca porządkuje wspólny cel lepiej niż śledzenie każdego paragonu.`,
-    'Woda+Woda': () => `Stan konta natychmiast odbija się na atmosferze w domu, dlatego niepewność finansowa potrafi zepsuć cały wieczór. Automatyczny przelew na bezpieczną rezerwę daje Wam lekkość na co dzień.`,
-    'Ogień+Powietrze': (p) => `${p.cap(p.lead.nom)} podejmuje decyzję zakupową w mgnieniu oka, a ${p.follow.nom} dopisuje kolejne wyjścia i podróże. Własne pule obok wspólnego konta na opłaty chronią przed nerwowością pod koniec miesiąca.`,
-    'Ogień+Woda': (p) => `${p.cap(p.lead.nom)} stawia na rozmach i gest, podczas gdy ${p.follow.nom} najpierw pilnuje dachu nad głową. Jasny podział między rezerwą a budżetem na przyjemności gasi lęk o jutro.`,
-    'Ogień+Ziemia': (p) => `${p.cap(p.lead.nom)} wybiera sercem i impulsem, kiedy ${p.follow.nom} sprawdza koszty utrzymania na pięć lat do przodu. Stała rata na mieszkanie i osobna kwota na spontaniczność godzą oba podejścia.`,
-    'Powietrze+Woda': (p) => `Dla ${p.lead.gen} pieniądze oznaczają ruch i wolny wybór, a dla ${p.follow.gen} spokojną noc bez zmartwień. Gdy rachunki schodzą pierwszego dnia miesiąca, znika podejrzliwość przy drobnych wydatkach.`,
-    'Powietrze+Ziemia': (p) => `${p.cap(p.lead.nom)} traktuje portfel swobodnie i płaci za wygodę, a ${p.follow.nom} pilnuje terminów i zapasu gotówki. Ustalona kwota progowa, od której pytacie się o zdanie, utrzymuje zaufanie.`,
-    'Woda+Ziemia': (p) => `${p.bothCap} szanujecie stabilny grunt i rzadko ulegacie chwilowym pokusom. Pilnujcie tylko, by ostrożność nie zamieniła randek w ciągłe odkładanie radości na później.`
+    'Ogień+Ogień': (p) => `${p.bothCap} chętnie wydajecie na przeżycia i nie lubicie rozliczać każdej złotówki. Własny budżet na swoje potrzeby i jedno wspólne konto na stałe wydatki ucinają kłótnie o pieniądze.`,
+    'Ziemia+Ziemia': () => `Spokój dają Wam rezerwa, solidne rzeczy na lata i brak długów. Gdy poduszka finansowa jest pełna, odłóżcie pulę na przyjemności i nie liczcie jej co do grosza.`,
+    'Powietrze+Powietrze': () => `Pieniądze idą u Was na bilety, książki i spontaniczne wyjazdy. Krótka rozmowa na początku miesiąca o wspólnym celu działa lepiej niż pilnowanie każdego paragonu.`,
+    'Woda+Woda': () => `Stan konta od razu wpływa na Wasz nastrój, a niepewność finansowa potrafi zepsuć cały wieczór. Regularne odkładanie daje Wam spokój na co dzień.`,
+    'Ogień+Powietrze': (p) => `${p.cap(p.lead.nom)} kupuje szybko, pod wpływem chwili, a ${p.follow.nom} dokłada kolejne wyjścia i wyjazdy. Osobne pule obok wspólnego konta na stałe opłaty chronią przed nerwami pod koniec miesiąca.`,
+    'Ogień+Woda': (p) => `${p.cap(p.lead.nom)} lubi rozmach i gest, a ${p.follow.nom} najpierw chce czuć się bezpiecznie. Jasny podział na rezerwę i pieniądze na przyjemności uspokaja lęk o jutro.`,
+    'Ogień+Ziemia': (p) => `${p.cap(p.lead.nom)} wydaje z serca i z impulsu, a ${p.follow.nom} liczy koszty na pięć lat do przodu. Stała kwota na mieszkanie i osobna na spontaniczność godzą oba podejścia.`,
+    'Powietrze+Woda': (p) => `Dla ${p.lead.gen} pieniądze oznaczają swobodę wyboru, a dla ${p.follow.gen} spokojny sen. Gdy opłaty są załatwione na początku miesiąca, znika niepewność przy drobnych wydatkach.`,
+    'Powietrze+Ziemia': (p) => `${p.cap(p.lead.nom)} wydaje swobodnie i płaci za wygodę, a ${p.follow.nom} pilnuje terminów i oszczędności. Ustalcie kwotę, od której pytacie się nawzajem o zdanie. To buduje zaufanie.`,
+    'Woda+Ziemia': (p) => `${p.bothCap} cenicie stabilność i rzadko ulegacie chwilowym pokusom. Uważajcie tylko, żeby ostrożność nie zamieniła się w ciągłe odkładanie radości na potem.`
   };
 
   const LIFE_HOME_PROSE = {
-    'Ogień+Ogień': () => `W czterech ścianach temperatura podnosi się błyskawicznie, ale równie szybko rozbraja ją wspólny śmiech. Po pracy lepiej robi Wam ruch na mieście niż krążenie bez celu po pokoju.`,
-    'Ziemia+Ziemia': () => `Mieszkanie stanowi solidną twierdzę: ciepły stół, cisza w nocy i znajomy ład. Wychodźcie czasem między ludzi, zanim wygoda zamknie Was w zbyt ciasnym kręgu przyzwyczajeń.`,
-    'Powietrze+Powietrze': () => `Lubicie otwarte okna, gości przy stole i długie dyskusje po północy. Zarezerwujcie choć jeden wieczór bez telefonów i obcych twarzy, żeby naprawdę usłyszeć siebie nawzajem.`,
-    'Woda+Woda': () => `Każde z Was czyta nastrój od progu, zanim jeszcze padnie pierwsze zdanie. Mówcie od razu otwarcie, czy potrzebujecie objęć, czy kwadransa samotności w drugim pokoju.`,
-    'Ogień+Powietrze': (p) => `${p.cap(p.lead.nom)} wnosi energię do działania, a ${p.follow.nom} zasypuje pokój dziesięcioma pomysłami naraz. W dni dużego zmęczenia pół godziny osobno chroni przed niepotrzebnym ukłuciem.`,
-    'Ogień+Woda': (p) => `${p.cap(p.lead.nom)} zrzuca napięcie w ruchu i mocnym słowie, gdy ${p.follow.nom} potrzebuje łagodnego wejścia po całym dniu. Krótki oddech po powrocie z pracy ocala niejeden wieczór.`,
-    'Ogień+Ziemia': (p) => `${p.cap(p.lead.nom)} dusi się przy identycznych wieczorach z rzędu, natomiast ${p.follow.nom} odpoczywa przy porządku i spokojnym planie. Uszanowanie tego podziału sprawia, że wspólne wyjścia smakują dwa razy mocniej.`,
-    'Powietrze+Woda': (p) => `Już od drzwi ${p.lead.nom} relacjonuje pół dnia, podczas gdy ${p.follow.nom} musi najpierw zrzucić miejski hałas. Chwila na szklankę wody i przebranie otwiera później dobrą rozmowę.`,
-    'Powietrze+Ziemia': (p) => `${p.cap(p.lead.nom)} przekłada plany i wpuszcza świeży zamęt, a ${p.follow.nom} łapie spokój dopiero przy czystym stole w kuchni. Odmienny rytm weekendu służy Wam dopóty, dopóki nikt nie narzuca swojego tempa siłą.`,
-    'Woda+Ziemia': (p) => `${p.bothCap} strzeżecie prywatności przed światem i tworzycie ciche zaplecze. Uważajcie jedynie, by niewypowiedziany żal nie narastał wieczorami w ciszy.`
+    'Ogień+Ogień': () => `Napięcie rośnie u Was błyskawicznie, ale wspólny śmiech szybko je rozbraja. Po pracy lepiej robi Wam ruch na mieście niż kiszenie się w mieszkaniu.`,
+    'Ziemia+Ziemia': () => `Dom to Wasza twierdza: ład, cisza i wspólne rytuały. Wychodźcie czasem do ludzi, zanim wygoda zamknie Was w wąskim kręgu przyzwyczajeń.`,
+    'Powietrze+Powietrze': () => `Lubicie otwarte drzwi, gości i długie rozmowy po północy. Zarezerwujcie jeden wieczór bez telefonów i innych ludzi, żeby naprawdę usłyszeć siebie nawzajem.`,
+    'Woda+Woda': () => `Każde z Was wyczuwa nastrój od progu, zanim padnie jakiekolwiek słowo. Mówcie wprost, czy potrzebujecie przytulenia, czy kwadransa w samotności.`,
+    'Ogień+Powietrze': (p) => `${p.cap(p.lead.nom)} wnosi energię do działania, a ${p.follow.nom} zasypuje rozmowę dziesięcioma pomysłami naraz. W dni dużego zmęczenia pół godziny osobno chroni przed niepotrzebną kłótnią.`,
+    'Ogień+Woda': (p) => `${p.cap(p.lead.nom)} rozładowuje napięcie ruchem i mocnym słowem, a ${p.follow.nom} po całym dniu potrzebuje łagodnego wejścia. Krótki oddech po powrocie ratuje niejeden wieczór.`,
+    'Ogień+Ziemia': (p) => `${p.cap(p.lead.nom)} dusi się przy takich samych wieczorach, a ${p.follow.nom} odpoczywa przy ładzie i spokojnym planie. Gdy szanujecie te różnice, wspólne wyjścia smakują podwójnie.`,
+    'Powietrze+Woda': (p) => `Od progu ${p.lead.nom} opowiada o całym dniu, a ${p.follow.nom} najpierw musi zrzucić miejski hałas. Chwila ciszy po powrocie otwiera później dobrą rozmowę.`,
+    'Powietrze+Ziemia': (p) => `${p.cap(p.lead.nom)} zmienia plany i wnosi zamęt, a ${p.follow.nom} uspokaja się dopiero w porządku. Różny rytm weekendu służy Wam, dopóki nikt nie narzuca swojego tempa.`,
+    'Woda+Ziemia': (p) => `${p.bothCap} chronicie prywatność i tworzycie ciche zaplecze. Uważajcie tylko, żeby niewypowiedziany żal nie narastał wieczorami w ciszy.`
   };
 
   const LIFE_WORK_PROSE = {
-    'Ogień+Ogień': (p) => `${p.bothCap} rzucacie się na wyzwanie od pierwszej minuty, łatwo jednak zacząć rywalizować o kierownicę. Gdy jedno bierze strategię, a drugie tempo wykonania, robota pali się w rękach.`,
-    'Ziemia+Ziemia': () => `Pracujecie równo, rzetelnie i bez fuszerki od szkicu aż po finał. Pozwalajcie sobie raz na jakiś czas na odważniejszy skok, by ostrożność nie zamroziła najlepszej okazji.`,
-    'Powietrze+Powietrze': () => `Macie mnóstwo trafnych pomysłów i szybkich rozwiązań. Największy zysk dają trzy twarde terminy zapisane na papierze, żeby błyskotliwe pomysły wyszły poza etap rozmów.`,
-    'Woda+Woda': () => `Świetnie sprawdzacie się tam, gdzie liczy się wyczucie ludzi i sens zadania, za to bezduszna gonitwa za słupkami wyczerpuje szybko. Jasny podział ról zdejmuje poczucie krzywdy, kto dźwiga więcej.`,
-    'Ogień+Powietrze': (p) => `${p.cap(p.lead.nom)} daje odważny impuls startowy, a ${p.follow.nom} otwiera kontakty i podsuwa świeże warianty. Żeby zapał nie wyparował w połowie drogi, w każdy piątek sprawdzajcie jeden dowieziony efekt.`,
-    'Ogień+Woda': (p) => `${p.cap(p.lead.nom)} idzie naprzód bez wahania, gdy ${p.follow.nom} bezbłędnie wyczuwa ukryte zamiary ludzi. Spokojna narada bez unoszenia głosu zamienia ten kontrast w bardzo skuteczny tandem.`,
-    'Ogień+Ziemia': (p) => `${p.cap(p.lead.nom)} otwiera nowe możliwości i przyspiesza decyzje, a ${p.follow.nom} spina budżet, umowy i kalendarz. Dopóki szanujecie wzajemne kompetencje, żadne z Was nie ciągnie wozu w pojedynkę.`,
-    'Powietrze+Woda': (p) => `${p.cap(p.lead.nom)} układa argumenty i negocjuje z ludźmi, podczas gdy ${p.follow.nom} wychwytuje niuanse oraz nastroje po drugiej stronie stołu. Twardy termin oddania zadań chroni przed rozmyciem odpowiedzialności.`,
-    'Powietrze+Ziemia': (p) => `${p.cap(p.lead.nom)} wyszukuje nowe ścieżki i sojuszników, a ${p.follow.nom} stawia solidny fundament i dopina szczegóły. Krótka odprawa raz w tygodniu trzyma kurs równo.`,
-    'Woda+Ziemia': () => `Budujecie po cichu, cierpliwie i z dbałością o jakość, bez zbędnego rozgłosu. Pamiętajcie docenić zamknięty etap, zanim weźmiecie na barki kolejne wielkie zadanie.`
+    'Ogień+Ogień': (p) => `${p.bothCap} rzucacie się na wyzwania od pierwszej minuty, ale łatwo zacząć rywalizować o to, kto prowadzi. Gdy jedno bierze strategię, a drugie wykonanie, praca idzie błyskawicznie.`,
+    'Ziemia+Ziemia': () => `Pracujecie równo, rzetelnie i bez fuszerki. Raz na jakiś czas pozwólcie sobie na odważniejszy krok, żeby ostrożność nie zamroziła dobrej okazji.`,
+    'Powietrze+Powietrze': () => `Macie mnóstwo trafnych pomysłów i szybkich rozwiązań. Trzy twarde terminy zapisane na papierze sprawią, że pomysły wyjdą poza etap rozmów.`,
+    'Woda+Woda': () => `Świetnie sprawdzacie się tam, gdzie liczy się wyczucie ludzi i sens zadania. Bezduszna gonitwa za wynikami szybko Was wyczerpuje. Jasny podział ról zdejmuje poczucie, że jedno dźwiga więcej.`,
+    'Ogień+Powietrze': (p) => `${p.cap(p.lead.nom)} daje odważny impuls na start, a ${p.follow.nom} otwiera kontakty i podsuwa świeże rozwiązania. Żeby zapał nie wygasł w połowie, w piątek sprawdzajcie jeden zrobiony efekt.`,
+    'Ogień+Woda': (p) => `${p.cap(p.lead.nom)} idzie naprzód bez wahania, a ${p.follow.nom} trafnie wyczuwa prawdziwe intencje ludzi. Spokojna narada bez podnoszenia głosu zamienia ten kontrast w skuteczny tandem.`,
+    'Ogień+Ziemia': (p) => `${p.cap(p.lead.nom)} otwiera nowe możliwości i przyspiesza decyzje, a ${p.follow.nom} pilnuje budżetu, umów i terminów. Dopóki szanujecie swoje kompetencje, żadne z Was nie ciągnie wozu samo.`,
+    'Powietrze+Woda': (p) => `${p.cap(p.lead.nom)} układa argumenty i negocjuje, a ${p.follow.nom} wychwytuje niuanse i nastroje po drugiej stronie. Twardy termin dla każdego zadania chroni przed rozmyciem odpowiedzialności.`,
+    'Powietrze+Ziemia': (p) => `${p.cap(p.lead.nom)} szuka nowych dróg i sojuszników, a ${p.follow.nom} buduje fundament i dopina szczegóły. Krótka odprawa raz w tygodniu trzyma Was na kursie.`,
+    'Woda+Ziemia': () => `Budujecie po cichu, cierpliwie i dbacie o jakość, bez zbędnego rozgłosu. Doceńcie zamknięty etap, zanim weźmiecie na siebie kolejne duże zadanie.`
   };
 
   function buildLifeDomains(d, dos, houseHits) {
@@ -1014,129 +1192,129 @@
 (function () {
   'use strict';
   const NODE_AXES_12 = [
-  {
-    "northSign": "Baran",
-    "southSign": "Waga",
-    "southTrap": "Wycofywanie własnego zdania pod pretekstem zgody, aż pod spodem narasta ciche zgorzknienie.",
-    "northGrowth": "Nazwanie własnej potrzeby wprost tu i teraz, zanim zdecyduje za Ciebie przypadek."
-  },
-  {
-    "northSign": "Byk",
-    "southSign": "Skorpion",
-    "southTrap": "Wietrzenie podstępu pod każdym zdaniem i sprawdzanie wierności przez napięcie.",
-    "northGrowth": "Trzymanie się faktów, ciepły dotyk i zwykły dzień bez ciągłego egzaminowania partnera."
-  },
-  {
-    "northSign": "Bliźnięta",
-    "southSign": "Strzelec",
-    "southTrap": "Rzucanie gotowych kazań zamiast sprawdzenia, jak partner naprawdę widzi sprawę.",
-    "northGrowth": "Uważność w żywej rozmowie i krótkie pytania zadawane bez poczucia wyższości."
-  },
-  {
-    "northSign": "Rak",
-    "southSign": "Koziorożec",
-    "southTrap": "Zamykanie serca w chłodnym grafiku obowiązków, gdzie na czułość nigdy nie starcza czasu.",
-    "northGrowth": "Okazanie miękkości przy stole i proszenie o bliskość w zwykły, zmęczony wieczór."
-  },
-  {
-    "northSign": "Lew",
-    "southSign": "Wodnik",
-    "southTrap": "Chowanie się za chłodnym dystansem towarzystwa, kiedy trzeba okazać serce jednej bliskiej osobie.",
-    "northGrowth": "Odwaga własnego wyboru, szczodrego gestu i otwartej dumy z tego, co budujecie."
-  },
-  {
-    "northSign": "Panna",
-    "southSign": "Ryby",
-    "southTrap": "Odwracanie wzroku od drobnych długów i obietnic z nadzieją, że chaos rozwieje się sam.",
-    "northGrowth": "Uczciwy podział spraw na jutro i realne odciążenie partnera zamiast mglistych deklaracji."
-  },
-  {
-    "northSign": "Waga",
-    "southSign": "Baran",
-    "southTrap": "Działanie na własną rękę i traktowanie różnicy zdań za zamach na swobodę.",
-    "northGrowth": "Umiejętność dogadywania się i liczenia ze zdaniem partnera."
-  },
-  {
-    "northSign": "Skorpion",
-    "southSign": "Byk",
-    "southTrap": "Kurczowe pilnowanie starego układu rzeczy, nawet gdy więź dawno domaga się prawdy.",
-    "northGrowth": "Głębokie zaufanie bez muru obronnego, w którym nawet twarde wyznanie umacnia lojalność."
-  },
-  {
-    "northSign": "Strzelec",
-    "southSign": "Bliźnięta",
-    "southTrap": "Rozbijanie uwagi na dziesięć drobnych wątków bez domknięcia jednej ważnej decyzji.",
-    "northGrowth": "Wspólne planowanie na rok do przodu zamiast sporów o drobiazgi."
-  },
-  {
-    "northSign": "Koziorożec",
-    "southSign": "Rak",
-    "southTrap": "Czekanie na bezsłowną opiekę zamiast wzięcia odpowiedzialności za własne granice.",
-    "northGrowth": "Jasne reguły, dotrzymane słowo i oparcie odporne na chwilowe skoki nastroju."
-  },
-  {
-    "northSign": "Wodnik",
-    "southSign": "Lew",
-    "southTrap": "Ciągłe dopominanie się o oklaski i branie odmiennego gustu za osobisty przytyk.",
-    "northGrowth": "Równa przyjaźń i szacunek dla prywatnej przestrzeni każdego z Was."
-  },
-  {
-    "northSign": "Ryby",
-    "southSign": "Panna",
-    "southTrap": "Wytykanie każdej drobnej skazy zamiast dostrzeżenia ludzkiego zmęczenia pod spodem.",
-    "northGrowth": "Ciepła wyrozumiałość, odpuszczenie nadmiernej kontroli i wiara w dobrą wolę partnera."
-  }
-];
+    {
+      "northSign": "Baran",
+      "southSign": "Waga",
+      "southTrap": "Przemilcza własne zdanie, żeby nie psuć nastroju. Potem wraca z żalem nagromadzonym przez wiele tygodni.",
+      "northGrowth": "Uczy się mówić „nie chcę” od razu, zanim zmęczenie zamieni uprzejmość w urazę."
+    },
+    {
+      "northSign": "Byk",
+      "southSign": "Skorpion",
+      "southTrap": "Podejrzewa niewierność z byle powodu i po cichu sprawdza partnera.",
+      "northGrowth": "Odzyskuje spokój przy faktach, czułym dotyku i wspólnym wieczorze bez wypytywania o wszystko i wszystkich."
+    },
+    {
+      "northSign": "Bliźnięta",
+      "southSign": "Strzelec",
+      "southTrap": "Wydaje osąd, zamiast zapytać, co dokładnie zraniło drugą osobę.",
+      "northGrowth": "Zatrzymuje się w pół zdania i zadaje krótkie, szczere pytanie. Bez pouczania."
+    },
+    {
+      "northSign": "Rak",
+      "southSign": "Koziorożec",
+      "southTrap": "Chowa uczucia za listą obowiązków, jakby czułość była nagrodą po wykonaniu normy.",
+      "northGrowth": "Pozwala sobie okazać słabość i poprosić o przytulenie bez żadnego powodu."
+    },
+    {
+      "northSign": "Lew",
+      "southSign": "Wodnik",
+      "southTrap": "Ucieka w chłodny dystans i towarzystwo znajomych dokładnie wtedy, gdy bliska osoba prosi o obecność.",
+      "northGrowth": "Wybiera jedną osobę i otwarcie pokazuje, że na niej zależy."
+    },
+    {
+      "northSign": "Panna",
+      "southSign": "Ryby",
+      "southTrap": "Udaje, że drobne zaległości i niedotrzymane obietnice nie istnieją, licząc, że same znikną.",
+      "northGrowth": "Zamienia obietnice w konkret: kto co robi i o której wraca."
+    },
+    {
+      "northSign": "Waga",
+      "southSign": "Baran",
+      "southTrap": "Decyduje za oboje w biegu, a prośbę o rozmowę odbiera jako hamowanie.",
+      "northGrowth": "Najpierw pyta drugą osobę o zdanie, dopiero potem podejmuje decyzję."
+    },
+    {
+      "northSign": "Skorpion",
+      "southSign": "Byk",
+      "southTrap": "Trzyma się starego układu dla wygody, choć dawno nie ma w nim szczerości.",
+      "northGrowth": "Wybiera niewygodną prawdę w cztery oczy zamiast udawania, że wszystko gra."
+    },
+    {
+      "northSign": "Strzelec",
+      "southSign": "Bliźnięta",
+      "southTrap": "Rozmienia ważną rozmowę na dziesięć drobnych przytyków o sprawach sprzed tygodnia.",
+      "northGrowth": "Odpuszcza drobiazgi i skupia się na jednym wspólnym planie."
+    },
+    {
+      "northSign": "Koziorożec",
+      "southSign": "Rak",
+      "southTrap": "Czeka, aż partner domyśli się, o co chodzi, bez słowa, a potem obraża się o brak troski.",
+      "northGrowth": "Stawia wyraźne granice i dotrzymuje swojej połowy ustaleń."
+    },
+    {
+      "northSign": "Wodnik",
+      "southSign": "Lew",
+      "southTrap": "Odbiera inne zdanie partnera jak osobisty afront i obraża się o brak uznania.",
+      "northGrowth": "Zostawia drugiej osobie prawo do własnego gustu, przyjaciół i chwil samotności."
+    },
+    {
+      "northSign": "Ryby",
+      "southSign": "Panna",
+      "southTrap": "Poprawia każde drobne potknięcie, aż rozmowa zamienia się w ciągłe rozliczanie.",
+      "northGrowth": "Odpuszcza kontrolę nad drobiazgami i zakłada dobrą wolę, zanim zacznie rozliczać."
+    }
+  ];
   const SATURN_SIGNS_12 = [
-  {
-    "trustStyle": "Wierność potwierdza odważnym ruchem w trudnym momencie, choć z początku pilnuje własnej niezależności.",
-    "fearInLove": "Boi się utraty sprawczości i narzuconego cudzego tempa."
-  },
-  {
-    "trustStyle": "Ufa powoli, lecz raz złożoną obietnicę i wspólne zobowiązania traktuje z pełnym ciężarem.",
-    "fearInLove": "Źle znosi huśtawkę finansową oraz psucie spokojnego wieczoru bez zapowiedzi."
-  },
-  {
-    "trustStyle": "Lojalność sprawdza przez zgodność słów z faktami i gotowość do trzeźwej rozmowy.",
-    "fearInLove": "Męczą tu półsłówka oraz uniki w chwili, gdy trzeba nazwać problem po imieniu."
-  },
-  {
-    "trustStyle": "Oddanie wyraża troską o bezpieczny dom i chronieniem najbliższych przed światem.",
-    "fearInLove": "Pod twardą rezerwą kryje wielką wrażliwość na chłód, szyderstwo i odrzucenie."
-  },
-  {
-    "trustStyle": "Po wyborze staje za ukochaną osobą murem i otwarcie broni godności Waszego domu.",
-    "fearInLove": "Dotkliwie rani tu obojętność oraz sytuacje, w których włożony wysiłek znika bez śladu."
-  },
-  {
-    "trustStyle": "Zaufanie buduje stałą rzetelnością, naprawianiem usterek i pamięcią o konkretach.",
-    "fearInLove": "Obawia się bałaganu w słowach i lekkomyślności, która zwala cały ciężar na barki partnera."
-  },
-  {
-    "trustStyle": "Relację traktuje poważnie: ceni równy układ, jasne zasady, takt i uczciwe ustalenia.",
-    "fearInLove": "Odpychają tu wrzask, szantaż emocjami i stawianie przed faktem dokonanym."
-  },
-  {
-    "trustStyle": "Gdy już otworzy drzwi do zaufania, dochowuje wierności głęboko i nie ucieka przed kryzysem.",
-    "fearInLove": "Błyskawicznie wyłapuje półprawdy oraz gry pozorów podkopujące wiarę w intencje."
-  },
-  {
-    "trustStyle": "Więź buduje na wspólnym kierunku, zaufaniu w lojalność i swobodzie bez ciągłej kontroli.",
-    "fearInLove": "Dusi się, gdy musi tłumaczyć się z każdej godziny i nie czuje zaufania na odległość."
-  },
-  {
-    "trustStyle": "Najpewniejszym dowodem uczucia jest tu konsekwencja przez lata i dzielenie ciężaru w słabszym czasie.",
-    "fearInLove": "Niepokoi tu lekkość wobec wspólnych zobowiązań oraz zmienianie zasad z tygodnia na tydzień."
-  },
-  {
-    "trustStyle": "Lojalność wiąże z przyjaźnią i szacunkiem dla prywatności każdego z Was bez narzucania gotowej roli.",
-    "fearInLove": "Zatrzaskuje się pod naciskiem zazdrości, zakazów i prób przerabiania charakteru na siłę."
-  },
-  {
-    "trustStyle": "Wierność wyrasta tu z cichej empatii, wyrozumiałości i gotowości niesienia wsparcia bez rozgłosu.",
-    "fearInLove": "Rani tu chłodny cynizm i bezlitosne rozliczanie gorszego dnia bez odrobiny łagodności."
-  }
-];
+    {
+      "trustStyle": "Wierność pokazuje czynem w kryzysie. Staje po Twojej stronie, gdy plany się sypią.",
+      "fearInLove": "Boi się, że ktoś przejmie ster i zamknie w cudzym tempie, bez prawa głosu."
+    },
+    {
+      "trustStyle": "Zaufanie buduje powoli, ale raz podana pomocna dłoń szybko go otwiera.",
+      "fearInLove": "Nie znosi niespodzianek z pieniędzmi, pożyczek bez pytania i psucia spokojnego wieczoru."
+    },
+    {
+      "trustStyle": "Lojalność mierzy tym, czy wczorajsze słowa zgadzają się z dzisiejszym zachowaniem.",
+      "fearInLove": "Męczą uniki, półsłówka i ukrywanie prawdziwego powodu złości."
+    },
+    {
+      "trustStyle": "Oddanie buduje przez troskę o bezpieczeństwo bliskich, często zanim pomyśli o sobie.",
+      "fearInLove": "Pod szorstkością kryje się strach przed wyśmianiem wrażliwości i chłodem w domu."
+    },
+    {
+      "trustStyle": "Gdy już wybierze na serio, broni partnera przy obcych bez wahania.",
+      "fearInLove": "Rani obojętność i traktowanie włożonego wysiłku jak czegoś oczywistego."
+    },
+    {
+      "trustStyle": "Słowność okazuje pamięcią o konkretach. Naprawia to, co pękło, zanim padną wielkie słowa.",
+      "fearInLove": "Traci zaufanie przy chaosie w terminach i zrzucaniu nudnych spraw na jedną osobę."
+    },
+    {
+      "trustStyle": "Traktuje związek jak równą umowę: liczy się takt, uczciwy podział wkładu i spokojny ton.",
+      "fearInLove": "Odsuwa się od razu, gdy zamiast rozmowy wchodzi krzyk albo stawianie przed faktem."
+    },
+    {
+      "trustStyle": "Nie rzuca obietnic na wiatr. W najgorszym momencie nie zostawia bliskiego samego.",
+      "fearInLove": "Wyczuwa fałsz z daleka i nie wybacza gier za plecami."
+    },
+    {
+      "trustStyle": "Lojalność łączy z zaufaniem na odległość i wspólnym kierunkiem zamiast pilnowania zegarka.",
+      "fearInLove": "Dusi się, gdy musi tłumaczyć się z każdej godziny spędzonej poza domem."
+    },
+    {
+      "trustStyle": "Dowodem miłości jest tu obecność po latach, wspólne plany i spokój w trudniejszych czasach.",
+      "fearInLove": "Niepokoi się, gdy partner zmienia zdanie w sprawach, które miały być pewne."
+    },
+    {
+      "trustStyle": "Wierność opiera na przyjaźni i szacunku dla prywatności, bez wpychania w gotową rolę.",
+      "fearInLove": "Zamyka się na głucho pod naciskiem zazdrości, zakazów i prób kontroli."
+    },
+    {
+      "trustStyle": "Siłę czerpie z cichej wyrozumiałości. Zostaje, gdy inni tracą cierpliwość.",
+      "fearInLove": "Najbardziej rani zimny cynizm i bezduszne rozliczanie w chwili osłabienia."
+    }
+  ];
 
   function getSaturnPhase(dateStr) {
     if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return 'Czas kształtowania własnych granic i dojrzałych wyborów';
