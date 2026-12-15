@@ -408,28 +408,28 @@
     let loopDesc = '';
     if (pairKey === 'Ogień+Woda') {
       const fN = infoA.el === 'Ogień' ? nameA : nameB, wN = infoA.el === 'Woda' ? nameA : nameB;
-      const silent = (infoA.el === 'Woda' ? gA : gB) === 'f' ? 'cichnie i odsuwa zaufanie' : 'cichnie i wycofuje się w dystans';
-      loopDesc = `${capF(fN)} przyspiesza rozmowę i naciska na odpowiedź od razu, a ${wN} czyta ten ton jako zarzut, po czym ${silent}. Kwadrans przerwy zatrzymuje ten krąg, zanim rozleje się chłód.`;
+      const silent = (infoA.el === 'Woda' ? gA : gB) === 'f' ? 'zamyka się w sobie' : 'odsuwa się';
+      loopDesc = `${capF(fN)} przyspiesza rozmowę i naciska na odpowiedź od razu, a ${wN} odbiera ten ton jako atak i ${silent}. Kwadrans przerwy zatrzymuje tę pętlę, zanim zrobi się między Wami zimno.`;
     } else if (pairKey === 'Powietrze+Ziemia') {
       const eN = infoA.el === 'Ziemia' ? nameA : nameB, aN = infoA.el === 'Powietrze' ? nameA : nameB;
       const grilled = (infoA.el === 'Powietrze' ? gA : gB) === 'f' ? 'czuje się przyparta do muru' : 'czuje się przyparty do muru';
-      loopDesc = `${capF(eN)} wykłada na stół suche daty i koszty, podczas gdy ${aN} potrzebuje najpierw omówić szersze tło i ${grilled} pod gradem pytań. Rozdzielenie emocji od kalendarza od razu przynosi ulgę.`;
+      loopDesc = `${capF(eN)} wykłada suche daty i koszty, a ${aN} potrzebuje najpierw porozmawiać o szerszym tle i ${grilled}. Rozdzielenie emocji od listy zadań od razu przynosi ulgę.`;
     } else if (pairKey === 'Ogień+Ziemia') {
-      loopDesc = 'Jedna osoba prze do szybkiego ruchu w gorączce chwili, a druga z ostrożności zaciąga hamulec i brzmi wtedy surowo. Ustalenie tempa przed startem zmienia ten zgrzyt w dobry zespół.';
+      loopDesc = 'Jedna osoba chce działać od razu, a druga z ostrożności hamuje i brzmi wtedy surowo. Ustalenie tempa przed startem oszczędza Wam zbędnych tarć.';
     } else if (pairKey === 'Powietrze+Woda') {
       const aN = infoA.el === 'Powietrze' ? nameA : nameB, wN = infoA.el === 'Woda' ? nameA : nameB;
-      loopDesc = `W napięciu ${aN} porządkuje uczucia na chłodno, co ${wN} odbiera jako brak serca dla swojego bólu. Uważne wysłuchanie nastroju przed radami od razu rozładowuje dystans.`;
+      loopDesc = `W napięciu ${aN} mówi na chłodno i rzeczowo, co ${wN} odbiera jako brak serca. Wysłuchanie emocji przed dawaniem rad od razu zmniejsza dystans.`;
     } else if (infoA.el === infoB.el) {
       const elG = M ? M.elemGen(infoA.el) : infoA.el;
-      loopDesc = `${capF(both)} dzielicie Księżyc w żywiole ${elG}, więc pod presją włączacie podobny upór i nakręcacie ten sam odruch obronny. Świadome zwolnienie przez jedno z Was natychmiast gasi spór.`;
+      loopDesc = `${capF(both)} macie Księżyc w żywiole ${elG}, więc pod presją reagujecie podobnie i oboje idziecie w zaparte. Gdy jedno z Was odpuści pierwsze, spór szybko gaśnie.`;
     } else {
       const elGA = M ? M.elemGen(infoA.el) : infoA.el, elGB = M ? M.elemGen(infoB.el) : infoB.el;
-      loopDesc = `Styk żywiołów ${elGA} i ${elGB} rodzi w nerwach odmienne oczekiwania: jedno chce od razu bliskości, a drugie chwili ciszy. Nazwanie tej różnicy chroni przed cichym żalem.`;
+      loopDesc = `Przy różnicy między żywiołem ${elGA} a żywiołem ${elGB} w stresie chcecie czegoś innego: jedno szuka bliskości, drugie potrzebuje ciszy. Powiedzenie tego wprost chroni przed żalem.`;
     }
     const modNote = (infoA.mod === 'Stały' && infoB.mod === 'Stały')
-      ? ' Przy dwóch znakach stałych najczęstszą pułapką bywa wielodniowe czekanie, kto pierwszy przełamie milczenie.'
+      ? ' Przy dwóch znakach stałych najczęstszą pułapką jest czekanie przez wiele dni, kto pierwszy przełamie milczenie.'
       : (infoA.mod === 'Kardynalny' && infoB.mod === 'Kardynalny')
-      ? ` Gdy ${both} macie Księżyc w znakach kardynalnych, łatwo o ciche siłowanie się o to, kto prowadzi rozmowę.` : '';
+      ? ` Gdy ${both} macie Księżyc w znakach kardynalnych, łatwo o cichą walkę o to, kto prowadzi rozmowę.` : '';
     return `<div style="margin-top:1.15rem;padding:0.95rem 1.15rem;background:rgba(251,113,133,0.06);border-left:3px solid #FB7185;border-radius:0.75rem;"><div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#FB7185;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.35rem;font-weight:700;">✦ KRĄG NAPIĘCIA: BODZIEC I ODRUCH (${mA.name} &times; ${mB.name} • Tarcie ${friction}%)</div><p style="font-size:0.86rem;line-height:1.62;color:rgba(250,248,245,0.88);margin:0;">${loopDesc}${modNote}</p></div>`;
   }
 

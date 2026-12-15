@@ -333,172 +333,184 @@
 // 3. Profile prezentowe (Rozdzial VII)
 (function () {
   window.__SYN_GIFT_PROFILES__ = [
-    { sign: 'Baran',
-      m: {
-        conflict: 'Wybucha od razu i woli krótką, głośną wymianę zdań niż dwa dni chłodnej ciszy. Mówi prosto z mostu, bo długie podchody tylko podbijają w nim złość.',
-        venusGift: 'Prezent ma mieć rozmach i szybki impuls. Praktyczny, wyliczony drobiazg szybko go nudzi — liczy się spontaniczny wyjazd o zmierzchu.',
-        openKey: 'Mów mu od razu, o co chodzi, bez aluzji i długiego wstępu. Otwiera się wtedy, gdy widzi jasne stanowisko zamiast obrażonego milczenia.',
-        secretGift: 'Godzina jazdy na zamkniętym torze albo ekstrakt z czarnego pieprzu, skóry i kadzidła.'
+    {
+      "sign": "Baran",
+      "m": {
+        "conflict": "Wybucha od razu i woli krótką kłótnię niż dwa dni milczenia. Mówi prosto z mostu, bo długie podchody tylko go nakręcają.",
+        "venusGift": "Prezent ma mieć rozmach i zaskakiwać. Praktyczny, wyliczony drobiazg szybko go nudzi — liczy się spontaniczny wyjazd albo mocny impuls.",
+        "openKey": "Mów mu od razu, o co chodzi, bez aluzji i długiego wstępu. Otwiera się, gdy widzi jasne stanowisko zamiast obrażonego milczenia.",
+        "secretGift": "Godzina jazdy na zamkniętym torze albo ekstrakt z czarnego pieprzu, skóry i kadzidła."
       },
-      f: {
-        conflict: 'Reaguje w ułamku sekundy, kiedy wyczuje zlekceważenie. Odkładanie trudnej rozmowy na potem odbiera za zbycie sprawy, lecz szybko odpuszcza przy odważnej odpowiedzi.',
-        venusGift: 'Ceni śmiałość widoczną w geście. Ujmuje ją ktoś, kto zachowuje zimną krew, przejmuje stery wieczoru i stawia na żywe tempo bez wahania.',
-        openKey: 'Wyłóż sprawę jasno od pierwszego zdania i nie cofaj się przed jej pierwszym wybuchem. Odwaga natychmiast buduje u niej szacunek.',
-        secretGift: 'Niszowy zapach z różowym pieprzem i drzewem albo dwa bilety podane przed samą północą.'
+      "f": {
+        "conflict": "Reaguje natychmiast, gdy poczuje, że ją lekceważysz. Odkładanie trudnej rozmowy odbiera jak zbycie, ale szybko odpuszcza przy odważnej odpowiedzi.",
+        "venusGift": "Ceni śmiałość i konkret. Podoba jej się ktoś, kto nie waha się, przejmuje inicjatywę i nadaje wieczorowi tempo.",
+        "openKey": "Powiedz jasno od pierwszego zdania, o co chodzi, i nie cofaj się przed jej pierwszym wybuchem. Odwaga od razu budzi u niej szacunek.",
+        "secretGift": "Niszowy zapach z różowym pieprzem i drzewem albo dwa bilety podane przed samą północą."
       }
     },
-    { sign: 'Byk',
-      m: {
-        conflict: 'Pod naciskiem zapiera się jak mur i nie ruszy ani o krok. Zamyka rozmowę, aż kurz opadnie, a potem wraca znacznie spokojniejszy.',
-        venusGift: 'Przekonują go rzeczy solidne i prawdziwe: długa kolacja, gruby kaszmir i przedmiot starzejący się z klasą. Pośpiech niszczy cały efekt.',
-        openKey: 'Obniż ton głosu, dotrzymaj drobnej obietnicy z minionego tygodnia i nie poganiaj decyzji. Ufa wyłącznie czynom sprawdzonym w czasie.',
-        secretGift: 'Gruby szlafrok z czesanego kaszmiru albo rzemieślnicza woda z nutą figi i drzewa sandałowego.'
+    {
+      "sign": "Byk",
+      "m": {
+        "conflict": "Pod naciskiem zapiera się i nie ruszy ani o krok. Zamyka rozmowę, aż emocje opadną, a potem wraca spokojniejszy.",
+        "venusGift": "Przekonują go rzeczy solidne i prawdziwe: długa kolacja, dobry kaszmir i coś, co posłuży latami. Pośpiech psuje cały efekt.",
+        "openKey": "Mów spokojniej, dotrzymaj słowa i nie poganiaj decyzji. Ufa dopiero wtedy, gdy widzi czyny, nie same obietnice.",
+        "secretGift": "Gruby szlafrok z kaszmiru albo rzemieślnicze perfumy z nutą figi i drzewa sandałowego."
       },
-      f: {
-        conflict: 'Gdy zabraknie jej taktu i oparcia, chowa się za chłodną uprzejmością. Nie podnosi głosu — po prostu cofa bliskość i czeka na Twój ruch.',
-        venusGift: 'Ufa zmysłom: miękki jedwab, stare drewno, kieliszek dobrego wina przy spokojnym stole. Piękno, które broni się bez modnych sloganów.',
-        openKey: 'Zdejmij z jej barków jedną konkretną sprawę w tygodniu bez chwalenia się i nie żałuj fizycznego ciepła. Czyn przywraca u niej zaufanie od razu.',
-        secretGift: 'Koszula nocna z ciężkiego jedwabiu albo rzemieślnicza świeca z figą i cedrem.'
+      "f": {
+        "conflict": "Gdy zabraknie jej taktu i oparcia, zamyka się w chłodnej uprzejmości. Nie krzyczy — po prostu cofa bliskość i czeka na Twój ruch.",
+        "venusGift": "Ufa zmysłom: miękki jedwab, dobre drewno, kieliszek wina bez pośpiechu. Piękno, które nie potrzebuje wielkich słów.",
+        "openKey": "Zdejmij z niej jedną konkretną sprawę bez chwalenia się i nie żałuj czułości. Czyn przywraca u niej zaufanie od razu.",
+        "secretGift": "Koszula nocna z ciężkiego jedwabiu albo rzemieślnicza świeca z figą i cedrem."
       }
     },
-    { sign: 'Bliźnięta',
-      m: {
-        conflict: 'Zanim padnie ciężki zarzut, zamienia go w żart lub ripostę. Im mocniej naciskasz na poważne wyznanie, tym szybciej ucieka w ironię.',
-        venusGift: 'Pociąga go prezent z historią, podwójnym dnem i inteligentnym mrugnięciem oka. Banalna rzecz z witryny traci urok po minucie.',
-        openKey: 'Wyjdźcie na krótki spacer zamiast rozliczać go w czterech ścianach. Bez poczucia przesłuchania sam zaczyna słuchać.',
-        secretGift: 'Rzadki album fotograficzny w płótnie albo bilety na nocny spektakl w innym mieście.'
+    {
+      "sign": "Bliźnięta",
+      "m": {
+        "conflict": "Zanim padnie ciężki zarzut, obraca go w żart albo szybką ripostę. Im mocniej naciskasz na poważną rozmowę, tym szybciej ucieka w ironię.",
+        "venusGift": "Pociąga go prezent z historią i drugim dnem. Banalna rzecz ze sklepu nudzi go po minucie.",
+        "openKey": "Wyjdźcie na krótki spacer, zamiast rozliczać go w mieszkaniu. Gdy nie czuje przesłuchania, sam zaczyna słuchać.",
+        "secretGift": "Rzadki album fotograficzny w płótnie albo bilety na nocny spektakl w innym mieście."
       },
-      f: {
-        conflict: 'Gdy w rozmowie robi się ciężko od wyrzutów i nudy, rzuca ostrą dygresją albo odpływa myślami do własnych spraw.',
-        venusGift: 'Zdobywa ją dowcip, gra skojarzeń i drobiazg z niespodzianką w środku. Katalogowy prezent powtarzany u setek osób nie robi wrażenia.',
-        openKey: 'Rozmawiaj lekko i nie pilnuj każdej minuty jej grafiku. Przyciąga ją partner, który zaciekawia zamiast kontrolować.',
-        secretGift: 'Antykwaryczna księga o sztuce albo koperta z zagadką prowadząca do kameralnej kolacji.'
+      "f": {
+        "conflict": "Gdy w rozmowie robi się ciężko od wyrzutów i nudy, rzuca ostrą uwagą albo odpływa myślami do swoich spraw.",
+        "venusGift": "Zdobywa ją dowcip, gra skojarzeń i niespodzianka w środku. Zwykły prezent z katalogu nie robi na niej wrażenia.",
+        "openKey": "Rozmawiaj lekko i nie rozliczaj jej z każdej minuty. Przyciąga ją ktoś, kto ciekawi, zamiast kontrolować.",
+        "secretGift": "Antykwaryczna książka o sztuce albo koperta z zagadką prowadząca do kolacji."
       }
     },
-    { sign: 'Rak',
-      m: {
-        conflict: 'Milknie i obserwuje zmianę tonu. Szorstkie słowo nosi w pamięci tygodniami, bo najbardziej obawia się odrzucenia w słabszym momencie.',
-        venusGift: 'Chce ciepła domu oraz rzeczy potwierdzających uważną pamięć. Liczy się znak, że pamiętasz o tym, co dla niego ważne.',
-        openKey: 'Nie podnoś głosu przy obcych i nie kpij z jego wrażliwości. Otwiera się wtedy, gdy w gorszy dzień może na Tobie spokojnie oprzeć głowę.',
-        secretGift: 'Spinki z wygrawerowanymi współrzędnymi Waszego spotkania albo ciężki pled z wełny merynosa.'
+    {
+      "sign": "Rak",
+      "m": {
+        "conflict": "Milknie i obserwuje zmianę tonu. Szorstkie słowo pamięta tygodniami, bo najbardziej boi się odrzucenia, gdy jest słabszy.",
+        "venusGift": "Chce ciepła i rzeczy, które pokazują, że pamiętasz o tym, co dla niego ważne.",
+        "openKey": "Nie podnoś głosu przy ludziach i nie wyśmiewaj jego wrażliwości. Otwiera się, gdy w gorszy dzień może na Tobie polegać.",
+        "secretGift": "Spinki z wygrawerowanymi współrzędnymi Waszego spotkania albo ciężki pled z wełny merynosa."
       },
-      f: {
-        conflict: 'Cichnie wśród zwykłych zajęć i sprawdza, czy dostrzeżesz jej zranienie bez krzyku. Przemilczany żal potrafi trzymać głęboko przez wiele dni.',
-        venusGift: 'Ceni czułość z dala od gwaru. Liczą się osobiste drobiazgi budzące wspomnienie wspólnych poranków i dające poczucie spokoju.',
-        openKey: 'Pokaż w zwykłym geście, że pamiętasz detale jej tygodnia i nie bagatelizuj jej obaw. Kiedy znika lęk przed kpiną, wraca pełne zaufanie.',
-        secretGift: 'Złoty medalik z datą wyrytą od środka albo pościel z gęstego jedwabiu morwowego.'
+      "f": {
+        "conflict": "Cichnie przy zwykłych zajęciach i sprawdza, czy zauważysz, że coś ją zabolało. Przemilczany żal potrafi nosić w sobie przez wiele dni.",
+        "venusGift": "Ceni czułość z dala od tłumu. Liczą się osobiste drobiazgi, które przywołują dobre wspomnienia i dają spokój.",
+        "openKey": "Pokaż małym gestem, że pamiętasz o jej sprawach i nie lekceważ jej obaw. Gdy znika strach przed wyśmianiem, wraca zaufanie.",
+        "secretGift": "Złoty medalik z datą wyrytą od środka albo pościel z gęstego jedwabiu morwowego."
       }
     },
-    { sign: 'Lew',
-      m: {
-        conflict: 'Gdy wyczuje chłód lub lekceważenie, chowa ból za sztywną dumą. Najciężej znosi zepchnięcie na dalszy plan pośród innych spraw.',
-        venusGift: 'Potrzebuje rozmachu, światła i gestu, po którym nikt nie ma wątpliwości, jak wysoko jest ceniony.',
-        openKey: 'Doceń go przy innych za konkretny sukces i odłóż telefon podczas ważnej rozmowy. Przy szczerym szacunku duma ustępuje natychmiast.',
-        secretGift: 'Ręcznie kuty sygnet ze złota albo prywatna degustacja starej whisky.'
+    {
+      "sign": "Lew",
+      "m": {
+        "conflict": "Gdy wyczuje chłód albo lekceważenie, chowa ból za dumą. Najgorzej znosi zepchnięcie na dalszy plan.",
+        "venusGift": "Potrzebuje rozmachu i gestu, po którym nikt nie ma wątpliwości, jak wysoko go cenisz.",
+        "openKey": "Doceń go przy innych za konkretny sukces i odłóż telefon w ważnej rozmowie. Przy szczerym szacunku duma szybko opada.",
+        "secretGift": "Ręcznie kuty sygnet ze złota albo prywatna degustacja starej whisky."
       },
-      f: {
-        conflict: 'Kiedy spada na koniec listy priorytetów, jej ton natychmiast zamarza. Nie będzie prosić o uwagę — odsuwa się z godnością.',
-        venusGift: 'Pragnie pełnego gestu i klasy bez oszczędzania na szczegółach. Dar ma mówić wprost, że została wybrana ponad tłum.',
-        openKey: 'Oddaj jej niepodzielną uwagę bez telefonu pod ręką i przygotuj coś z rozmachem. Gdy czuje się pierwsza, złość znika od razu.',
-        secretGift: 'Rzeźbiona złota broszka albo kolacja przy świecach z widokiem na nocne dachy miasta.'
+      "f": {
+        "conflict": "Kiedy spada na koniec listy Twoich spraw, od razu stygnie. Nie będzie prosić o uwagę — po prostu się odsuwa.",
+        "venusGift": "Chce gestu z klasą, bez oszczędzania na szczegółach. Prezent ma mówić wprost, że wybrałeś właśnie ją.",
+        "openKey": "Daj jej pełną uwagę bez telefonu w ręku i zrób coś z rozmachem. Gdy czuje, że jest ważna, złość mija od razu.",
+        "secretGift": "Rzeźbiona złota broszka albo kolacja przy świecach z widokiem na nocne miasto."
       }
     },
-    { sign: 'Panna',
-      m: {
-        conflict: 'Zamiast krzyczeć, wyciąga rejestr potknięć punkt po punkcie. Chłodna lista pomaga mu opanować zamęt, kiedy emocje rosną.',
-        venusGift: 'Uczucie poznaje po precyzyjnych detalach. Ujmuje go dobre rzemiosło, czysta forma i przedmiot usprawniający zwykły dzień.',
-        openKey: 'Szanuj punktualność, dotrzymuj małych umów i zauważ konkretną rzecz, którą ogarnął w domu. Wtedy odpuszcza czepianie się drobiazgów.',
-        secretGift: 'Japońskie pióro wieczne o prostej linii albo skórzana teczka szyta ręcznie.'
+    {
+      "sign": "Panna",
+      "m": {
+        "conflict": "Zamiast krzyczeć, wylicza błędy punkt po punkcie. Chłodna lista pomaga mu opanować chaos, gdy rosną emocje.",
+        "venusGift": "Uczucie poznaje po detalach. Ujmuje go dobre rzemiosło, prosta forma i coś, co ułatwia mu dzień.",
+        "openKey": "Bądź punktualny, dotrzymuj małych umów i zauważ to, co dla Ciebie zrobił. Wtedy przestaje czepiać się drobiazgów.",
+        "secretGift": "Japońskie pióro wieczne o prostej linii albo skórzana teczka szyta ręcznie."
       },
-      f: {
-        conflict: 'Gdy zmęczenie odbiera cierpliwość, zaczyna poprawiać każdy detal wokół. Krytykowanie drobiazgów jest sygnałem, że zbyt długo dźwiga wszystko sama.',
-        venusGift: 'Koi ją naturalna prostota: len, surowe drewno, dobra wełna oraz gest zdejmujący z niej ciężar bez proszenia.',
-        openKey: 'Załatw pilną sprawę z jej listy od początku do końca, bez pytania co chwilę o wskazówki. Realna ulga zdejmuje z niej całe napięcie.',
-        secretGift: 'Aptekarski flakon czystych olejków albo minimalistyczny pierścionek z surowym kamieniem.'
+      "f": {
+        "conflict": "Gdy ze zmęczenia traci cierpliwość, zaczyna poprawiać wszystko wokół. Czepianie się szczegółów oznacza, że za długo dźwiga wszystko sama.",
+        "venusGift": "Koi ją naturalna prostota: len, drewno, dobra wełna i gest, który zdejmuje z niej ciężar bez proszenia.",
+        "openKey": "Załatw pilną sprawę z jej listy od początku do końca, bez pytania co chwilę, jak to zrobić. Ulga zdejmuje z niej napięcie.",
+        "secretGift": "Aptekarski flakon czystych olejków albo prosty pierścionek z surowym kamieniem."
       }
     },
-    { sign: 'Waga',
-      m: {
-        conflict: 'Krzyk i sceny odbierają mu ochotę na dalszą rozmowę. Cofa się w uprzejmy dystans, waży w myślach wkład obu stron i wraca dopiero przy spokojnym głosie.',
-        venusGift: 'Wierzy w miarę, smak i właściwy kontekst. Przypadkowy drobiazg bez klasy gasi w nim zapał w sekundę.',
-        openKey: 'Zacznij trudną rozmowę bez podniesionego głosu i zostaw wyjście pozwalające zachować twarz. Taktowna konkretność otwiera go szybciej niż presja.',
-        secretGift: 'Niszowa woda z paryskiej pracowni albo bogato wydany album o dawnej architekturze.'
+    {
+      "sign": "Waga",
+      "m": {
+        "conflict": "Krzyk i sceny odbierają mu chęć do rozmowy. Odsuwa się i wraca dopiero wtedy, gdy można rozmawiać spokojnie.",
+        "venusGift": "Liczy się smak, umiar i wyczucie. Przypadkowy drobiazg bez klasy gasi jego entuzjazm w sekundę.",
+        "openKey": "Zacznij trudną rozmowę spokojnie i zostaw mu wyjście z twarzą. Takt otwiera go szybciej niż presja.",
+        "secretGift": "Niszowe perfumy z paryskiej pracowni albo bogato wydany album o dawnej architekturze."
       },
-      f: {
-        conflict: 'Przy ludziach trzyma nienaganną formę, choć pod spodem zbiera się żal. Długo znosi drobne zgrzyty, aż pewnego dnia zamyka temat bez dyskusji.',
-        venusGift: 'Ceni harmonię dotyku, proporcji oraz miękkiego głosu. Nerwowe tempo i brak ogłady zniechęcają ją, zanim podadzą kolację.',
-        openKey: 'Przyznaj się do braku wyczucia bez wymówek i zaproponuj rozmowę w cichym miejscu. Otwiera się tam, gdzie czuje równe zasady.',
-        secretGift: 'Rzeźbiony wazon ze szkła z Murano albo klasyczny flakon z francuskiej perfumerii.'
+      "f": {
+        "conflict": "Przy ludziach trzyma fason, choć w środku zbiera się żal. Długo znosi drobne zgrzyty, aż pewnego dnia zamyka temat bez dyskusji.",
+        "venusGift": "Ceni dotyk, proporcje i spokojny głos. Nerwowe tempo i brak taktu zniechęcają ją od razu.",
+        "openKey": "Przyznaj się do błędu bez wymówek i porozmawiajcie w ciszy. Otwiera się tam, gdzie czuje równe zasady.",
+        "secretGift": "Rzeźbiony wazon ze szkła z Murano albo klasyczny flakon z francuskiej perfumerii."
       }
     },
-    { sign: 'Skorpion',
-      m: {
-        conflict: 'Wyłapuje każdą półprawdę w locie. W sporze milknie, słucha intonacji i od razu wyczuwa moment, w którym ktoś coś pominął.',
-        venusGift: 'Omija puste błyskotki. Chce rzeczy o osobistym znaczeniu, tajemnicę i wspomnienie wspólnych nocy.',
-        openKey: 'Nie kręć w drobiazgach i wyłóż niewygodną prawdę prosto w oczy zamiast zasłaniać ją ogólnikiem. Uczciwość rozbraja jego czujność natychmiast.',
-        secretGift: 'Gęsty ekstrakt oudu, skóry i kadzidła albo kolekcjonerskie wydanie powieści o namiętności.'
+    {
+      "sign": "Skorpion",
+      "m": {
+        "conflict": "Wyłapuje każdą półprawdę od razu. W sporze milknie, słucha tonu i od razu wyczuwa, że coś ukrywasz.",
+        "venusGift": "Omija puste błyskotki. Chce rzeczy z osobistym znaczeniem, tajemnicą i wspomnieniem wspólnych chwil.",
+        "openKey": "Nie kręć w drobiazgach i powiedz niewygodną prawdę wprost. Szczerość rozbraja jego czujność natychmiast.",
+        "secretGift": "Gęsty ekstrakt oudu, skóry i kadzidła albo kolekcjonerskie wydanie powieści o namiętności."
       },
-      f: {
-        conflict: 'Nawet drobna nieszczerość włącza u niej cichy dystans. Odbiera ciepło i patrzy z boku, sprawdzając, czy wybierzesz prawdę zamiast wymówki.',
-        venusGift: 'Szuka intensywności i prawdziwych emocji. Upominek powinien nieść zmysłowe napięcie, sekret albo jasny sygnał wyłączności.',
-        openKey: 'Wytrzymaj jej pytania bez odwracania wzroku i daj wyraźny dowód wyłączności. Odwaga działa tu mocniej niż gładkie komplementy.',
-        secretGift: 'Nocna koszula z czarnego jedwabiu albo perfumy z ciemną różą, oudem i żywicą.'
+      "f": {
+        "conflict": "Nawet mała nieszczerość budzi u niej dystans. Cofa ciepło i patrzy z boku, czy wybierzesz prawdę zamiast wymówki.",
+        "venusGift": "Szuka mocnych, prawdziwych emocji. Prezent ma mieć w sobie napięcie, sekret albo jasny sygnał, że liczy się tylko ona.",
+        "openKey": "Wytrzymaj jej pytania bez uciekania wzrokiem i pokaż, że jest jedyna. Odwaga działa tu mocniej niż gładkie komplementy.",
+        "secretGift": "Nocna koszula z czarnego jedwabiu albo perfumy z ciemną różą, oudem i żywicą."
       }
     },
-    { sign: 'Strzelec',
-      m: {
-        conflict: 'Kiedy dusi go pilnowanie zegarka albo ciągłe wyrzuty, rzuca zbyt szczere słowo i wychodzi przewietrzyć głowę.',
-        venusGift: 'Kocha otwarty horyzont, ruch i śmiech w biegu. Prezent ma zapowiadać przygodę, dobrą książkę w pociągu albo smak nowego miasta.',
-        openKey: 'Daj mu godzinę dla siebie po sprzeczce i wróć do tematu lekko, bez wykładu. Bez nacisku sam wyciąga rękę do zgody.',
-        secretGift: 'Podróżna torba z grubej skóry z biletem w środku albo rzadka butelka przywieziona ze szlaku.'
+    {
+      "sign": "Strzelec",
+      "m": {
+        "conflict": "Gdy dusi go kontrola albo ciągłe wyrzuty, rzuca coś zbyt szczerze i wychodzi przewietrzyć głowę.",
+        "venusGift": "Lubi przestrzeń, ruch i śmiech. Prezent ma zapowiadać wyjazd, przygodę albo nowe miejsce.",
+        "openKey": "Daj mu godzinę spokoju po kłótni i wróć do tematu lekko, bez kazań. Bez nacisku sam wyciąga rękę.",
+        "secretGift": "Podróżna torba z grubej skóry z biletem w środku albo rzadka butelka przywieziona z trasy."
       },
-      f: {
-        conflict: 'Gdy jednostajność tygodnia zabiera jej oddech, szybko traci cierpliwość. W nerwach potrafi powiedzieć o dwa zdania za dużo, ale urazy nie nosi do rana.',
-        venusGift: 'Budzi ją ruch, przestrzeń i śmiały pomysł. Najmocniej trafia to, co otwiera nową drogę i wyrywa z utartego tygodnia.',
-        openKey: 'Zaskocz ją krótkim wyjazdem albo zmianą planu i nie gaś jej zapału narzekaniem. Rozkwita przy kimś, z kim można iść naprzód.',
-        secretGift: 'Szyty ręcznie dziennik podróży z biletem pod okładką albo kolczyki z motywem dawnych map nieba.'
+      "f": {
+        "conflict": "Gdy rutyna zabiera jej oddech, szybko traci cierpliwość. W nerwach powie o dwa zdania za dużo, ale nie nosi urazy do rana.",
+        "venusGift": "Budzi ją ruch, przestrzeń i śmiały pomysł. Trafia to, co otwiera nową drogę i wyrywa z rutyny.",
+        "openKey": "Zaskocz ją krótkim wyjazdem albo zmianą planów i nie gaś jej zapału narzekaniem. Rozkwita przy kimś, z kim idzie się naprzód.",
+        "secretGift": "Szyty ręcznie dziennik podróży z biletem w środku albo kolczyki z motywem map nieba."
       }
     },
-    { sign: 'Koziorożec',
-      m: {
-        conflict: 'Zamyka się w pracy i mówi coraz chłodniej. Odsuwa bliskość, bo za obowiązkami kryje lęk przed zawodem i pokazaniem słabszej strony.',
-        venusGift: 'Wybiera cichą klasę bez krzykliwych metek. Ciężki metal, stara skóra i rzecz na dwadzieścia lat ważą więcej niż chwilowa moda.',
-        openKey: 'Nie wyciągaj z niego emocji krzykiem — dotrzymaj umowy i przejmij jedną sprawę logistyczną. Kiedy nie dźwiga wszystkiego sam, dystans znika.',
-        secretGift: 'Płaski zegarek na skórzanym pasku, aktówka z włoskiej skóry albo rocznikowa butelka z prywatnej piwnicy.'
+    {
+      "sign": "Koziorożec",
+      "m": {
+        "conflict": "Ucieka w pracę i mówi coraz chłodniej. Odsuwa bliskość, bo za obowiązkami chowa strach przed porażką i pokazaniem słabości.",
+        "venusGift": "Woli prostą klasę bez wielkich metek. Ciężki metal, skóra i rzecz na dwadzieścia lat ważą więcej niż chwilowa moda.",
+        "openKey": "Nie wyciągaj z niego emocji krzykiem — dotrzymaj słowa i załatw jedną konkretną sprawę. Gdy nie dźwiga wszystkiego sam, dystans znika.",
+        "secretGift": "Płaski zegarek na skórzanym pasku, aktówka z włoskiej skóry albo rocznikowa butelka wina."
       },
-      f: {
-        conflict: 'Chowa poruszenie za nienagannym spokojem i milknie bez awantury. Pod jej samowystarczalnością leży obawa, że w trudnym roku zostanie bez wsparcia.',
-        venusGift: 'Ceni precyzję formy i przedmioty odporne na czas. Głośne nowinki omija z daleka — liczy się spokojne rzemiosło.',
-        openKey: 'Załatw ważną sprawę przed trzecim przypomnieniem i szanuj jej wysiłek. Konsekwencja buduje tu zaufanie szybciej niż czułe deklaracje.',
-        secretGift: 'Gruby szal z czystego kaszmiru, prosta torba bez logo albo pierścionek z matowego onyksu.'
+      "f": {
+        "conflict": "Chowa emocje za spokojem i milknie bez awantury. Pod jej samodzielnością kryje się lęk, że w trudnym czasie zostanie bez wsparcia.",
+        "venusGift": "Ceni dobrą formę i rzeczy odporne na czas. Chwilowe mody omija — liczy się solidne wykonanie.",
+        "openKey": "Załatw ważną sprawę, zanim przypomni po raz trzeci, i szanuj jej wysiłek. Konsekwencja buduje zaufanie szybciej niż czułe słowa.",
+        "secretGift": "Gruby szal z kaszmiru, prosta torba bez logo albo pierścionek z matowego onyksu."
       }
     },
-    { sign: 'Wodnik',
-      m: {
-        conflict: 'W sekundę odcina gorące emocje i przygląda się kłótni z dystansu. Im mocniej ktoś wymusza łzy, tym dalej ucieka we własny świat.',
-        venusGift: 'Szuka rzeczy osobnych, spoza masowego katalogu. Zwykła sieciówka nudzi go od pierwszego rzutu oka.',
-        openKey: 'Zrezygnuj z szantażu emocjonalnego, uszanuj pół godziny osobno i porozmawiaj jak równy kumpel. Bez przymusu sam wraca do rozmowy.',
-        secretGift: 'Gramofon o czystym brzmieniu, rzadki sprzęt audio albo numerowana grafika młodego twórcy.'
+    {
+      "sign": "Wodnik",
+      "m": {
+        "conflict": "W jednej chwili odcina emocje i patrzy na kłótnię z boku. Im mocniej ktoś wymusza łzy, tym dalej się cofa.",
+        "venusGift": "Szuka rzeczy osobnych, spoza masowych sklepów. Zwykła sieciówka nudzi go od razu.",
+        "openKey": "Odpuść wymuszanie winy, daj pół godziny spokoju i porozmawiaj normalnie, bez napięcia. Bez przymusu sam wraca do rozmowy.",
+        "secretGift": "Gramofon o czystym brzmieniu, rzadki sprzęt audio albo numerowana grafika młodego twórcy."
       },
-      f: {
-        conflict: 'Zachowuje chłodną uprzejmość, lecz myślami dawno odchodzi, gdy ktoś wciska ją w sztywny schemat oczekiwań.',
-        venusGift: 'Otwiera ją rzecz nieoczywista i wolna od szablonu. Chce widzieć dowód, że rozumiesz jej odrębność.',
-        openKey: 'Nie pouczaj jej, co „wypada”, i zostaw swobodę dla jej przyjaciół. Gdy oddycha po swojemu, daje z siebie dużo serdeczności.',
-        secretGift: 'Autorska biżuteria z małej pracowni, zapach z nutą mineralną albo archiwalny winyl.'
+      "f": {
+        "conflict": "Zostaje uprzejma, ale myślami jest już gdzie indziej, gdy ktoś próbuje ją zamknąć w swoich oczekiwaniach.",
+        "venusGift": "Otwiera ją coś nieoczywistego i bez szablonu. Chce widzieć, że rozumiesz jej niezależność.",
+        "openKey": "Nie mów jej, co „wypada”, i zostaw jej przestrzeń dla przyjaciół. Gdy ma swobodę, daje z siebie dużo ciepła.",
+        "secretGift": "Autorska biżuteria z małej pracowni, zapach z nutą mineralną albo archiwalny winyl."
       }
     },
-    { sign: 'Ryby',
-      m: {
-        conflict: 'Chłonie całe napięcie domu, po czym znika w muzykę, sen albo milczenie. Szorstki ton zamyka go na długo, bo nie umie walczyć ostrością.',
-        venusGift: 'Wyłapuje znaki między zdaniami i nastrój wieczoru. Najmocniej działają rzeczy działające na zmysły i budzące osobiste wspomnienia.',
-        openKey: 'Mów ciszej, nie dociskaj go w gorszej chwili i okaż wsparcie bez wytykania pomyłek. Łagodność otwiera go szybciej niż najmądrzejszy argument.',
-        secretGift: 'Winyl ze ścieżką filmową, porządne słuchawki albo żywiczne kadzidło z cedrem i dymem.'
+    {
+      "sign": "Ryby",
+      "m": {
+        "conflict": "Chłonie cudze napięcie, a potem znika w muzykę, sen albo ciszę. Szorstki ton zamyka go na długo, bo nie umie walczyć ostrością.",
+        "venusGift": "Wyczuwa drobne znaki i nastrój wieczoru. Najmocniej działają rzeczy poruszające zmysły i wspomnienia.",
+        "openKey": "Mów ciszej, nie dociskaj go w gorszej chwili i wesprzyj zamiast wytykać błędy. Łagodność otwiera go szybciej niż najlepszy argument.",
+        "secretGift": "Winyl ze ścieżką filmową, porządne słuchawki albo żywiczne kadzidło z cedrem."
       },
-      f: {
-        conflict: 'Cudzą złość odczuwa całym ciałem, dlatego cichnie albo wycofuje się za zasłoną niedomówień. Twardy ton rani ją głębiej niż sama przyczyna sporu.',
-        venusGift: 'Pragnie poezji w drobnym geście i miękkości po zmroku. Prezent ma wyciszyć tempo dnia i stworzyć ciepły nastrój.',
-        openKey: 'Przytul ją i wysłuchaj do końca, zanim zaczniesz bronić swojej racji. Gdy nie musi osłaniać się przed chłodem, zaufanie wraca błyskawicznie.',
-        secretGift: 'Zestaw kąpielowy z solą morską i różą damasceńską albo jedwabna opaska na oczy.'
+      "f": {
+        "conflict": "Cudzą złość odczuwa mocno, więc cichnie albo chowa się za niedomówieniami. Ostry ton rani ją bardziej niż sam powód kłótni.",
+        "venusGift": "Potrzebuje czułości w małym geście i spokoju wieczorem. Prezent ma zwolnić dzień i dać miękki nastrój.",
+        "openKey": "Przytul ją i wysłuchaj do końca, zanim zaczniesz bronić swojej racji. Gdy nie musi bronić się przed chłodem, zaufanie wraca od razu.",
+        "secretGift": "Zestaw kąpielowy z solą morską i różą damasceńską albo jedwabna opaska na oczy."
       }
     }
   ];
