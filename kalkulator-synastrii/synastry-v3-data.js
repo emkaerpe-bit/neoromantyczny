@@ -163,19 +163,21 @@
         const role = hSun === 1 || hSun === 5 || hSun === 9 || hSun === 10 ? 'Oś Decyzji' : (hSun === 4 || hSun === 2 || hSun === 6 || hSun === 7 ? 'Kotwica Domu' : 'Punkt Przemiany');
         return {
           who: ref.nom,
+          whoGen: ref.gen,
           meta: `☉ Kompozytu w ${hSun}. Domu • ☽ Kompozytu w ${hMoon}. Domu • Rola: ${role}`,
-          body: `Dla ${ref.gen} główny ciężar tej relacji pada na sferę ${hSun}. Domu. ${COMP_HOUSE_MIRROR_12[hSun]} Emocje skupiają się na sprawach ${hMoon}. Domu, więc tam rozstrzyga się prawdziwe oparcie.`
+          body: `U ${ref.gen} ta relacja najmocniej dotyka ${hSun}. domu. ${COMP_HOUSE_MIRROR_12[hSun]} Emocjonalnie najważniejszy jest tu ${hMoon}. dom.`
         };
       }
       const elMap = {
-        Ogień: `Ten układ budzi u ${ref.gen} głód ruchu, otwartych kart oraz szybkich decyzji bez długiego krążenia w kółko.`,
-        Ziemia: `Ta więź uczy ${ref.acc} spokojnego budowania fundamentu na konkretach, słowności i trzeźwym planowaniu jutra.`,
-        Powietrze: `To spotkanie otwiera ${ref.acc} na żywą wymianę myśli oraz układanie wspólnej przyszłości słowem.`,
-        Woda: `Ten kontakt porusza u ${ref.gen} głęboką pamięć serca i potrzebę cichej lojalności w słabszym czasie.`
+        Ogień: `U ${ref.gen} ta relacja budzi potrzebę ruchu, szczerości i szybkich decyzji.`,
+        Ziemia: `U ${ref.gen} ta więź uczy spokojnego budowania na konkretach i słowności.`,
+        Powietrze: `U ${ref.gen} to spotkanie otwiera na rozmowę i wspólne plany.`,
+        Woda: `U ${ref.gen} ten kontakt porusza głębokie emocje i potrzebę lojalności.`
       };
       const role = (pos.mars.element === 'Ogień' || pos.mars.element === 'Powietrze') ? 'Inicjator Zmian' : 'Strażnik Stabilności';
       return {
         who: ref.nom,
+        whoGen: ref.gen,
         meta: `Słońce Kompozytu: ${dos.compSun.name} • Rola: ${role}`,
         body: `${elMap[pos.moon.element] || elMap.Ziemia} Słońce Kompozytu (${dos.compSun.name}) wymaga od ${ref.gen} sięgnięcia po mocne strony żywiołu ${window.SynPlMorphology ? window.SynPlMorphology.elemGen(sunEl) : sunEl}.`
       };
