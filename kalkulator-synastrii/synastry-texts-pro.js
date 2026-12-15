@@ -387,7 +387,7 @@
         "secretGift": "Spinki z wygrawerowanymi współrzędnymi Waszego spotkania albo ciężki pled z wełny merynosa."
       },
       "f": {
-        "conflict": "Cichnie przy zwykłych zajęciach i sprawdza, czy zauważysz, że coś ją zabolało. Przemilczany żal potrafi nosić w sobie przez wiele dni.",
+        "conflict": "Milknie przy zwykłych zajęciach i sprawdza, czy zauważysz, że coś ją zabolało. Przemilczany żal potrafi nosić w sobie przez wiele dni.",
         "venusGift": "Ceni czułość z dala od tłumu. Liczą się osobiste drobiazgi, które przywołują dobre wspomnienia i dają spokój.",
         "openKey": "Pokaż małym gestem, że pamiętasz o jej sprawach i nie lekceważ jej obaw. Gdy znika strach przed wyśmianiem, wraca zaufanie.",
         "secretGift": "Złoty medalik z datą wyrytą od środka albo pościel z gęstego jedwabiu morwowego."
@@ -507,7 +507,7 @@
         "secretGift": "Winyl ze ścieżką filmową, porządne słuchawki albo żywiczne kadzidło z cedrem."
       },
       "f": {
-        "conflict": "Cudzą złość odczuwa mocno, więc cichnie albo chowa się za niedomówieniami. Ostry ton rani ją bardziej niż sam powód kłótni.",
+        "conflict": "Cudzą złość odczuwa mocno, więc milknie albo chowa się za niedomówieniami. Ostry ton rani ją bardziej niż sam powód kłótni.",
         "venusGift": "Potrzebuje czułości w małym geście i spokoju wieczorem. Prezent ma zwolnić dzień i dać miękki nastrój.",
         "openKey": "Przytul ją i wysłuchaj do końca, zanim zaczniesz bronić swojej racji. Gdy nie musi bronić się przed chłodem, zaufanie wraca od razu.",
         "secretGift": "Zestaw kąpielowy z solą morską i różą damasceńską albo jedwabna opaska na oczy."
