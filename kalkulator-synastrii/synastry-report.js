@@ -547,18 +547,11 @@
     const personNomB = isAnonB ? (d.genderB === 'f' ? 'partnerka' : 'partner') : d.nameB;
     const personGenB = isAnonB ? (d.genderB === 'f' ? 'partnerki' : 'partnera') : genB;
 
-    const pairLabel = (d.nameA && d.nameB) ? `${d.nameA} × ${d.nameB}` : 'Waszej pary';
-    let lossTitle = 'Pierwsza iskra to zaledwie 14% obrazu. Co wyjdzie między Wami, gdy opadnie startowe napięcie?';
-    let lossDesc = 'Silne przyciąganie potrafi uśpić uwagę nawet u trzeźwo myślących ludzi. Zanim przeoczysz ciche znaki ostrzegawcze pod wspólnym dachem, odczytaj <strong>pełną, zamkniętą część analizy</strong>:';
-    if (dos.obsessionFinal >= 75) {
-      lossTitle = `Indeks Tabu i Obsesji wynosi u Was aż ${dos.obsessionFinal}%. Kto w tym układzie trzyma przewagę emocjonalną?`;
-      lossDesc = `Tak wysoki ładunek Plutona i Lilith (${pairLabel}) rzadko bywa obojętny. Sprawdź w zamkniętej części raportu, kto goni mocniej, gdzie pojawia się zazdrość i co chroni Was przed grą o władzę:`;
-    } else if (d.syn.chemistry >= 75 && d.syn.friction >= 58) {
-      lossTitle = `Chemia ${d.syn.chemistry}% przy napięciu ${d.syn.friction}% to wybuchowa mieszanka. Co zamyka serce, gdy opadnie zachwyt?`;
-      lossDesc = `Przy takim zderzeniu temperamentów (${pairLabel}) zachwyt szybko miesza się z tarciem. Odczytaj ciche zapalniki, 3 zdania przerywające impas oraz twardy test trwałości na lata:`;
-    } else if (dos.commFinal < 58 || d.syn.security < 58) {
-      lossTitle = `Przyciąganie działa, ale porozumienie w stresie spada do ${dos.commFinal}%. Jak rozbroić chłód bez cichych dni?`;
-      lossDesc = `Gdy pojawia się zmęczenie, różne żywioły (${pairLabel}) zaczynają mówić w dwóch językach. Odsłoń gotowe klucze do rozmowy, ukryty kod Wenus i prognozę na 12 miesięcy:`;
+    let lossTitle = 'To dopiero początek. Zobacz, co naprawdę dzieje się między Wami pod powierzchnią.';
+    let lossDesc = 'Na starcie łatwo przeoczyć drobiazgi, o które po miesiącach rozbijają się nawet najbardziej zgrane pary. Otwórz pełną analizę, żeby zagrać w otwarte karty — poznaj czułe punkty bliskiej osoby, kalendarz na najbliższy rok i fundament Waszej relacji:';
+    if (d.syn.friction >= 58 || dos.obsessionFinal >= 75 || d.syn.security < 58 || dos.commFinal < 58) {
+      lossTitle = 'Sama chemia to za mało. Kto u Was rozdaje karty, a kto szybciej nabiera wody w usta?';
+      lossDesc = 'Gdy opadają pierwsze emocje, między Wami łatwo dolać oliwy do ognia albo zamieść sprawę pod dywan. W pełnym raporcie widzisz czarno na białym, co odpala spięcia, jakie trzy zdania szybko studzą złość i czy ten związek przetrwa próbę czasu:';
     }
 
     return `
@@ -669,15 +662,10 @@
             </span>
           </button>
         </div>
-        <div class="syn-steps-3" aria-label="Jak przebiega odblokowanie">
-          <div class="syn-step-item"><strong>1. Płacisz BLIK-iem lub kartą</strong><span>Bez rejestracji konta</span></div>
-          <div class="syn-step-item"><strong>2. Jednorazowa kwota — ${priceDisplay}</strong><span>Zero abonamentów</span></div>
-          <div class="syn-step-item"><strong>3. Czytasz natychmiast</strong><span>Na ekranie i w pliku PDF A4</span></div>
-        </div>
         <div style="margin-top:1.15rem;text-align:center;">
           <div class="syn-price-anchor">Konsultacja synastrii 1:1 u astrologa to koszt 350–500 zł. Tu otwierasz pełną księgę Waszej relacji od razu za <strong>${priceDisplay}</strong>.</div>
           <button type="button" class="syn-btn-paywall syn-loss-cta" id="syn-paywall-checkout-btn">
-            <span>Odblokuj Pełną Analizę (${priceDisplay} jednorazowo) &rarr;</span>
+            <span>Odkryj sekret Waszej relacji!</span>
           </button>
           <div class="syn-trust-strip">
             <span>&#10003; Płatność jednorazowa — bez subskrypcji i ukrytych dopłat</span>
