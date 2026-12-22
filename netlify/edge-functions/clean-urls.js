@@ -199,7 +199,7 @@ export default async (request, context) => {
         url.pathname = "/";
         return Response.redirect(url.toString(), 301);
       }
-      url.pathname = path === "/index.html" ? "/" : path.endsWith("/index.html") ? path.slice(0, -10) + "/" : path.slice(0, -5);
+      url.pathname = path === "/index.html" ? "/" : path.endsWith("/index.html") ? path.slice(0, -10) : path.slice(0, -5);
       return Response.redirect(url.toString(), 301);
     }
     if (path === "/api/live-cms/app.js" && request.method === "GET") {

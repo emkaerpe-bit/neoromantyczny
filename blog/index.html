@@ -1478,7 +1478,7 @@
                 const action = this.getAttribute('action');
                 const formData = new FormData(this);
                 fetch(action, { method: 'POST', body: formData, mode: 'no-cors' }).finally(() => {
-                    setTimeout(() => { window.location.href = '../success.html'; }, 500);
+                    setTimeout(() => { window.location.href = '/success'; }, 500);
                 });
             });
         });

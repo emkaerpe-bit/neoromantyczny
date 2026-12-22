@@ -23,6 +23,9 @@
 /blog/kalkulator-powrotu-saturna/* /kalkulator-powrotu-saturna/ 301
 /success.html                   /success                  301!
 
+# Legacy sitemap (stale copy removed 2026-12-22) -> single canonical sitemap
+/sitemap_2026.xml               /sitemap.xml              301!
+
 # Legacy Calculator Aliases
 /kalkulator                     /kalkulator-prezentowy/   301
 /blog/kalkulator                /kalkulator-prezentowy/   301
