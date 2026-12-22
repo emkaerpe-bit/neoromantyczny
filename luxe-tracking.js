@@ -22,11 +22,12 @@
       var cleanPath = rawPath === '/' ? '/' : rawPath.replace(/\/+$/, '');
       var pageSlug = cleanPath === '/' ? 'home' : cleanPath.replace(/^\/+/, '');
       var pageGroup = 'landing';
-      if (cleanPath.indexOf('/kalkulator-') === 0) pageGroup = 'kalkulator';
-      else if (cleanPath === '/blog') pageGroup = 'blog-hub';
-      else if (cleanPath.indexOf('/blog/') === 0) pageGroup = 'blog-artykul';
-      else if (cleanPath.indexOf('/zodiakalny-prezentownik') === 0 || cleanPath.indexOf('/konsultacja-') === 0) pageGroup = 'oferta';
-      else if (cleanPath.indexOf('/sukces-') === 0) pageGroup = 'sukces-zakupu';
+      // Regex on slug (no leading slash) so Googlebot does not extract URL-like strings (e.g. 404 on partial paths)
+      if (/^kalkulator[-]/.test(pageSlug)) pageGroup = 'kalkulator';
+      else if (pageSlug === 'blog') pageGroup = 'blog-hub';
+      else if (/^blog[/]/.test(pageSlug)) pageGroup = 'blog-artykul';
+      else if (/^(zodiakalny[-]prezentownik|konsultacja[-])/.test(pageSlug)) pageGroup = 'oferta';
+      else if (/^sukces[-]/.test(pageSlug)) pageGroup = 'sukces-zakupu';
 
       window.clarity('consentv2', {
         ad_Storage: c && c.marketing ? 'granted' : 'denied',
@@ -94,7 +95,7 @@
   function bindMicroConversions() {
     var raw = (location.pathname || '/').replace(/\/index\.html$/i, '/').replace(/\.html$/i, '');
     var slug = raw === '/' ? 'home' : raw.replace(/^\/+|\/+$/g, '');
-    var isCalc = slug.indexOf('kalkulator-') === 0;
+    var isCalc = /^kalkulator[-]/.test(slug);
     var calcCount = 0;
     var paywallSent = false;
     var s50 = false;

@@ -27,6 +27,7 @@
 /sitemap_2026.xml               /sitemap.xml              301!
 
 # Legacy Calculator Aliases
+/kalkulator-                    /kalkulator-prezentowy/   301
 /kalkulator                     /kalkulator-prezentowy/   301
 /blog/kalkulator                /kalkulator-prezentowy/   301
 /blog/kalkulator-prezentowy     /kalkulator-prezentowy/   301
