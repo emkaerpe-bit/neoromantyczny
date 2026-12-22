@@ -186,7 +186,9 @@ function applyLiveOverride(html, doc) {
 const CONSOLIDATED_TO_HOME = new Set([
   "/blog/bledy-prezentowe-zodiakara.html",
   "/blog/jak-wybrac-prezent-dla-zodiakary.html",
-  "/blog/prezent-dla-zodiakary-jak-sie-nie-wyglupic.html"
+  "/blog/prezent-dla-zodiakary-jak-sie-nie-wyglupic.html",
+  "/blog/prezent-na-swieta-i-mikolajki-dla-znaku-zodiaku.html",
+  "/blog/zywioly-zodiaku-prezenty.html"
 ]);
 // Renamed articles: .html -> final target in ONE hop (edge runs before _redirects)
 const RENAMED_HTML = {
@@ -201,7 +203,7 @@ export default async (request, context) => {
 
     if (path.endsWith(".html")) {
       if (CONSOLIDATED_TO_HOME.has(path)) {
-        url.pathname = "/";
+        url.pathname = "/prezent-dla-zodiakary/";
         return Response.redirect(url.toString(), 301);
       }
       if (RENAMED_HTML[path]) {

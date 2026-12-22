@@ -40,16 +40,22 @@
 /blog/kalkulator-dyspozytorow   /kalkulator-dyspozytorow/ 301
 /blog/kalkulator-dyspozytorow/* /kalkulator-dyspozytorow/ 301
 
-# Consolidated zodiakara articles -> Landing Page (301! anti-cannibalization)
-/blog/bledy-prezentowe-zodiakara.html               / 301!
-/blog/bledy-prezentowe-zodiakara                    / 301!
-/blog/bledy-prezentowe-zodiakara/                   / 301!
-/blog/jak-wybrac-prezent-dla-zodiakary.html         / 301!
-/blog/jak-wybrac-prezent-dla-zodiakary              / 301!
-/blog/jak-wybrac-prezent-dla-zodiakary/             / 301!
-/blog/prezent-dla-zodiakary-jak-sie-nie-wyglupic.html / 301!
-/blog/prezent-dla-zodiakary-jak-sie-nie-wyglupic    / 301!
-/blog/prezent-dla-zodiakary-jak-sie-nie-wyglupic/   / 301!
+# Consolidated zodiakara articles -> Landing Page /prezent-dla-zodiakary/ (301! anti-cannibalization)
+/blog/prezent-na-swieta-i-mikolajki-dla-znaku-zodiaku.html /prezent-dla-zodiakary/ 301!
+/blog/prezent-na-swieta-i-mikolajki-dla-znaku-zodiaku /prezent-dla-zodiakary/ 301!
+/blog/prezent-na-swieta-i-mikolajki-dla-znaku-zodiaku/ /prezent-dla-zodiakary/ 301!
+/blog/zywioly-zodiaku-prezenty.html /prezent-dla-zodiakary/ 301!
+/blog/zywioly-zodiaku-prezenty /prezent-dla-zodiakary/ 301!
+/blog/zywioly-zodiaku-prezenty/ /prezent-dla-zodiakary/ 301!
+/blog/bledy-prezentowe-zodiakara.html               /prezent-dla-zodiakary/ 301!
+/blog/bledy-prezentowe-zodiakara                    /prezent-dla-zodiakary/ 301!
+/blog/bledy-prezentowe-zodiakara/                   /prezent-dla-zodiakary/ 301!
+/blog/jak-wybrac-prezent-dla-zodiakary.html         /prezent-dla-zodiakary/ 301!
+/blog/jak-wybrac-prezent-dla-zodiakary              /prezent-dla-zodiakary/ 301!
+/blog/jak-wybrac-prezent-dla-zodiakary/             /prezent-dla-zodiakary/ 301!
+/blog/prezent-dla-zodiakary-jak-sie-nie-wyglupic.html /prezent-dla-zodiakary/ 301!
+/blog/prezent-dla-zodiakary-jak-sie-nie-wyglupic    /prezent-dla-zodiakary/ 301!
+/blog/prezent-dla-zodiakary-jak-sie-nie-wyglupic/   /prezent-dla-zodiakary/ 301!
 
 # Explicit 301! Forced Redirects for all Blog Articles (.html -> Clean)
 /blog/powrot-saturna-wiek-28-30-lat-jak-przetrwac.html                         /blog/powrot-saturna-wiek-28-30-lat-jak-przetrwac                       301!
@@ -85,7 +91,6 @@
 /blog/wielka-trojka-w-zwiazku.html                                             /blog/wielka-trojka-w-zwiazku                                            301!
 /blog/znak-wenus-w-horoskopie-urodzeniowym.html                                /blog/znak-wenus-w-horoskopie-urodzeniowym                               301!
 /blog/zwiazek-karmiczny-w-synastrii.html                                       /blog/zwiazek-karmiczny-w-synastrii                                      301!
-/blog/zywioly-zodiaku-prezenty.html                                            /blog/zywioly-zodiaku-prezenty                                           301!
 
 /blog/drzewo-dyspozytorow-ostateczny-wladca-horoskopu.html                       /blog/drzewo-dyspozytorow-ostateczny-wladca-horoskopu                      301!
 
@@ -110,7 +115,6 @@
 /blog/byk-i-panna-milosc-dopasowanie-partnerskie.html /blog/byk-i-panna-milosc-dopasowanie-partnerskie 301!
 /blog/byk-i-koziorozec-milosc-dopasowanie-partnerskie.html /blog/byk-i-koziorozec-milosc-dopasowanie-partnerskie 301!
 /blog/bliznieta-i-wodnik-milosc-dopasowanie-partnerskie.html /blog/bliznieta-i-wodnik-milosc-dopasowanie-partnerskie 301!
-/blog/prezent-na-swieta-i-mikolajki-dla-znaku-zodiaku.html /blog/prezent-na-swieta-i-mikolajki-dla-znaku-zodiaku 301!
 /blog/fazy-ksiezyca-w-milosci-test-dopasowania-par.html /blog/fazy-ksiezyca-w-milosci-test-dopasowania-par 301!
 
 # Serverless Functions
