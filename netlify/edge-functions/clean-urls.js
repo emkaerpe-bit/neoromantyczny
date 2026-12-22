@@ -188,6 +188,11 @@ const CONSOLIDATED_TO_HOME = new Set([
   "/blog/jak-wybrac-prezent-dla-zodiakary.html",
   "/blog/prezent-dla-zodiakary-jak-sie-nie-wyglupic.html"
 ]);
+// Renamed articles: .html -> final target in ONE hop (edge runs before _redirects)
+const RENAMED_HTML = {
+  "/blog/prezent-na-ostatnia-chwile-i-jego-konsekwencje-gdy-czas-spotyka-sie-z-jakoscia.html": "/blog/luksusowy-prezent-last-minute",
+  "/blog/psychologia-relacji-prezenty.html": "/blog/psychologia-obdarowywania"
+};
 
 export default async (request, context) => {
   try {
@@ -197,6 +202,10 @@ export default async (request, context) => {
     if (path.endsWith(".html")) {
       if (CONSOLIDATED_TO_HOME.has(path)) {
         url.pathname = "/";
+        return Response.redirect(url.toString(), 301);
+      }
+      if (RENAMED_HTML[path]) {
+        url.pathname = RENAMED_HTML[path];
         return Response.redirect(url.toString(), 301);
       }
       url.pathname = path === "/index.html" ? "/" : path.endsWith("/index.html") ? path.slice(0, -10) : path.slice(0, -5);
