@@ -607,6 +607,18 @@
             'Wymaga wpisania godziny urodzenia przynajmniej u jednego z Was, aby wyliczyć precyzyjny stopień Ascendentu i siatkę dwunastu domów.'
           )}
         </div>
+        ${!unlocked ? `
+        <div class="syn-ch1-cliffhanger">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:#C9A96E;margin-bottom:0.45rem;">FRAGMENT DIAGNOZY PSYCHOLOGICZNEJ &bull; ${d.nameA} &times; ${d.nameB}</div>
+          <p style="font-size:0.92rem;line-height:1.7;color:rgba(250,248,245,0.88);margin:0 0 0.65rem;">
+            Na zewnątrz to układ ${d.sunA.name} &times; ${d.sunB.name}, ale pod spodem o Waszym rytmie decyduje zderzenie Księżyców (${dos.posA.moon.name} oraz ${dos.posB.moon.name}) z osią Wenus (${dos.posA.venus.name} &times; ${dos.posB.venus.name}). To właśnie dlatego przy pierwszym zbliżeniu pojawia się wrażenie, że druga strona czyta w myślach bez jednego słowa — dopóki zmęczenie nie uruchomi odmiennych odruchów obronnych.
+          </p>
+          <p style="font-size:0.92rem;line-height:1.7;color:rgba(250,248,245,0.78);margin:0;">
+            W chwilach napięcia ${atA} uruchamia się mechanizm ${dos.posA.mars.name}, podczas gdy ${atB} pierwsze pęknięcie zaczyna się dokładnie wtedy, kiedy w rozmowie pojawia się...
+          </p>
+          <div class="syn-ch1-cliff-note">Ciąg dalszy analizy kryzysu, intymności i trwałości (Rozdziały II–VII) poniżej &darr;</div>
+        </div>
+        ` : ''}
       </div>
 
       <!-- LOSS AVERSION POPUP / GATEWAY (POKAZUJE ILE % CIĘ OMINĘŁO) -->

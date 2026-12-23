@@ -1603,3 +1603,33 @@ body {
 @keyframes synSpinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes synPulseGlow { 0%, 100% { opacity: 0.72; transform: scale(0.98); } 50% { opacity: 1; transform: scale(1.03); } }
 @keyframes synShimmer { 0% { left: -40%; } 100% { left: 105%; } }
+
+.syn-ch1-cliffhanger {
+  position: relative;
+  margin-top: 1.35rem;
+  padding: 1.15rem 1.25rem 1.65rem;
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(201, 169, 110, 0.22);
+  overflow: hidden;
+}
+.syn-ch1-cliffhanger::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 58%;
+  background: linear-gradient(180deg, rgba(16, 16, 24, 0) 0%, rgba(16, 16, 24, 0.96) 88%);
+  pointer-events: none;
+}
+.syn-ch1-cliff-note {
+  position: relative;
+  z-index: 2;
+  margin-top: 0.55rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #C9A96E;
+}
