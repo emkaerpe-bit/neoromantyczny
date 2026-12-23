@@ -1049,6 +1049,7 @@
     const form = document.getElementById('acgForm');
     const paywallWrap = document.getElementById('acgPaywallWrap');
     let currentAcgHash = '';
+    let verifiedAcgHash = '';
 
     function syncAcgLockState(d, t, birthCity) {
       currentAcgHash = window.NeoChartLock
@@ -1060,8 +1061,25 @@
             lon: birthCity && birthCity.lon
           })
         : '';
-      const isUnl = Boolean(window.NeoChartLock && window.NeoChartLock.isUnlocked('astrokartografia', currentAcgHash));
+      const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+      const isServerVerified = Boolean(verifiedAcgHash && verifiedAcgHash === currentAcgHash);
+      const isUnl = isLocalHost
+        ? Boolean(window.NeoChartLock && window.NeoChartLock.isUnlocked('astrokartografia', currentAcgHash))
+        : isServerVerified;
       if (paywallWrap) paywallWrap.classList.toggle('is-unlocked', isUnl);
+      if (!isLocalHost && !isServerVerified && currentAcgHash && window.NeoChartLock && typeof window.NeoChartLock.getEntry === 'function') {
+        const entry = window.NeoChartLock.getEntry('astrokartografia', currentAcgHash);
+        if (entry && typeof window.NeoChartLock.verifyIntegrityAsync === 'function') {
+          const targetHash = currentAcgHash;
+          window.NeoChartLock.verifyIntegrityAsync('astrokartografia', targetHash, entry, (ok) => {
+            if (ok && currentAcgHash === targetHash) {
+              verifiedAcgHash = targetHash;
+              if (paywallWrap) paywallWrap.classList.add('is-unlocked');
+              renderDossierContent(true);
+            }
+          });
+        }
+      }
       return isUnl;
     }
 
@@ -1106,6 +1124,7 @@
     const closeBtn = document.getElementById('acgModalClose');
 
     function unlockAtlas() {
+      verifiedAcgHash = currentAcgHash;
       if (paywallWrap) paywallWrap.classList.add('is-unlocked');
       renderDossierContent(true);
       if (modal) modal.classList.remove('is-active');

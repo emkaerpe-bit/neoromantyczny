@@ -6,6 +6,7 @@
   let currentPlanets = null;
   let currentChart = null;
   let currentChartHash = '';
+  let verifiedDispHash = '';
   let activeTabId = 'intro';
   let activeGender = 'n';
   try {
@@ -15,7 +16,33 @@
 
   function isUnlocked(chart) {
     const h = (chart && chart.chartHash) || currentChartHash;
-    return Boolean(window.NeoChartLock && window.NeoChartLock.isUnlocked('dyspozytorzy', h));
+    if (!h) return false;
+    const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+    if (verifiedDispHash && verifiedDispHash === h) return true;
+    if (isLocalHost) return Boolean(window.NeoChartLock && window.NeoChartLock.isUnlocked('dyspozytorzy', h));
+    return false;
+  }
+
+  function verifyDispLockIfPresent(chart) {
+    const h = (chart && chart.chartHash) || currentChartHash;
+    const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+    if (!h || isLocalHost || (verifiedDispHash && verifiedDispHash === h) || !window.NeoChartLock) return;
+    const entry = typeof window.NeoChartLock.getEntry === 'function'
+      ? window.NeoChartLock.getEntry('dyspozytorzy', h)
+      : null;
+    if (entry && typeof window.NeoChartLock.verifyIntegrityAsync === 'function') {
+      window.NeoChartLock.verifyIntegrityAsync('dyspozytorzy', h, entry, (ok) => {
+        const curH = (currentChart && currentChart.chartHash) || currentChartHash;
+        if (ok && curH === h) {
+          verifiedDispHash = h;
+          if (window.__DISP_JUST_UNLOCKED__ || sessionStorage.getItem('neo_just_unlocked') === 'dyspozytorzy') {
+            activeTabId = 'strengths';
+            window.__DISP_JUST_UNLOCKED__ = false;
+          }
+          renderView();
+        }
+      });
+    }
   }
 
   function getGoverningRetrogradePlanets(hierarchy, chart) {
@@ -197,6 +224,7 @@
         const h = (currentChart && currentChart.chartHash) || currentChartHash;
         if (typeof window.openLuxeCheckout === 'function') {
           window.openLuxeCheckout('dyspozytorzy', () => {
+            verifiedDispHash = h;
             activeTabId = 'strengths';
             renderView();
           }, { chartHash: h });
@@ -340,6 +368,7 @@
       if (attempts < 80) setTimeout(() => renderPaywallTeaser(hierarchy, planets, chart, attempts + 1), 80);
       return;
     }
+    verifyDispLockIfPresent(currentChart);
     if (isUnlocked(currentChart) && (window.__DISP_JUST_UNLOCKED__ || sessionStorage.getItem('neo_just_unlocked') === 'dyspozytorzy')) {
       activeTabId = 'strengths';
       window.__DISP_JUST_UNLOCKED__ = false;

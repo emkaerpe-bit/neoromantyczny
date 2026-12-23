@@ -85,10 +85,29 @@ document.addEventListener('DOMContentLoaded', function () {
   let localTestBypass = false;
   let lastCalculatedData = null;
   let currentSatHash = '';
+  let verifiedSatHash = '';
 
   function isSaturnUnlocked() {
-    if (localTestBypass) return true;
-    return Boolean(window.NeoChartLock && window.NeoChartLock.isUnlocked('saturn', currentSatHash));
+    if (IS_LOCAL && localTestBypass) return true;
+    if (verifiedSatHash && verifiedSatHash === currentSatHash) return true;
+    if (IS_LOCAL) return Boolean(window.NeoChartLock && window.NeoChartLock.isUnlocked('saturn', currentSatHash));
+    return false;
+  }
+
+  function verifySaturnLockIfPresent() {
+    if (IS_LOCAL || !currentSatHash || (verifiedSatHash && verifiedSatHash === currentSatHash) || !window.NeoChartLock) return;
+    const entry = typeof window.NeoChartLock.getEntry === 'function'
+      ? window.NeoChartLock.getEntry('saturn', currentSatHash)
+      : null;
+    if (entry && typeof window.NeoChartLock.verifyIntegrityAsync === 'function') {
+      const targetHash = currentSatHash;
+      window.NeoChartLock.verifyIntegrityAsync('saturn', targetHash, entry, (ok) => {
+        if (ok && currentSatHash === targetHash) {
+          verifiedSatHash = targetHash;
+          reRenderSaturnReport();
+        }
+      });
+    }
   }
 
   function ensureLocalTestBar() {
@@ -136,12 +155,14 @@ document.addEventListener('DOMContentLoaded', function () {
         const opts = { chartHash: currentSatHash };
         if (typeof window.openLuxeCheckout === 'function') {
           window.openLuxeCheckout('saturn', function () {
+            verifiedSatHash = currentSatHash;
             reRenderSaturnReport();
           }, opts);
         } else {
           setTimeout(function () {
             if (typeof window.openLuxeCheckout === 'function') {
               window.openLuxeCheckout('saturn', function () {
+                verifiedSatHash = currentSatHash;
                 reRenderSaturnReport();
               }, opts);
             }
@@ -208,6 +229,7 @@ document.addEventListener('DOMContentLoaded', function () {
     currentSatHash = window.NeoChartLock
       ? window.NeoChartLock.buildHash('saturn', { date: dateStr, time: timeStr, city: cityStr, lat: cityObj.lat, lon: cityObj.lon })
       : '';
+    verifySaturnLockIfPresent();
     const placidusCusps = window.SaturnPlacidus.calcPlacidusCusps(jd, cityObj.lat, cityObj.lon);
 
     const isPolar = Math.abs(Number(cityObj.lat) || 0) >= 66.55;
