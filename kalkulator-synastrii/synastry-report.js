@@ -555,8 +555,7 @@
     }
 
     return `
-      ${unlocked ? `
-      <!-- ROZDZIAŁ I (WIDOCZNY WSTĘP) -->
+      <!-- ROZDZIAŁ I (WIDOCZNY WSTĘP — 14% RAPORTU) -->
       <div class="syn-report-chapter" style="border-color:rgba(201,169,110,0.35);">
         <div class="syn-chapter-num">ROZDZIAŁ I • GŁÓWNA SYNTEZA I UKŁAD ŻYWIOŁÓW</div>
         <h4 class="syn-chapter-title">${verdict.title}</h4>
@@ -609,7 +608,6 @@
           )}
         </div>
       </div>
-      ` : ''}
 
       <!-- LOSS AVERSION POPUP / GATEWAY (POKAZUJE ILE % CIĘ OMINĘŁO) -->
       <div class="syn-loss-gate" id="syn-loss-gate"${!unlocked ? ' style="margin-top:0.25rem;"' : ''}>
