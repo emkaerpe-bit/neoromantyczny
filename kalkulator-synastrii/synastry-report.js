@@ -1180,7 +1180,15 @@
     const hasProLoaded = Boolean(window.__SYN_PAIR_TEXTS__ && window.__SYN_V3_DATA__);
     const isServerVerified = Boolean(verifiedUnlockHash && verifiedUnlockHash === currentSynHash && hasProLoaded);
     isReportUnlocked = Boolean(isServerVerified || (isLocalHost && lockEntry && hasProLoaded));
-    if (lockEntry && !isServerVerified && !isLocalHost && window.NeoChartLock) {
+    if (lockEntry && !hasProLoaded && isLocalHost) {
+      const localHash = currentSynHash;
+      ensureSynastryProLoaded(localHash, lockEntry).then((loaded) => {
+        if (loaded && lastSynMountEl && lastSynRawData && getSynChartHash(lastSynRawData) === localHash) {
+          verifiedUnlockHash = localHash;
+          window.__SYNASTRY_REPORT_MOUNT__(lastSynMountEl, lastSynRawData);
+        }
+      });
+    } else if (lockEntry && !isServerVerified && !isLocalHost && window.NeoChartLock) {
       const verifyingHash = currentSynHash;
       window.NeoChartLock.verifyIntegrityAsync('synastria', verifyingHash, lockEntry, (ok, verifiedData) => {
         if (!ok) return;

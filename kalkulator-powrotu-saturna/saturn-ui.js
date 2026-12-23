@@ -109,11 +109,16 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function verifySaturnLockIfPresent() {
-    if (IS_LOCAL || !currentSatHash || (verifiedSatHash && verifiedSatHash === currentSatHash && isSaturnProLoaded()) || !window.NeoChartLock) return;
+    if (!currentSatHash || (verifiedSatHash && verifiedSatHash === currentSatHash && isSaturnProLoaded()) || !window.NeoChartLock) return;
     const entry = typeof window.NeoChartLock.getEntry === 'function'
       ? window.NeoChartLock.getEntry('saturn', currentSatHash)
       : null;
-    if (entry && typeof window.NeoChartLock.verifyIntegrityAsync === 'function') {
+    if (!entry) return;
+    if (IS_LOCAL) {
+      if (!isSaturnProLoaded()) loadAndUnlockSaturn(currentSatHash, entry);
+      return;
+    }
+    if (typeof window.NeoChartLock.verifyIntegrityAsync === 'function') {
       const targetHash = currentSatHash;
       window.NeoChartLock.verifyIntegrityAsync('saturn', targetHash, entry, (ok, vData) => {
         if (!ok) return;
