@@ -247,6 +247,42 @@
       };
       this.writeStore(st);
       return true;
+    },
+    _proBundlePromises: {},
+    loadProBundle(productKey, chartHash, lockEntry, isLoadedFn) {
+      if (typeof isLoadedFn === 'function' && isLoadedFn()) {
+        return Promise.resolve(true);
+      }
+      if (!productKey || !chartHash || !lockEntry || !lockEntry.pi || !lockEntry.token || !lockEntry.ts) {
+        return Promise.resolve(false);
+      }
+      const cacheKey = `${productKey}|${chartHash}`;
+      if (this._proBundlePromises[cacheKey]) return this._proBundlePromises[cacheKey];
+      const endpoint = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+        ? '/.netlify/functions/get-pro-bundle'
+        : '/api/pro-bundle';
+      this._proBundlePromises[cacheKey] = fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          product: productKey,
+          paymentIntentId: lockEntry.pi,
+          chartHash,
+          unlockTs: lockEntry.ts,
+          unlockToken: lockEntry.token,
+          orderBump: lockEntry.orderBump || ''
+        })
+      }).then((r) => (r.ok ? r.json() : null)).then((data) => {
+        if (!data || !data.ok || typeof data.script !== 'string') return false;
+        const s = document.createElement('script');
+        s.textContent = data.script;
+        document.head.appendChild(s);
+        s.remove();
+        return typeof isLoadedFn === 'function' ? Boolean(isLoadedFn()) : true;
+      }).catch(() => false).finally(() => {
+        delete this._proBundlePromises[cacheKey];
+      });
+      return this._proBundlePromises[cacheKey];
     }
   };
   window.NeoChartLock = NeoChartLock;

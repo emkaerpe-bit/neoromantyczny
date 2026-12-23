@@ -125,3 +125,4 @@
 /api/verify-payment             /.netlify/functions/verify-payment 200
 /api/stripe-webhook             /.netlify/functions/stripe-webhook 200
 /api/synastry-pro               /.netlify/functions/get-synastry-pro 200
+/api/pro-bundle                 /.netlify/functions/get-pro-bundle 200

@@ -87,25 +87,43 @@ document.addEventListener('DOMContentLoaded', function () {
   let currentSatHash = '';
   let verifiedSatHash = '';
 
+  function isSaturnProLoaded() {
+    return Boolean(window.SaturnProtocolFull && window.SATURN_PROTOCOL_PART2 && window.SATURN_PROTOCOL_PART3);
+  }
+
   function isSaturnUnlocked() {
     if (IS_LOCAL && localTestBypass) return true;
-    if (verifiedSatHash && verifiedSatHash === currentSatHash) return true;
-    if (IS_LOCAL) return Boolean(window.NeoChartLock && window.NeoChartLock.isUnlocked('saturn', currentSatHash));
+    if (verifiedSatHash && verifiedSatHash === currentSatHash && isSaturnProLoaded()) return true;
+    if (IS_LOCAL) return Boolean(window.NeoChartLock && window.NeoChartLock.isUnlocked('saturn', currentSatHash) && isSaturnProLoaded());
     return false;
   }
 
+  function loadAndUnlockSaturn(targetHash, entry) {
+    if (!window.NeoChartLock || typeof window.NeoChartLock.loadProBundle !== 'function') return;
+    window.NeoChartLock.loadProBundle('saturn', targetHash, entry, isSaturnProLoaded).then((loaded) => {
+      if (loaded && currentSatHash === targetHash) {
+        verifiedSatHash = targetHash;
+        reRenderSaturnReport();
+      }
+    });
+  }
+
   function verifySaturnLockIfPresent() {
-    if (IS_LOCAL || !currentSatHash || (verifiedSatHash && verifiedSatHash === currentSatHash) || !window.NeoChartLock) return;
+    if (IS_LOCAL || !currentSatHash || (verifiedSatHash && verifiedSatHash === currentSatHash && isSaturnProLoaded()) || !window.NeoChartLock) return;
     const entry = typeof window.NeoChartLock.getEntry === 'function'
       ? window.NeoChartLock.getEntry('saturn', currentSatHash)
       : null;
     if (entry && typeof window.NeoChartLock.verifyIntegrityAsync === 'function') {
       const targetHash = currentSatHash;
-      window.NeoChartLock.verifyIntegrityAsync('saturn', targetHash, entry, (ok) => {
-        if (ok && currentSatHash === targetHash) {
-          verifiedSatHash = targetHash;
-          reRenderSaturnReport();
-        }
+      window.NeoChartLock.verifyIntegrityAsync('saturn', targetHash, entry, (ok, vData) => {
+        if (!ok) return;
+        const freshEntry = (vData && vData.unlockToken) ? {
+          pi: vData.paymentIntentId || entry.pi,
+          token: vData.unlockToken,
+          ts: vData.unlockTs,
+          orderBump: vData.orderBump || entry.orderBump || ''
+        } : entry;
+        loadAndUnlockSaturn(targetHash, freshEntry);
       });
     }
   }
@@ -153,18 +171,21 @@ document.addEventListener('DOMContentLoaded', function () {
         e.preventDefault();
         e.stopPropagation();
         const opts = { chartHash: currentSatHash };
+        const onSatPaid = function (_prod, _hash, vData) {
+          const entry = (vData && vData.unlockToken) ? {
+            pi: vData.paymentIntentId,
+            token: vData.unlockToken,
+            ts: vData.unlockTs,
+            orderBump: vData.orderBump || ''
+          } : (window.NeoChartLock && window.NeoChartLock.getEntry('saturn', currentSatHash));
+          loadAndUnlockSaturn(currentSatHash, entry);
+        };
         if (typeof window.openLuxeCheckout === 'function') {
-          window.openLuxeCheckout('saturn', function () {
-            verifiedSatHash = currentSatHash;
-            reRenderSaturnReport();
-          }, opts);
+          window.openLuxeCheckout('saturn', onSatPaid, opts);
         } else {
           setTimeout(function () {
             if (typeof window.openLuxeCheckout === 'function') {
-              window.openLuxeCheckout('saturn', function () {
-                verifiedSatHash = currentSatHash;
-                reRenderSaturnReport();
-              }, opts);
+              window.openLuxeCheckout('saturn', onSatPaid, opts);
             }
           }, 300);
         }
