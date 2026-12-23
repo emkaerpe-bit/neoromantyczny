@@ -1555,3 +1555,51 @@ body {
   .syn-sample-trigger-hint { border-left: 0; padding-left: 0; }
   .syn-sample-viewport { height: min(380px, 58vh); }
 }
+
+/* === SYNASTRY LOADING SCREEN (MIRRORING ASCENDANT LUXE) === */
+.syn-loading-overlay {
+  position: fixed; inset: 0; z-index: 99999;
+  background: radial-gradient(circle at 50% 42%, rgba(28, 24, 38, 0.98) 0%, #0D0D12 72%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2.75rem; padding: 2rem; text-align: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.28s ease;
+}
+.syn-loading-overlay.is-active { opacity: 1; pointer-events: auto; }
+.syn-loading-orb { position: relative; width: 112px; height: 112px; display: flex; align-items: center; justify-content: center; }
+.syn-loading-glow {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: rgba(201, 169, 110, 0.22); filter: blur(42px);
+  animation: synPulseGlow 2s ease-in-out infinite;
+}
+.syn-loading-ring {
+  position: absolute; inset: -24px; border-radius: 50%;
+  border: 1px solid rgba(201, 169, 110, 0.16);
+  border-top-color: rgba(201, 169, 110, 0.55);
+  animation: synSpinSlow 8s linear infinite;
+}
+.syn-loading-icon { position: relative; z-index: 2; width: 74px; height: 74px; color: #C9A96E; animation: synPulseGlow 2s ease-in-out infinite; }
+.syn-loading-title {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+  letter-spacing: 0.32em; text-transform: uppercase; color: #C9A96E;
+  max-width: 520px; line-height: 1.65; margin: 0 0 1.15rem;
+  animation: synPulseGlow 2s ease-in-out infinite;
+}
+.syn-loading-bar {
+  width: min(320px, 78vw); height: 2px; margin: 0 auto 1.25rem;
+  background: rgba(255, 255, 255, 0.06); position: relative; overflow: hidden; border-radius: 999px;
+}
+.syn-loading-bar::after {
+  content: ''; position: absolute; top: 0; bottom: 0; left: -35%; width: 38%;
+  background: linear-gradient(90deg, transparent, #C9A96E, transparent);
+  animation: synShimmer 1.35s ease-in-out infinite;
+}
+.syn-loading-steps {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  letter-spacing: 0.12em; text-transform: uppercase; line-height: 2.1;
+  color: rgba(250, 248, 245, 0.34); max-width: 340px; margin: 0 auto;
+}
+.syn-loading-steps span { display: block; transition: color 0.3s ease; }
+.syn-loading-steps span.is-lit { color: rgba(250, 248, 245, 0.88); }
+@keyframes synSpinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes synPulseGlow { 0%, 100% { opacity: 0.72; transform: scale(0.98); } 50% { opacity: 1; transform: scale(1.03); } }
+@keyframes synShimmer { 0% { left: -40%; } 100% { left: 105%; } }

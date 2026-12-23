@@ -1412,8 +1412,52 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
       });
     });
 
+    function showSynLoadingScreen(onDone) {
+      let ov = document.getElementById('syn-loading-overlay');
+      if (!ov) {
+        ov = document.createElement('div');
+        ov.id = 'syn-loading-overlay';
+        ov.className = 'syn-loading-overlay syn-no-print';
+        ov.setAttribute('aria-live', 'polite');
+        ov.innerHTML = `
+          <div class="syn-loading-orb">
+            <div class="syn-loading-glow"></div>
+            <div class="syn-loading-ring"></div>
+            <svg class="syn-loading-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="15.5,4 17.3,14.2 25.5,16 17.3,17.8 15.5,28 13.7,17.8 5.5,16 13.7,14.2" stroke-width="1.25" fill="currentColor" fill-opacity="0.16"/>
+              <circle cx="24.5" cy="7.5" r="1.2" stroke="none" fill="currentColor"/>
+              <circle cx="7.5" cy="24.5" r="0.9" stroke="none" fill="currentColor"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="syn-loading-title">Jesteśmy odbiciem nieba w dniu naszych narodzin — sprawdzam, co łączy Wasze kosmogramy</h2>
+            <div class="syn-loading-bar"></div>
+            <div class="syn-loading-steps">
+              <span>Nakładanie pozycji Wenus, Marsa i Księżyca...</span>
+              <span>Obliczanie chemii oraz napięcia między Wami...</span>
+              <span>Wykrywanie punktów zapalnych i cichych dni...</span>
+              <span>Składanie pełnego raportu synastrii...</span>
+            </div>
+          </div>`;
+        document.body.appendChild(ov);
+      }
+      const steps = ov.querySelectorAll('.syn-loading-steps span');
+      steps.forEach((s) => s.classList.remove('is-lit'));
+      ov.classList.add('is-active');
+      steps.forEach((s, idx) => {
+        setTimeout(() => s.classList.add('is-lit'), idx * 450);
+      });
+      setTimeout(() => {
+        if (typeof onDone === 'function') onDone();
+        ov.classList.remove('is-active');
+      }, 2100);
+    }
+
     document.getElementById('syn-form').addEventListener('submit', () => {
-      computeAndRender(true);
+      const dateA = document.getElementById('dateA')?.value;
+      const dateB = document.getElementById('dateB')?.value;
+      if (!dateA || !dateB) return;
+      showSynLoadingScreen(() => computeAndRender(true));
     });
 
     if (init.dateA && init.dateB) {
