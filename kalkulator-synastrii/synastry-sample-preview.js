@@ -53,7 +53,7 @@
           <button type="button" class="syn-sp-toggle" id="syn-sp-toggle">Pauza</button>
           <span class="syn-sp-hint">Zatrzymaj kursorem albo przewiń ręcznie</span>
         </div>
-        <button type="button" class="syn-sp-cta" id="syn-sp-cta">Otwórz taki raport dla Was — 39 zł &rarr;</button>
+        <button type="button" class="syn-sp-cta" id="syn-sp-cta">Otwórz taki raport dla Was — 67 zł &rarr;</button>
       </div>`;
     document.body.appendChild(bd);
     document.body.appendChild(p);
