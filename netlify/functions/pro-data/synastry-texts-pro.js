@@ -1139,7 +1139,11 @@
   function buildLifeDomains(d, dos, houseHits) {
     const M = typeof window !== 'undefined' ? window.SynPlMorphology : null;
     const lp = resolveLifePair(d, M);
-    const has = (num) => (houseHits || []).some((h) => h.house === num);
+    const has = (num) => {
+      if (!houseHits) return false;
+      if (houseHits instanceof Set) return houseHits.has(num);
+      return Array.isArray(houseHits) && houseHits.some((h) => h === num || (h && h.house === num));
+    };
 
     const mp = lp.pick(dos.posA.venus.element, dos.posB.venus.element);
     let money = LIFE_MONEY_PROSE[mp.key](mp);
