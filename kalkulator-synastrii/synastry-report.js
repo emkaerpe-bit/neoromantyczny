@@ -1116,17 +1116,27 @@
       </section>`;
   }
 
-  window.__SYNASTRY_REPORT_MOUNT__ = function (mountEl, d, forceUnlock = false) {
+  let verifiedUnlockHash = '';
+
+  window.__SYNASTRY_REPORT_MOUNT__ = function (mountEl, d) {
     if (!mountEl || !window.__SYNASTRY_BUILD_DOSSIER__) return;
     lastSynMountEl = mountEl;
     lastSynRawData = d;
     currentSynHash = getSynChartHash(d);
+    const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
     const lockEntry = (window.NeoChartLock && typeof window.NeoChartLock.getEntry === 'function')
       ? window.NeoChartLock.getEntry('synastria', currentSynHash)
       : null;
-    isReportUnlocked = Boolean(forceUnlock || lockEntry || (window.NeoChartLock && window.NeoChartLock.isUnlocked('synastria', currentSynHash)));
-    if (lockEntry && window.NeoChartLock) {
-      window.NeoChartLock.verifyIntegrityAsync('synastria', currentSynHash, lockEntry);
+    const isServerVerified = Boolean(verifiedUnlockHash && verifiedUnlockHash === currentSynHash);
+    isReportUnlocked = Boolean(isServerVerified || (isLocalHost && lockEntry));
+    if (lockEntry && !isServerVerified && !isLocalHost && window.NeoChartLock) {
+      const verifyingHash = currentSynHash;
+      window.NeoChartLock.verifyIntegrityAsync('synastria', verifyingHash, lockEntry, (ok) => {
+        if (ok && lastSynMountEl && lastSynRawData && getSynChartHash(lastSynRawData) === verifyingHash) {
+          verifiedUnlockHash = verifyingHash;
+          window.__SYNASTRY_REPORT_MOUNT__(lastSynMountEl, lastSynRawData);
+        }
+      });
     }
     const safeD = { ...d, nameA: _neoEsc(d.nameA), nameB: _neoEsc(d.nameB) };
     const dos = window.__SYNASTRY_BUILD_DOSSIER__(safeD);
@@ -1139,8 +1149,9 @@
     const printBot = document.getElementById('syn-print-pdf-bottom');
 
     const performUnlock = (instant = false) => {
+      verifiedUnlockHash = currentSynHash || '__verified__';
       if (!isReportUnlocked && lastSynMountEl && lastSynRawData) {
-        window.__SYNASTRY_REPORT_MOUNT__(lastSynMountEl, lastSynRawData, true);
+        window.__SYNASTRY_REPORT_MOUNT__(lastSynMountEl, lastSynRawData);
         const scrollTarget = lastSynMountEl || document.getElementById('syn-dossier-section');
         if (scrollTarget && !instant) scrollTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;

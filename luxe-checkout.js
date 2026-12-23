@@ -163,12 +163,22 @@
       return Boolean(entry);
     },
     _verifiedCache: new Set(),
-    verifyIntegrityAsync(productKey, chartHash, entry) {
+    verifyIntegrityAsync(productKey, chartHash, entry, onResult) {
+      const done = (ok, data) => {
+        if (typeof onResult === 'function') {
+          try { onResult(Boolean(ok), data || null); } catch (_e) {}
+        }
+      };
       try {
-        if (['localhost', '127.0.0.1'].includes(window.location.hostname)) return;
+        if (['localhost', '127.0.0.1'].includes(window.location.hostname)) {
+          done(true, entry);
+          return;
+        }
         const cacheKey = `${productKey}|${chartHash}|${entry.token}|${entry.orderBump || ''}`;
-        if (this._verifiedCache.has(cacheKey)) return;
-        this._verifiedCache.add(cacheKey);
+        if (this._verifiedCache.has(cacheKey)) {
+          done(true, entry);
+          return;
+        }
         fetch('/api/verify-payment', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -188,26 +198,35 @@
               delete st[productKey][chartHash];
               this.writeStore(st);
             }
-            window.location.reload();
+            done(false, null);
+            if (typeof onResult !== 'function') window.location.reload();
             return null;
           }
           return r.ok ? r.json() : null;
         }).then((data) => {
-          if (data && data.verified === false) {
+          if (!data) {
+            done(false, null);
+            return;
+          }
+          if (data.verified === false) {
             const st = this.readStore();
             if (st[productKey]) {
               delete st[productKey][chartHash];
               this.writeStore(st);
             }
-            window.location.reload();
+            done(false, null);
+            if (typeof onResult !== 'function') window.location.reload();
             return;
           }
-          if (data && data.verified && data.unlockToken && data.unlockTs) {
+          if (data.verified && data.unlockToken && data.unlockTs) {
             this.markUnlocked(productKey, chartHash, data);
             this._verifiedCache.add(`${productKey}|${chartHash}|${data.unlockToken}|${data.orderBump || ''}`);
+            done(true, data);
+            return;
           }
-        }).catch(() => {});
-      } catch (_e) {}
+          done(false, null);
+        }).catch(() => { done(false, null); });
+      } catch (_e) { done(false, null); }
     },
     markUnlocked(productKey, chartHash, verifyData) {
       const targetHash = (verifyData && verifyData.chartHash) || chartHash;
