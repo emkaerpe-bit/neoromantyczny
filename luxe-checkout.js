@@ -309,7 +309,7 @@
       successSub: 'Wszystkie 7 rozdziałów analizy partnerskiej jest już aktywnych.',
       unlockKey: 'neo_synastry_unlocked',
       // biome-ignore lint/security/noSecrets: public Stripe Payment Link URL
-      directUrl: 'https://buy.stripe.com/5kQ6oA7eN1fx4K27mycwg09'
+      directUrl: 'https://buy.stripe.com/aFa28k1Ut3nF6SadKWcwg0a'
     },
     'astrokartografia': {
       tag: 'ATLAS ASTROKARTOGRAFICZNY',
