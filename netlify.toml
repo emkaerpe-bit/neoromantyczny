@@ -2,6 +2,9 @@
   functions = "netlify/functions"
   edge_functions = "netlify/edge-functions"
 
+[functions]
+  included_files = ["netlify/functions/pro-data/**"]
+
 [build.processing.html]
   pretty_urls = true
 

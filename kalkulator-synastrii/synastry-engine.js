@@ -547,8 +547,10 @@
   window.__SYNASTRY_ASTRO__ = { calcChart, analyzeSynastry, renderBiWheelSvg, SYNASTRY_CITIES, getCityById };
 })();
 
-// Part 2: Profile prezentowe ładowane z synastry-texts-pro.js
-const SYNASTRY_PROFILES = (typeof window !== 'undefined' && window.__SYN_GIFT_PROFILES__) || [];
+// Part 2: Profile prezentowe ładowane dynamicznie po weryfikacji płatności
+function getSynastryGiftProfiles() {
+  return (typeof window !== 'undefined' && window.__SYN_GIFT_PROFILES__) || [];
+}
 
 const DEFAULT_WHEEL_HINT = '✦ Dotknij planety, znaku albo linii aspektu na kole, aby odczytać jej rolę w Waszej dynamice';
 
@@ -1065,7 +1067,7 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
   function getSignInfo(lon) {
     const idx = Math.floor((((lon % 360) + 360) % 360) / 30);
     const deg = Math.floor(lon % 30);
-    return { idx, name: ZODIAC_NAMES[idx], gen: ZODIAC_GEN[idx], glyph: ZODIAC_GLYPHS[idx], deg, profile: SYNASTRY_PROFILES[idx] };
+    return { idx, name: ZODIAC_NAMES[idx], gen: ZODIAC_GEN[idx], glyph: ZODIAC_GLYPHS[idx], deg, profile: getSynastryGiftProfiles()[idx] };
   }
 
   function loadInitialState() {

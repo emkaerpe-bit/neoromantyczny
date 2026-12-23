@@ -121,8 +121,8 @@
 (function () {
   const U = window.__SYNASTRY_DEEP_UTILS__;
 
-  const PAIR_TEXTS = (typeof window !== 'undefined' && window.__SYN_PAIR_TEXTS__) || {};
-  // Pary planetarne ładowane z synastry-texts-pro.js
+  const getPairTexts = () => (typeof window !== 'undefined' && window.__SYN_PAIR_TEXTS__) || {};
+  // Pary planetarne ładowane dynamicznie po weryfikacji płatności
 
   const JUPITER_GLYPH = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:-2px;" xmlns="http://www.w3.org/2000/svg"><g transform="translate(12,12)"><path d="M-5,-4 C-5,-8 1,-8 1,-4 C1,1 -5,1 -5,4 L7,4 M3,-4 L3,10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></svg>';
 
@@ -296,7 +296,7 @@
           const dirCtx = (window.SynNlgComposer && window.SynNlgComposer.resolveDirectionalAspect)
             ? window.SynNlgComposer.resolveDirectionalAspect({ bA, bB }, d)
             : { actor: { nom: d.nameA, gen: d.nameA, acc: d.nameA, ins: d.nameA }, reactor: { nom: d.nameB, gen: d.nameB, dat: d.nameB } };
-          const pairEntry = PAIR_TEXTS[pairKey];
+          const pairEntry = getPairTexts()[pairKey];
           const M = window.SynPlMorphology;
           const elGA = M ? M.elemGen(posA[bA.key].element) : posA[bA.key].element;
           const elGB = M ? M.elemGen(posB[bB.key].element) : posB[bB.key].element;
@@ -900,12 +900,17 @@
     const bumpDownloadUrl = (lockEntry && lockEntry.downloadUrl) || (isLocalHost ? '/test-download/zodiakalny-prezentownik-preview.html' : '');
     const isFemA = d.genderA === 'f';
     const isFemB = d.genderB === 'f';
-    const profSunA = d.sunA.profile[isFemA ? 'f' : 'm'];
-    const profSunB = d.sunB.profile[isFemB ? 'f' : 'm'];
-    const profMoonA = d.moonA.profile[isFemA ? 'f' : 'm'];
-    const profMoonB = d.moonB.profile[isFemB ? 'f' : 'm'];
-    const profVenA = d.venA.profile[isFemA ? 'f' : 'm'];
-    const profVenB = d.venB.profile[isFemB ? 'f' : 'm'];
+    const gp = (typeof window !== 'undefined' && window.__SYN_GIFT_PROFILES__) || [];
+    const getProf = (body, key) => {
+      const p = body.profile || (typeof body.idx === 'number' ? gp[body.idx] : null);
+      return (p && p[key]) || { openKey: '', conflict: '', secretGift: '', venusGift: '' };
+    };
+    const profSunA = getProf(d.sunA, isFemA ? 'f' : 'm');
+    const profSunB = getProf(d.sunB, isFemB ? 'f' : 'm');
+    const profMoonA = getProf(d.moonA, isFemA ? 'f' : 'm');
+    const profMoonB = getProf(d.moonB, isFemB ? 'f' : 'm');
+    const profVenA = getProf(d.venA, isFemA ? 'f' : 'm');
+    const profVenB = getProf(d.venB, isFemB ? 'f' : 'm');
 
     const mailSubject = encodeURIComponent(`Konsultacja Synastrii Partnerskiej 1:1: ${mailD.nameA} (${mailD.sunA.name}) & ${mailD.nameB} (${mailD.sunB.name})`);
     const mailBody = encodeURIComponent(
@@ -1117,6 +1122,41 @@
   }
 
   let verifiedUnlockHash = '';
+  let proLoadPromise = null;
+
+  function ensureSynastryProLoaded(chartHash, lockEntry) {
+    if (window.__SYN_PAIR_TEXTS__ && window.__SYN_V3_DATA__) {
+      return Promise.resolve(true);
+    }
+    if (!lockEntry || !lockEntry.pi || !lockEntry.token || !lockEntry.ts) {
+      return Promise.resolve(false);
+    }
+    if (proLoadPromise) return proLoadPromise;
+    const endpoint = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+      ? '/.netlify/functions/get-synastry-pro'
+      : '/api/synastry-pro';
+    proLoadPromise = fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        paymentIntentId: lockEntry.pi,
+        chartHash,
+        unlockTs: lockEntry.ts,
+        unlockToken: lockEntry.token,
+        orderBump: lockEntry.orderBump || ''
+      })
+    }).then((r) => (r.ok ? r.json() : null)).then((data) => {
+      if (!data || !data.ok || typeof data.script !== 'string') return false;
+      const s = document.createElement('script');
+      s.textContent = data.script;
+      document.head.appendChild(s);
+      s.remove();
+      return Boolean(window.__SYN_PAIR_TEXTS__ && window.__SYN_V3_DATA__);
+    }).catch(() => false).finally(() => {
+      proLoadPromise = null;
+    });
+    return proLoadPromise;
+  }
 
   window.__SYNASTRY_REPORT_MOUNT__ = function (mountEl, d) {
     if (!mountEl || !window.__SYNASTRY_BUILD_DOSSIER__) return;
@@ -1127,15 +1167,25 @@
     const lockEntry = (window.NeoChartLock && typeof window.NeoChartLock.getEntry === 'function')
       ? window.NeoChartLock.getEntry('synastria', currentSynHash)
       : null;
-    const isServerVerified = Boolean(verifiedUnlockHash && verifiedUnlockHash === currentSynHash);
-    isReportUnlocked = Boolean(isServerVerified || (isLocalHost && lockEntry));
+    const hasProLoaded = Boolean(window.__SYN_PAIR_TEXTS__ && window.__SYN_V3_DATA__);
+    const isServerVerified = Boolean(verifiedUnlockHash && verifiedUnlockHash === currentSynHash && hasProLoaded);
+    isReportUnlocked = Boolean(isServerVerified || (isLocalHost && lockEntry && hasProLoaded));
     if (lockEntry && !isServerVerified && !isLocalHost && window.NeoChartLock) {
       const verifyingHash = currentSynHash;
-      window.NeoChartLock.verifyIntegrityAsync('synastria', verifyingHash, lockEntry, (ok) => {
-        if (ok && lastSynMountEl && lastSynRawData && getSynChartHash(lastSynRawData) === verifyingHash) {
-          verifiedUnlockHash = verifyingHash;
-          window.__SYNASTRY_REPORT_MOUNT__(lastSynMountEl, lastSynRawData);
-        }
+      window.NeoChartLock.verifyIntegrityAsync('synastria', verifyingHash, lockEntry, (ok, verifiedData) => {
+        if (!ok) return;
+        const entry = (verifiedData && verifiedData.unlockToken) ? {
+          pi: verifiedData.paymentIntentId || lockEntry.pi,
+          token: verifiedData.unlockToken,
+          ts: verifiedData.unlockTs,
+          orderBump: verifiedData.orderBump || lockEntry.orderBump || ''
+        } : lockEntry;
+        ensureSynastryProLoaded(verifyingHash, entry).then((loaded) => {
+          if (loaded && lastSynMountEl && lastSynRawData && getSynChartHash(lastSynRawData) === verifyingHash) {
+            verifiedUnlockHash = verifyingHash;
+            window.__SYNASTRY_REPORT_MOUNT__(lastSynMountEl, lastSynRawData);
+          }
+        });
       });
     }
     const safeD = { ...d, nameA: _neoEsc(d.nameA), nameB: _neoEsc(d.nameB) };
@@ -1148,7 +1198,15 @@
     const printTop = document.getElementById('syn-print-pdf-top');
     const printBot = document.getElementById('syn-print-pdf-bottom');
 
-    const performUnlock = (instant = false) => {
+    const performUnlock = async (instant = false, verifyData = null) => {
+      const entry = (verifyData && verifyData.unlockToken) ? {
+        pi: verifyData.paymentIntentId,
+        token: verifyData.unlockToken,
+        ts: verifyData.unlockTs,
+        orderBump: verifyData.orderBump || ''
+      } : ((window.NeoChartLock && window.NeoChartLock.getEntry('synastria', currentSynHash)) || lockEntry);
+      const loaded = await ensureSynastryProLoaded(currentSynHash, entry);
+      if (!loaded) return;
       verifiedUnlockHash = currentSynHash || '__verified__';
       if (!isReportUnlocked && lastSynMountEl && lastSynRawData) {
         window.__SYNASTRY_REPORT_MOUNT__(lastSynMountEl, lastSynRawData);
@@ -1169,8 +1227,8 @@
       paywallBtn.addEventListener('click', () => {
         closeLossModal();
         if (typeof window.openLuxeCheckout === 'function') {
-          window.openLuxeCheckout('synastria', () => {
-            performUnlock(false);
+          window.openLuxeCheckout('synastria', (_prod, _hash, vData) => {
+            performUnlock(false, vData);
           }, { chartHash: currentSynHash, pair: `${d.nameA} x ${d.nameB}` });
           return;
         }
@@ -1321,7 +1379,7 @@
               window.trackLuxePurchase(paymentIntent.id, 'synastria');
             }
             closeStripeModal();
-            performUnlock(false);
+            performUnlock(false, vData);
           } else if (paymentIntent && paymentIntent.status === 'processing') {
             stripeErrorBox.innerHTML = '<svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0 0.28em 0 0" aria-hidden="true"><path d="M8.5 5.2h15M8.5 26.8h15" stroke-width="1.65"/><path d="M9.8 5.2v21.6M22.2 5.2v21.6" stroke-width="0.8" opacity="0.45"/><path d="M11.8 5.2c0 5.4 4.2 8.2 4.2 10.8c0-2.6 4.2-5.4 4.2-10.8" stroke-width="1.45"/><path d="M11.8 26.8c0-5.4 4.2-8.2 4.2-10.8c0 2.6 4.2 5.4 4.2 10.8" stroke-width="1.45"/><path d="M13.5 26.8L16 23.2l2.5 3.6Z" stroke="none" fill="currentColor" fill-opacity="0.42"/></svg>Płatność jest w trakcie przetwarzania przez bank. Odśwież stronę za chwilę.';
           }
