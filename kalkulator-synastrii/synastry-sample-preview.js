@@ -148,11 +148,6 @@
       renderImagesIfNeeded().then(() => { stopScroll(); rafId = requestAnimationFrame(tick); });
     }
 
-    const canHover = () => window.matchMedia && window.matchMedia('(hover: hover)').matches && window.innerWidth > 768;
-    trig.addEventListener('mouseenter', () => { if (canHover()) open(false); });
-    trig.addEventListener('mouseleave', () => { if (canHover()) hideTimer = setTimeout(close, 220); });
-    p.addEventListener('mouseenter', () => clearTimeout(hideTimer));
-    p.addEventListener('mouseleave', () => { if (canHover() && !p.classList.contains('is-modal')) hideTimer = setTimeout(close, 220); });
     trig.addEventListener('click', (e) => {
       e.preventDefault();
       if (p.classList.contains('is-open') && p.classList.contains('is-modal')) close();
