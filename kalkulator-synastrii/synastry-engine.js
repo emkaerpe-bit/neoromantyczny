@@ -657,7 +657,7 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
       <!-- KARTA LEWA: EMOCJE I REAKCJA NA KRYZYS -->
       <div class="syn-card">
         <div class="syn-card-tag" style="color:#C9A96E;letter-spacing:0.14em;">✦ ODRUCH W KRYZYSIE I NAPIĘCIE</div>
-        <h3 class="syn-card-heading" style="color:#FAF8F5;">Skąd bierze się chłód pod wspólnym dachem?</h3>
+        <h3 class="syn-card-heading" style="color:#FAF8F5;">Skąd się bierze między Wami chłód?</h3>
         
         <div style="margin-bottom:1.25rem;padding-bottom:1.15rem;border-bottom:1px solid rgba(255,255,255,0.06);">
           <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#C9A96E;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.45rem;">
@@ -725,6 +725,43 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
     </div>
   `;
   window.__SYNASTRY_LOCKED_TOP_CARDS__ = function () { return lockedTopCardsHtml; };
+
+  const clipWords = (txt, maxW) => {
+    const words = String(txt || '').trim().split(/\s+/);
+    if (words.length <= maxW) return String(txt || '');
+    return words.slice(0, maxW).join(' ') + '...';
+  };
+  const previewCardsHtml = `
+    <div class="syn-grid-2" style="margin-top:1.35rem;margin-bottom:0;">
+      <div class="syn-card syn-ch1-cliffhanger" style="margin-top:0;">
+        <div class="syn-card-tag" style="color:#C9A96E;letter-spacing:0.14em;">✦ ODRUCH W KRYZYSIE I NAPIĘCIE</div>
+        <h3 class="syn-card-heading" style="color:#FAF8F5;">Skąd się bierze między Wami chłód?</h3>
+        <div style="margin-bottom:1.1rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,0.06);">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#C9A96E;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.4rem;">
+            <strong>${safeNameA}</strong> • Księżyc: ${moonA.name} <span class="syn-glyph">${moonA.glyph}</span> • Mars: ${marA.name}
+          </div>
+          <p style="font-size:0.9rem;line-height:1.68;color:rgba(250,248,245,0.88);margin:0;">${jProfMoonA.conflict}</p>
+        </div>
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#C9A96E;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.4rem;">
+            <strong>${safeNameB}</strong> • Księżyc: ${moonB.name} <span class="syn-glyph">${moonB.glyph}</span> • Mars: ${marB.name}
+          </div>
+          <p style="font-size:0.9rem;line-height:1.68;color:rgba(250,248,245,0.82);margin:0;">${clipWords(jProfMoonB.conflict, 12)}</p>
+        </div>
+        <div class="syn-ch1-cliff-note">Pełny opis ${safeNameB} i co zamyka Wasze serca poniżej &darr;</div>
+      </div>
+      <div class="syn-card syn-ch1-cliffhanger" style="margin-top:0;">
+        <div class="syn-card-tag" style="color:#C9A96E;letter-spacing:0.14em;">✦ TEMPERAMENT, ZMYSŁY I BLISKOŚĆ</div>
+        <h3 class="syn-card-heading" style="color:#FAF8F5;">${loveTitleB}</h3>
+        <div class="syn-mono-meta" style="font-size:0.84rem;line-height:1.58;color:rgba(250,248,245,0.7);margin-bottom:1rem;font-family:'JetBrains Mono',monospace;">
+          ${sunNounB}: <strong>${sunB.name} (<span class="syn-glyph">${sunB.glyph}</span> ${sunB.deg}°)</strong> • Wenus: <strong>${venB.name} (<span class="syn-glyph">${venB.glyph}</span> ${venB.deg}°)</strong>${cB.asc !== null ? ` • Ascendent: ${ascTextB}` : ''}
+        </div>
+        <p style="font-size:0.9rem;line-height:1.68;color:rgba(250,248,245,0.85);margin:0;">${clipWords(jProfVenB.sensory || jProfVenB.venusGift, 18)}</p>
+        <div class="syn-ch1-cliff-note">Co rozluźnia obronę i pełna diagnoza poniżej &darr;</div>
+      </div>
+    </div>
+  `;
+  window.__SYNASTRY_PREVIEW_CARDS__ = function () { return previewCardsHtml; };
 
   container.innerHTML = `
     <!-- 1. GŁÓWNA DIAGNOZA WIĘZI -->
