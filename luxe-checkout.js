@@ -1316,26 +1316,8 @@
     }
   }
 
-  function enhanceGiftCalcPromo() {
-    if (window.location.pathname.indexOf('/kalkulator-prezentowy') !== 0) return;
-    const decorate = () => {
-      const cta = document.querySelector('#root a[href*="buy.stripe.com"]');
-      if (!cta || cta.dataset.neoPromoBound === '1') return;
-      cta.dataset.neoPromoBound = '1';
-      const pre = document.createElement('div');
-      pre.style.cssText = 'margin:0 auto 0.75rem;text-align:center;font-family:Inter,sans-serif;font-size:0.84rem;color:#F5E4A0;line-height:1.45;';
-      pre.innerHTML = '<strong style="color:#FAF8F5;">47 zł</strong> &bull; Natychmiastowy dostęp PDF';
-      cta.parentNode.insertBefore(pre, cta);
-    };
-    decorate();
-    if (typeof MutationObserver === 'function' && document.body) {
-      new MutationObserver(decorate).observe(document.body, { childList: true, subtree: true });
-    }
-  }
-
   document.addEventListener('DOMContentLoaded', () => {
     handleRedirectReturn();
-    enhanceGiftCalcPromo();
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-luxe-checkout], .js-open-checkout, a[href*="buy.stripe.com"]:not(#luxe-stripe-modal a)');
       if (btn) {
