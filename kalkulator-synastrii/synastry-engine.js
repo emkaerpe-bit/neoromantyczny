@@ -1183,7 +1183,6 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
     genderB = init.genderB;
 
     root.innerHTML = `
-      <h1 class="sr-only-h1">Kalkulator Synastrii Partnerskiej i Horoskop Porównawczy z Daty Urodzenia</h1>
       <nav id="luxe-header-nav" class="syn-nav">
         <a href="/" class="nav-brand">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-sparkle">
@@ -1208,9 +1207,9 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
 
       <main class="syn-container">
         <header class="syn-hero">
-          <div class="syn-badge"><span class="syn-glyph">✦</span> Magia dzieje się Teraz</div>
-          <h2 class="syn-title">Chemia czy <em>Toksyczność?</em></h2>
-          <p class="syn-subtitle">Wpisz daty urodzenia obojga (godzina i miasto są opcjonalne — otwierają Ascendent oraz 12 Domów). Wyliczamy rzeczywiste kąty między Waszymi kosmogramami.</p>
+          <div class="syn-badge"><span class="syn-glyph">✦</span> Kalkulator Synastrii • Horoskop Partnerski</div>
+          <h1 class="syn-title">Horoskop Partnerski i <em>Dopasowanie</em> z Daty Urodzenia</h1>
+          <p class="syn-subtitle">Precyzyjny <strong>kalkulator synastrii</strong> i <strong>horoskop porównawczy</strong> po dacie urodzenia — pożądanie, miłość i trwałość w relacji. Godzina urodzenia jest opcjonalna (otwiera Ascendent oraz 12 Domów).</p>
         </header>
 
         <form id="syn-form" onsubmit="return false;">
@@ -1294,7 +1293,7 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
 
           <div style="text-align:center; margin-bottom: 3rem;">
             <button type="submit" id="syn-submit-btn" class="syn-btn-main">
-              <span>Oblicz Synastrię i Profil Relacji</span>
+              <span>Oblicz Dopasowanie i Horoskop Partnerski</span>
               <span>&rarr;</span>
             </button>
             <p style="margin:0.85rem 0 0;font-size:0.75rem;color:rgba(250,248,245,0.52);line-height:1.5;">

@@ -57,11 +57,24 @@
 /blog/prezent-dla-zodiakary-jak-sie-nie-wyglupic    /prezent-dla-zodiakary/ 301!
 /blog/prezent-dla-zodiakary-jak-sie-nie-wyglupic/   /prezent-dla-zodiakary/ 301!
 
+# Consolidated synastry / compatibility articles -> Money Page /kalkulator-synastrii/ (301! anti-cannibalization)
+/blog/chemia-czy-toksycznosc-synastria-partnerska.html /kalkulator-synastrii/ 301!
+/blog/chemia-czy-toksycznosc-synastria-partnerska      /kalkulator-synastrii/ 301!
+/blog/chemia-czy-toksycznosc-synastria-partnerska/     /kalkulator-synastrii/ 301!
+/blog/kosmogram-partnerski-jak-obliczyc-i-czytac.html  /kalkulator-synastrii/ 301!
+/blog/kosmogram-partnerski-jak-obliczyc-i-czytac       /kalkulator-synastrii/ 301!
+/blog/kosmogram-partnerski-jak-obliczyc-i-czytac/      /kalkulator-synastrii/ 301!
+/blog/dokladny-horoskop-partnerski-z-daty-urodzenia.html /kalkulator-synastrii/ 301!
+/blog/dokladny-horoskop-partnerski-z-daty-urodzenia    /kalkulator-synastrii/ 301!
+/blog/dokladny-horoskop-partnerski-z-daty-urodzenia/   /kalkulator-synastrii/ 301!
+/blog/dopasowanie-partnerskie-kompatybilnosc-dat-urodzenia.html /kalkulator-synastrii/ 301!
+/blog/dopasowanie-partnerskie-kompatybilnosc-dat-urodzenia /kalkulator-synastrii/ 301!
+/blog/dopasowanie-partnerskie-kompatybilnosc-dat-urodzenia/ /kalkulator-synastrii/ 301!
+
 # Explicit 301! Forced Redirects for all Blog Articles (.html -> Clean)
 /blog/powrot-saturna-wiek-28-30-lat-jak-przetrwac.html                         /blog/powrot-saturna-wiek-28-30-lat-jak-przetrwac                       301!
 /blog/skorpion-i-ryby-milosc-dopasowanie-partnerskie.html                      /blog/skorpion-i-ryby-milosc-dopasowanie-partnerskie                    301!
 /blog/dopasowanie-znakow-zodiaku-jakie-znaki-do-siebie-pasuja.html             /blog/dopasowanie-znakow-zodiaku-jakie-znaki-do-siebie-pasuja           301!
-/blog/chemia-czy-toksycznosc-synastria-partnerska.html                         /blog/chemia-czy-toksycznosc-synastria-partnerska                        301!
 /blog/co-oznacza-znak-ksiezycowy-kalkulator.html                               /blog/co-oznacza-znak-ksiezycowy-kalkulator                              301!
 /blog/dlaczego-on-nienawidzi-niespodzianek.html                                /blog/dlaczego-on-nienawidzi-niespodzianek                               301!
 /blog/jak-dobrac-perfumy-do-ascendentu.html                                    /blog/jak-dobrac-perfumy-do-ascendentu                                   301!
@@ -116,9 +129,6 @@
 /blog/byk-i-koziorozec-milosc-dopasowanie-partnerskie.html /blog/byk-i-koziorozec-milosc-dopasowanie-partnerskie 301!
 /blog/bliznieta-i-wodnik-milosc-dopasowanie-partnerskie.html /blog/bliznieta-i-wodnik-milosc-dopasowanie-partnerskie 301!
 /blog/fazy-ksiezyca-w-milosci-test-dopasowania-par.html /blog/fazy-ksiezyca-w-milosci-test-dopasowania-par 301!
-/blog/kosmogram-partnerski-jak-obliczyc-i-czytac.html /blog/kosmogram-partnerski-jak-obliczyc-i-czytac 301!
-/blog/dokladny-horoskop-partnerski-z-daty-urodzenia.html /blog/dokladny-horoskop-partnerski-z-daty-urodzenia 301!
-/blog/dopasowanie-partnerskie-kompatybilnosc-dat-urodzenia.html /blog/dopasowanie-partnerskie-kompatybilnosc-dat-urodzenia 301!
 
 # Serverless Functions
 /api/create-payment-intent      /.netlify/functions/create-payment-intent 200
