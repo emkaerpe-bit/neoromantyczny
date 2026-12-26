@@ -12,8 +12,11 @@ window.MOON_PHASE_DATA = {
       angleRange: [0, 45],
       icon: '✦',
       archetype: 'Cisza Przed Pierwszym Słowem',
-      loveStyle: 'Wchodzi w bliskość bez gotowych reguł i cudzych oczekiwań. Najbardziej kocha moment, w którym świat za oknem przestaje istnieć — nocne rozmowy w zaparkowanym aucie, pakowanie walizek na ostatnią chwilę i poczucie, że budujecie coś zupełnie własnego. Nie znosi udawania przed znajomymi ani życia według cudzego kalendarza.',
-      shadowHabit: 'Kiedy czuje, że ktoś próbuje go kontrolować albo zasypuje pretensjami, nie robi scen. Po prostu gaśnie, odkłada telefon ekranem do dołu i zamyka się w sobie tak szczelnie, że trudno do niego zapukać.'
+      loveStyle: {
+        f: 'Wchodzi w bliskość bez gotowych reguł i cudzych oczekiwań. Najbardziej kocha moment, w którym świat za oknem przestaje istnieć — nocne rozmowy w zaparkowanym aucie, pakowanie walizek na ostatnią chwilę i poczucie, że budujecie coś zupełnie własnego. Nie znosi udawania przed znajomymi ani życia według cudzego kalendarza.',
+        m: 'Wchodzi w bliskość bez gotowych reguł i cudzych oczekiwań. Najbardziej kocha moment, w którym świat za oknem przestaje istnieć — nocne rozmowy w zaparkowanym aucie, pakowanie walizek na ostatnią chwilę i poczucie, że budujecie coś zupełnie własnego. Nie znosi udawania przed znajomymi ani życia według cudzego kalendarza.'
+      },
+      shadowHabit: 'Kiedy czuje, że ktoś próbuje narzucić mu swoją wolę albo zasypuje pretensjami, nie robi scen. Po prostu gaśnie, odkłada telefon ekranem do dołu i zamyka się w sobie.'
     },
     {
       id: 'waxing_crescent',
@@ -22,7 +25,10 @@ window.MOON_PHASE_DATA = {
       angleRange: [45, 90],
       icon: '☽',
       archetype: 'Głód Nowego Horyzontu',
-      loveStyle: 'Kocha ruch, obietnicę jutra i napięcie tuż przed tym, jak coś się wydarzy. Wnosi do domu energię człowieka, który zawsze ma w głowie kolejny krok: zmianę mieszkania, nową podróż, wspólny cel. Przyciągają go ludzie z iskrą w oku, którzy czegoś od życia chcą i nie boją się zaryzykować.',
+      loveStyle: {
+        f: 'Kocha ruch, obietnicę jutra i napięcie tuż przed tym, jak coś się wydarzy. Wnosi do domu energię osoby, która zawsze ma w głowie kolejny krok: zmianę mieszkania, nową podróż, wspólny cel. Przyciągają ją ludzie z iskrą w oku, którzy czegoś od życia chcą i nie boją się zaryzykować.',
+        m: 'Kocha ruch, obietnicę jutra i napięcie tuż przed tym, jak coś się wydarzy. Wnosi do domu energię człowieka, który zawsze ma w głowie kolejny krok: zmianę mieszkania, nową podróż, wspólny cel. Przyciągają go ludzie z iskrą w oku, którzy czegoś od życia chcą i nie boją się zaryzykować.'
+      },
       shadowHabit: 'Najtrudniej znosi stagnację. Gdy w związku przez wiele tygodni nic się nie zmienia, zaczyna szukać dziury w całym tylko po to, by znów poczuć żywe emocje.'
     },
     {
@@ -32,8 +38,11 @@ window.MOON_PHASE_DATA = {
       angleRange: [90, 135],
       icon: '◑',
       archetype: 'Miłość Jako Decyzja',
-      loveStyle: 'Nie wierzy w puste zapewnienia — wierzy w czyny. Kiedy wokół Was wali się świat, to właśnie ta osoba zachowuje trzeźwą głowę, załatwia sprawy i staje za Tobą murem. W relacji potrzebuje partnera z kręgosłupem, z którym można się uczciwie pokłócić o osiemnastej, a o dwudziestej zjeść razem kolację bez chowania urazy.',
-      shadowHabit: 'W stresie zamienia się w sztab kryzysowy. Zamiast po prostu usiąść obok i przytulić, od razu szuka rozwiązań, daje rady i niecierpliwi się, gdy druga strona potrzebuje po prostu popłakać.'
+      loveStyle: {
+        f: 'Nie wierzy w puste zapewnienia — wierzy w czyny. Kiedy wokół Was wali się świat, to właśnie ona zachowuje trzeźwą głowę, załatwia sprawy i staje za Tobą murem. W relacji potrzebuje partnera z kręgosłupem, z którym można się uczciwie pokłócić o osiemnastej, a o dwudziestej zjeść razem kolację bez chowania urazy.',
+        m: 'Nie wierzy w puste zapewnienia — wierzy w czyny. Kiedy wokół Was wali się świat, to właśnie on zachowuje trzeźwą głowę, załatwia sprawy i staje za Tobą murem. W relacji potrzebuje partnerki z kręgosłupem, z którą można się uczciwie pokłócić o osiemnastej, a o dwudziestej zjeść razem kolację bez chowania urazy.'
+      },
+      shadowHabit: 'W stresie zamienia się w sztab kryzysowy. Zamiast po prostu usiąść obok i przytulić, od razu szuka rozwiązań i daje rady.'
     },
     {
       id: 'waxing_gibbous',
@@ -42,8 +51,11 @@ window.MOON_PHASE_DATA = {
       angleRange: [135, 180],
       icon: '◕',
       archetype: 'Czułość w Detalach',
-      loveStyle: 'Widzi rzeczy, których inni nawet nie rejestrują: minimalną zmianę w Twoim głosie przez telefon, to, jak odkładasz kubek, gdy jesteś zmęczony, albo o czym wspomniałeś mimochodem trzy miesiące temu. Kocha poprzez uważność i dbanie o to, by między Wami nie zostało nic niedopowiedzianego.',
-      shadowHabit: 'Potrafi zamęczyć siebie i partnera rozkładaniem każdego zdania na czynniki pierwsze. Jedno krótsze „dobranoc” w wiadomości wystarczy, by przez pół nocy zastanawiał się, co poszło nie tak.'
+      loveStyle: {
+        f: 'Widzi rzeczy, których inni nawet nie rejestrują: minimalną zmianę w Twoim głosie przez telefon, to, jak odkładasz kubek, gdy jesteś zmęczony, albo o czym wspomniałeś mimochodem trzy miesiące temu. Kocha poprzez uważność i dbanie o to, by między Wami nie zostało nic niedopowiedzianego.',
+        m: 'Widzi rzeczy, których inni nawet nie rejestrują: minimalną zmianę w Twoim głosie przez telefon, to, jak odkładasz kubek, gdy jesteś zmęczona, albo o czym wspomniałaś mimochodem trzy miesiące temu. Kocha poprzez uważność i dbanie o to, by między Wami nie zostało nic niedopowiedzianego.'
+      },
+      shadowHabit: 'Potrafi zamęczyć siebie i partnera rozkładaniem każdego zdania na czynniki pierwsze.'
     },
     {
       id: 'full_moon',
@@ -52,8 +64,11 @@ window.MOON_PHASE_DATA = {
       angleRange: [180, 225],
       icon: '●',
       archetype: 'Życie w Pełnym Świetle',
-      loveStyle: 'Urodzeni podczas Pełni noszą w sobie naturalne napięcie między sercem a rozumem, dlatego najpełniej ożywają dopiero w obecności drugiego człowieka. Nie potrafią kochać na pół gwizdka. Jeśli są z Tobą, oddają całą swoją uwagę, pasję i lojalność, oczekując w zamian dokładnie takiej samej prawdy.',
-      shadowHabit: 'Trudno im znieść chłód i obojętność. Milczenie partnera odbierają jak fizyczny cios, dlatego czasem wolą wywołać burzę, niż siedzieć w pokoju pełnym niedomówień.'
+      loveStyle: {
+        f: 'Urodzona podczas Pełni nosi w sobie naturalne napięcie między sercem a rozumem, dlatego najpełniej ożywa dopiero w obecności drugiego człowieka. Nie potrafi kochać na pół gwizdka. Jeśli jest z Tobą, oddaje całą swoją uwagę, pasję i lojalność, oczekując w zamian dokładnie takiej samej prawdy.',
+        m: 'Urodzony podczas Pełni nosi w sobie naturalne napięcie między sercem a rozumem, dlatego najpełniej ożywa dopiero w obecności drugiego człowieka. Nie potrafi kochać na pół gwizdka. Jeśli jest z Tobą, oddaje całą swoją uwagę, pasję i lojalność, oczekując w zamian dokładnie takiej samej prawdy.'
+      },
+      shadowHabit: 'Trudno znosi chłód i obojętność. Milczenie partnera odbiera jak cios.'
     },
     {
       id: 'waning_gibbous',
@@ -62,8 +77,11 @@ window.MOON_PHASE_DATA = {
       angleRange: [225, 270],
       icon: '◔',
       archetype: 'Bezpieczna Przystań',
-      loveStyle: 'Ma w sobie dojrzałe ciepło kogoś, przed kim nie trzeba niczego udawać. Przy tej osobie opadają maski, zwalnia oddech i nagle okazuje się, że o najtrudniejszych rzeczach można porozmawiać przy herbacie o drugiej w nocy. Kocha mądrze, cierpliwie i z ogromnym szacunkiem do ludzkich słabości.',
-      shadowHabit: 'Zbyt często bierze na siebie ciężar cudzych nastrojów. Tak długo tłumaczy, rozumie i usprawiedliwia partnera, aż w końcu zapomina powiedzieć, czego sama potrzebuje.'
+      loveStyle: {
+        f: 'Ma w sobie dojrzałe ciepło kogoś, przed kim nie trzeba niczego udawać. Przy niej opadają maski, zwalnia oddech i nagle okazuje się, że o najtrudniejszych rzeczach można porozmawiać przy herbacie o drugiej w nocy. Kocha mądrze, cierpliwie i z ogromnym szacunkiem do ludzkich słabości.',
+        m: 'Ma w sobie dojrzałe ciepło kogoś, przed kim nie trzeba niczego udawać. Przy nim opadają maski, zwalnia oddech i nagle okazuje się, że o najtrudniejszych rzeczach można porozmawiać przy herbacie o drugiej w nocy. Kocha mądrze, cierpliwie i z ogromnym szacunkiem do ludzkich słabości.'
+      },
+      shadowHabit: 'Zbyt często bierze na siebie ciężar cudzych nastrojów, zapominając o własnych potrzebach.'
     },
     {
       id: 'last_quarter',
@@ -72,8 +90,11 @@ window.MOON_PHASE_DATA = {
       angleRange: [270, 315],
       icon: '◐',
       archetype: 'Wierność Bez Złudzeń',
-      loveStyle: 'Nie kupisz go tanim komplementem ani teatralnym gestem. Ceni ludzi prawdziwych, ma świetny, nieco ironiczny zmysł obserwacji i daje w związku rzadkie poczucie solidności. Jeśli wpuści Cię do swojego świata, możesz na nim polegać w każdej życiowej zawierusze — pod warunkiem, że zostawisz mu przestrzeń na własny oddech.',
-      shadowHabit: 'Gdy poczuje się zraniony lub przyparty do muru, w ułamku sekundy włącza chłodny, rzeczowy ton. Z zewnątrz wygląda wtedy jak skała, choć w środku wszystko w nim drży.'
+      loveStyle: {
+        f: 'Nie kupisz jej tanim komplementem ani teatralnym gestem. Ceni ludzi prawdziwych, ma świetny, nieco ironiczny zmysł obserwacji i daje w związku rzadkie poczucie solidności. Jeśli wpuści Cię do swojego świata, możesz na niej polegać w każdej życiowej zawierusze — pod warunkiem, że zostawisz jej przestrzeń na własny oddech.',
+        m: 'Nie kupisz go tanim komplementem ani teatralnym gestem. Ceni ludzi prawdziwych, ma świetny, nieco ironiczny zmysł obserwacji i daje w związku rzadkie poczucie solidności. Jeśli wpuści Cię do swojego świata, możesz na nim polegać w każdej życiowej zawierusze — pod warunkiem, że zostawisz mu przestrzeń na własny oddech.'
+      },
+      shadowHabit: 'Gdy poczuje się zraniony lub przyparty do muru, w ułamku sekundy włącza chłodny, rzeczowy ton.'
     },
     {
       id: 'waning_crescent',
@@ -82,8 +103,11 @@ window.MOON_PHASE_DATA = {
       angleRange: [315, 360],
       icon: '☾',
       archetype: 'Pamięć Podskórna',
-      loveStyle: 'Wyczuwa nastrój w mieszkaniu już od pierwszych sekund po powrocie do domu. Nie potrzebuje wielu słów ani wielkich wyjść — najbliżej czuje się wtedy, gdy możecie być obok siebie w spokoju i wiedzieć, że żadne z Was nie musi grać żadnej roli.',
-      shadowHabit: 'Łatwo ulega przebodźcowaniu hałasem i cudzymi emocjami. Musi mieć prawo do samotnych wieczorów, inaczej zaczyna uciekać myślami daleko od wspólnego stołu.'
+      loveStyle: {
+        f: 'Wyczuwa nastrój w mieszkaniu już od pierwszych sekund po powrocie do domu. Nie potrzebuje wielu słów ani wielkich wyjść — najbliżej czuje się wtedy, gdy możecie być obok siebie w spokoju i wiedzieć, że żadne z Was nie musi grać żadnej roli.',
+        m: 'Wyczuwa nastrój w mieszkaniu już od pierwszych sekund po powrocie do domu. Nie potrzebuje wielu słów ani wielkich wyjść — najbliżej czuje się wtedy, gdy możecie być obok siebie w spokoju i wiedzieć, że żadne z Was nie musi grać żadnej roli.'
+      },
+      shadowHabit: 'Łatwo ulega przebodźcowaniu hałasem i cudzymi emocjami.'
     }
   ],
   composites: {
@@ -132,52 +156,76 @@ window.MOON_PHASE_DATA = {
   },
   moonSigns: {
     'Baran': {
-      need: 'Potrzebuje w relacji bezpośredniości, energii i partnera, który potrafi stanąć z nim twarzą w twarz bez owijania w bawełnę.',
-      giftHook: 'Nie znosi nudnych prezentów z przymusu. Zaimponujesz mu rzeczą z charakterem: od biletu na emocjonujące wydarzenie po wyrazisty flakon perfum o pieprznych nutach.'
+      need: {
+        f: 'Potrzebuje w relacji bezpośredniości, energii i partnera, który potrafi stanąć z nią twarzą w twarz bez owijania w bawełnę.',
+        m: 'Potrzebuje w relacji bezpośredniości, energii i partnerki, która potrafi stanąć z nim twarzą w twarz bez owijania w bawełnę.'
+      }
     },
     'Byk': {
-      need: 'Kocha zmysłowy spokój, powolne poranki, pyszne jedzenie i poczucie, że w domu nic mu nie zagraża.',
-      giftHook: 'Dla Księżyca w Byku liczy się dotyk, ciężar i jakość: szlachetny wełniany szal, ciężka świeca sojowa z nutą sandałowca lub kolacja w miejscu, gdzie nikt nie pogania.'
+      need: {
+        f: 'Kocha zmysłowy spokój, powolne poranki, pyszne jedzenie i poczucie, że w domu nic jej nie zagraża.',
+        m: 'Kocha zmysłowy spokój, powolne poranki, pyszne jedzenie i poczucie, że w domu nic mu nie zagraża.'
+      }
     },
     'Bliźnięta': {
-      need: 'Karmi się rozmową, humorem i wspólnym odkrywaniem świata — musi mieć z kim przegadać pół nocy.',
-      giftHook: 'Nudzi go powtarzalność. Trafisz w punkt albumem o intrygującej architekturze, grą konwersacyjną dla dwojga, rzadkim winylem albo spontanicznym biletem na weekendowy wypad.'
+      need: {
+        f: 'Karmi się rozmową, humorem i wspólnym odkrywaniem świata — musi mieć z kim przegadać pół nocy.',
+        m: 'Karmi się rozmową, humorem i wspólnym odkrywaniem świata — musi mieć z kim przegadać pół nocy.'
+      }
     },
     'Rak': {
-      need: 'Szuka czułości, prawdziwego azylu przed światem i pewności, że pamiętasz o Waszych wspólnych chwilach.',
-      giftHook: 'Dla niego liczy się ładunek emocjonalny: subtelna biżuteria ze znaczeniem, analogowe odbitki ze wspólnego wyjazdu lub miękki pled stworzony do seansów filmowych we dwoje.'
+      need: {
+        f: 'Szuka czułości, prawdziwego azylu przed światem i pewności, że pamiętasz o Waszych wspólnych chwilach.',
+        m: 'Szuka czułości, prawdziwego azylu przed światem i pewności, że pamiętasz o Waszych wspólnych chwilach.'
+      }
     },
     'Lew': {
-      need: 'Potrzebuje czuć się podziwiany i traktowany wyjątkowo — pragnie dumy z partnera i wzajemnego zachwytu.',
-      giftHook: 'Wyczuje bylejakość z daleka. Wybierz jeden dopracowany akcent: złoty detal, autorski ekstrakt zapachowy albo wieczór zaplanowany z dbałością o każdy drobiazg.'
+      need: {
+        f: 'Potrzebuje czuć się podziwiana i traktowana wyjątkowo — pragnie dumy z partnera i wzajemnego zachwytu.',
+        m: 'Potrzebuje czuć się podziwiany i traktowany wyjątkowo — pragnie dumy z partnerki i wzajemnego zachwytu.'
+      }
     },
     'Panna': {
-      need: 'Docenia dbałość, dotrzymywanie słowa i to, gdy ktoś zdejmuje z jej barków codzienny chaos.',
-      giftHook: 'Ceni mistrzowską jakość i praktyczną elegancję: solidny skórzany portfel, japońskie naczynia ceramiczne lub kosmetyki o minimalistycznym, naturalnym składzie.'
+      need: {
+        f: 'Docenia dbałość, dotrzymywanie słowa i to, gdy ktoś zdejmuje z jej barków codzienny chaos.',
+        m: 'Docenia dbałość, dotrzymywanie słowa i to, gdy ktoś zdejmuje z jego barków codzienny chaos.'
+      }
     },
     'Waga': {
-      need: 'Pragnie harmonii, pięknej oprawy, wzajemnego szacunku i rozmów bez podnoszenia głosu.',
-      giftHook: 'Dla niej estetyka to podstawa: designerski wazon ze szkła dmuchanego, jedwabna poszewka lub zaproszenie na kameralny koncert w nastrojowej przestrzeni.'
+      need: {
+        f: 'Pragnie harmonii, pięknej oprawy, wzajemnego szacunku i rozmów bez podnoszenia głosu.',
+        m: 'Pragnie harmonii, pięknej oprawy, wzajemnego szacunku i rozmów bez podnoszenia głosu.'
+      }
     },
     'Skorpion': {
-      need: 'Szuka bezgranicznej lojalności, głębokiego magnetyzmu i prawdy bez jakichkolwiek masek.',
-      giftHook: 'Gardzi sieciówkową sztampą. Trafisz w sedno dymnymi niszowymi perfumami (skóra, oud, czarny bursztyn), zmysłową oprawą wieczoru lub czymś bardzo osobistym tylko dla Was.'
+      need: {
+        f: 'Szuka bezgranicznej lojalności, głębokiego magnetyzmu i prawdy bez jakichkolwiek masek.',
+        m: 'Szuka bezgranicznej lojalności, głębokiego magnetyzmu i prawdy bez jakichkolwiek masek.'
+      }
     },
     'Strzelec': {
-      need: 'Wymaga przestrzeni, wspólnego śmiechu do utraty tchu i planów na kolejne przygody.',
-      giftHook: 'Dla niego najlepszym prezentem są emocje: bilety lotnicze w nieznane, skórzany notatnik podróżnika lub sprzęt, który przyda się na kolejnym szlaku.'
+      need: {
+        f: 'Wymaga przestrzeni, wspólnego śmiechu do utraty tchu i planów na kolejne przygody.',
+        m: 'Wymaga przestrzeni, wspólnego śmiechu do utraty tchu i planów na kolejne przygody.'
+      }
     },
     'Koziorożec': {
-      need: 'Ceni niezawodność, powściągliwość i partnera, na którego można liczyć w każdej sytuacji.',
-      giftHook: 'Wybiera rzeczy ponadczasowe, które z wiekiem zyskują klasę: doskonała torba weekendowa, klasyczny zegarek lub rocznikowe wino z małej winnicy.'
+      need: {
+        f: 'Ceni niezawodność, powściągliwość i partnera, na którym można polegać w każdej sytuacji.',
+        m: 'Ceni niezawodność, powściągliwość i partnerkę, na której można polegać w każdej sytuacji.'
+      }
     },
     'Wodnik': {
-      need: 'Pragnie intelektualnej więzi, wolności bycia sobą i partnerstwa opartego na szczerej przyjaźni.',
-      giftHook: 'Uwielbia niebanalne koncepty: rzadki plakat artystyczny, designerski przedmiot z historią lub warsztaty z czegoś, czego nigdy wcześniej nie próbowaliście.'
+      need: {
+        f: 'Pragnie intelektualnej więzi, wolności bycia sobą i partnerstwa opartego na szczerej przyjaźni.',
+        m: 'Pragnie intelektualnej więzi, wolności bycia sobą i partnerstwa opartego na szczerej przyjaźni.'
+      }
     },
     'Ryby': {
-      need: 'Potrzebuje głębokiego azylu, miękkości, empatii i więzi, w której nie trzeba niczego udowadniać.',
-      giftHook: 'Poruszy je prezent z duszą: dźwięk winylu przy zgaszonym świetle, niszowy zapach do domu, kamień księżycowy w oprawie lub wyjazd do drewnianej chaty nad jeziorem.'
+      need: {
+        f: 'Potrzebuje głębokiego azylu, miękkości, empatii i więzi, w której nie trzeba niczego udowadniać.',
+        m: 'Potrzebuje głębokiego azylu, miękkości, empatii i więzi, w której nie trzeba niczego udowadniać.'
+      }
     }
   }
 };

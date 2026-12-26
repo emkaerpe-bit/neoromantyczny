@@ -92,10 +92,22 @@
     window.neoConsent.onChange(boot, { priority: true });
   }
 
+  var CALC_META_MAP = {
+    'kalkulator-synastrii': { id: 'synastria', name: 'Pełny Raport Synastrii Partnerskiej', value: 67.0 },
+    'kalkulator-astrokartografii': { id: 'astrokartografia', name: 'Atlas Astrokartograficzny', value: 39.0 },
+    'kalkulator-dyspozytorow': { id: 'dyspozytorzy', name: 'Raport Władcy Horoskopu', value: 29.0 },
+    'kalkulator-powrotu-saturna': { id: 'saturn', name: 'Protokół Powrotu Saturna', value: 47.0 },
+    'kalkulator-solariusza': { id: 'solariusz', name: 'Pełny Raport Solariusza', value: 39.0 },
+    'kalkulator-faz-ksiezyca': { id: 'moon_phase', name: 'Księżycowy Raport Faz Księżyca', value: 17.0 },
+    'kalkulator-prezentowy': { id: 'prezentownik', name: 'Zodiakalny Prezentownik', value: 47.0 },
+    'kalkulator-ascendentu': { id: 'ascendent', name: 'Kalkulator Ascendentu', value: null }
+  };
+
   function bindMicroConversions() {
     var raw = (location.pathname || '/').replace(/\/index\.html$/i, '/').replace(/\.html$/i, '');
     var slug = raw === '/' ? 'home' : raw.replace(/^\/+|\/+$/g, '');
     var isCalc = /^kalkulator[-]/.test(slug);
+    var calcMeta = CALC_META_MAP[slug] || null;
     var calcCount = 0;
     var paywallSent = false;
     var s50 = false;
@@ -128,18 +140,28 @@
         }
         fire('calculator_submit', { calculator: calcName, run_number: calcCount });
         if (form && form.id === 'hero-quick-form') fire('hero_chart_calculated', { run_number: calcCount });
-        if (slug === 'kalkulator-synastrii') {
+        if (calcMeta) {
           if (calcCount === 1) {
-            fireMeta('track', 'ViewContent', {
-              content_name: 'Raport Synastrii Partnerskiej',
-              content_ids: ['synastria'],
+            var vcParams = {
+              content_name: calcMeta.name,
+              content_ids: [calcMeta.id],
               content_type: 'product',
-              content_category: 'kalkulator-synastrii',
-              value: 39.0,
-              currency: 'PLN'
-            }, 'vc-syn-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8));
+              content_category: slug
+            };
+            if (typeof calcMeta.value === 'number') {
+              vcParams.value = calcMeta.value;
+              vcParams.currency = 'PLN';
+            }
+            fireMeta('track', 'ViewContent', vcParams, 'vc-' + calcMeta.id + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8));
           }
-          fireMeta('trackCustom', 'SynastryCalculated', { content_ids: ['synastria'], run_number: calcCount });
+          fireMeta('trackCustom', 'CalculatorCalculated', {
+            calculator: slug,
+            content_ids: [calcMeta.id],
+            run_number: calcCount
+          });
+          if (slug === 'kalkulator-synastrii') {
+            fireMeta('trackCustom', 'SynastryCalculated', { content_ids: ['synastria'], run_number: calcCount });
+          }
         }
       }
     }, true);
@@ -183,12 +205,12 @@
             paywallSent = true;
             if (typeof window.clarity === 'function') window.clarity('set', 'saw_paywall', 'true');
             fire('paywall_view', { page_slug: slug });
-            if (isSynastry) {
+            if (calcMeta && typeof calcMeta.value === 'number') {
               fireMeta('trackCustom', 'PaywallView', {
-                content_name: 'Raport Synastrii Partnerskiej',
-                content_ids: ['synastria'],
+                content_name: calcMeta.name,
+                content_ids: [calcMeta.id],
                 content_type: 'product',
-                value: 39.0,
+                value: calcMeta.value,
                 currency: 'PLN',
                 page_slug: slug
               });

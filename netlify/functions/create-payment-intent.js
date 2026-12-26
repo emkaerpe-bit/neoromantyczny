@@ -1,6 +1,33 @@
 import https from 'https';
+import crypto from 'crypto';
 
 const STRIPE_SECRET_KEY = process.env.STRIPE_SECRET_KEY;
+
+function getUnlockHmacKey() {
+  const custom = process.env.UNLOCK_HMAC_SECRET;
+  if (custom && custom.trim()) return custom.trim();
+  return crypto.createHmac('sha256', STRIPE_SECRET_KEY.trim()).update('neo_unlock_hmac_v2').digest();
+}
+
+function verifyMoonCredit(credit) {
+  if (!credit || typeof credit !== 'object') return false;
+  const pi = String(credit.pi || '');
+  const token = String(credit.token || '');
+  const ts = Number(credit.ts) || 0;
+  const chartHash = String(credit.chartHash || '').replace(/[^a-zA-Z0-9_|:.,-]/g, '').slice(0, 140);
+  const bumpKey = String(credit.orderBump || '').trim();
+  const nowMs = Date.now();
+  if (!/^pi_[a-zA-Z0-9_]+$/.test(pi) || !/^[a-f0-9]{64}$/i.test(token)) return false;
+  if (ts <= 0 || ts > nowMs + 60000 || (nowMs - ts) > 30 * 24 * 60 * 60 * 1000) return false;
+  const boundHash = chartHash || 'moon_phase';
+  const payload = bumpKey
+    ? `moon_phase|${boundHash}|${pi}|${ts}|${bumpKey}`
+    : `moon_phase|${boundHash}|${pi}|${ts}`;
+  const expectedHex = crypto.createHmac('sha256', getUnlockHmacKey()).update(payload).digest('hex');
+  const aBuf = Buffer.from(token.toLowerCase(), 'hex');
+  const bBuf = Buffer.from(expectedHex, 'hex');
+  return aBuf.length === bBuf.length && crypto.timingSafeEqual(aBuf, bBuf);
+}
 
 const PRODUCTS = {
   'prezentownik': { amount: '4700', description: 'Zodiakalny Prezentownik (E-book PDF)' },
@@ -8,16 +35,51 @@ const PRODUCTS = {
   'astrokartografia': { amount: '3900', description: 'Atlas Astrokartograficzny (Pełny Raport Relokacyjny)' },
   'dyspozytorzy': { amount: '2900', description: 'Architektura Podświadomości: Raport Władcy Horoskopu' },
   'saturn': { amount: '4700', description: 'Protokół Przetrwania Powrotu Saturna (The Chronos Protocol)' },
-  'solariusz': { amount: '3900', description: 'Pełny Raport Solariusza (6 Rozdziałów + PDF A4)' }
+  'solariusz': { amount: '3900', description: 'Pełny Raport Solariusza (6 Rozdziałów + PDF A4)' },
+  'moon_phase': { amount: '1700', description: 'Księżycowy Raport Cienia i Przywiązania (Soulmate Moon Phase PRO)' }
 };
 
 const ORDER_BUMPS = {
   'prezentownik_bump': {
     amount: 2700,
-    allowedFor: ['synastria'],
+    allowedFor: ['synastria', 'moon_phase'],
     description: 'Zodiakalny Prezentownik (E-book PDF — Order Bump)'
   }
 };
+
+const PROMO_CODES = {
+  'admin': { type: 'fixed_price', targetAmount: 200, label: 'Kod promocyjny: ADMIN (2,00 PLN)' },
+  'skorpion': { type: 'discount', discountAmount: 1700, label: 'Kod promocyjny: SKORPION (-17,00 PLN)' }
+};
+
+function computePricing(productKey, orderBumpKey, moonCreditApplied, promoCodeRaw) {
+  const prod = PRODUCTS[productKey] || PRODUCTS['synastria'];
+  const bump = orderBumpKey ? ORDER_BUMPS[orderBumpKey] : null;
+  const baseTotal = Number(prod.amount) + (bump ? bump.amount : 0);
+  const moonDiscount = (productKey === 'synastria' && moonCreditApplied) ? 1700 : 0;
+  const afterMoon = Math.max(200, baseTotal - moonDiscount);
+  const normalizedPromo = String(promoCodeRaw || '').trim().toLowerCase();
+  const promoCfg = normalizedPromo && PROMO_CODES[normalizedPromo] ? PROMO_CODES[normalizedPromo] : null;
+
+  let totalAmount = afterMoon;
+  let promoDiscount = 0;
+  if (promoCfg) {
+    if (promoCfg.type === 'fixed_price') {
+      promoDiscount = Math.max(0, afterMoon - promoCfg.targetAmount);
+      totalAmount = promoCfg.targetAmount;
+    } else if (promoCfg.type === 'discount') {
+      totalAmount = Math.max(200, afterMoon - promoCfg.discountAmount);
+      promoDiscount = Math.max(0, afterMoon - totalAmount);
+    }
+  }
+  return {
+    totalAmount,
+    moonDiscount,
+    promoCode: promoCfg ? normalizedPromo : '',
+    promoDiscount,
+    promoLabel: promoCfg ? promoCfg.label : ''
+  };
+}
 
 const ipRateBuckets = new Map();
 const RATE_WINDOW_MS = 60000;
@@ -108,9 +170,17 @@ export async function handler(event, context) {
   let metaFbp = '';
   let metaFbc = '';
   let metaSourceUrl = '';
+  let moonCreditApplied = false;
+  let promoCode = '';
+  let action = '';
+  let sendReportEmail = false;
+  let returnPath = '';
   if (event.body) {
     try {
       const payload = JSON.parse(event.body);
+      if (payload.action === 'validate_promo') {
+        action = 'validate_promo';
+      }
       if (payload.product !== undefined) {
         if (!PRODUCTS[payload.product]) {
           return { statusCode: 400, headers: corsHeaders, body: JSON.stringify({ error: 'Nieznany produkt.' }) };
@@ -127,6 +197,13 @@ export async function handler(event, context) {
         }
         orderBumpKey = candidateBump;
       }
+      if (payload.promoCode !== undefined && payload.promoCode !== null && String(payload.promoCode).trim() !== '') {
+        const candidatePromo = String(payload.promoCode).trim().toLowerCase().slice(0, 40);
+        if (!PROMO_CODES[candidatePromo]) {
+          return { statusCode: 400, headers: corsHeaders, body: JSON.stringify({ valid: false, error: 'Nieprawidłowy kod promocyjny.' }) };
+        }
+        promoCode = candidatePromo;
+      }
       if (payload.customerEmail !== undefined && payload.customerEmail !== null && String(payload.customerEmail).trim() !== '') {
         const candidateEmail = String(payload.customerEmail).trim().slice(0, 120);
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(candidateEmail)) {
@@ -139,6 +216,15 @@ export async function handler(event, context) {
       }
       if (payload.chartParams) {
         chartParams = String(payload.chartParams).replace(/[\r\n\t]+/g, ' ').trim().slice(0, 450);
+      }
+      if (productKey === 'synastria' && verifyMoonCredit(payload.moonCredit)) {
+        moonCreditApplied = true;
+      }
+      if (payload.sendReportEmail === true) {
+        sendReportEmail = true;
+        if (typeof payload.returnPath === 'string' && /^\/kalkulator-[a-z0-9-]+\/?$/i.test(payload.returnPath.trim())) {
+          returnPath = payload.returnPath.trim().slice(0, 100);
+        }
       }
       if (payload.metaConsent === true) {
         metaConsent = true;
@@ -157,6 +243,24 @@ export async function handler(event, context) {
     }
   }
 
+  if (action === 'validate_promo') {
+    if (!promoCode) {
+      return { statusCode: 400, headers: corsHeaders, body: JSON.stringify({ valid: false, error: 'Wpisz kod promocyjny.' }) };
+    }
+    const pricing = computePricing(productKey, orderBumpKey, moonCreditApplied, promoCode);
+    return {
+      statusCode: 200,
+      headers: corsHeaders,
+      body: JSON.stringify({
+        valid: true,
+        promoCode: pricing.promoCode,
+        promoDiscount: pricing.promoDiscount,
+        totalAmount: pricing.totalAmount,
+        label: pricing.promoLabel
+      })
+    };
+  }
+
   if (productKey !== 'prezentownik' && !chartHash) {
     return { statusCode: 400, headers: corsHeaders, body: JSON.stringify({ error: 'Brak identyfikatora wykresu.' }) };
   }
@@ -164,7 +268,8 @@ export async function handler(event, context) {
   return new Promise((resolve) => {
     const prod = PRODUCTS[productKey] || PRODUCTS['synastria'];
     const bump = orderBumpKey ? ORDER_BUMPS[orderBumpKey] : null;
-    const totalAmount = Number(prod.amount) + (bump ? bump.amount : 0);
+    const pricing = computePricing(productKey, orderBumpKey, moonCreditApplied, promoCode);
+    const totalAmount = pricing.totalAmount;
     const description = bump ? `${prod.description} + ${bump.description}` : prod.description;
 
     const params = {
@@ -176,6 +281,17 @@ export async function handler(event, context) {
     };
     if (orderBumpKey) {
       params['metadata[order_bump]'] = orderBumpKey;
+    }
+    if (moonCreditApplied) {
+      params['metadata[moon_credit]'] = '1700';
+    }
+    if (pricing.promoCode) {
+      params['metadata[promo_code]'] = pricing.promoCode;
+      params['metadata[promo_discount]'] = String(pricing.promoDiscount);
+    }
+    if (sendReportEmail) {
+      params['metadata[send_report_email]'] = '1';
+      if (returnPath) params['metadata[return_path]'] = returnPath;
     }
     if (customerEmail) {
       params.receipt_email = customerEmail;

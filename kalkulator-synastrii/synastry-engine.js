@@ -1100,6 +1100,7 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
   let genderB = 'm';
   let hasCalculated = false;
   let loadedFromSharedLink = false;
+  let loadedFromMoonHandoff = false;
 
   function getSignInfo(lon) {
     const idx = Math.floor((((lon % 360) + 360) % 360) / 30);
@@ -1139,6 +1140,26 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
           timeB: sharedParams.get('tB') !== null ? sharedParams.get('tB') : def.timeB,
           cityB: sharedParams.get('cB') || def.cityB
         };
+      }
+      const moonHandoffRaw = sessionStorage.getItem('neo_moon_to_synastry');
+      if (moonHandoffRaw) {
+        sessionStorage.removeItem('neo_moon_to_synastry');
+        const handoff = JSON.parse(moonHandoffRaw);
+        if (handoff && handoff.dateA && handoff.dateB) {
+          loadedFromMoonHandoff = true;
+          return {
+            nameA: handoff.nameA || def.nameA,
+            genderA: handoff.genderA === 'm' ? 'm' : 'f',
+            dateA: handoff.dateA,
+            timeA: handoff.timeA || def.timeA,
+            cityA: handoff.cityA || def.cityA,
+            nameB: handoff.nameB || def.nameB,
+            genderB: handoff.genderB === 'f' ? 'f' : 'm',
+            dateB: handoff.dateB,
+            timeB: handoff.timeB || def.timeB,
+            cityB: handoff.cityB || def.cityB
+          };
+        }
       }
       const isPaymentReturn = sp.has('payment_intent')
         || sp.get('luxe_product') === 'synastria'
@@ -1504,7 +1525,62 @@ window.__SYNASTRY_UI_RENDER__ = function (container, d) {
         shouldAutoScroll = sp.get('autoscroll') === '1' || ((loadedFromSharedLink || (sp.has('dA') && sp.has('dB'))) && notJustUnlocked);
       } catch (e) {}
       computeAndRender(shouldAutoScroll);
+      if (loadedFromMoonHandoff) {
+        showMoonHandoffPopup();
+      }
     }
+  }
+
+  function showMoonHandoffPopup() {
+    if (document.getElementById('syn-moon-handoff-modal')) return;
+    const modal = document.createElement('div');
+    modal.id = 'syn-moon-handoff-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.style.cssText = 'position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:1.25rem;background:rgba(7,7,11,0.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);';
+    modal.innerHTML = `
+      <div style="position:relative;width:100%;max-width:460px;background:linear-gradient(155deg,rgba(24,21,32,0.98),rgba(11,11,17,0.99));border:1px solid rgba(201,169,110,0.45);border-radius:20px;padding:1.85rem 1.65rem;box-shadow:0 24px 60px rgba(0,0,0,0.65);color:#F4EFEA;text-align:center;">
+        <button type="button" id="syn-handoff-close" aria-label="Zamknij" style="position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:999px;border:1px solid rgba(201,169,110,0.25);background:rgba(255,255,255,0.04);color:#C9A96E;font-size:16px;cursor:pointer;line-height:1;">✕</button>
+        <div style="font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:#C9A96E;margin-bottom:0.65rem;">✦ Przejście z Kalkulatora Księżyca</div>
+        <h3 style="font-family:'Playfair Display',Georgia,serif;font-size:1.45rem;font-weight:500;margin:0 0 0.75rem;color:#FAF8F5;">Daty są już wpisane — uzupełnij resztę pól</h3>
+        <p style="font-family:'Montserrat',sans-serif;font-size:0.9rem;line-height:1.6;color:rgba(244,239,234,0.8);margin:0 0 1rem;">
+          Jeśli przeszliście tutaj prosto z Kalkulatora Faz Księżyca, nie zapomnijcie uzupełnić dodatkowych pól (<strong>płeć, godzina i miasto urodzenia</strong>), aby obliczenia domów i Ascendentu były w pełni precyzyjne. Jeśli nie znasz godziny urodzenia — kalkulator ją pominie.
+        </p>
+        <label for="syn-handoff-no-time" style="display:flex;align-items:center;justify-content:center;gap:0.55rem;margin:0 auto 1.3rem;font-family:'Montserrat',sans-serif;font-size:0.84rem;color:#E5C384;cursor:pointer;user-select:none;">
+          <input type="checkbox" id="syn-handoff-no-time" style="width:16px;height:16px;accent-color:#C9A96E;cursor:pointer;">
+          <span>Nie znam godziny urodzenia (pomiń godziny)</span>
+        </label>
+        <div style="display:flex;flex-direction:column;gap:0.65rem;">
+          <button type="button" id="syn-handoff-fill" style="width:100%;padding:0.9rem 1.2rem;border-radius:999px;border:none;background:linear-gradient(135deg,#D8B878,#C9A96E);color:#0D0D12;font-family:'Montserrat',sans-serif;font-size:0.88rem;font-weight:700;cursor:pointer;">Uzupełnij dodatkowe pola →</button>
+          <button type="button" id="syn-handoff-skip" style="width:100%;padding:0.7rem 1rem;border-radius:999px;border:1px solid rgba(201,169,110,0.28);background:transparent;color:rgba(244,239,234,0.75);font-family:'Montserrat',sans-serif;font-size:0.82rem;cursor:pointer;">Zostań przy wyniku</button>
+        </div>
+      </div>`;
+    document.body.appendChild(modal);
+    const applyNoTime = () => {
+      const noTime = Boolean(document.getElementById('syn-handoff-no-time')?.checked);
+      if (noTime) {
+        const tA = document.getElementById('timeA');
+        const tB = document.getElementById('timeB');
+        if (tA) tA.value = '';
+        if (tB) tB.value = '';
+        computeAndRender(false);
+      }
+      return noTime;
+    };
+    const close = () => modal.remove();
+    document.getElementById('syn-handoff-close').addEventListener('click', close);
+    document.getElementById('syn-handoff-skip').addEventListener('click', () => { applyNoTime(); close(); });
+    modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+    document.getElementById('syn-handoff-fill').addEventListener('click', () => {
+      const noTime = applyNoTime();
+      close();
+      const form = document.getElementById('syn-form');
+      if (form) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const target = noTime
+        ? document.getElementById('cityA')
+        : (document.getElementById('timeA') || document.getElementById('cityA'));
+      if (target) setTimeout(() => target.focus(), 350);
+    });
   }
 
   function computeAndRender(scrollToView) {

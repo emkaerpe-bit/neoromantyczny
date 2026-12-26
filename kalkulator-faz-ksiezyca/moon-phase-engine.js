@@ -129,46 +129,29 @@
     return `M ${cx} ${cy - R} A ${R} ${R} 0 0 ${outerSweep} ${cx} ${cy + R} A ${rx.toFixed(2)} ${R} 0 0 ${innerSweep} ${cx} ${cy - R} Z`;
   }
 
-  function renderCraterDetails(cx, cy, R, opacity) {
-    return `<g opacity="${opacity}" fill="#767D92">
-      <ellipse cx="${cx - R * 0.28}" cy="${cy - R * 0.22}" rx="${R * 0.22}" ry="${R * 0.16}" transform="rotate(-18 ${cx - R * 0.28} ${cy - R * 0.22})" />
-      <ellipse cx="${cx + R * 0.18}" cy="${cy - R * 0.12}" rx="${R * 0.18}" ry="${R * 0.14}" transform="rotate(14 ${cx + R * 0.18} ${cy - R * 0.12})" />
-      <ellipse cx="${cx + R * 0.32}" cy="${cy + R * 0.08}" rx="${R * 0.14}" ry="${R * 0.11}" />
-      <ellipse cx="${cx - R * 0.36}" cy="${cy + R * 0.18}" rx="${R * 0.21}" ry="${R * 0.15}" transform="rotate(22 ${cx - R * 0.36} ${cy + R * 0.18})" />
-      <circle cx="${cx - R * 0.06}" cy="${cy + R * 0.48}" r="${R * 0.08}" opacity="0.75" />
-      <circle cx="${cx + R * 0.12}" cy="${cy - R * 0.44}" r="${R * 0.06}" opacity="0.55" />
-    </g>`;
-  }
+  const MOON_TEX_URL = '/kalkulator-faz-ksiezyca/moon-realistic.webp';
 
   function buildMoonSVG(phaseAngle, idPrefix, isGoldAccent) {
     const size = 200;
     const cx = 100, cy = 100, R = 84;
     const pathD = getTerminatorPath(cx, cy, R, phaseAngle);
-    const litColorStart = isGoldAccent ? '#FFF6E0' : '#F8FAFF';
-    const litColorMid = isGoldAccent ? '#E5C384' : '#D8DFEE';
-    const litColorEdge = isGoldAccent ? '#A88444' : '#9AA4BC';
+    const glow = isGoldAccent ? 'rgba(218, 182, 108, 0.35)' : 'rgba(226, 232, 245, 0.28)';
 
-    return `<svg viewBox="0 0 ${size} ${size}" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    return `<svg viewBox="0 0 ${size} ${size}" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="overflow:visible;filter:drop-shadow(0 0 14px ${glow})">
       <defs>
-        <radialGradient id="dark_${idPrefix}" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#1A1D29" />
-          <stop offset="82%" stop-color="#0F111A" />
-          <stop offset="100%" stop-color="#08090E" />
-        </radialGradient>
-        <radialGradient id="lit_${idPrefix}" cx="42%" cy="38%" r="62%">
-          <stop offset="0%" stop-color="${litColorStart}" />
-          <stop offset="68%" stop-color="${litColorMid}" />
-          <stop offset="100%" stop-color="${litColorEdge}" />
-        </radialGradient>
-        <clipPath id="clip_${idPrefix}">
-          <path d="${pathD}" />
-        </clipPath>
+        <filter id="soft_${idPrefix}" x="-10%" y="-10%" width="120%" height="120%">
+          <feGaussianBlur stdDeviation="2.4" />
+        </filter>
+        <mask id="mask_${idPrefix}">
+          <rect x="0" y="0" width="${size}" height="${size}" fill="black" />
+          ${pathD ? `<path d="${pathD}" fill="white" filter="url(#soft_${idPrefix})" />` : ''}
+        </mask>
       </defs>
-      <circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#dark_${idPrefix})" stroke="rgba(201,169,110,0.28)" stroke-width="1.2" />
-      ${renderCraterDetails(cx, cy, R, 0.14)}
-      ${pathD ? `<g clip-path="url(#clip_${idPrefix})">
-        <circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#lit_${idPrefix})" />
-        ${renderCraterDetails(cx, cy, R, 0.34)}
+      <circle cx="${cx}" cy="${cy}" r="${R}" fill="#090A10" stroke="rgba(201,169,110,0.28)" stroke-width="1.2" />
+      <image href="${MOON_TEX_URL}" x="${cx - R}" y="${cy - R}" width="${R * 2}" height="${R * 2}" opacity="0.08" />
+      ${pathD ? `<g mask="url(#mask_${idPrefix})">
+        <image href="${MOON_TEX_URL}" x="${cx - R}" y="${cy - R}" width="${R * 2}" height="${R * 2}" />
+        ${isGoldAccent ? `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#D8B36A" opacity="0.28" style="mix-blend-mode:color" />` : ''}
       </g>` : ''}
       <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
     </svg>`;
@@ -183,27 +166,30 @@
     const pathA = getTerminatorPath(cxA, cy, R, angleA);
     const pathB = getTerminatorPath(cxB, cy, R, angleB);
 
-    return `<svg viewBox="0 0 ${size} ${size}" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    return `<svg viewBox="0 0 ${size} ${size}" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="overflow:visible">
       <defs>
-        <radialGradient id="comp_dark" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#171924" />
-          <stop offset="100%" stop-color="#090A10" />
-        </radialGradient>
-        <radialGradient id="comp_litA" cx="40%" cy="40%" r="60%">
-          <stop offset="0%" stop-color="#F7FAFF" />
-          <stop offset="100%" stop-color="#B0BCD4" />
-        </radialGradient>
-        <radialGradient id="comp_litB" cx="60%" cy="40%" r="60%">
-          <stop offset="0%" stop-color="#FFF3D6" />
-          <stop offset="100%" stop-color="#C9A96E" />
-        </radialGradient>
+        <filter id="comp_soft" x="-10%" y="-10%" width="120%" height="120%">
+          <feGaussianBlur stdDeviation="2.6" />
+        </filter>
+        <mask id="comp_maskA">
+          <rect x="0" y="0" width="${size}" height="${size}" fill="black" />
+          ${pathA ? `<path d="${pathA}" fill="white" filter="url(#comp_soft)" />` : ''}
+        </mask>
+        <mask id="comp_maskB">
+          <rect x="0" y="0" width="${size}" height="${size}" fill="black" />
+          ${pathB ? `<path d="${pathB}" fill="white" filter="url(#comp_soft)" />` : ''}
+        </mask>
       </defs>
       <circle cx="120" cy="${cy}" r="${R + 8}" fill="none" stroke="rgba(201,169,110,0.22)" stroke-dasharray="3 5" />
-      <circle cx="${cxA}" cy="${cy}" r="${R}" fill="url(#comp_dark)" opacity="0.9" />
-      <circle cx="${cxB}" cy="${cy}" r="${R}" fill="url(#comp_dark)" opacity="0.65" />
-      ${renderCraterDetails(120, cy, R, 0.18)}
-      ${pathA ? `<path d="${pathA}" fill="url(#comp_litA)" opacity="0.86" />` : ''}
-      ${pathB ? `<path d="${pathB}" fill="url(#comp_litB)" opacity="0.82" style="mix-blend-mode: screen;" />` : ''}
+      <circle cx="${cxA}" cy="${cy}" r="${R}" fill="#090A10" opacity="0.9" />
+      <circle cx="${cxB}" cy="${cy}" r="${R}" fill="#090A10" opacity="0.6" />
+      ${pathA ? `<g mask="url(#comp_maskA)" opacity="0.92">
+        <image href="${MOON_TEX_URL}" x="${cxA - R}" y="${cy - R}" width="${R * 2}" height="${R * 2}" />
+      </g>` : ''}
+      ${pathB ? `<g mask="url(#comp_maskB)" opacity="0.88" style="mix-blend-mode:screen">
+        <image href="${MOON_TEX_URL}" x="${cxB - R}" y="${cy - R}" width="${R * 2}" height="${R * 2}" />
+        <circle cx="${cxB}" cy="${cy}" r="${R}" fill="#D8B36A" opacity="0.32" style="mix-blend-mode:color" />
+      </g>` : ''}
       <circle cx="120" cy="${cy}" r="${R}" fill="none" stroke="rgba(201,169,110,0.55)" stroke-width="1.5" />
     </svg>`;
   }
@@ -392,14 +378,24 @@
   }
   let currentState = null;
 
+  function pickGenderText(val, gender) {
+    if (!val) return '';
+    if (typeof val === 'string') return val;
+    return val[gender === 'm' ? 'm' : 'f'] || val.f || val.m || '';
+  }
+
   function renderAppResults() {
     const nameA = (document.getElementById('nameA').value || 'Osoba 1').trim();
+    const genderA = (document.getElementById('genderA')?.value === 'm') ? 'm' : 'f';
     const dateA = document.getElementById('dateA').value;
-    const timeA = document.getElementById('timeA').value || '12:00';
+    const rawTimeA = document.getElementById('timeA').value || '';
+    const timeA = rawTimeA || '12:00';
 
     const nameB = (document.getElementById('nameB').value || 'Osoba 2').trim();
+    const genderB = (document.getElementById('genderB')?.value === 'f') ? 'f' : 'm';
     const dateB = document.getElementById('dateB').value;
-    const timeB = document.getElementById('timeB').value || '12:00';
+    const rawTimeB = document.getElementById('timeB').value || '';
+    const timeB = rawTimeB || '12:00';
 
     if (!dateA || !dateB) {
       return;
@@ -409,7 +405,39 @@
     const moonB = calculateLunarProfile(dateB, timeB);
     const metrics = computeSoulmateMetrics(moonA, moonB);
 
-    currentState = { nameA, dateA, timeA, nameB, dateB, timeB, moonA, moonB, metrics };
+    currentState = { nameA, genderA, dateA, timeA, rawTimeA, nameB, genderB, dateB, timeB, rawTimeB, moonA, moonB, metrics };
+
+    try {
+      localStorage.setItem('neo_moon_last_input', JSON.stringify({
+        nameA: nameA !== 'Osoba 1' ? nameA : '',
+        genderA,
+        dateA,
+        timeA: rawTimeA,
+        nameB: nameB !== 'Osoba 2' ? nameB : '',
+        genderB,
+        dateB,
+        timeB: rawTimeB
+      }));
+    } catch (_e) {}
+
+    const justUnlocked = sessionStorage.getItem('neo_just_unlocked') === 'moon_phase';
+    if (justUnlocked) {
+      try { sessionStorage.removeItem('neo_just_unlocked'); } catch (_e) {}
+    }
+
+    const resWrap = document.getElementById('moonResults');
+    resWrap.classList.add('visible');
+    if (!justUnlocked) {
+      resWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    if (window.MoonPhasePaywall && typeof window.MoonPhasePaywall.update === 'function') {
+      window.MoonPhasePaywall.update(currentState, justUnlocked);
+    }
+  }
+
+  window.renderMoonUnlockedStage = function (state) {
+    if (!state || !window.MoonPhasePaywall || !window.MoonPhasePaywall.isUnlocked()) return;
+    const { nameA, dateA, timeA, nameB, dateB, timeB, moonA, moonB, metrics } = state;
 
     document.getElementById('svgMoonA').innerHTML = buildMoonSVG(moonA.phaseAngle, 'personA', false);
     document.getElementById('svgMoonB').innerHTML = buildMoonSVG(moonB.phaseAngle, 'personB', true);
@@ -432,48 +460,48 @@
     document.getElementById('valUnionLight').textContent = `${metrics.unionCoveragePct}%`;
     document.getElementById('valAngleDiff').textContent = `${metrics.angleDiff}°`;
 
-    // Archetyp Pary
+    // Archetyp Pary (zwięzły opis wyniku)
     document.getElementById('compBadge').textContent = metrics.composite.badge;
     document.getElementById('compTitle').textContent = metrics.composite.title;
     document.getElementById('compBody').innerHTML = `
-      <p><strong>Geometria Waszej Nocy:</strong> ${metrics.composite.summary}</p>
-      <p><strong>Jak to działa między Wami na co dzień:</strong> ${metrics.composite.dynamic}</p>
-      <p><strong>Punkt Równowagi:</strong> ${metrics.composite.advice}</p>
+      <p>${metrics.composite.summary}</p>
+      <p><strong>W praktyce:</strong> ${metrics.composite.advice}</p>
     `;
 
-    // Indywidualne portrety
+    // Krótkie portrety obu osób (z odmianą m/k)
     const signDataA = (window.MOON_PHASE_DATA.moonSigns && window.MOON_PHASE_DATA.moonSigns[moonA.moonSign]) || {};
     const signDataB = (window.MOON_PHASE_DATA.moonSigns && window.MOON_PHASE_DATA.moonSigns[moonB.moonSign]) || {};
+    const gA = state.genderA === 'm' ? 'm' : 'f';
+    const gB = state.genderB === 'f' ? 'f' : 'm';
 
-    document.getElementById('cardTitleA').textContent = `${nameA}: ${moonA.phase.name} (${moonA.phase.archetype})`;
+    document.getElementById('cardTitleA').textContent = `${nameA} — ${moonA.phase.name}`;
     document.getElementById('cardBodyA').innerHTML = `
-      <p>${moonA.phase.loveStyle}</p>
-      <p><strong>Odruch obronny w stresie:</strong> ${moonA.phase.shadowHabit}</p>
-      <p><strong>Księżyc w znaku ${moonA.moonSign}:</strong> ${signDataA.need || ''}</p>
+      <p>${pickGenderText(moonA.phase.loveStyle, gA)}</p>
+      <p><strong>Księżyc w znaku ${moonA.moonSign}:</strong> ${pickGenderText(signDataA.need, gA)}</p>
     `;
 
-    document.getElementById('cardTitleB').textContent = `${nameB}: ${moonB.phase.name} (${moonB.phase.archetype})`;
+    document.getElementById('cardTitleB').textContent = `${nameB} — ${moonB.phase.name}`;
     document.getElementById('cardBodyB').innerHTML = `
-      <p>${moonB.phase.loveStyle}</p>
-      <p><strong>Odruch obronny w stresie:</strong> ${moonB.phase.shadowHabit}</p>
-      <p><strong>Księżyc w znaku ${moonB.moonSign}:</strong> ${signDataB.need || ''}</p>
+      <p>${pickGenderText(moonB.phase.loveStyle, gB)}</p>
+      <p><strong>Księżyc w znaku ${moonB.moonSign}:</strong> ${pickGenderText(signDataB.need, gB)}</p>
     `;
 
-    // Dynamiczne przekazanie danych pary wprost do Synastrii (URL + localStorage)
+    // Dynamiczne przekazanie danych pary wprost do Synastrii (jednorazowy handoff przez sessionStorage, bez PII w URL)
     try {
       const synState = {
         nameA: nameA !== 'Osoba 1' ? nameA : '',
-        genderA: 'f',
+        genderA: gA,
         dateA: dateA,
-        timeA: timeA || '',
+        timeA: state.rawTimeA || '',
         cityA: '',
         nameB: nameB !== 'Osoba 2' ? nameB : '',
-        genderB: 'm',
+        genderB: gB,
         dateB: dateB,
-        timeB: timeB || '',
+        timeB: state.rawTimeB || '',
         cityB: ''
       };
-      localStorage.setItem('neoromantyczny_synastry_v4', JSON.stringify(synState));
+      sessionStorage.setItem('neo_moon_to_synastry', JSON.stringify(synState));
+      localStorage.setItem('neoromantyczny_synastry_v5', JSON.stringify(synState));
     } catch (e) {}
 
     const q = new URLSearchParams();
@@ -484,14 +512,6 @@
     const synLink = document.getElementById('synastryCrossLink');
     if (synLink) synLink.href = synUrl;
 
-    const synHeroLink = document.getElementById('synastryHeroCrossLink');
-    if (synHeroLink) synHeroLink.href = synUrl;
-
-    const synHeroText = document.getElementById('synastryHeroCrossText');
-    if (synHeroText) {
-      synHeroText.textContent = `✦ Przelicz Pełną Synastrię dla ${nameA} & ${nameB} (Wenus, Mars, Saturn)`;
-    }
-
     const synCtaTitle = document.getElementById('synastryCtaTitle');
     if (synCtaTitle) {
       synCtaTitle.textContent = `Księżyce ${nameA} (${moonA.moonSign}) i ${nameB} (${moonB.moonSign}) to dopiero połowa obrazu`;
@@ -499,15 +519,25 @@
 
     const synCtaText = document.getElementById('synastryCtaText');
     if (synCtaText) {
-      synCtaText.textContent = `Wasze nocne tarcze dają rezonans ${metrics.resonanceScore}%, ale o tym, czy między ${nameA} a ${nameB} wygra trwałe przywiązanie, czy bolesny kryzys ego, decydują ukryte aspekty Wenus z Marsem, ciężar Saturna i Lilith. Odbierz gotowy kosmogram porównawczy oraz dostęp do 7-rozdziałowego Raportu Synastrii (39 zł) — Wasze daty są już przeniesione.`;
+      synCtaText.textContent = `Sam Księżyc daje Wam ${metrics.resonanceScore}% rezonansu i pokazuje jedynie małą cząstkę Waszych złożonych osobowości. O trwałości Waszej relacji decydują jednak Wenus, Mars, Saturn i Lilith. Zapłacone tu 17 zł odliczy się automatycznie od pełnego, 7-rozdziałowego Raportu Synastrii (50 zł zamiast 67 zł).`;
     }
+  };
 
-    const resWrap = document.getElementById('moonResults');
-    resWrap.classList.add('visible');
-    resWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  function setGenderValue(targetId, val) {
+    const inp = document.getElementById(targetId);
+    if (inp) inp.value = val;
+    document.querySelectorAll(`.gender-btn[data-target="${targetId}"]`).forEach((b) => {
+      b.classList.toggle('is-active', b.dataset.val === val);
+    });
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.gender-btn').forEach((btn) => {
+      btn.addEventListener('click', function () {
+        setGenderValue(btn.dataset.target, btn.dataset.val);
+      });
+    });
+
     const form = document.getElementById('moonPhaseForm');
     if (form) {
       form.addEventListener('submit', function (e) {
@@ -553,6 +583,21 @@
         window.history.replaceState({}, '', window.location.pathname + (cleanQs ? '?' + cleanQs : '') + window.location.hash);
       } catch (_e) {}
       renderAppResults();
+    } else if (sessionStorage.getItem('neo_just_unlocked') === 'moon_phase') {
+      try {
+        const saved = JSON.parse(localStorage.getItem('neo_moon_last_input') || 'null');
+        if (saved && saved.dateA && saved.dateB) {
+          if (saved.nameA && document.getElementById('nameA')) document.getElementById('nameA').value = saved.nameA;
+          if (saved.nameB && document.getElementById('nameB')) document.getElementById('nameB').value = saved.nameB;
+          if (document.getElementById('dateA')) document.getElementById('dateA').value = saved.dateA;
+          if (document.getElementById('dateB')) document.getElementById('dateB').value = saved.dateB;
+          if (saved.genderA) setGenderValue('genderA', saved.genderA);
+          if (saved.genderB) setGenderValue('genderB', saved.genderB);
+          if (saved.timeA && document.getElementById('timeA')) document.getElementById('timeA').value = saved.timeA;
+          if (saved.timeB && document.getElementById('timeB')) document.getElementById('timeB').value = saved.timeB;
+          renderAppResults();
+        }
+      } catch (_e) {}
     }
   });
 })();

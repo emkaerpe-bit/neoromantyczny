@@ -75,7 +75,7 @@
     if (document.getElementById('neo-tracking-js')) return;
     var s = document.createElement('script');
     s.id = 'neo-tracking-js';
-    s.src = '/luxe-tracking.js?v=1.5';
+    s.src = '/luxe-tracking.js?v=1.6';
     s.async = true;
     document.head.appendChild(s);
   }

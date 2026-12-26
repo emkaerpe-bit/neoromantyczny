@@ -11,6 +11,9 @@
   let isStripeReady = false;
   let activeProduct = 'prezentownik';
   let activeOrderBump = '';
+  let activePromoCode = '';
+  let activePromoDiscountGrosze = 0;
+  let activePromoLabel = '';
   let isDeferredMode = false;
   let activeCallback = null;
   let activeChartHash = '';
@@ -96,7 +99,7 @@
       const p = String(productKey || 'calc').replace(/[^a-z0-9_-]/gi, '').toLowerCase();
       const d = inputs || {};
       let raw;
-      if (p === 'synastria') {
+      if (p === 'synastria' || p === 'moon_phase') {
         const dA = String(d.dateA || '').trim();
         const tA = String(d.timeA || '12:00').trim();
         const cA = formatCoordsOrCity(d.cityA, d.latA, d.lonA);
@@ -354,12 +357,22 @@
       successHeading: 'Raport został odblokowany!',
       successSub: 'Wszystkie 6 rozdziałów Solariusza jest już aktywnych.',
       unlockKey: 'neo_solar_unlocked'
+    },
+    'moon_phase': {
+      tag: 'SOULMATE MOON PHASE • NOCNY CIEŃ RELACJI',
+      title: 'Sprawdź czy Wasze Księżyce tworzą razem Pełnię',
+      sub: 'Poznaj ukryte potrzeby Waszych Księżyców oraz odblokuj kartę wyniku w formacie PNG.',
+      price: '17,00 PLN',
+      btn: 'Zapłać 17,00 PLN i Odblokuj Wynik &rarr;',
+      successHeading: 'Raport Księżycowy odblokowany!',
+      successSub: 'Wasze tarcze Księżyca, opis dopasowania i plakat 9:16 są już gotowe poniżej.',
+      unlockKey: 'neo_moon_unlocked'
     }
   };
 
   const ORDER_BUMPS_CONFIG = {
     'prezentownik_bump': {
-      allowedFor: ['synastria'],
+      allowedFor: ['synastria', 'moon_phase'],
       kicker: 'JEDNORAZOWY DODATEK DO ZAMÓWIENIA • OSZCZĘDZASZ 20 ZŁ',
       title: 'Dodaj e-book „Zodiakalny Prezentownik” (PDF, 136 str.)',
       desc: 'Naucz się wręczać udane prezenty z Zodiakalnym Prezentownikiem. Przestań zgadywać zacznij trafiać.',
@@ -372,10 +385,37 @@
     }
   };
 
+  function getMoonPhaseCreditEntry() {
+    try {
+      const store = NeoChartLock.readStore();
+      const map = store && store.moon_phase;
+      if (!map || typeof map !== 'object') return null;
+      const keys = Object.keys(map);
+      for (let i = 0; i < keys.length; i++) {
+        const ch = keys[i];
+        const entry = NeoChartLock.getEntry('moon_phase', ch);
+        if (entry) {
+          return {
+            pi: entry.pi,
+            token: entry.token,
+            ts: entry.ts,
+            chartHash: ch,
+            orderBump: entry.orderBump || ''
+          };
+        }
+      }
+    } catch (_e) {}
+    return null;
+  }
+
   function getProductAmountGrosze(productKey) {
     const prod = PRODUCTS_CONFIG[productKey] || PRODUCTS_CONFIG['prezentownik'];
     const num = parseFloat(String(prod.price || '0').replace(',', '.')) || 0;
-    return Math.round(num * 100);
+    const base = Math.round(num * 100);
+    if (productKey === 'synastria' && getMoonPhaseCreditEntry()) {
+      return Math.max(100, base - 1700);
+    }
+    return base;
   }
 
   function getActiveBumpConfig() {
@@ -385,7 +425,8 @@
 
   function getCurrentTotalGrosze() {
     const bump = getActiveBumpConfig();
-    return getProductAmountGrosze(activeProduct) + (bump ? bump.amountGrosze : 0);
+    const baseTotal = getProductAmountGrosze(activeProduct) + (bump ? bump.amountGrosze : 0);
+    return activePromoCode ? Math.max(200, baseTotal - activePromoDiscountGrosze) : baseTotal;
   }
 
   function formatPln(grosze) {
@@ -433,6 +474,14 @@
 
           <div id="luxe-order-bump-slot" style="display:none;"></div>
 
+          <div class="luxe-promo-wrap" id="luxe-promo-wrap">
+            <div class="luxe-promo-row">
+              <input type="text" id="luxe-promo-input" class="luxe-promo-input" placeholder="Kod promocyjny (opcjonalnie)" maxlength="40" autocomplete="off" spellcheck="false" aria-label="Kod promocyjny" />
+              <button type="button" id="luxe-promo-apply-btn" class="luxe-promo-btn">Zastosuj</button>
+            </div>
+            <div id="luxe-promo-status" class="luxe-promo-status" style="display:none;"></div>
+          </div>
+
           <div id="luxe-email-wrap" class="luxe-email-wrap" style="display:none;">
             <label for="luxe-customer-email" class="luxe-email-label">E-mail do kopii e-booka PDF (opcjonalnie)</label>
             <input type="email" id="luxe-customer-email" class="luxe-email-input" placeholder="np. anna@example.com" autocomplete="email" inputmode="email" maxlength="120" />
@@ -445,6 +494,10 @@
           </div>
 
           <div id="luxe-payment-element-mount"></div>
+          <label id="luxe-send-email-wrap" class="luxe-send-email-check" style="display:none;">
+            <input type="checkbox" id="luxe-send-email-cb" />
+            <span>Wyślij mi link do raportu PDF na maila wraz z potwierdzeniem płatności</span>
+          </label>
           <div id="luxe-stripe-error"></div>
 
           <button type="button" id="luxe-stripe-submit-btn" class="luxe-btn-submit" style="display:none;">
@@ -508,6 +561,25 @@
     if (submitBtn) submitBtn.addEventListener('click', handleSubmit);
     const simBtn = document.getElementById('luxe-local-sim-pay');
     if (simBtn) simBtn.addEventListener('click', runLocalSimulatedCheckout);
+    const promoBtn = document.getElementById('luxe-promo-apply-btn');
+    const promoInput = document.getElementById('luxe-promo-input');
+    if (promoBtn) {
+      promoBtn.addEventListener('click', () => {
+        if (activePromoCode && promoInput && promoInput.value.trim().toLowerCase() === activePromoCode) {
+          clearPromoState(true);
+        } else {
+          applyPromoCode(promoInput ? promoInput.value : '');
+        }
+      });
+    }
+    if (promoInput) {
+      promoInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          applyPromoCode(promoInput.value);
+        }
+      });
+    }
   }
 
   function getCompactChartParams(productKey, opts) {
@@ -535,6 +607,11 @@
           const rc = d.relocCity && (d.relocCity.name || d.relocCity);
           return `${d.birthDate} ${d.birthTime || '12:00'} ${bc || ''} | rok:${d.targetYear || ''}${rc ? ' reloc:' + rc : ''}`.slice(0, 420);
         }
+      } else if (productKey === 'moon_phase') {
+        const d = readJson('neo_moon_last_input');
+        if (d && d.dateA && d.dateB) {
+          return `A:${d.dateA} ${d.timeA || '12:00'} | B:${d.dateB} ${d.timeB || '12:00'}`.slice(0, 420);
+        }
       }
     } catch (_e) {}
     return '';
@@ -543,6 +620,8 @@
   function syncModalTotals() {
     const prod = PRODUCTS_CONFIG[activeProduct] || PRODUCTS_CONFIG['prezentownik'];
     const bump = getActiveBumpConfig();
+    const hasMoonCredit = activeProduct === 'synastria' && Boolean(getMoonPhaseCreditEntry());
+    const hasPromoDiscount = Boolean(activePromoCode && activePromoDiscountGrosze > 0);
     const totalGrosze = getCurrentTotalGrosze();
     const totalLabel = formatPln(totalGrosze);
 
@@ -553,15 +632,24 @@
     const simBtn = document.getElementById('luxe-local-sim-pay');
 
     if (priceEl) {
-      priceEl.innerHTML = (!bump && prod.oldPrice)
-        ? `<s style="opacity:0.52;color:rgba(250,248,245,0.7);font-weight:400;margin-right:6px;">${_neoEsc(prod.oldPrice)}</s>${_neoEsc(totalLabel)}`
+      const strikePrice = (hasMoonCredit || hasPromoDiscount) ? prod.price : (!bump && prod.oldPrice ? prod.oldPrice : '');
+      priceEl.innerHTML = strikePrice
+        ? `<s style="opacity:0.52;color:rgba(250,248,245,0.7);font-weight:400;margin-right:6px;">${_neoEsc(strikePrice)}</s>${_neoEsc(totalLabel)}`
         : _neoEsc(totalLabel);
     }
     if (breakdownEl) {
-      if (bump) {
-        breakdownEl.innerHTML =
-          `<div class="luxe-order-line"><span>${_neoEsc(prod.title)}</span><strong>${_neoEsc(prod.price)}</strong></div>` +
-          `<div class="luxe-order-line"><span>+ ${_neoEsc(bump.shortLabel)}</span><strong>+${_neoEsc(bump.price)}</strong></div>`;
+      if (bump || hasMoonCredit || hasPromoDiscount) {
+        let lines = `<div class="luxe-order-line"><span>${_neoEsc(prod.title)}</span><strong>${_neoEsc(prod.price)}</strong></div>`;
+        if (hasMoonCredit) {
+          lines += `<div class="luxe-order-line" style="color:#4ADE80;"><span>Rabat: Fazy Księżyca (17 zł)</span><strong>-17,00 PLN</strong></div>`;
+        }
+        if (bump) {
+          lines += `<div class="luxe-order-line"><span>+ ${_neoEsc(bump.shortLabel)}</span><strong>+${_neoEsc(bump.price)}</strong></div>`;
+        }
+        if (hasPromoDiscount) {
+          lines += `<div class="luxe-order-line" style="color:#4ADE80;"><span>${_neoEsc(activePromoLabel || ('Kod: ' + activePromoCode.toUpperCase()))}</span><strong>-${_neoEsc(formatPln(activePromoDiscountGrosze))}</strong></div>`;
+        }
+        breakdownEl.innerHTML = lines;
         breakdownEl.style.display = 'flex';
       } else {
         breakdownEl.innerHTML = '';
@@ -569,8 +657,8 @@
       }
     }
     if (labelEl) {
-      labelEl.innerHTML = bump
-        ? `Zapłać ${_neoEsc(totalLabel)} i Odblokuj Pakiet &rarr;`
+      labelEl.innerHTML = (bump || hasMoonCredit || hasPromoDiscount)
+        ? `Zapłać ${_neoEsc(totalLabel)} i Odblokuj Raport &rarr;`
         : prod.btn;
     }
     if (omniEl) {
@@ -636,6 +724,10 @@
       cb.addEventListener('change', () => {
         activeOrderBump = cb.checked ? bumpKey : '';
         if (card) card.classList.toggle('is-checked', cb.checked);
+        if (activePromoCode) {
+          applyPromoCode(activePromoCode, { silent: true });
+          return;
+        }
         syncModalTotals();
         if (isDeferredMode && stripeElementsInstance && typeof stripeElementsInstance.update === 'function') {
           stripeElementsInstance.update({ amount: getCurrentTotalGrosze() });
@@ -644,9 +736,99 @@
     }
   }
 
+  function clearPromoState(clearInput) {
+    activePromoCode = '';
+    activePromoDiscountGrosze = 0;
+    activePromoLabel = '';
+    const input = document.getElementById('luxe-promo-input');
+    const btn = document.getElementById('luxe-promo-apply-btn');
+    const status = document.getElementById('luxe-promo-status');
+    if (clearInput && input) input.value = '';
+    if (btn) btn.textContent = 'Zastosuj';
+    if (status) {
+      status.textContent = '';
+      status.className = 'luxe-promo-status';
+      status.style.display = 'none';
+    }
+    syncModalTotals();
+    if (isDeferredMode && stripeElementsInstance && typeof stripeElementsInstance.update === 'function') {
+      stripeElementsInstance.update({ amount: getCurrentTotalGrosze() });
+    }
+  }
+
+  async function applyPromoCode(rawCode, opts) {
+    const code = String(rawCode || '').trim().toLowerCase();
+    const status = document.getElementById('luxe-promo-status');
+    const btn = document.getElementById('luxe-promo-apply-btn');
+    const silent = Boolean(opts && opts.silent);
+    if (!code) {
+      clearPromoState(false);
+      return;
+    }
+    if (btn && !silent) {
+      btn.disabled = true;
+      btn.textContent = '...';
+    }
+    try {
+      const payload = {
+        action: 'validate_promo',
+        product: activeProduct,
+        promoCode: code
+      };
+      if (activeOrderBump) payload.orderBump = activeOrderBump;
+      if (activeProduct === 'synastria') {
+        const credit = getMoonPhaseCreditEntry();
+        if (credit) payload.moonCredit = credit;
+      }
+      const res = await fetch('/api/create-payment-intent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok || !data.valid) {
+        activePromoCode = '';
+        activePromoDiscountGrosze = 0;
+        activePromoLabel = '';
+        if (status) {
+          status.textContent = data.error || 'Nieprawidłowy kod promocyjny.';
+          status.className = 'luxe-promo-status is-err';
+          status.style.display = 'block';
+        }
+        if (btn) btn.textContent = 'Zastosuj';
+      } else {
+        activePromoCode = data.promoCode || code;
+        activePromoDiscountGrosze = Number(data.promoDiscount) || 0;
+        activePromoLabel = data.label || '';
+        if (status) {
+          status.textContent = `${activePromoLabel || 'Kod aktywowany'} — nowa cena: ${formatPln(data.totalAmount)}`;
+          status.className = 'luxe-promo-status is-ok';
+          status.style.display = 'block';
+        }
+        if (btn) btn.textContent = 'Usuń';
+      }
+    } catch (_err) {
+      if (status && !silent) {
+        status.textContent = 'Nie udało się zweryfikować kodu. Spróbuj ponownie.';
+        status.className = 'luxe-promo-status is-err';
+        status.style.display = 'block';
+      }
+      if (btn) btn.textContent = 'Zastosuj';
+    } finally {
+      if (btn) btn.disabled = false;
+      syncModalTotals();
+      if (isDeferredMode && stripeElementsInstance && typeof stripeElementsInstance.update === 'function') {
+        stripeElementsInstance.update({ amount: getCurrentTotalGrosze() });
+      }
+    }
+  }
+
   function openModal(productKey = 'prezentownik', callback = null, opts = null) {
     activeProduct = productKey || 'prezentownik';
     activeOrderBump = '';
+    activePromoCode = '';
+    activePromoDiscountGrosze = 0;
+    activePromoLabel = '';
     activeCallback = callback;
     activeChartHash = (opts && opts.chartHash) ? String(opts.chartHash).slice(0, 140) : `${activeProduct}|default`;
     activePairLabel = (opts && opts.pair) ? String(opts.pair).slice(0, 80) : '';
@@ -690,6 +872,7 @@
       promoEl.style.display = prod.promoNote ? 'block' : 'none';
     }
     renderOrderBumpSlot(activeProduct);
+    clearPromoState(true);
     syncModalTotals();
 
     lastFocusedEl = document.activeElement;
@@ -819,7 +1002,18 @@
       chartParams: activeChartParams
     };
     if (orderBumpKey) intentPayload.orderBump = orderBumpKey;
+    if (activePromoCode) intentPayload.promoCode = activePromoCode;
+    if (productKey === 'synastria') {
+      const credit = getMoonPhaseCreditEntry();
+      if (credit) intentPayload.moonCredit = credit;
+    }
     if (customerEmail) intentPayload.customerEmail = customerEmail;
+    const sendEmailCb = document.getElementById('luxe-send-email-cb');
+    const prodCfg = PRODUCTS_CONFIG[productKey];
+    if (sendEmailCb && sendEmailCb.checked && prodCfg && prodCfg.unlockKey) {
+      intentPayload.sendReportEmail = true;
+      intentPayload.returnPath = String(window.location.pathname || '/').slice(0, 100);
+    }
     if (consent && consent.marketing === true) {
       intentPayload.metaConsent = true;
       const fbpVal = readCookieVal('_fbp');
@@ -885,6 +1079,10 @@
     if (loader) loader.style.display = 'flex';
     if (errorBox) errorBox.innerHTML = '';
     if (submitBtn) submitBtn.style.display = 'none';
+    const sendEmailWrap = document.getElementById('luxe-send-email-wrap');
+    const sendEmailCb = document.getElementById('luxe-send-email-cb');
+    if (sendEmailWrap) sendEmailWrap.style.display = 'none';
+    if (sendEmailCb) sendEmailCb.checked = false;
     if (simBox) simBox.style.display = 'none';
     if (mount) mount.innerHTML = '';
     isStripeReady = false;
@@ -926,6 +1124,10 @@
       paymentElement.on('ready', () => {
         if (loader) loader.style.display = 'none';
         if (submitBtn) submitBtn.style.display = 'flex';
+        const prodCfg = PRODUCTS_CONFIG[productKey];
+        if (sendEmailWrap && prodCfg && prodCfg.unlockKey) {
+          sendEmailWrap.style.display = 'flex';
+        }
         if (simBox && isLocalPreview) {
           simBox.style.display = 'block';
           syncModalTotals();

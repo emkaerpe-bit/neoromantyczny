@@ -9,7 +9,8 @@ const EXPECTED_AMOUNTS = {
   astrokartografia: 3900,
   dyspozytorzy: 2900,
   saturn: 4700,
-  solariusz: 3900
+  solariusz: 3900,
+  moon_phase: 1700
 };
 
 const EXPECTED_BUMP_AMOUNTS = {
@@ -17,7 +18,12 @@ const EXPECTED_BUMP_AMOUNTS = {
 };
 
 const ALLOWED_BUMPS_FOR = {
-  prezentownik_bump: ['synastria']
+  prezentownik_bump: ['synastria', 'moon_phase']
+};
+
+const PROMO_CODES = {
+  admin: { type: 'fixed_price', targetAmount: 200 },
+  skorpion: { type: 'discount', discountAmount: 1700 }
 };
 
 function signUnlockToken(productKey, boundHash, paymentIntentId, ts, bumpKey) {
@@ -205,10 +211,19 @@ export async function handler(event) {
           const effectiveBump = (metaBump && EXPECTED_BUMP_AMOUNTS[metaBump] && ALLOWED_BUMPS_FOR[metaBump] && ALLOWED_BUMPS_FOR[metaBump].includes(productKey))
             ? metaBump
             : '';
+          const moonCreditDiscount = (productKey === 'synastria' && parsed.metadata && parsed.metadata.moon_credit === '1700') ? 1700 : 0;
           const bumpMatch = !orderBump || effectiveBump === orderBump;
           const productMatch = metaProduct ? metaProduct === productKey : productKey === 'prezentownik';
           const hashMatch = productKey === 'prezentownik' || Boolean(metaHash && cleanChartHash && metaHash === cleanChartHash);
-          const expectedTotal = expectedAmount + (effectiveBump ? EXPECTED_BUMP_AMOUNTS[effectiveBump] : 0);
+          const baseAfterMoon = Math.max(200, expectedAmount - moonCreditDiscount + (effectiveBump ? EXPECTED_BUMP_AMOUNTS[effectiveBump] : 0));
+          const metaPromoCode = String((parsed.metadata && parsed.metadata.promo_code) || '').trim().toLowerCase();
+          const promoCfg = metaPromoCode && PROMO_CODES[metaPromoCode] ? PROMO_CODES[metaPromoCode] : null;
+          let expectedTotal = baseAfterMoon;
+          if (promoCfg) {
+            expectedTotal = promoCfg.type === 'fixed_price'
+              ? promoCfg.targetAmount
+              : Math.max(200, baseAfterMoon - promoCfg.discountAmount);
+          }
           const amountValid = parsed.amount >= expectedTotal && parsed.currency === 'pln';
           const verified = parsed.status === 'succeeded' && amountValid && productMatch && hashMatch && bumpMatch;
           const boundHash = metaHash || cleanChartHash || productKey;

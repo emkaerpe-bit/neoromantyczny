@@ -170,13 +170,14 @@ body {
 
 .moon-eyebrow {
   display: inline-block;
+  text-align: center;
   font-family: 'Space Mono', monospace;
   font-size: 0.72rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--gold-primary);
   border: 1px solid var(--border-subtle);
-  padding: 0.4rem 1rem;
+  padding: 0.4rem 1rem 0.4rem calc(1rem + 0.24em);
   border-radius: 999px;
   margin-bottom: 1.1rem;
   background: rgba(201, 169, 110, 0.06);
@@ -258,6 +259,32 @@ body {
   text-transform: uppercase;
   color: var(--text-muted);
   margin-bottom: 0.4rem;
+}
+
+.gender-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.gender-btn {
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid rgba(201, 169, 110, 0.22);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-muted);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.gender-btn.is-active {
+  border-color: var(--gold-primary);
+  background: rgba(201, 169, 110, 0.14);
+  color: var(--gold-light);
+  font-weight: 600;
 }
 
 .luxe-input {
@@ -585,4 +612,149 @@ body {
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
+}
+
+/* Paywall 17 PLN — Nocny Cień Relacji */
+.moon-paywall-zone {
+  grid-column: 1 / -1;
+  scroll-margin-top: 24px;
+}
+
+.moon-paywall-card {
+  position: relative;
+  border: 1px solid rgba(201, 169, 110, 0.45);
+  background: linear-gradient(155deg, rgba(22, 19, 30, 0.96), rgba(10, 10, 16, 0.98));
+  border-radius: 20px;
+  padding: 2rem 1.75rem;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.moon-blur-preview {
+  filter: blur(10px);
+  user-select: none;
+  pointer-events: none;
+  opacity: 0.55;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.moon-blur-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(201, 169, 110, 0.18);
+  border-radius: 12px;
+  padding: 1rem;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.moon-paywall-overlay {
+  text-align: center;
+  padding-top: 0.5rem;
+}
+
+.moon-pro-badge {
+  display: inline-block;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: #4ADE80;
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  background: rgba(74, 222, 128, 0.08);
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.9rem;
+}
+
+.moon-pro-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.moon-pro-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(201, 169, 110, 0.22);
+  border-radius: 14px;
+  padding: 1.2rem;
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.moon-pro-box-full {
+  grid-column: 1 / -1;
+}
+
+.moon-pro-kicker {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--gold-light);
+  margin-bottom: 0.5rem;
+}
+
+.moon-pro-dates {
+  margin: 0.25rem 0 0 1.1rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* Veiled Moon Preview (Locked Stage 17 PLN) */
+.moon-veiled-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 1.25rem auto;
+  filter: blur(13px);
+  opacity: 0.65;
+  pointer-events: none;
+  user-select: none;
+}
+
+.moon-veiled-disc {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 32%, #f4efe6 0%, #c9a96e 48%, rgba(20, 18, 28, 0.9) 76%);
+  box-shadow: 0 0 36px rgba(201, 169, 110, 0.45);
+}
+
+.moon-veiled-center {
+  width: 145px;
+  height: 145px;
+  background: radial-gradient(circle at 50% 45%, #faf8f5 0%, #c9a96e 58%, rgba(16, 14, 24, 0.95) 85%);
+  box-shadow: 0 0 54px rgba(201, 169, 110, 0.65);
+}
+
+.moon-veiled-scores {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  filter: blur(6px);
+  opacity: 0.55;
+  user-select: none;
+  pointer-events: none;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--gold-light);
+}
+
+.moon-veiled-scores span {
+  padding: 0.45rem 0.95rem;
+  border: 1px solid rgba(201, 169, 110, 0.35);
+  border-radius: 999px;
+}
+
+@media print {
+  #moonUnlockedContent:not(.is-unlocked),
+  #moonPaywallZone:not(.is-unlocked) {
+    display: none !important;
+  }
 }

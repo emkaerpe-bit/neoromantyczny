@@ -1,6 +1,5 @@
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
 import {
   verifyUnlockToken,
   createRateLimiter,
@@ -9,7 +8,9 @@ import {
   respond
 } from './_unlock-auth.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const PRO_BASE_DIR = typeof __dirname !== 'undefined'
+  ? __dirname
+  : path.resolve(process.cwd(), 'netlify', 'functions');
 const isRateLimited = createRateLimiter(20, 60000);
 
 const PRO_BUNDLES = {
@@ -21,6 +22,9 @@ const PRO_BUNDLES = {
     path.join('pro-data', 'saturn', 'saturn-data-protocol-2.js'),
     path.join('pro-data', 'saturn', 'saturn-data-protocol-3.js'),
     path.join('pro-data', 'saturn', 'saturn-render-protocol-full.js')
+  ],
+  moon_phase: [
+    path.join('pro-data', 'moon-phase-pro.js')
   ]
 };
 
@@ -29,7 +33,7 @@ function loadProBundle(productKey) {
   if (bundleCache.has(productKey)) return bundleCache.get(productKey);
   const files = PRO_BUNDLES[productKey];
   if (!files) return null;
-  const script = files.map((rel) => fs.readFileSync(path.join(__dirname, rel), 'utf8')).join('\n;\n');
+  const script = files.map((rel) => fs.readFileSync(path.join(PRO_BASE_DIR, rel), 'utf8')).join('\n;\n');
   bundleCache.set(productKey, script);
   return script;
 }

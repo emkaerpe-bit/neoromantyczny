@@ -1,6 +1,5 @@
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
 import {
   verifyUnlockToken,
   createRateLimiter,
@@ -9,14 +8,16 @@ import {
   respond
 } from './_unlock-auth.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const PRO_BASE_DIR = typeof __dirname !== 'undefined'
+  ? __dirname
+  : path.resolve(process.cwd(), 'netlify', 'functions');
 const isRateLimited = createRateLimiter(20, 60000);
 
 let cachedBundle = null;
 function loadProBundle() {
   if (cachedBundle) return cachedBundle;
-  const proTexts = fs.readFileSync(path.join(__dirname, 'pro-data', 'synastry-texts-pro.js'), 'utf8');
-  const v3Data = fs.readFileSync(path.join(__dirname, 'pro-data', 'synastry-v3-data.js'), 'utf8');
+  const proTexts = fs.readFileSync(path.join(PRO_BASE_DIR, 'pro-data', 'synastry-texts-pro.js'), 'utf8');
+  const v3Data = fs.readFileSync(path.join(PRO_BASE_DIR, 'pro-data', 'synastry-v3-data.js'), 'utf8');
   cachedBundle = `${proTexts}\n;\n${v3Data}`;
   return cachedBundle;
 }

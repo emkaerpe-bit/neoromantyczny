@@ -224,6 +224,89 @@ function buildCustomerEbookEmail(pi, downloadUrl) {
   return { to: [email], replyTo: SALES_NOTIFY_EMAIL, subject, text, html };
 }
 
+function buildCustomerReportEmail(pi) {
+  const meta = (pi && pi.metadata && typeof pi.metadata === 'object') ? pi.metadata : {};
+  const productKey = String(meta.product || '').trim();
+  if (meta.send_report_email !== '1' || !productKey || productKey === 'prezentownik') {
+    return null;
+  }
+  const email = resolveCustomerEmail(pi);
+  if (!email || !email.includes('@')) {
+    return null;
+  }
+
+  const DEFAULT_PATHS = {
+    synastria: '/kalkulator-synastrii/',
+    astrokartografia: '/kalkulator-astrokartografii/',
+    dyspozytorzy: '/kalkulator-dyspozytorow/',
+    saturn: '/kalkulator-powrotu-saturna/',
+    solariusz: '/kalkulator-solariusza/',
+    moon_phase: '/kalkulator-faz-ksiezyca/'
+  };
+  const rawPath = (typeof meta.return_path === 'string' && /^\/kalkulator-[a-z0-9-]+\/?$/i.test(meta.return_path.trim()))
+    ? meta.return_path.trim()
+    : (DEFAULT_PATHS[productKey] || '/');
+  const chartHash = String(meta.chart_hash || '').replace(/[^a-zA-Z0-9_|:.,-]/g, '').slice(0, 140);
+  const bumpKey = String(meta.order_bump || '').trim();
+  const piId = String(pi?.id || '').trim();
+
+  const u = new URL(`https://neoromantyczny.pl${rawPath}`);
+  u.searchParams.set('luxe_product', productKey);
+  if (piId) u.searchParams.set('payment_intent', piId);
+  u.searchParams.set('redirect_status', 'succeeded');
+  if (chartHash) u.searchParams.set('luxe_chart', chartHash);
+  if (bumpKey) u.searchParams.set('luxe_bump', bumpKey);
+  const reportUrl = u.toString();
+
+  const amountStr = ((Number(pi?.amount) || 0) / 100).toFixed(2);
+  const currency = String(pi?.currency || 'pln').toUpperCase();
+  const { full: dateTimeFull } = formatWarsawDateTime(pi?.created);
+  const productDesc = pi?.description || 'Raport Astrologiczny Neoromantyczny';
+  const chartParams = String(meta.chart_params || '').trim();
+
+  const safeUrl = escHtml(reportUrl);
+  const subject = `Potwierdzenie płatności i dostęp do raportu PDF — Neoromantyczny`;
+  const text = [
+    'Dziękujemy za zakup w Neoromantyczny.pl!',
+    '',
+    `Produkt: ${productDesc}`,
+    `Kwota: ${amountStr} ${currency}`,
+    `Data: ${dateTimeFull}`,
+    `ID transakcji: ${piId}`,
+    chartParams ? `Parametry obliczeń: ${chartParams}` : '',
+    '',
+    'Kliknij poniższy link, aby otworzyć swój odblokowany raport i zapisać go jako PDF A4:',
+    reportUrl,
+    '',
+    'W razie pytań odpisz na tego maila lub napisz na kontakt@neoromantyczny.pl.',
+    'Pozdrawiamy, Michał Krupiński / Neoromantyczny'
+  ].filter(Boolean).join('\n');
+
+  const html = `
+  <div style="background:#0D0D12;color:#FAF8F5;font-family:Inter,Arial,sans-serif;padding:32px 18px;">
+    <div style="max-width:560px;margin:0 auto;background:#15151E;border:1px solid rgba(201,168,76,0.42);border-radius:18px;padding:30px 26px;">
+      <div style="font-family:monospace;font-size:11px;letter-spacing:0.14em;color:#C9A84C;text-transform:uppercase;margin-bottom:14px;text-align:center;">NEOROMANTYCZNY &bull; POTWIERDZENIE PŁATNOŚCI</div>
+      <h1 style="font-family:Georgia,serif;font-size:23px;line-height:1.25;margin:0 0 12px;color:#FAF8F5;text-align:center;">Twój raport i wersja <em>PDF A4</em> są gotowe</h1>
+      <p style="font-size:14px;line-height:1.6;color:rgba(250,248,245,0.82);margin:0 0 18px;">Dziękujemy za opłacenie zamówienia. Poniżej znajdziesz potwierdzenie transakcji oraz bezpośredni przycisk powrotu do pełnej treści raportu i wydruku PDF:</p>
+      <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(201,168,76,0.25);border-radius:12px;padding:14px 16px;margin-bottom:20px;font-size:13px;line-height:1.55;">
+        <div><strong>Produkt:</strong> ${escHtml(productDesc)}</div>
+        <div><strong>Kwota:</strong> ${escHtml(amountStr)} ${escHtml(currency)}</div>
+        <div><strong>Data:</strong> ${escHtml(dateTimeFull)}</div>
+        ${chartParams ? `<div><strong>Dane raportu:</strong> ${escHtml(chartParams)}</div>` : ''}
+        <div style="font-family:monospace;font-size:11px;color:rgba(250,248,245,0.62);margin-top:4px;">ID: ${escHtml(piId)}</div>
+      </div>
+      <div style="text-align:center;margin:22px 0;">
+        <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#C9A84C;color:#0D0D12;font-weight:700;font-size:15px;text-decoration:none;padding:14px 28px;border-radius:999px;">Otwórz Raport i Zapisz PDF (A4) &rarr;</a>
+      </div>
+      <p style="font-size:12px;line-height:1.55;color:rgba(250,248,245,0.58);margin:16px 0 0;word-break:break-all;">Bezpośredni link: <a href="${safeUrl}" style="color:#C9A84C;">${safeUrl}</a></p>
+      <hr style="border:0;border-top:1px solid rgba(255,255,255,0.08);margin:20px 0;">
+      <p style="font-size:12px;color:rgba(250,248,245,0.55);margin:0;">W razie pytań odpisz na tego maila lub napisz na <a href="mailto:kontakt@neoromantyczny.pl" style="color:#C9A84C;">kontakt@neoromantyczny.pl</a>.</p>
+    </div>
+  </div>`;
+
+  return { to: [email], replyTo: SALES_NOTIFY_EMAIL, subject, text, html };
+}
+
 function sendResendEmail({ to = [SALES_NOTIFY_EMAIL], replyTo, subject, text, html }) {
   if (!RESEND_API_KEY) {
     console.warn('[stripe-webhook] Brak RESEND_API_KEY – pominięto wysyłkę maila. Treść:\n' + text);
@@ -409,6 +492,7 @@ export async function handler(event) {
       }
       const emailData = buildSaleEmail(pi);
       const customerEmailData = buildCustomerEbookEmail(pi, EBOOK_URL);
+      const customerReportData = buildCustomerReportEmail(pi);
       const tasks = [
         sendResendEmail(emailData).catch((err) => {
           console.error('[stripe-webhook] Błąd wysyłki e-maila:', err?.message || err);
@@ -424,6 +508,13 @@ export async function handler(event) {
         tasks.push(
           sendResendEmail(customerEmailData).catch((err) => {
             console.error('[stripe-webhook] Błąd wysyłki e-booka do klienta:', err?.message || err);
+          })
+        );
+      }
+      if (customerReportData) {
+        tasks.push(
+          sendResendEmail(customerReportData).catch((err) => {
+            console.error('[stripe-webhook] Błąd wysyłki raportu do klienta:', err?.message || err);
           })
         );
       }
