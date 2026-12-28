@@ -36,7 +36,7 @@ const PRODUCTS = {
   'dyspozytorzy': { amount: '2900', description: 'Architektura Podświadomości: Raport Władcy Horoskopu' },
   'saturn': { amount: '4700', description: 'Protokół Przetrwania Powrotu Saturna (The Chronos Protocol)' },
   'solariusz': { amount: '3900', description: 'Pełny Raport Solariusza (6 Rozdziałów + PDF A4)' },
-  'moon_phase': { amount: '1700', description: 'Księżycowy Raport Cienia i Przywiązania (Soulmate Moon Phase PRO)' }
+  'moon_phase': { amount: '1700', description: 'Analiza Faz Księżyca w Relacji' }
 };
 
 const ORDER_BUMPS = {

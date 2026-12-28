@@ -359,7 +359,7 @@
       unlockKey: 'neo_solar_unlocked'
     },
     'moon_phase': {
-      tag: 'SOULMATE MOON PHASE • NOCNY CIEŃ RELACJI',
+      tag: 'ANALIZA FAZ KSIĘŻYCA W RELACJI',
       title: 'Sprawdź czy Wasze Księżyce tworzą razem Pełnię',
       sub: 'Poznaj ukryte potrzeby Waszych Księżyców oraz odblokuj kartę wyniku w formacie PNG.',
       price: '17,00 PLN',

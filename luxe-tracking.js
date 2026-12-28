@@ -98,7 +98,7 @@
     'kalkulator-dyspozytorow': { id: 'dyspozytorzy', name: 'Raport Władcy Horoskopu', value: 29.0 },
     'kalkulator-powrotu-saturna': { id: 'saturn', name: 'Protokół Powrotu Saturna', value: 47.0 },
     'kalkulator-solariusza': { id: 'solariusz', name: 'Pełny Raport Solariusza', value: 39.0 },
-    'kalkulator-faz-ksiezyca': { id: 'moon_phase', name: 'Księżycowy Raport Faz Księżyca', value: 17.0 },
+    'kalkulator-faz-ksiezyca': { id: 'moon_phase', name: 'Analiza Faz Księżyca w Relacji', value: 17.0 },
     'kalkulator-prezentowy': { id: 'prezentownik', name: 'Zodiakalny Prezentownik', value: 47.0 },
     'kalkulator-ascendentu': { id: 'ascendent', name: 'Kalkulator Ascendentu', value: null }
   };
