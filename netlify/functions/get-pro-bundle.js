@@ -25,6 +25,9 @@ const PRO_BUNDLES = {
   ],
   moon_phase: [
     path.join('pro-data', 'moon-phase-pro.js')
+  ],
+  astrokartografia: [
+    path.join('pro-data', 'astrokartografia-pro.js')
   ]
 };
 

@@ -20,7 +20,7 @@
     { key: 'mercury', label: 'Merkury', short: '☿', glyph: '☿', orb: 8, w: 2.2, core: true },
     { key: 'venus', label: 'Wenus', short: '♀', glyph: '♀', orb: 8, w: 2.3, core: true },
     { key: 'mars', label: 'Mars', short: '♂', glyph: '♂', orb: 8, w: 2.3, core: true },
-    { key: 'jupiter', label: 'Jowisz', short: '♃', glyph: JUP_SVG, orb: 6, w: 1.6, core: true },
+    { key: 'jupiter', label: 'Jowisz', short: JUP_SVG, glyph: JUP_SVG, orb: 6, w: 1.6, core: true },
     { key: 'saturn', label: 'Saturn', short: '♄', glyph: '♄', orb: 6, w: 1.7, core: true },
     { key: 'uranus', label: 'Uran', short: '♅', glyph: '♅', orb: 5, w: 1.1, core: true },
     { key: 'neptune', label: 'Neptun', short: '♆', glyph: '♆', orb: 5, w: 1.1, core: true },
@@ -82,8 +82,12 @@
     fb('pluto', [39.4821, 0.2488, 17.140, 238.929 + 145.208 * T, 224.069, 110.304]);
     if (out.sun == null) { const L0 = norm(280.46646 + 36000.76983 * T), M = norm(357.52911 + 35999.05029 * T); out.sun = norm(L0 + (1.9146 - 0.0048 * T) * Math.sin(M * DEG)); }
     if (out.moon == null) { const Lp = norm(218.31645 + 481267.88123 * T), Mp = norm(134.96340 + 477198.86751 * T); out.moon = norm(Lp + 6.28877 * Math.sin(Mp * DEG)); }
-    const chH = helio(13.65, 0.3806, 6.94, 217.58 + 713.58 * T, 188.86, 209.38);
-    out.chiron = norm(Math.atan2(chH.y - eH.y, chH.x - eH.x) * RAD);
+    if (typeof window !== 'undefined' && window.__SYN_V3_DATA__ && typeof window.__SYN_V3_DATA__.calcChironLon === 'function') {
+      out.chiron = window.__SYN_V3_DATA__.calcChironLon(jd);
+    } else {
+      const chH = helio(13.65, 0.3806, 6.94, 217.58 + 713.58 * T, 188.86, 209.38);
+      out.chiron = norm(Math.atan2(chH.y - eH.y, chH.x - eH.x) * RAD);
+    }
     const meanN = 125.04452 - 1934.136261 * T + 0.0020708 * T * T;
     const nD = (297.8502 + 445267.1114 * T) * DEG, nF = (93.2721 + 483202.0175 * T) * DEG;
     out.node = norm(meanN - 1.4979 * Math.sin(2 * (nD - nF)) - 0.1226 * Math.sin(2 * nD));
@@ -203,5 +207,5 @@
 
   window.__SYN_V5__ = window.__SYN_V5__ || {};
   window.__SYN_V5__.settings = window.__SYN_V5__.settings || { houseSystem: 'auto', orbProfile: 'standard' };
-  window.__SYN_V5__.core = { BODIES, BMAP, PERSONAL, SIGNS, SIGNS_GEN, SIGN_EL, SIGN_MOD, TRAD_RULER, MOD_RULER, ASPS, norm, sep, symLabel, buildChart, buildAspects };
+  window.__SYN_V5__.core = { BODIES, BMAP, PERSONAL, SIGNS, SIGNS_GEN, SIGN_EL, SIGN_MOD, TRAD_RULER, MOD_RULER, ASPS, norm, sep, symLabel, rawLons, buildChart, buildAspects };
 })();

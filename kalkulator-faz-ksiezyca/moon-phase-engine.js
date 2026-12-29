@@ -519,7 +519,7 @@
 
     const synCtaText = document.getElementById('synastryCtaText');
     if (synCtaText) {
-      synCtaText.textContent = `Sam Księżyc daje Wam ${metrics.resonanceScore}% rezonansu i pokazuje jedynie małą cząstkę Waszych złożonych osobowości. O trwałości Waszej relacji decydują jednak Wenus, Mars, Saturn i Lilith. Zapłacone tu 17 zł odliczy się automatycznie od pełnego, 7-rozdziałowego Raportu Synastrii (50 zł zamiast 67 zł).`;
+      synCtaText.textContent = `Sam Księżyc daje Wam ${metrics.resonanceScore}% rezonansu i pokazuje jedynie małą cząstkę Waszych złożonych osobowości. O trwałości Waszej relacji decydują jednak Wenus, Mars, Saturn i Lilith. Zapłacone tu 17 zł odliczy się automatycznie od pełnego, 7-rozdziałowego Raportu Synastrii (33 zł zamiast 50 zł).`;
     }
   };
 

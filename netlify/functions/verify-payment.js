@@ -5,7 +5,7 @@ const STRIPE_SECRET_KEY = process.env.STRIPE_SECRET_KEY;
 
 const EXPECTED_AMOUNTS = {
   prezentownik: 4700,
-  synastria: 6700,
+  synastria: 5000,
   astrokartografia: 3900,
   dyspozytorzy: 2900,
   saturn: 4700,
@@ -18,7 +18,7 @@ const EXPECTED_BUMP_AMOUNTS = {
 };
 
 const ALLOWED_BUMPS_FOR = {
-  prezentownik_bump: ['synastria', 'moon_phase']
+  prezentownik_bump: ['synastria', 'moon_phase', 'astrokartografia']
 };
 
 const PROMO_CODES = {
@@ -241,6 +241,7 @@ export async function handler(event) {
             orderBump: effectiveBump,
             bumpedProducts: effectiveBump === 'prezentownik_bump' ? ['prezentownik'] : [],
             chartHash: boundHash,
+            chartParams: verified ? String((parsed.metadata && parsed.metadata.chart_params) || '').slice(0, 420) : '',
             paymentIntentId,
             unlockTs,
             unlockToken

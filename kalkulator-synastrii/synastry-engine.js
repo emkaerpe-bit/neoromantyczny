@@ -191,21 +191,41 @@
     const venusH = helioXY(0.72333566 + 0.00000390 * T, 0.00677672 - 0.00004107 * T, 3.39467605 - 0.00078890 * T, 181.97909950 + 58517.81538729 * T, 131.60246718 + 0.00268329 * T, 76.67984255 - 0.27769418 * T);
     const marsH  = helioXY(1.52371034 + 0.00001847 * T, 0.09339410 + 0.00007882 * T, 1.84969142 - 0.00813131 * T, -4.55343205 + 19140.30268499 * T, -23.94362959 + 0.44441088 * T, 49.55953891 - 0.29257343 * T);
 
-    const venus = norm360(Math.atan2(venusH.y - earthH.y, venusH.x - earthH.x) * RAD);
-    const mars  = norm360(Math.atan2(marsH.y - earthH.y, marsH.x - earthH.x) * RAD);
+    let sunOut = sun, moonOut = moon;
+    let venus = norm360(Math.atan2(venusH.y - earthH.y, venusH.x - earthH.x) * RAD);
+    let mars  = norm360(Math.atan2(marsH.y - earthH.y, marsH.x - earthH.x) * RAD);
+
+    // Prefer open-source astronomy-engine (MIT, JPL VSOP87, ecliptic of date) when loaded
+    if (typeof window !== 'undefined' && window.__SYN_V5__ && window.__SYN_V5__.core && typeof window.__SYN_V5__.core.rawLons === 'function') {
+      const v5L = window.__SYN_V5__.core.rawLons(jd);
+      if (v5L.sun != null) sunOut = v5L.sun;
+      if (v5L.moon != null) moonOut = v5L.moon;
+      if (v5L.venus != null) venus = v5L.venus;
+      if (v5L.mars != null) mars = v5L.mars;
+    } else if (typeof window !== 'undefined' && window.Astronomy) {
+      try {
+        const A = window.Astronomy, t = A.MakeTime(utcDate);
+        const g = (b) => norm360(A.SphereFromVector(A.RotateVector(A.Rotation_EQJ_ECT(t), A.GeoVector(b, t, true))).lon);
+        sunOut = g('Sun'); moonOut = g('Moon'); venus = g('Venus'); mars = g('Mars');
+      } catch (_e) {}
+    }
 
     // 4. Ascendent (jeśli znana godzina, dokładna szerokość i długość miasta + czas letni/zimowy)
     let asc = null;
     if (hasTime) {
-      const gmst = norm360(280.46061837 + 360.98564736629 * (jd - 2451545.0));
-      const lst = norm360(gmst + city.lon);
-      const eps = 23.43929 - 0.01300 * T;
-      const yAsc = Math.cos(lst * DEG);
-      const xAsc = -(Math.sin(eps * DEG) * Math.tan(city.lat * DEG) + Math.cos(eps * DEG) * Math.sin(lst * DEG));
-      asc = norm360(Math.atan2(yAsc, xAsc) * RAD);
+      if (typeof window !== 'undefined' && window.SaturnPlacidus && typeof window.SaturnPlacidus.calcPlacidusCusps === 'function') {
+        asc = window.SaturnPlacidus.calcPlacidusCusps(jd, city.lat, city.lon)[1];
+      } else {
+        const gmst = norm360(280.46061837 + 360.98564736629 * (jd - 2451545.0));
+        const lst = norm360(gmst + city.lon);
+        const eps = 23.43929 - 0.01300 * T;
+        const yAsc = Math.cos(lst * DEG);
+        const xAsc = -(Math.sin(eps * DEG) * Math.tan(city.lat * DEG) + Math.cos(eps * DEG) * Math.sin(lst * DEG));
+        asc = norm360(Math.atan2(yAsc, xAsc) * RAD);
+      }
     }
 
-    return { sun, moon, venus, mars, asc, hasTime, jd, city, tzOffset, tzLabel };
+    return { sun: sunOut, moon: moonOut, venus, mars, asc, hasTime, jd, city, tzOffset, tzLabel };
   }
 
   function analyzeSynastry(chartA, chartB) {
@@ -231,38 +251,45 @@
         const isMoonPair = (bA.key === 'moon' || bB.key === 'moon');
         const isMarsPair = (bA.key === 'mars' || bB.key === 'mars');
 
+        const hasLum = (bA.key === 'sun' || bA.key === 'moon' || bB.key === 'sun' || bB.key === 'moon');
+        const mConj = hasLum ? 10.0 : 8.0;
+        const mTri  = hasLum ? 7.0 : 6.0;
+        const mSext = hasLum ? 5.5 : 4.5;
+        const mSq   = hasLum ? 7.0 : 6.0;
+        const mOpp  = hasLum ? 9.0 : 8.0;
+
         let type = null;
-        if (angle <= 8.0) {
-          const w = orbW(angle, 8.0);
+        if (angle <= mConj) {
+          const w = orbW(angle, mConj);
           type = { name: 'Koniunkcja (0°)', nature: 'intense', color: '#C9A96E', orb: angle };
           chemistryRaw += (isEroticPair ? 14.5 : 8.5) * w;
           if (isMoonPair && !isMarsPair) securityRaw += 11.5 * w;
           else if (isMarsPair && isMoonPair) { chemistryRaw += 6.0 * w; frictionRaw += 9.5 * w; securityRaw -= 3.5 * w; }
           else securityRaw += 5.5 * w;
-        } else if (Math.abs(angle - 120) <= 7.0) {
+        } else if (Math.abs(angle - 120) <= mTri) {
           const orb = Math.abs(angle - 120);
-          const w = orbW(orb, 7.0);
+          const w = orbW(orb, mTri);
           type = { name: 'Trygon (120°)', nature: 'harmony', color: '#34D399', orb };
           securityRaw += (isMoonPair ? 12.0 : 8.5) * w;
           chemistryRaw += (isEroticPair ? 11.0 : 5.5) * w;
           frictionRaw -= 4.5 * w;
-        } else if (Math.abs(angle - 60) <= 5.8) {
+        } else if (Math.abs(angle - 60) <= mSext) {
           const orb = Math.abs(angle - 60);
-          const w = orbW(orb, 5.8);
+          const w = orbW(orb, mSext);
           type = { name: 'Sekstyl (60°)', nature: 'harmony', color: '#34D399', orb };
           securityRaw += (isMoonPair ? 8.5 : 6.0) * w;
           chemistryRaw += (isEroticPair ? 8.5 : 4.5) * w;
           frictionRaw -= 2.5 * w;
-        } else if (Math.abs(angle - 90) <= 6.8) {
+        } else if (Math.abs(angle - 90) <= mSq) {
           const orb = Math.abs(angle - 90);
-          const w = orbW(orb, 6.8);
+          const w = orbW(orb, mSq);
           type = { name: 'Kwadratura (90°)', nature: 'friction', color: '#FB7185', orb };
           frictionRaw += (isMarsPair || isMoonPair ? 13.5 : 9.5) * w;
           chemistryRaw += (isEroticPair ? 9.0 : 1.5) * w;
           securityRaw -= (isMoonPair ? 8.5 : 5.0) * w;
-        } else if (Math.abs(angle - 180) <= 7.5) {
+        } else if (Math.abs(angle - 180) <= mOpp) {
           const orb = Math.abs(angle - 180);
-          const w = orbW(orb, 7.5);
+          const w = orbW(orb, mOpp);
           type = { name: 'Opozycja (180°)', nature: 'magnetic_polar', color: '#F59E0B', orb };
           chemistryRaw += (isEroticPair ? 12.5 : 7.5) * w;
           frictionRaw += (isMarsPair ? 10.5 : 7.0) * w;

@@ -306,8 +306,8 @@
       tag: 'PEŁNY RAPORT (7 ROZDZIAŁÓW)',
       title: 'Raport Synastrii Partnerskiej',
       sub: 'Kompletna analiza relacyjna dla Waszej pary + wersja PDF A4.',
-      price: '67,00 PLN',
-      btn: 'Zapłać 67,00 PLN i Odblokuj Raport &rarr;',
+      price: '50,00 PLN',
+      btn: 'Zapłać 50,00 PLN i Odblokuj Raport &rarr;',
       successHeading: 'Raport został odblokowany!',
       successSub: 'Wszystkie 7 rozdziałów analizy partnerskiej jest już aktywnych.',
       unlockKey: 'neo_synastry_unlocked',
@@ -372,10 +372,10 @@
 
   const ORDER_BUMPS_CONFIG = {
     'prezentownik_bump': {
-      allowedFor: ['synastria', 'moon_phase'],
+      allowedFor: ['synastria', 'moon_phase', 'astrokartografia'],
       kicker: 'JEDNORAZOWY DODATEK DO ZAMÓWIENIA • OSZCZĘDZASZ 20 ZŁ',
       title: 'Dodaj e-book „Zodiakalny Prezentownik” (PDF, 136 str.)',
-      desc: 'Naucz się wręczać udane prezenty z Zodiakalnym Prezentownikiem. Przestań zgadywać zacznij trafiać.',
+      desc: 'Przyszykuj się na Walentynki z Zodiakalnym Prezentownikiem i pożegnaj nietrafione prezenty.',
       cover: '/hero_mockup.webp',
       amountGrosze: 2700,
       oldPrice: '47,00 PLN',
@@ -599,7 +599,10 @@
         if (d && d.date) return `${d.date} ${d.time || '12:00'} ${d.city || ''}`.slice(0, 420);
       } else if (productKey === 'astrokartografia') {
         const d = readJson('neo_acg_last_input');
-        if (d && d.date) return `${d.date} ${d.time || '12:00'} ${d.cityName || d.birthText || ''}`.slice(0, 420);
+        if (d && d.date) {
+          const coords = (typeof d.lat === 'number' && typeof d.lon === 'number') ? `|${d.lat.toFixed(4)},${d.lon.toFixed(4)}` : '';
+          return `${d.date} ${d.time || '12:00'} ${d.cityName || d.birthText || ''}${coords}`.slice(0, 420);
+        }
       } else if (productKey === 'solariusz') {
         const d = readJson('neo_solar_last_input');
         if (d && d.birthDate) {
@@ -1510,7 +1513,13 @@
       cleanUrl.searchParams.delete('luxe_bump');
       window.history.replaceState({}, '', cleanUrl.toString());
       if (willReload) {
-        try { sessionStorage.setItem('neo_just_unlocked', productKey); } catch (e) {}
+        try {
+          sessionStorage.setItem('neo_just_unlocked', productKey);
+          sessionStorage.setItem('neo_just_unlocked_chart', (verifyData && verifyData.chartHash) || chartHashParam || '');
+          if (verifyData && verifyData.chartParams) {
+            sessionStorage.setItem('neo_just_unlocked_params', String(verifyData.chartParams));
+          }
+        } catch (e) {}
         window.location.reload();
       }
     } catch (err) {

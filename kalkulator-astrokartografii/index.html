@@ -25,7 +25,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="/kalkulator-astrokartografii/astrocartography.css">
+    <link rel="stylesheet" href="/kalkulator-astrokartografii/astrocartography.css?v=3">
     <script src="https://js.stripe.com/v3/"></script>
 
     <!-- JSON-LD SoftwareApplication + FAQPage -->
@@ -64,6 +64,38 @@
                 "@type": "Answer",
                 "text": "Za magnetyzm osobisty, wielką miłość i udane podróże we dwoje odpowiadają przede wszystkim linie Wenus (szczególnie Wenus DC i Wenus AC) oraz Słońca DC. Za szybki awans, rozwój biznesu i duże pieniądze odpowiada linia Jowisza MC oraz Słońca MC."
               }
+            },
+            {
+              "@type": "Question",
+              "name": "Czy do obliczenia mapy astrokartograficznej potrzebna jest dokładna godzina urodzenia?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Tak — godzina urodzenia decyduje o obrocie Ziemi w chwili narodzin i przesuwa linie AC/DC oraz MC/IC o około 1° długości geograficznej na każde 4 minuty. Jeśli nie znasz dokładnej minuty, kalkulator domyślnie przyjmuje 12:00, co pozwala sprawdzić ogólny przebieg linii, jednak do precyzyjnego wyboru miasta warto podać godzinę z aktu urodzenia."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Czym jest horoskop relokacyjny i czym różni się od samej linii na mapie?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Linia na mapie pokazuje tylko planetę na jednej z czterech głównych osi. Horoskop relokacyjny (dostępny po kliknięciu dowolnego miasta na mapie lub globusie 3D) przelicza cały Twój kosmogram na nowe współrzędne — pokazuje, jak zmienia się Ascendent, Medium Coeli oraz w których domach lądują wszystkie planety po przeprowadzce."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Co to są Parany, Local Space oraz linie Chirona, Węzłów i Lilith?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Parany to pasy szerokości geograficznej, na których dwie planety spotykają się na osiach jednocześnie. Local Space wyznacza kierunki azymutalne (N/E/S/W) z miejsca urodzenia. Chiron, Węzeł Północny i Lilith wskazują miejsca głębokiego uzdrowienia, przełomów losowych i silnego magnetyzmu."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Co zawiera Pełny Atlas Relokacyjny (39 PLN) i jak otrzymam raport?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Po płatności BLIK, Apple Pay lub kartą natychmiast na tej samej stronie odblokowuje się Pełne Dossier TOP 20 miast (Miłość, Pieniądze, Dom, Czarna Lista), miasta Chirona/Węzłów/Lilith, wszystkie pasy Paranów na Globusie 3D, pełny skan 12 miesięcy tranzytów oraz przycisk pobrania/wydruku Atlasu do PDF."
+              }
             }
           ]
         }
@@ -71,23 +103,12 @@
     }
     </script>
     <link rel="stylesheet" href="/luxe-checkout.css?v=6.0">
-    <script src="/luxe-checkout.js?v=6.3" defer></script>
+    <link rel="stylesheet" href="/kalkulator-synastrii/v5/v5-wheels.css?v=1">
+    <link rel="stylesheet" href="/kalkulator-astrokartografii/astrocartography-relocation-astra.css?v=2">
+    <link rel="stylesheet" href="/kalkulator-astrokartografii/astrocartography-v2.css?v=2">
+    <script src="/luxe-checkout.js?v=6.5" defer></script>
 </head>
 <body>
-    <!-- Production Gate Overlay -->
-    <div id="acg-production-overlay" style="position: fixed; inset: 0; z-index: 999999; background: rgba(11, 15, 25, 0.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center;">
-        <div style="max-width: 480px; width: 100%; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(201, 169, 110, 0.3); border-radius: 28px; padding: 40px 32px; box-shadow: 0 25px 60px rgba(0,0,0,0.6);">
-            <div style="width: 56px; height: 56px; border-radius: 20px; background: rgba(201, 169, 110, 0.12); border: 1px solid rgba(201, 169, 110, 0.25); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 20px; color: #C9A96E;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-            </div>
-            <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: #C9A96E; margin-bottom: 12px; font-weight: 600;">Moduł w fazie produkcji</div>
-            <h2 style="font-family: 'Playfair Display', Georgia, serif; font-size: 26px; color: #FDFBF7; margin: 0 0 14px 0; line-height: 1.3;">Kalkulator Astrokartografii</h2>
-            <p style="font-size: 14px; line-height: 1.6; color: rgba(253, 251, 247, 0.7); margin: 0 0 28px 0;">To narzędzie jest obecnie w trakcie dopracowywania silnika obliczeń astronomicznych i kartograficznych. Oficjalna premiera już wkrótce.</p>
-            <a href="/" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 28px; border-radius: 9999px; background: #C9A96E; color: #0B0F19; font-weight: 700; font-size: 13px; text-decoration: none; text-transform: uppercase; letter-spacing: 0.08em; transition: transform 0.2s;">
-                Wróć do strony głównej &rarr;
-            </a>
-        </div>
-    </div>
     <nav id="luxe-header-nav" aria-label="Nawigacja główna">
         <a href="/" class="nav-brand">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-sparkle">
@@ -109,7 +130,8 @@
             </svg>
         </a>
     </nav>
-    <main class="acg-container">
+
+    <main class="acg-v2-container">
         <header class="acg-hero">
             <div class="acg-badge">✦ Astrokartografia i Horoskop Relokacyjny</div>
             <h1 class="acg-h1">Kalkulator Astrokartografii: Gdzie Czeka Cię <em>Miłość</em>, a Gdzie <em>Pieniądze?</em></h1>
@@ -122,28 +144,28 @@
             <form id="acgForm">
                 <div class="acg-form-grid">
                     <div>
-                        <label class="acg-label" for="acgName">Twoje Imię (opcjonalnie)</label>
+                        <label class="acg-label" for="acgName">Imię</label>
                         <input class="acg-input" type="text" id="acgName" maxlength="30" autocomplete="off">
                     </div>
                     <div>
-                        <label class="acg-label" for="acgDate">Data Urodzenia *</label>
+                        <label class="acg-label" for="acgDate">Data urodzenia *</label>
                         <input class="acg-input" type="date" id="acgDate" required>
                     </div>
                     <div>
-                        <label class="acg-label" for="acgTime">Godzina (opcjonalnie — domyślnie 12:00)</label>
-                        <input class="acg-input" type="time" id="acgTime">
+                        <label class="acg-label" for="acgTime">Godzina urodzenia *</label>
+                        <input class="acg-input" type="time" id="acgTime" required>
                     </div>
                     <div>
-                        <label class="acg-label" for="acgCityInput">Miejsce Urodzenia (wpisz nazwę miasta) *</label>
+                        <label class="acg-label" for="acgCityInput">Miejsce urodzenia *</label>
                         <div class="acg-autocomplete-wrap" id="acgBirthCityWrap">
-                            <input class="acg-input" type="text" id="acgCityInput" autocomplete="off" spellcheck="false" aria-label="Wpisz miasto urodzenia">
+                            <input class="acg-input" type="text" id="acgCityInput" autocomplete="off" spellcheck="false" aria-label="Miejsce urodzenia">
                             <span class="acg-autocomplete-icon">⌕</span>
                             <div class="acg-autocomplete-list" id="acgCityDropdown" role="listbox"></div>
                         </div>
                     </div>
                 </div>
                 <button type="submit" class="acg-btn-primary">
-                    <span>✦ Wykreśl Moją Mapę Świata i Linie Planetarne</span>
+                    <span>Sprawdź, gdzie los Ci sprzyja</span>
                     <span>→</span>
                 </button>
             </form>
@@ -152,220 +174,241 @@
             </p>
         </section>
 
-        <!-- WYNIKI: INTERAKTYWNA MAPA + DARMOWY PODGLĄD + PAYWALL ("WISIENKA NA TORCIE") -->
+        <!-- WYNIKI V2: SCENA GŁÓWNA + 5 ZAKŁADEK + PAYWALL -->
         <section id="acgResultsSection" class="acg-results" aria-live="polite">
-            <div class="acg-map-shell">
-                <div class="acg-filter-bar acg-no-print">
-                    <div class="acg-filter-pills">
-                        <button type="button" class="acg-pill-btn active" data-region="world"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0 0.26em 0 0" aria-hidden="true"><g transform="rotate(23.5 16 15.5)"><circle cx="16" cy="15.5" r="7.8" stroke-width="1.65"/><ellipse cx="16" cy="15.5" rx="3.8" ry="7.8" stroke-width="0.9" opacity="0.72"/><line x1="8.4" y1="15.5" x2="23.6" y2="15.5" stroke-width="0.9" opacity="0.72"/><line x1="16" y1="5.2" x2="16" y2="25.8" stroke-width="1.1"/></g><path d="M12.5 27h7M16 24.5V27" stroke-width="1.35"/></svg>Mapa Świata</button>
-                        <button type="button" class="acg-pill-btn" data-region="europe"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0 0.26em 0 0" aria-hidden="true"><g transform="rotate(23.5 16 15.5)"><circle cx="16" cy="15.5" r="7.8" stroke-width="1.65"/><ellipse cx="16" cy="15.5" rx="3.8" ry="7.8" stroke-width="0.9" opacity="0.72"/><line x1="8.4" y1="15.5" x2="23.6" y2="15.5" stroke-width="0.9" opacity="0.72"/><line x1="16" y1="5.2" x2="16" y2="25.8" stroke-width="1.1"/></g><path d="M12.5 27h7M16 24.5V27" stroke-width="1.35"/></svg>Powiększenie: Europa i Morze Śródziemne</button>
+            <div class="acg-v2-stage">
+                <div class="acg-v2-canvas-card">
+                    <div class="acg-v2-canvas-top">
+                        <div class="acg-filter-pills" style="margin:0;">
+                            <button type="button" class="acg-pill-btn active" data-viewmode="2d">Mapa 2D</button>
+                            <button type="button" class="acg-pill-btn" data-viewmode="3d" id="acgGlobe3DBtn">Globus 3D <span id="acgGlobeProBadge" style="display:inline-block;margin-left:0.25rem;padding:1px 5px;border-radius:99px;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.48);color:#34D399;font-family:'JetBrains Mono',monospace;font-size:8.5px;vertical-align:1px;">3D</span></button>
+                            <button type="button" class="acg-pill-btn active" data-region="world">Świat</button>
+                            <button type="button" class="acg-pill-btn" data-region="europe">Europa</button>
+                            <button type="button" class="acg-pill-btn" data-region="namerica">Ameryka Płn.</button>
+                            <button type="button" class="acg-pill-btn" data-region="samerica">Ameryka Płd.</button>
+                            <button type="button" class="acg-pill-btn" data-region="africa">Afryka &amp; Bliski Wsch.</button>
+                            <button type="button" class="acg-pill-btn" data-region="asia">Azja</button>
+                            <button type="button" class="acg-pill-btn" data-region="oceania">Oceania</button>
+                        </div>
+                        <button type="button" id="v2MobileLayersBtn" class="acg-pill-btn acg-v2-mobile-layers-btn">Warstwy &amp; Filtry ▾</button>
                     </div>
-                    <div class="acg-filter-pills">
-                        <button type="button" class="acg-pill-btn active" data-filter="all">Główne Osie Mocy</button>
-                        <button type="button" class="acg-pill-btn" data-filter="love">♀ Miłość & Dom (Wenus / Księżyc)</button>
-                        <button type="button" class="acg-pill-btn" data-filter="wealth">♃ Pieniądze & Kariera (Jowisz / Słońce)</button>
-                        <button type="button" class="acg-pill-btn" data-filter="shadow"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0 0.26em 0 0" aria-hidden="true"><path d="M16 5.2L26.8 25.5H5.2L16 5.2Z" stroke-width="1.55"/><line x1="16" y1="12.2" x2="16" y2="19.2" stroke-width="1.35"/><circle cx="16" cy="22.3" r="1.05" stroke="none" fill="currentColor"/></svg>Strefy Cienia (Saturn / Pluton)</button>
+
+                    <div id="acgMap2DWrap" style="position:relative;display:block;">
+                        <div class="acg-no-print" style="position:absolute;top:10px;right:12px;z-index:12;display:flex;align-items:center;gap:4px;background:rgba(11,15,26,0.88);border:1px solid rgba(201,169,110,0.38);border-radius:999px;padding:3px 6px;backdrop-filter:blur(8px);">
+                            <button type="button" id="acgZoomOut" title="Oddal" style="background:none;border:0;color:#FAF8F5;width:24px;height:24px;border-radius:999px;cursor:pointer;font-size:15px;">−</button>
+                            <span id="acgZoomLevel" style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#E5C384;min-width:30px;text-align:center;">1.0×</span>
+                            <button type="button" id="acgZoomIn" title="Przybliż" style="background:none;border:0;color:#FAF8F5;width:24px;height:24px;border-radius:999px;cursor:pointer;font-size:15px;">+</button>
+                            <button type="button" id="acgZoomReset" title="Reset widoku" style="background:none;border:0;border-left:1px solid rgba(255,255,255,0.14);color:rgba(250,248,245,0.75);padding:0 7px 0 8px;height:20px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:9.5px;">Reset</button>
+                        </div>
+                        <div class="acg-svg-stage" id="acgMapMount"></div>
+                    </div>
+
+                    <div id="acgGlobe3DWrap" style="display:none;position:relative;width:100%;height:560px;border-radius:0.95rem;overflow:hidden;border:1px solid rgba(201,169,110,0.35);background:radial-gradient(circle at 50% 50%,#111626 0%,#06080f 100%);">
+                        <div id="acgGlobeLockOverlay" style="display:none;"></div>
+                        <button type="button" id="acgGlobeRotateBtn" class="acg-pill-btn active acg-no-print" style="position:absolute;top:12px;right:12px;z-index:12;padding:0.36rem 0.82rem;font-size:0.72rem;backdrop-filter:blur(8px);background:rgba(11,15,26,0.88);" aria-pressed="true">↻ Wirowanie: ON</button>
+                        <div id="acgGlobeSkinsBar" class="acg-no-print" style="position:absolute;top:12px;left:12px;z-index:12;display:none;flex-wrap:wrap;gap:5px;">
+                            <button type="button" class="acg-pill-btn active" data-globe-skin="obsidian" style="padding:0.26rem 0.62rem;font-size:0.68rem;">Obsydian</button>
+                            <button type="button" class="acg-pill-btn" data-globe-skin="antique" style="padding:0.26rem 0.62rem;font-size:0.68rem;">Antyczna Mapa</button>
+                            <button type="button" class="acg-pill-btn" data-globe-skin="ivory" style="padding:0.26rem 0.62rem;font-size:0.68rem;">Ivory Atlas</button>
+                            <button type="button" class="acg-pill-btn" data-globe-skin="blueprint" style="padding:0.26rem 0.62rem;font-size:0.68rem;">Cyjanotypia</button>
+                        </div>
+                        <div id="acgGlobe3DMount" style="width:100%;height:100%;"></div>
+                        <div class="acg-no-print" style="position:absolute;bottom:10px;left:12px;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:rgba(250,248,245,0.62);background:rgba(11,15,26,0.72);padding:4px 10px;border-radius:999px;border:1px solid rgba(201,169,110,0.2);">
+                            Kliknij miasto = relokacja • Najedź na oś = opis • Scroll = zoom
+                        </div>
+                    </div>
+
+                    <div id="acgMapInspector" style="margin-top:0.7rem;padding:0.55rem 0.9rem;background:rgba(201,169,110,0.06);border:1px solid rgba(201,169,110,0.2);border-radius:0.75rem;font-size:0.8rem;color:rgba(250,248,245,0.86);text-align:center;">
+                        ✦ Kliknij dowolne miasto na mapie lub globusie, aby wygenerować horoskop relokacyjny.
                     </div>
                 </div>
 
-                <!-- KONTEKSTOWY PANEL DEFINICJI: O CO CHODZI I NA JAKIEJ PODSTAWIE TWORZY SIĘ LINIA -->
-                <div id="acgFilterDefinitionBox" style="margin-bottom:1rem; padding:1.1rem 1.3rem; background:rgba(16,18,29,0.92); border:1px solid rgba(201,169,110,0.28); border-radius:1.1rem;"></div>
-
-                <div class="acg-svg-stage" id="acgMapMount"></div>
-
-                <div id="acgMapInspector" style="margin-top:0.85rem; padding:0.75rem 1.15rem; background:rgba(201,169,110,0.08); border:1px solid rgba(201,169,110,0.26); border-radius:0.85rem; font-size:0.86rem; color:#FAF8F5; text-align:center;">
-                    ✦ Najedź kursorem lub kliknij dowolną linię albo miasto na mapie, aby odczytać dokładny wpływ planetarny.
-                </div>
-
-                <div class="acg-map-legend">
-                    <span class="acg-legend-item"><span class="acg-dot" style="background:#F472B6;"></span> Wenus (Miłość & Magnetyzm)</span>
-                    <span class="acg-legend-item"><span class="acg-dot" style="background:#34D399;"></span> Jowisz (Pieniądze & Szczęście)</span>
-                    <span class="acg-legend-item"><span class="acg-dot" style="background:#FBBF24;"></span> Słońce (Kariera & Siła)</span>
-                    <span class="acg-legend-item"><span class="acg-dot" style="background:#A78BFA;"></span> Księżyc (Dom & Spokój)</span>
-                    <span class="acg-legend-item"><span class="acg-dot" style="background:#38BDF8;"></span> Merkury (Biznes & Kontakty)</span>
-                    <span class="acg-legend-item"><span class="acg-dot" style="background:#FB7185;"></span> Saturn / Pluton (Ciężar & Przełom)</span>
-                    <span class="acg-legend-item" style="opacity:0.75;">• Linia ciągła: MC / AC • Linia przerywana: IC / DC</span>
-                </div>
-            </div>
-
-            <!-- DARMOWE KARTY GŁÓWNYCH MIAST NR 1 -->
-            <div class="acg-grid-3">
-                <article class="acg-card" style="margin-bottom:0;" id="freeLoveCard"></article>
-                <article class="acg-card" style="margin-bottom:0;" id="freeWealthCard"></article>
-                <article class="acg-card" style="margin-bottom:0;" id="freeShadowCard"></article>
-            </div>
-
-            <!-- DARMOWY SYMULATOR DOWOLNEGO MIASTA (WYSZUKIWARKA TYPE-AHEAD 250+ MIAST) -->
-            <div class="acg-card">
-                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1.25rem; padding-bottom:1rem; border-bottom:1px solid rgba(255,255,255,0.08);">
+                <aside class="acg-v2-sidebar" id="v2Sidebar" aria-label="Warstwy i filtry">
                     <div>
-                        <div class="acg-kicker">Wyszukiwarka Relokacyjna • 250+ Miast Polski, Europy i Świata</div>
-                        <h3 class="acg-h3" style="margin:0;">Jak zmienia się Twój kosmogram po wylądowaniu w wybranym mieście?</h3>
+                        <div class="acg-v2-sec-title">Szybkie filtry</div>
+                        <div class="acg-filter-pills">
+                            <button type="button" class="acg-pill-btn active" data-filter="all">Wszystkie</button>
+                            <button type="button" class="acg-pill-btn" data-filter="love">♀ Miłość</button>
+                            <button type="button" class="acg-pill-btn" data-filter="wealth"><svg width="1.05em" height="1.05em" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:-0.18em;margin-right:0.25em;" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="translate(12, 12)"><path d="M-5,-4 C-5,-8 1,-8 1,-4 C1,1 -5,1 -5,4 L7,4 M3,-4 L3,10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></svg>Kariera</button>
+                            <button type="button" class="acg-pill-btn" data-filter="shadow">⚠ Cień</button>
+                        </div>
                     </div>
-                    <div style="min-width:300px; flex: 1; max-width: 390px;">
-                        <label class="acg-label" for="cityTesterInput" style="margin-bottom:0.35rem;">Wpisz nazwę miasta, wyspy lub kraju</label>
+
+                    <div>
+                        <div class="acg-v2-sec-title">Planety (10)</div>
+                        <div id="acgPlanetToggles" class="acg-no-print"></div>
+                    </div>
+
+                    <div>
+                        <div class="acg-v2-sec-title">Warstwy zaawansowane</div>
+                        <div id="acgParansNavBar" class="acg-no-print">
+                            <button type="button" class="acg-pill-btn" id="acgParansToggleBtn" style="border-color:rgba(201,169,110,0.45);">Parany 🔒</button>
+                            <button type="button" class="acg-pill-btn" id="acgLocalSpaceToggleBtn" style="border-color:rgba(229,195,132,0.35);">Local Space</button>
+                            <button type="button" class="acg-pill-btn" id="acgAspectLinesBtn" style="border-color:rgba(52,211,153,0.35);">Aspekty: OFF</button>
+                            <button type="button" class="acg-pill-btn" id="acgExtrasToggleBtn" style="border-color:rgba(45,212,191,0.38);">☊ Węzeł / Chiron / Lilith</button>
+                            <div id="acgParansCatPills" style="display:none;flex-wrap:wrap;gap:0.3rem;margin-top:0.35rem;">
+                                <button type="button" class="acg-pill-btn active" data-paran-cat="all" style="font-size:0.68rem;border-color:#E5C384;color:#E5C384;">Wszystkie parany</button>
+                                <button type="button" class="acg-pill-btn" data-paran-cat="romantic" style="font-size:0.68rem;border-color:rgba(244,114,182,0.45);color:#F472B6;">● Miłość &amp; Magnetyzm</button>
+                                <button type="button" class="acg-pill-btn" data-paran-cat="benefic" style="font-size:0.68rem;border-color:rgba(52,211,153,0.45);color:#34D399;">● Szczęście &amp; Rozwój</button>
+                                <button type="button" class="acg-pill-btn" data-paran-cat="mental" style="font-size:0.68rem;border-color:rgba(56,189,248,0.45);color:#38BDF8;">● Umysł &amp; Przełomy</button>
+                                <button type="button" class="acg-pill-btn" data-paran-cat="mystic" style="font-size:0.68rem;border-color:rgba(167,139,250,0.45);color:#A78BFA;">● Intuicja &amp; Inspiracja</button>
+                                <button type="button" class="acg-pill-btn" data-paran-cat="tension" style="font-size:0.68rem;border-color:rgba(251,113,133,0.45);color:#FB7185;">● Intensywność &amp; Test</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <details class="acg-v2-acc">
+                        <summary>O co chodzi w tym widoku? ▾</summary>
+                        <div id="acgFilterDefinitionBox"></div>
+                    </details>
+                </aside>
+            </div>
+
+            <section class="acg-v2-workspace">
+                <div class="acg-v2-ws-header">
+                    <div class="acg-v2-tabs" role="tablist">
+                        <button type="button" class="acg-v2-tab is-active" data-v2-tab="reloc">1. Miasto &amp; Relokacja</button>
+                        <button type="button" class="acg-v2-tab" data-v2-tab="parans">2. Parany</button>
+                        <button type="button" class="acg-v2-tab" data-v2-tab="localspace">3. Local Space</button>
+                        <button type="button" class="acg-v2-tab" data-v2-tab="transits">4. Czas &amp; Tranzyty</button>
+                        <button type="button" class="acg-v2-tab" data-v2-tab="data">5. Dane &amp; Macierze</button>
+                    </div>
+                    <div class="acg-v2-search-inline">
                         <div class="acg-autocomplete-wrap" id="acgTesterCityWrap">
-                            <input class="acg-input" type="text" id="cityTesterInput" autocomplete="off" spellcheck="false" aria-label="Wpisz miasto do przetestowania">
+                            <input class="acg-input" type="text" id="cityTesterInput" autocomplete="off" spellcheck="false" placeholder="Sprawdź dowolne miasto (również online)..." aria-label="Wpisz miasto do przetestowania">
                             <span class="acg-autocomplete-icon">⌕</span>
                             <div class="acg-autocomplete-list" id="cityTesterDropdown" role="listbox"></div>
                         </div>
                     </div>
                 </div>
-                <div id="cityTesterOutput"></div>
+
+                <div class="acg-v2-pane is-active" id="v2PaneReloc">
+                    <div id="cityTesterOutput"></div>
+                    <div id="acgRelocationMount"></div>
+                </div>
+                <div class="acg-v2-pane" id="v2PaneParans"></div>
+                <div class="acg-v2-pane" id="v2PaneLocalSpace"></div>
+                <div class="acg-v2-pane" id="v2PaneTransits"></div>
+                <div class="acg-v2-pane" id="v2PaneData">
+                    <div id="acgEphemerisCard" style="margin-bottom:1.1rem;">
+                        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:0.75rem;margin-bottom:0.7rem;">
+                            <div class="acg-kicker" style="margin:0;">Parametry Astronomiczne w Chwili Narodzin</div>
+                            <div id="acgSiderealMeta" style="font-family:'JetBrains Mono',monospace;font-size:0.74rem;color:#C9A96E;"></div>
+                        </div>
+                        <div class="acg-ephemeris-scroll" id="acgEphemerisMount"></div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="acg-grid-3" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-bottom:1.4rem;align-items:stretch;">
+                <div class="acg-card" style="margin:0;display:flex;flex-direction:column;"><div class="acg-kicker" style="color:#F472B6;margin-bottom:0.65rem;">Miłość • Numer 1</div><div id="freeLoveCard" style="flex:1;display:flex;flex-direction:column;"></div></div>
+                <div class="acg-card" style="margin:0;display:flex;flex-direction:column;"><div class="acg-kicker" style="color:#34D399;margin-bottom:0.65rem;">Kariera &amp; Pieniądze • Numer 1</div><div id="freeWealthCard" style="flex:1;display:flex;flex-direction:column;"></div></div>
+                <div class="acg-card" style="margin:0;display:flex;flex-direction:column;"><div class="acg-kicker" style="color:#FB7185;margin-bottom:0.65rem;">Strefa Cienia • Numer 1</div><div id="freeShadowCard" style="flex:1;display:flex;flex-direction:column;"></div></div>
             </div>
 
-            <!-- TABLICA ASTRONOMICZNA NA ŻYWO (WERYFIKACJA OBLICZEŃ I WSPÓŁRZĘDNYCH RÓWNIKOWYCH) -->
-            <div class="acg-card" id="acgEphemerisCard">
-                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:1rem; margin-bottom:1rem;">
-                    <div>
-                        <div class="acg-kicker">Transparentność Matematyczna • Sfera Niebieska i Układ Równikowy</div>
-                        <h3 class="acg-h3" style="margin:0;">Twoje Dokładne Parametry Astronomiczne w Chwili Narodzin</h3>
-                    </div>
-                    <div id="acgSiderealMeta" style="font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:#C9A96E;"></div>
-                </div>
-                <p style="font-size:0.86rem; line-height:1.65; color:rgba(250,248,245,0.74); margin-bottom:1rem;">
-                    Poniższa tablica prezentuje wyliczone dla Twojego momentu urodzenia (po przeliczeniu strefy czasowej IANA na czas uniwersalny UTC) współrzędne ekliptyczne oraz równikowe: <strong>Długość Ekliptyczną (λ)</strong>, <strong>Rektascensję (α)</strong>, <strong>Deklinację (δ)</strong> oraz dokładny południk geograficzny, nad którym dana planeta górowała w zenicie (<strong>Linia MC</strong>) i w nadirze (<strong>Linia IC</strong>).
-                </p>
-                <div class="acg-ephemeris-scroll" id="acgEphemerisMount"></div>
-            </div>
-            <!-- PAYWALL & PEŁNY OSOBISTY ATLAS RELOKACYJNY ("WISIENKA NA TORCIE") -->
             <div class="acg-paywall-wrap" id="acgPaywallWrap">
                 <div class="acg-paywall-gate" id="acgPaywallGate">
                     <div class="acg-gate-card">
-                        <div class="acg-badge" style="margin-bottom:0.85rem;">✦ Pełny Osobisty Atlas Astrokartograficzny (20 Miast + Horoskop Relokacyjny)</div>
-                        <h3 style="font-family:'Playfair Display',Georgia,serif; font-size:1.85rem; color:#FAF8F5; margin-bottom:0.75rem;">
-                            Odblokuj Swoje TOP 5 Miast na Miłość, Wielkie Pieniądze, Dom i Czarną Listę Saturna
-                        </h3>
-                        <p style="font-size:0.93rem; line-height:1.68; color:rgba(250,248,245,0.78); margin-bottom:1.35rem;">
-                            Widzisz powyżej tylko pojedyncze punkty nr 1. W pełnym Dossier otrzymujesz precyzyjny ranking <strong>20 kluczowych miast świata</strong> dopasowanych co do kilometra do Twojego kosmogramu, wyliczenie przesunięcia Ascendentu i Domów w każdym z nich oraz instrukcję, <strong>jak aktywować swoją linię Wenus i Jowisza bez wyjeżdżania z Polski</strong>.
-                        </p>
-                        <div style="text-align:left; background:rgba(255,255,255,0.03); border:1px solid rgba(201,169,110,0.22); border-radius:1rem; padding:1.1rem 1.35rem; margin-bottom:1.5rem; font-size:0.86rem; line-height:1.75; color:rgba(250,248,245,0.88);">
-                            <div>✦ <strong>TOP 5 Miast Miłości i Podróży Poślubnych</strong> (dokładny dystans km + oś Wenus AC/DC/MC)</div>
-                            <div>✦ <strong>TOP 5 Metropolii Pieniędzy, Awansu i Biznesu</strong> (Twoje linie Jowisza, Słońca i Merkurego)</div>
-                            <div>✦ <strong>TOP 5 Miejsc na Dom, Życie na Stałe i Reset Układu Nerwowego</strong> (oś Księżyca i Wenus IC)</div>
-                            <div>✦ <strong>Czarna Lista 5 Miast Wyczerpania (Saturn & Pluton)</strong> — dokąd nie lecieć na rocznicę</div>
-                            <div>✦ <strong>Zdalna Aktywacja Linii w Domu</strong> + <strong>Eksport Dossier do PDF</strong></div>
-                        </div>
-                        <button type="button" id="acgUnlockBtn" class="acg-btn-primary">
-                            <span>Odblokuj Pełny Atlas Relokacyjny (39 PLN • BLIK / Apple Pay / Karta)</span>
-                            <span>→</span>
-                        </button>
+                        <div class="acg-badge" style="margin-bottom:0.85rem;">✦ Pełny Osobisty Atlas (TOP 20 Miast + Parany + PDF)</div>
+                        <h3 style="font-family:'Playfair Display',Georgia,serif;font-size:1.75rem;color:#FAF8F5;margin-bottom:0.65rem;">Odblokuj Pełny Atlas Relokacyjny</h3>
+                        <p style="font-size:0.9rem;line-height:1.65;color:rgba(250,248,245,0.78);margin-bottom:1.25rem;">20 dopasowanych miast świata (Miłość / Pieniądze / Dom / Czarna Lista), miasta z osi Chirona, Węzłów i Lilith, pełne pasy Paranów na Globusie 3D, pełny skan 12 miesięcy tranzytów oraz eksport PDF.</p>
+                        <button type="button" id="acgUnlockBtn" class="acg-btn-primary"><span>Odblokuj Pełny Atlas (39 PLN • BLIK / Apple Pay / Karta)</span><span>→</span></button>
                     </div>
                 </div>
-
-                <!-- ZAWARTOŚĆ DOSSIER (ZBLUROWANA PRZED ODBLOKOWANIEM) -->
-                <div class="acg-locked-blur" style="padding: 2.25rem;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:2rem; padding-bottom:1.25rem; border-bottom:1px solid rgba(201,169,110,0.25);">
+                <div class="acg-locked-blur" style="padding:2rem;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid rgba(201,169,110,0.25);">
                         <div>
                             <div class="acg-kicker">Osobiste Dossier Relokacyjne • Pełny Raport</div>
-                            <h2 style="font-family:'Playfair Display',Georgia,serif; font-size:2rem; color:#FAF8F5;">Twój Indywidualny Atlas Miejsc Mocy</h2>
+                            <h2 style="font-family:'Playfair Display',Georgia,serif;font-size:1.85rem;color:#FAF8F5;">Twój Indywidualny Atlas Miejsc Mocy</h2>
                         </div>
-                        <button type="button" onclick="window.print()" class="acg-pill-btn acg-no-print" style="border-color:#C9A96E; color:#C9A96E; padding:0.65rem 1.25rem;">
-                            <svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0 0.26em 0 0" aria-hidden="true"><path d="M8.5 5h10l5 5v17h-15V5Z" stroke-width="1.6"/><path d="M18.5 5v5h5" stroke-width="1.05" opacity="0.75"/><path d="M12 14h8M12 17.5h8M12 21h4.5" stroke-width="0.95" opacity="0.72"/><circle cx="19.5" cy="22.5" r="1.4" stroke="none" fill="currentColor" opacity="0.8"/></svg>Pobierz / Drukuj Atlas PDF
-                        </button>
+                        <button type="button" onclick="window.print()" class="acg-pill-btn acg-no-print" style="border-color:#C9A96E;color:#C9A96E;padding:0.6rem 1.15rem;">Pobierz / Drukuj Atlas PDF</button>
                     </div>
-
                     <div class="acg-grid-2">
-                        <div>
-                            <div class="acg-kicker" style="color:#F472B6;">♀ Kategoria I • Miłość, Randki, Podróż Poślubna</div>
-                            <h3 class="acg-h3">Twoje TOP 5 Miast Magnetyzmu i Czułości</h3>
-                            <div id="dossierLoveList"></div>
-                        </div>
-                        <div>
-                            <div class="acg-kicker" style="color:#34D399;">♃ Kategoria II • Pieniądze, Kariera, Rozmach</div>
-                            <h3 class="acg-h3">Twoje TOP 5 Metropolii Finansowego Przełomu</h3>
-                            <div id="dossierWealthList"></div>
-                        </div>
-                        <div>
-                            <div class="acg-kicker" style="color:#A78BFA;">☽ Kategoria III • Dom, Spokój, Regeneracja</div>
-                            <h3 class="acg-h3">Twoje TOP 5 Miejsc do Życia i Odpoczynku</h3>
-                            <div id="dossierHomeList"></div>
-                        </div>
-                        <div>
-                            <div class="acg-kicker" style="color:#FB7185;"><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0 0.26em 0 0" aria-hidden="true"><path d="M16 5.2L26.8 25.5H5.2L16 5.2Z" stroke-width="1.55"/><line x1="16" y1="12.2" x2="16" y2="19.2" stroke-width="1.35"/><circle cx="16" cy="22.3" r="1.05" stroke="none" fill="currentColor"/></svg>Kategoria IV • Czarna Lista (Saturn & Pluton)</div>
-                            <h3 class="acg-h3">5 Miejsc Ciężaru, Tarcia i Wyczerpania</h3>
-                            <div id="dossierShadowList"></div>
-                        </div>
+                        <div><div class="acg-kicker" style="color:#F472B6;">Kategoria I • Miłość</div><div id="dossierLoveList"></div></div>
+                        <div><div class="acg-kicker" style="color:#34D399;">Kategoria II • Pieniądze</div><div id="dossierWealthList"></div></div>
+                        <div><div class="acg-kicker" style="color:#A78BFA;">Kategoria III • Dom</div><div id="dossierHomeList"></div></div>
+                        <div><div class="acg-kicker" style="color:#FB7185;">Kategoria IV • Czarna Lista</div><div id="dossierShadowList"></div></div>
                     </div>
-
-                    <div style="margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid rgba(255,255,255,0.08);">
-                        <div class="acg-kicker">Astrokartografia Bez Pakowania Walizek</div>
-                        <h3 class="acg-h3">Jak Uruchomić Swoją Linię Miłości i Pieniędzy z Poziomu Własnego Domu?</h3>
-                        <div id="dossierRemoteActivation"></div>
-                    </div>
+                    <div id="dossierExtraModes"></div>
+                    <div id="dossierRemoteActivation" style="margin-top:1rem;"></div>
                 </div>
             </div>
         </section>
 
-        <!-- MODAL STRIPE CHECKOUT -->
-        <div class="acg-modal-backdrop" id="acgStripeModal" aria-hidden="true">
-            <div class="acg-modal-box">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-                    <span class="acg-kicker" style="margin:0;">Bezpieczna Płatność Stripe • 39,00 PLN</span>
-                    <button type="button" id="acgModalClose" style="background:none; border:none; color:#FAF8F5; font-size:1.3rem; cursor:pointer;">✕</button>
-                </div>
-                <h3 class="acg-h3" style="font-size:1.3rem;">Odblokuj Osobisty Atlas Astrokartograficzny</h3>
-                <div id="acgStripeLoader" style="font-size:0.85rem; color:var(--muted); margin:1rem 0;">Inicjalizacja bramki BLIK / Apple Pay / Karta...</div>
-                <div id="acgStripeMount" style="margin-bottom:1rem;"></div>
-                <div id="acgStripeError" style="font-size:0.82rem; color:#FB7185; margin-bottom:1rem;"></div>
-                <button type="button" id="acgStripeSubmit" class="acg-btn-primary" style="display:none; margin-bottom:0.75rem;">
-                    <span>Zapłać 39,00 PLN i Otwórz Atlas →</span>
-                </button>
-                <p style="margin:0.4rem 0 0;text-align:center;font-size:0.74rem;color:rgba(250,248,245,0.56);line-height:1.45;">
-                    <svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0 0.26em 0 0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg>Szyfrowanie SSL • Operator płatności: Stripe &bull; <a href="/polityka-prywatnosci/" style="color:#C9A84C;text-decoration:underline;">Polityka Prywatności</a>
-                </p>
-            </div>
-        </div>
-
-        <!-- SEKCJA EDUKACYJNA: O CO CHODZI I JAK SIĘ TO OBLICZA (METODOLOGIA ASTRONOMICZNA) -->
-        <section class="acg-card" style="margin-top:3.5rem;">
-            <div class="acg-kicker">Kompendium Wiedzy • O Co Chodzi w Astrokartografii i Jak Się To Oblicza?</div>
-            <h2 class="acg-h3" style="font-size:1.65rem; margin-bottom:1rem;">Czym jest Astrokartografia (Astro*Carto*Graphy) i Horoskop Relokacyjny?</h2>
-            <p style="font-size:0.94rem; line-height:1.75; color:rgba(250,248,245,0.84); margin-bottom:1.25rem;">
-                Klasyczny horoskop urodzeniowy zamraża niebo w jednej chwili i w jednym punkcie geograficznym — w szpitalu, w którym przyszedłeś na świat. <strong>Astrokartografia (opracowana w latach 70. przez amerykańskiego astrologa Jima Lewisa)</strong> zadaje zupełnie inne pytanie: <em>„W których miejscach na Ziemi, dokładnie w sekundzie Twoich narodzin, poszczególne planety właśnie wschodziły nad horyzontem, zachodziły lub stały w samym zenicie?”</em>
-            </p>
-            <p style="font-size:0.94rem; line-height:1.75; color:rgba(250,248,245,0.84); margin-bottom:1.5rem;">
-                Kiedy przemieszczasz się wzdłuż równoleżników i południków — jadąc na wakacje, w podróż poślubną lub przeprowadzając się do innego kraju — Twoje planety urodzeniowe nie zmieniają swoich znaków zodiaku, ale <strong>zmienia się kąt nachylenia lokalnego horyzontu (Ascendent) oraz lokalny południk (Medium Coeli)</strong>. W rezultacie planeta, która w Polsce była ukryta w cadentnym domu (np. w XII lub VI domu), po wylądowaniu w Lizbonie, Rzymie czy Tokio może stanąć dokładnie na Twojej osi 1. lub 10. domu, stając się dominującą siłą Twojego życia.
-            </p>
-
-            <div class="acg-grid-2" style="margin-bottom:1.75rem;">
-                <div style="background:rgba(255,255,255,0.025); border:1px solid rgba(201,169,110,0.22); border-radius:1.1rem; padding:1.3rem;">
-                    <div class="acg-kicker">4 Osie Kątowe Każdej Planety</div>
-                    <h3 class="acg-h3" style="font-size:1.18rem;">Co oznaczają skróty MC, IC, AC oraz DC na mapie?</h3>
-                    <ul style="margin:0; padding-left:1.15rem; font-size:0.87rem; line-height:1.72; color:rgba(250,248,245,0.82);">
-                        <li style="margin-bottom:0.45rem;"><strong>Linia MC (Medium Coeli – Górowanie w Zenicie):</strong> Pionowy południk geograficzny, na którym planeta stała najwyżej na niebie (szczyt 10. domu). Decyduje o karierze, pieniądzach, autorytecie publicznym i rozpoznawalności.</li>
-                        <li style="margin-bottom:0.45rem;"><strong>Linia IC (Imum Coeli – Dołowanie w Nadirze):</strong> Południk przesunięty o 180° względem MC (szczyt 4. domu). Odpowiada za dom, zakup nieruchomości, zapuszczenie korzeni, rodzinę i regenerację układu nerwowego.</li>
-                        <li style="margin-bottom:0.45rem;"><strong>Linia AC (Ascendent – Wschód Planety):</strong> Łukowata krzywa horyzontalna łącząca wszystkie punkty Ziemi, w których planeta dokładnie przecinała wschodni horyzont (1. dom). Kształtuje Twoją pewność siebie, witalność, ciało i pierwsze wrażenie.</li>
-                        <li><strong>Linia DC (Descendent – Zachód Planety):</strong> Krzywa zachodniego horyzontu (7. dom). Najważniejsza oś relacji, zakochiwania się, małżeństwa, klientów oraz ludzi, których przyciągasz do swojego życia.</li>
-                    </ul>
-                </div>
-
-                <div style="background:rgba(255,255,255,0.025); border:1px solid rgba(201,169,110,0.22); border-radius:1.1rem; padding:1.3rem;">
-                    <div class="acg-kicker">Algorytm Sferyczny • Krok po Kroku</div>
-                    <h3 class="acg-h3" style="font-size:1.18rem;">Jak nasz silnik matematyczny oblicza linie i odległości?</h3>
-                    <ol style="margin:0; padding-left:1.15rem; font-size:0.86rem; line-height:1.7; color:rgba(250,248,245,0.82);">
-                        <li style="margin-bottom:0.4rem;"><strong>Konwersja IANA UTC i Dzień Juliański (JD):</strong> Godzina urodzenia z wybranego miasta jest przeliczana przez historyczną strefę czasową (z uwzględnieniem czasu letniego CEST/CET) na Czas Uniwersalny UTC i Dzień Juliański JD.</li>
-                        <li style="margin-bottom:0.4rem;"><strong>Nutacja (Δψ) i Czas Gwiazdowy (GAST):</strong> Wyliczamy pozorne nachylenie ekliptyki ε oraz Kąt Obrotu Ziemi względem punktu Barana, czyli Pozorny Czas Gwiazdowy w Greenwich (GAST).</li>
-                        <li style="margin-bottom:0.4rem;"><strong>Transformacja na Rektascensję (α) i Deklinację (δ):</strong> Długość (λ) i szerokość ekliptyczną (β) każdej planety rzutujemy na układ równikowy. Południk zenitalny wyznacza równanie <code>λ_MC = α − GAST</code>.</li>
-                        <li><strong>Równanie Półłuku Dziennego i Geodezyjna Odległość Haversine:</strong> Krzywe wschodu/zachodu (AC/DC) dla każdej szerokości φ wyznacza kąt godzinny <code>cos H₀ = −tan φ · tan δ</code>, a dystans (w km) do każdego miasta liczony jest ortodromą sferyczną (wzór Haversine'a).</li>
-                    </ol>
-                </div>
-            </div>
-
-            <div style="background:rgba(201,169,110,0.06); border:1px solid rgba(201,169,110,0.24); border-radius:1rem; padding:1.15rem 1.35rem; font-size:0.86rem; line-height:1.68; color:rgba(250,248,245,0.82);">
-                <strong><svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0 0.26em 0 0" aria-hidden="true"><path d="M10.5 13.5a5.5 5.5 0 1 1 11 0c0 2.4-1.5 3.8-2 5.8h-7c-.5-2-2-3.4-2-5.8Z" stroke-width="1.55"/><path d="M14 15.5c0-2.5 4-2.5 4 0M13 22.8h6M14 26h4" stroke-width="1.15"/></svg>Jaki promień (orbis) działa w astrokartografii?</strong> Najsilniejsze, namacalne działanie linii planetarnej odczuwasz w pasie od <strong>0 do 250 km</strong> od osi dokładnej (tzw. <em>Zenit / Ścisła Koniunkcja Kątowa</em>). W promieniu <strong>250 – 550 km</strong> linia działa jako wyraźne tło relokacyjne (szczególnie gdy jednocześnie przesuwa planetę do domu kątowego I, IV, VII lub X w horoskopie relokacyjnym). Powyżej 700 km wpływ bezpośredniej linii wygasa, a o klimacie miejsca decyduje wyłącznie rozkład domów relokacyjnych.
+        <section id="acgFaqSection" class="acg-card acg-no-print" style="margin-top:2rem;">
+            <div class="acg-kicker">Najczęstsze Pytania • Metodologia &amp; Raport</div>
+            <h2 style="font-family:'Playfair Display',Georgia,serif;font-size:1.55rem;color:#FAF8F5;margin:0 0 1rem;">Pytania o Astrokartografię i Horoskop Relokacyjny</h2>
+            <div style="display:flex;flex-direction:column;gap:0.65rem;">
+                <details style="border:1px solid rgba(201,169,110,0.22);border-radius:0.75rem;padding:0.85rem 1.05rem;background:rgba(255,255,255,0.02);">
+                    <summary style="cursor:pointer;font-weight:600;color:#FAF8F5;font-size:0.94rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
+                        <span>Czym jest astrokartografia i jak działa kalkulator linii planetarnych?</span>
+                        <span style="color:#C9A96E;font-family:'JetBrains Mono',monospace;">+</span>
+                    </summary>
+                    <p style="margin:0.7rem 0 0;font-size:0.88rem;line-height:1.65;color:rgba(250,248,245,0.78);">Astrokartografia (astrologia lokacyjna) rzutuje Twój kosmogram urodzeniowy na mapę kuli ziemskiej. Wyznacza miejsca, w których w chwili Twoich narodzin poszczególne planety wschodziły (linia <strong>AC</strong>), zachodziły (linia <strong>DC</strong>), górowały w zenicie (linia <strong>MC</strong>) lub znajdowały się w dole nieba (linia <strong>IC</strong>).</p>
+                </details>
+                <details style="border:1px solid rgba(201,169,110,0.22);border-radius:0.75rem;padding:0.85rem 1.05rem;background:rgba(255,255,255,0.02);">
+                    <summary style="cursor:pointer;font-weight:600;color:#FAF8F5;font-size:0.94rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
+                        <span>Która linia odpowiada za miłość, a która za pieniądze i karierę?</span>
+                        <span style="color:#C9A96E;font-family:'JetBrains Mono',monospace;">+</span>
+                    </summary>
+                    <p style="margin:0.7rem 0 0;font-size:0.88rem;line-height:1.65;color:rgba(250,248,245,0.78);">Za magnetyzm osobisty, relacje i udane podróże we dwoje odpowiadają głównie linie <strong>Wenus</strong> (szczególnie Wenus DC i AC) oraz Słońca DC. Za awans, rozwój biznesu i kapitał odpowiada linia <strong>Jowisza MC</strong> oraz Słońca MC. Strefy Saturna i Plutona wymagają z kolei dużej dyscypliny lub głębokiej transformacji.</p>
+                </details>
+                <details style="border:1px solid rgba(201,169,110,0.22);border-radius:0.75rem;padding:0.85rem 1.05rem;background:rgba(255,255,255,0.02);">
+                    <summary style="cursor:pointer;font-weight:600;color:#FAF8F5;font-size:0.94rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
+                        <span>Czy do obliczenia mapy potrzebna jest dokładna godzina urodzenia?</span>
+                        <span style="color:#C9A96E;font-family:'JetBrains Mono',monospace;">+</span>
+                    </summary>
+                    <p style="margin:0.7rem 0 0;font-size:0.88rem;line-height:1.65;color:rgba(250,248,245,0.78);">Tak — godzina urodzenia decyduje o obrocie Ziemi w chwili narodzin i przesuwa linie AC/DC oraz MC/IC o ok. 1° długości geograficznej na każde 4 minuty. Jeśli nie znasz dokładnej minuty, kalkulator przyjmuje domyślnie 12:00, ale do precyzyjnego wyboru miasta pod przeprowadzkę warto podać dokładną godzinę.</p>
+                </details>
+                <details style="border:1px solid rgba(201,169,110,0.22);border-radius:0.75rem;padding:0.85rem 1.05rem;background:rgba(255,255,255,0.02);">
+                    <summary style="cursor:pointer;font-weight:600;color:#FAF8F5;font-size:0.94rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
+                        <span>Czym jest horoskop relokacyjny i czym różni się od linii na mapie?</span>
+                        <span style="color:#C9A96E;font-family:'JetBrains Mono',monospace;">+</span>
+                    </summary>
+                    <p style="margin:0.7rem 0 0;font-size:0.88rem;line-height:1.65;color:rgba(250,248,245,0.78);">Linia na mapie pokazuje tylko jedną planetę na głównej osi. <strong>Horoskop relokacyjny</strong> (po kliknięciu dowolnego miasta na mapie lub globusie 3D) przelicza cały Twój kosmogram na nowe współrzędne — widzisz nowy Ascendent, Medium Coeli oraz przesunięcia wszystkich domów po przeprowadzce.</p>
+                </details>
+                <details style="border:1px solid rgba(201,169,110,0.22);border-radius:0.75rem;padding:0.85rem 1.05rem;background:rgba(255,255,255,0.02);">
+                    <summary style="cursor:pointer;font-weight:600;color:#FAF8F5;font-size:0.94rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
+                        <span>Co to są Parany, Local Space oraz linie Chirona, Węzłów i Lilith?</span>
+                        <span style="color:#C9A96E;font-family:'JetBrains Mono',monospace;">+</span>
+                    </summary>
+                    <p style="margin:0.7rem 0 0;font-size:0.88rem;line-height:1.65;color:rgba(250,248,245,0.78);"><strong>Parany</strong> to pasy szerokości geograficznej, gdzie dwie planety jednocześnie przecinają osie. <strong>Local Space</strong> pokazuje kierunki azymutalne (N/E/S/W) z miejsca urodzenia. <strong>Chiron, Węzeł Północny i Lilith</strong> wskazują miejsca uzdrowienia, przełomów losowych i silnego magnetyzmu.</p>
+                </details>
+                <details style="border:1px solid rgba(201,169,110,0.22);border-radius:0.75rem;padding:0.85rem 1.05rem;background:rgba(255,255,255,0.02);">
+                    <summary style="cursor:pointer;font-weight:600;color:#FAF8F5;font-size:0.94rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
+                        <span>Co zawiera Pełny Atlas Relokacyjny (39 PLN) i jak otrzymam dostęp?</span>
+                        <span style="color:#C9A96E;font-family:'JetBrains Mono',monospace;">+</span>
+                    </summary>
+                    <p style="margin:0.7rem 0 0;font-size:0.88rem;line-height:1.65;color:rgba(250,248,245,0.78);">Po opłaceniu przez BLIK, Apple Pay lub kartę Stripe dostęp odblokowuje się natychmiast na tej stronie dla Twojego kosmogramu. Otrzymujesz TOP 20 miast (Miłość, Pieniądze, Dom, Czarna Lista), miasta z osi Chirona/Węzłów/Lilith, pełne pasy Paranów na Globusie 3D, skan 12 miesięcy tranzytów oraz eksport do PDF.</p>
+                </details>
             </div>
         </section>
     </main>
 
-    <script src="/kalkulator-astrokartografii/astrocartography-worldmap.js"></script>
-    <script src="/kalkulator-astrokartografii/astrocartography-cities.js"></script>
-    <script src="/kalkulator-astrokartografii/astrocartography-data.js"></script>
     <footer data-nosnippet style="border-top:1px solid rgba(255,255,255,0.06);padding:2.25rem 1.5rem;text-align:center;font-size:0.82rem;color:rgba(250,248,245,0.52);background:#0D0D12;">
       <p style="margin:0 0 0.5rem;font-family:'Playfair Display',serif;letter-spacing:0.08em;color:#FAF8F5;">NEOROMANTYCZNY</p>
       <p style="margin:0;">&copy; 2026 Neoromantyczny &bull; <a href="/" style="color:inherit;text-decoration:underline;">Strona główna</a> &bull; <a href="/blog/" style="color:inherit;text-decoration:underline;">Blog</a> &bull; <a href="/polityka-prywatnosci/" style="color:#C9A84C;text-decoration:underline;">Polityka Prywatności</a> &bull; <button type="button" data-open-cookie-settings style="background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;">Ustawienia cookies</button></p>
     </footer>
-    <script src="/kalkulator-astrokartografii/astrocartography-engine.js"></script>
+
+    <script src="/kalkulator-astrokartografii/astrocartography-worldmap.js"></script>
+    <script src="/kalkulator-astrokartografii/astrocartography-cities.js?v=5"></script>
+    <script src="/kalkulator-astrokartografii/astrocartography-data.js?v=3"></script>
+    <script src="/kalkulator-solariusza/astronomy.browser.min.js"></script>
+    <script src="/kalkulator-powrotu-saturna/saturn-placidus.js"></script>
+    <script src="/kalkulator-astrokartografii/astrocartography-extra-bodies.js?v=1"></script>
+    <script src="/kalkulator-astrokartografii/astrocartography-localspace.js?v=1"></script>
+    <script src="/kalkulator-astrokartografii/astrocartography-aspect-lines.js?v=1"></script>
+    <script src="/kalkulator-astrokartografii/astrocartography-parans.js?v=2"></script>
+    <script src="/kalkulator-astrokartografii/astrocartography-transits.js?v=5"></script>
+    <script src="/kalkulator-astrokartografii/astrocartography-astra-tables.js?v=3"></script>
+    <script src="/kalkulator-astrokartografii/astrocartography-relocation-wheel.js?v=3"></script>
+    <script src="/kalkulator-synastrii/v5/08a-v5-wheel-defs.js?v=1"></script>
+    <script src="/kalkulator-synastrii/v5/08-v5-three-wheels.js?v=1"></script>
+    <script src="/kalkulator-astrokartografii/astrocartography-relocation.js?v=11"></script>
+    <script src="/kalkulator-astrokartografii/astrocartography-globe-skins.js?v=6"></script>
+    <script src="/kalkulator-astrokartografii/astrocartography-engine.js?v=43"></script>
+    <script src="/kalkulator-astrokartografii/astrocartography-tooltips.js?v=4"></script>
+    <script src="/kalkulator-astrokartografii/astrocartography-v2-ui.js?v=1"></script>
     <script src="/luxe-consent.js?v=1.0" defer></script>
     <script src="/luxe-share.js?v=1.0" defer></script>
 </body>

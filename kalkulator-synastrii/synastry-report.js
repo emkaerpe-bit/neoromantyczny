@@ -52,20 +52,38 @@
     const satH   = helioXY(9.53667594 - 0.00125060 * T, 0.05386179 - 0.00050991 * T, 2.48599187 + 0.00193609 * T, 49.95424423 + 1222.49362201 * T, 92.59887831 - 0.41897216 * T, 113.66242448 - 0.28867794 * T);
     const plutoH = helioXY(39.48211675 - 0.00031596 * T, 0.24882730 + 0.00005170 * T, 17.14001206 + 0.00004818 * T, 238.92903833 + 145.20780515 * T, 224.06891629 - 0.04062942 * T, 110.30393684 - 0.01183482 * T);
 
-    const mercury = norm360(Math.atan2(mercH.y - earthH.y, mercH.x - earthH.x) * RAD);
-    const jupiter = norm360(Math.atan2(jupH.y - earthH.y, jupH.x - earthH.x) * RAD);
-    const saturn  = norm360(Math.atan2(satH.y - earthH.y, satH.x - earthH.x) * RAD);
-    const pluto   = norm360(Math.atan2(plutoH.y - earthH.y, plutoH.x - earthH.x) * RAD);
-    const node    = norm360(125.04452 - 1934.136261 * T + 0.0020708 * T * T);
-    const lilith  = norm360(83.3532465 + 180.0 + 4069.0137287 * T - 0.0103200 * T * T);
+    let mercury = norm360(Math.atan2(mercH.y - earthH.y, mercH.x - earthH.x) * RAD);
+    let jupiter = norm360(Math.atan2(jupH.y - earthH.y, jupH.x - earthH.x) * RAD);
+    let saturn  = norm360(Math.atan2(satH.y - earthH.y, satH.x - earthH.x) * RAD);
+    let pluto   = norm360(Math.atan2(plutoH.y - earthH.y, plutoH.x - earthH.x) * RAD);
+    let node    = norm360(125.04452 - 1934.136261 * T + 0.0020708 * T * T);
+    let sun     = baseChart.sun;
+    let moon    = baseChart.moon;
+    let venus   = baseChart.venus;
+    let mars    = baseChart.mars;
+    const lilith = norm360(83.3532465 + 180.0 + 4069.0137287 * T - 0.0103200 * T * T);
+
+    // Prefer unified open-source astronomy-engine (MIT) + True Node from V5 core when loaded
+    if (typeof window !== 'undefined' && window.__SYN_V5__ && window.__SYN_V5__.core && typeof window.__SYN_V5__.core.rawLons === 'function') {
+      const v5L = window.__SYN_V5__.core.rawLons(jd);
+      if (v5L.sun != null) sun = v5L.sun;
+      if (v5L.moon != null) moon = v5L.moon;
+      if (v5L.mercury != null) mercury = v5L.mercury;
+      if (v5L.venus != null) venus = v5L.venus;
+      if (v5L.mars != null) mars = v5L.mars;
+      if (v5L.jupiter != null) jupiter = v5L.jupiter;
+      if (v5L.saturn != null) saturn = v5L.saturn;
+      if (v5L.pluto != null) pluto = v5L.pluto;
+      if (v5L.node != null) node = v5L.node;
+    }
 
     return {
       jd,
-      sun: baseChart.sun,
-      moon: baseChart.moon,
+      sun,
+      moon,
       mercury,
-      venus: baseChart.venus,
-      mars: baseChart.mars,
+      venus,
+      mars,
       jupiter,
       saturn,
       pluto,
@@ -210,14 +228,16 @@
 
         const diff = Math.abs(extA[bA.key] - extB[bB.key]);
         const angle = diff > 180 ? 360 - diff : diff;
+        const hasLum = (bA.key === 'sun' || bA.key === 'moon' || bB.key === 'sun' || bB.key === 'moon');
         const hasLilith = (bA.key === 'lilith' || bB.key === 'lilith');
         const hasPlutoOrSat = (bA.key === 'pluto' || bB.key === 'pluto' || bA.key === 'saturn' || bB.key === 'saturn');
 
-        const maxConj = hasLilith ? 5.2 : (hasPlutoOrSat ? 6.2 : 7.6);
-        const maxTrine = hasLilith ? 4.6 : (hasPlutoOrSat ? 5.6 : 6.8);
-        const maxSext = hasLilith ? 3.8 : (hasPlutoOrSat ? 4.6 : 5.5);
-        const maxSq = hasLilith ? 4.6 : (hasPlutoOrSat ? 5.6 : 6.5);
-        const maxOpp = hasLilith ? 5.2 : (hasPlutoOrSat ? 6.2 : 7.2);
+        const maxConj = hasLilith ? 5.2 : (hasLum ? 10.0 : (hasPlutoOrSat ? 6.5 : 8.0));
+        const maxTrine = hasLilith ? 4.6 : (hasLum ? 7.0 : (hasPlutoOrSat ? 5.6 : 6.0));
+        const maxSext = hasLilith ? 3.8 : (hasLum ? 5.5 : (hasPlutoOrSat ? 4.5 : 4.5));
+        const maxSq = hasLilith ? 4.6 : (hasLum ? 7.0 : (hasPlutoOrSat ? 5.6 : 6.0));
+        const maxOpp = hasLilith ? 5.2 : (hasLum ? 9.0 : (hasPlutoOrSat ? 6.5 : 8.0));
+        const maxQuinc = hasLilith ? 0 : 2.0;
 
         let asp = null;
         if (angle <= maxConj) asp = { name: 'Koniunkcja', sym: '☌', exact: 0, orb: angle, maxOrb: maxConj, tone: 'intense', color: '#C9A96E' };
@@ -225,6 +245,7 @@
         else if (Math.abs(angle - 60) <= maxSext) asp = { name: 'Sekstyl', sym: '⚹', exact: 60, orb: Math.abs(angle - 60), maxOrb: maxSext, tone: 'harmony', color: '#34D399' };
         else if (Math.abs(angle - 90) <= maxSq) asp = { name: 'Kwadratura', sym: '□', exact: 90, orb: Math.abs(angle - 90), maxOrb: maxSq, tone: 'friction', color: '#FB7185' };
         else if (Math.abs(angle - 180) <= maxOpp) asp = { name: 'Opozycja', sym: '☍', exact: 180, orb: Math.abs(angle - 180), maxOrb: maxOpp, tone: 'polar', color: '#F59E0B' };
+        else if (maxQuinc > 0 && Math.abs(angle - 150) <= maxQuinc) asp = { name: 'Kwinkunks', sym: '⚻', exact: 150, orb: Math.abs(angle - 150), maxOrb: maxQuinc, tone: 'friction', color: '#F59E0B' };
 
         if (asp) {
           const pairKey = [bA.key, bB.key].sort().join('-');
@@ -325,7 +346,27 @@
 
     const HOUSE_MEANINGS = (window.__SYN_COMPOSITE_TEXTS__ && window.__SYN_COMPOSITE_TEXTS__.HOUSE_MEANINGS) || {};
 
-    const getHouse = (lon, asc) => Math.floor(U.norm360(lon - asc) / 30) + 1;
+    const buildCuspsFor = (chart) => {
+      if (!chart || !chart.hasTime || !chart.city) return null;
+      const lat = Number(chart.city.lat) || 52.05, lon = Number(chart.city.lon) || 20.43;
+      const hasSP = typeof window !== 'undefined' && window.SaturnPlacidus && typeof window.SaturnPlacidus.calcPlacidusCusps === 'function';
+      if (hasSP && Math.abs(lat) < 66.55) {
+        const cu = window.SaturnPlacidus.calcPlacidusCusps(chart.jd, lat, lon);
+        return { sys: 'Placidus', cusps: cu, asc: cu[1], houseOf: (pLon) => window.SaturnPlacidus.getPlanetHousePlacidus(pLon, cu, lat, cu.armc, cu.eps) };
+      }
+      const ascBase = hasSP ? window.SaturnPlacidus.calcPlacidusCusps(chart.jd, lat, lon)[1] : chart.asc;
+      const s0 = Math.floor(U.norm360(ascBase) / 30) * 30;
+      const cu = {};
+      for (let h = 1; h <= 12; h++) cu[h] = U.norm360(s0 + (h - 1) * 30);
+      return { sys: 'Whole Sign', cusps: cu, asc: ascBase, houseOf: (pLon) => ((Math.floor(U.norm360(pLon) / 30) - Math.floor(s0 / 30) + 12) % 12) + 1 };
+    };
+    const isNearCusp = (pLon, cuspsObj, h) => {
+      if (!cuspsObj || !cuspsObj.cusps) return { nearCusp: false, nextHouse: h === 12 ? 1 : h + 1, distToNext: 99 };
+      const nextH = h === 12 ? 1 : h + 1;
+      const nextCusp = cuspsObj.cusps[nextH];
+      const dist = U.norm360(nextCusp - pLon);
+      return { nearCusp: dist >= 0 && dist <= 2.0, nextHouse: nextH, distToNext: dist };
+    };
     const houseOverlays = [];
     const overlayTargets = [
       { key: 'sun', label: 'Słońce', glyph: '☉' },
@@ -335,30 +376,36 @@
       { key: 'lilith', label: 'Lilith', glyph: '⚸' }
     ];
 
-    if (extA.hasTime && extA.asc !== null) {
-      const ascPosA = U.formatPos(extA.asc);
+    const cuspsObjA = buildCuspsFor(d.cA);
+    if (extA.hasTime && extA.asc !== null && cuspsObjA) {
+      const ascPosA = U.formatPos(cuspsObjA.asc);
       overlayTargets.forEach(t => {
-        const h = getHouse(extB[t.key], extA.asc);
-        const deltaDeg = U.norm360(extB[t.key] - extA.asc).toFixed(1);
-        const cuspStart = U.formatPos(extA.asc + (h - 1) * 30);
-        const cuspEnd = U.formatPos(extA.asc + h * 30);
+        const h = cuspsObjA.houseOf(extB[t.key]);
+        const nc = isNearCusp(extB[t.key], cuspsObjA, h);
+        const deltaDeg = U.norm360(extB[t.key] - cuspsObjA.asc).toFixed(1);
+        const cuspStart = U.formatPos(cuspsObjA.cusps[h]);
+        const cuspEnd = U.formatPos(cuspsObjA.cusps[h === 12 ? 1 : h + 1]);
         houseOverlays.push({
           owner: d.nameA, guest: d.nameB, body: t, bodyPos: posB[t.key],
-          ascPos: ascPosA, cuspStart, cuspEnd, deltaDeg,
+          ascPos: ascPosA, cuspStart, cuspEnd, deltaDeg, houseSys: cuspsObjA.sys,
+          nearCusp: nc.nearCusp, nextHouse: nc.nextHouse, distToNext: nc.distToNext,
           house: h, meaning: HOUSE_MEANINGS[h]
         });
       });
     }
-    if (extB.hasTime && extB.asc !== null) {
-      const ascPosB = U.formatPos(extB.asc);
+    const cuspsObjB = buildCuspsFor(d.cB);
+    if (extB.hasTime && extB.asc !== null && cuspsObjB) {
+      const ascPosB = U.formatPos(cuspsObjB.asc);
       overlayTargets.forEach(t => {
-        const h = getHouse(extA[t.key], extB.asc);
-        const deltaDeg = U.norm360(extA[t.key] - extB.asc).toFixed(1);
-        const cuspStart = U.formatPos(extB.asc + (h - 1) * 30);
-        const cuspEnd = U.formatPos(extB.asc + h * 30);
+        const h = cuspsObjB.houseOf(extA[t.key]);
+        const nc = isNearCusp(extA[t.key], cuspsObjB, h);
+        const deltaDeg = U.norm360(extA[t.key] - cuspsObjB.asc).toFixed(1);
+        const cuspStart = U.formatPos(cuspsObjB.cusps[h]);
+        const cuspEnd = U.formatPos(cuspsObjB.cusps[h === 12 ? 1 : h + 1]);
         houseOverlays.push({
           owner: d.nameB, guest: d.nameA, body: t, bodyPos: posA[t.key],
-          ascPos: ascPosB, cuspStart, cuspEnd, deltaDeg,
+          ascPos: ascPosB, cuspStart, cuspEnd, deltaDeg, houseSys: cuspsObjB.sys,
+          nearCusp: nc.nearCusp, nextHouse: nc.nextHouse, distToNext: nc.distToNext,
           house: h, meaning: HOUSE_MEANINGS[h]
         });
       });
@@ -471,7 +518,7 @@
   const N = window.__SYNASTRY_NARRATIVES__;
 
   function renderChaptersOneToFour(d, dos, verdict, unlocked = false) {
-    const priceDisplay = '67 zł';
+    const priceDisplay = '50 zł';
     const planetRows = dos.bodyDefs.map(b => {
       const pA = dos.posA[b.key];
       const pB = dos.posB[b.key];
@@ -848,7 +895,7 @@
                       <td data-label="Planeta:"><strong>${o.guest}:</strong> <span class="syn-glyph">${o.body.glyph}</span> ${o.body.label} <span style="opacity:0.7;font-size:0.78rem;">(${o.bodyPos.name})</span></td>
                       <td data-label="W Domu:" style="color:#C9A96E;font-family:'JetBrains Mono',monospace;font-weight:700;">
                         <span class="syn-asp-badge" tabindex="0">
-                          <span style="white-space:nowrap;">${o.house}. DOM <span class="syn-info-pill" style="font-size:8px;padding:1px 5px;margin-left:3px;">ⓘ</span></span>
+                          <span style="white-space:nowrap;">${o.house}. DOM${o.nearCusp ? ` <span style="font-size:0.68rem;color:#F59E0B;font-weight:600;" title="Pogranicze ${o.house}. i ${o.nextHouse}. domu (${o.distToNext.toFixed(1)}° do kuspy)">(${o.house}/${o.nextHouse})</span>` : ''} <span class="syn-info-pill" style="font-size:8px;padding:1px 5px;margin-left:3px;">ⓘ</span></span>
                           <span class="syn-asp-tip">
                             <strong style="color:#C9A96E;display:block;margin-bottom:4px;font-size:0.82rem;">${o.body.glyph} ${o.body.label} (${o.guest}) w ${o.house}. Domu (${o.owner})</strong>
                             ${o.meaning}<br/><br/>
@@ -893,7 +940,7 @@
 
   function renderChaptersFiveToSevenAndPaywall(d, dos, verdict, unlocked = false, rawD = null, lockEntry = null) {
     const mailD = rawD || d;
-    const priceDisplay = '67 zł';
+    const priceDisplay = '50 zł';
     const hasPrezentownikBump = Boolean(unlocked && lockEntry && lockEntry.orderBump === 'prezentownik_bump');
     const isLocalHost = typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname);
     const bumpDownloadUrl = (lockEntry && lockEntry.downloadUrl) || (isLocalHost ? '/test-download/zodiakalny-prezentownik-preview.html' : '');
@@ -1073,7 +1120,7 @@
                 <span>Odblokuj Cały Raport (${priceDisplay} jednorazowo) &rarr;</span>
               </button>
               <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(250,248,245,0.72);margin-top:0.45rem;line-height:1.5;">
-                Jednorazowa opłata 67 zł (zero abonamentu) &bull; BLIK / Karta &bull; Pomoc techniczna: kontakt@neoromantyczny.pl
+                Jednorazowa opłata 50 zł (zero abonamentu) &bull; BLIK / Karta &bull; Pomoc techniczna: kontakt@neoromantyczny.pl
               </div>
             </div>
           </div>
@@ -1094,7 +1141,7 @@
                 <span class="syn-stripe-badge">G Pay</span>
                 <span class="syn-stripe-badge">BLIK</span>
                 <span class="syn-stripe-badge">Karta / Link</span>
-                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34D399;font-weight:700;margin-left:auto;">67,00 PLN</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34D399;font-weight:700;margin-left:auto;">50,00 PLN</span>
               </div>
             </div>
 
@@ -1109,7 +1156,7 @@
 
             <div style="margin-top:1rem;text-align:center;">
               <button type="button" class="syn-btn-paywall syn-loss-cta" id="syn-stripe-submit-btn" style="display:none;width:100%;">
-                <span>Opłać 67,00 PLN i Otwórz Raport &rarr;</span>
+                <span>Opłać 50,00 PLN i Otwórz Raport &rarr;</span>
               </button>
               <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(250,248,245,0.6);margin-top:0.6rem;">
                 <svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0 0.28em 0 0" aria-hidden="true"><path d="M7.5 13.5h17l-1 12.2a1.8 1.8 0 0 1-1.8 1.6h-11.4a1.8 1.8 0 0 1-1.8-1.6l-1-12.2Z" stroke-width="1.65"/><path d="M11.2 13.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" stroke-width="1.6"/><circle cx="16" cy="18.8" r="1.3" stroke="none" fill="currentColor"/><line x1="16" y1="20" x2="16" y2="22.8" stroke-width="1.2"/></svg>Szyfrowanie 256-bit SSL • Realizacja przez Stripe.com
@@ -1367,7 +1414,7 @@
           if (error) {
             stripeErrorBox.innerHTML = `<svg width="1.12em" height="1.12em" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;margin:0 0.28em 0 0" aria-hidden="true"><path d="M16 5.2L26.8 25.5H5.2L16 5.2Z" stroke-width="1.55"/><line x1="16" y1="12.2" x2="16" y2="19.2" stroke-width="1.35"/><circle cx="16" cy="22.3" r="1.05" stroke="none" fill="currentColor"/></svg>${_neoEsc(error.message)}`;
             stripeSubmitBtn.disabled = false;
-            stripeSubmitBtn.innerHTML = '<span>Zapłać 67,00 PLN i Odblokuj Raport &rarr;</span>';
+            stripeSubmitBtn.innerHTML = '<span>Zapłać 50,00 PLN i Odblokuj Raport &rarr;</span>';
           } else if (paymentIntent && paymentIntent.status === 'succeeded') {
             const verifyUrl = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
               ? '/api/verify-payment'
@@ -1471,7 +1518,7 @@
       bar.innerHTML = `
         <div class="syn-sticky-text">
           <span class="syn-sticky-title">${_neoEsc(d.nameA)} &times; ${_neoEsc(d.nameB)} &bull; Pełny Raport (7 Rozdziałów)</span>
-          <span class="syn-sticky-sub">Jednorazowo 67 zł &bull; BLIK / Karta &bull; PDF A4</span>
+          <span class="syn-sticky-sub">Jednorazowo 50 zł &bull; BLIK / Karta &bull; PDF A4</span>
         </div>
         <div class="syn-sticky-actions">
           <button type="button" class="syn-sticky-cta" id="syn-sticky-cta-btn">Odblokuj &rarr;</button>

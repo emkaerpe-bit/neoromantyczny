@@ -265,7 +265,30 @@ function buildCustomerReportEmail(pi) {
   const chartParams = String(meta.chart_params || '').trim();
 
   const safeUrl = escHtml(reportUrl);
-  const subject = `Potwierdzenie płatności i dostęp do raportu PDF — Neoromantyczny`;
+  const isMoon = productKey === 'moon_phase';
+  const subject = isMoon
+    ? `Wasze Księżyce i plakat 9:16 są gotowe — Neoromantyczny`
+    : `Potwierdzenie płatności i dostęp do raportu PDF — Neoromantyczny`;
+  const headingHtml = isMoon
+    ? `Wasze Księżyce i plakat <em>9:16</em> są gotowe`
+    : `Twój raport i wersja <em>PDF A4</em> są gotowe`;
+  const introText = isMoon
+    ? `Dziękujemy za opłacenie zamówienia. Poniżej znajdziesz potwierdzenie transakcji oraz bezpośredni przycisk powrotu do Waszych tarcz Księżyca, analizy dopasowania i plakatu 9:16 na Stories:`
+    : `Dziękujemy za opłacenie zamówienia. Poniżej znajdziesz potwierdzenie transakcji oraz bezpośredni przycisk powrotu do pełnej treści raportu i wydruku PDF:`;
+  const ctaLabel = isMoon
+    ? `Otwórz Wasze Księżyce i Plakat 9:16 &rarr;`
+    : `Otwórz Raport i Zapisz PDF (A4) &rarr;`;
+  const moonCreditText = isMoon
+    ? `\nMasz już 17 zł rabatu na Pełny Raport Synastrii (33 zł zamiast 50 zł) — zapłacone tutaj 17 zł odliczy się automatycznie w kalkulatorze: https://neoromantyczny.pl/kalkulator-synastrii/\n`
+    : '';
+  const moonCreditHtml = isMoon
+    ? `
+      <div style="background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.38);border-radius:12px;padding:14px 16px;margin:20px 0 0;font-size:13px;line-height:1.55;">
+        <div style="color:#C9A84C;font-weight:700;margin-bottom:4px;">Masz już 17 zł rabatu na Pełny Raport Synastrii</div>
+        <div style="color:rgba(250,248,245,0.85);">Zapłacone tutaj <strong>17 zł</strong> odliczy się automatycznie od pełnego, 7-rozdziałowego Raportu Synastrii (<strong>33 zł zamiast 50 zł</strong>) dla tej samej pary.</div>
+        <div style="margin-top:8px;"><a href="https://neoromantyczny.pl/kalkulator-synastrii/" style="color:#C9A84C;font-weight:600;text-decoration:none;">Przejdź do Kalkulatora Synastrii &rarr;</a></div>
+      </div>`
+    : '';
   const text = [
     'Dziękujemy za zakup w Neoromantyczny.pl!',
     '',
@@ -275,9 +298,11 @@ function buildCustomerReportEmail(pi) {
     `ID transakcji: ${piId}`,
     chartParams ? `Parametry obliczeń: ${chartParams}` : '',
     '',
-    'Kliknij poniższy link, aby otworzyć swój odblokowany raport i zapisać go jako PDF A4:',
+    isMoon
+      ? 'Kliknij poniższy link, aby otworzyć Wasze tarcze Księżyca, analizę dopasowania i plakat 9:16:'
+      : 'Kliknij poniższy link, aby otworzyć swój odblokowany raport i zapisać go jako PDF A4:',
     reportUrl,
-    '',
+    moonCreditText,
     'W razie pytań odpisz na tego maila lub napisz na kontakt@neoromantyczny.pl.',
     'Pozdrawiamy, Michał Krupiński / Neoromantyczny'
   ].filter(Boolean).join('\n');
@@ -286,8 +311,8 @@ function buildCustomerReportEmail(pi) {
   <div style="background:#0D0D12;color:#FAF8F5;font-family:Inter,Arial,sans-serif;padding:32px 18px;">
     <div style="max-width:560px;margin:0 auto;background:#15151E;border:1px solid rgba(201,168,76,0.42);border-radius:18px;padding:30px 26px;">
       <div style="font-family:monospace;font-size:11px;letter-spacing:0.14em;color:#C9A84C;text-transform:uppercase;margin-bottom:14px;text-align:center;">NEOROMANTYCZNY &bull; POTWIERDZENIE PŁATNOŚCI</div>
-      <h1 style="font-family:Georgia,serif;font-size:23px;line-height:1.25;margin:0 0 12px;color:#FAF8F5;text-align:center;">Twój raport i wersja <em>PDF A4</em> są gotowe</h1>
-      <p style="font-size:14px;line-height:1.6;color:rgba(250,248,245,0.82);margin:0 0 18px;">Dziękujemy za opłacenie zamówienia. Poniżej znajdziesz potwierdzenie transakcji oraz bezpośredni przycisk powrotu do pełnej treści raportu i wydruku PDF:</p>
+      <h1 style="font-family:Georgia,serif;font-size:23px;line-height:1.25;margin:0 0 12px;color:#FAF8F5;text-align:center;">${headingHtml}</h1>
+      <p style="font-size:14px;line-height:1.6;color:rgba(250,248,245,0.82);margin:0 0 18px;">${introText}</p>
       <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(201,168,76,0.25);border-radius:12px;padding:14px 16px;margin-bottom:20px;font-size:13px;line-height:1.55;">
         <div><strong>Produkt:</strong> ${escHtml(productDesc)}</div>
         <div><strong>Kwota:</strong> ${escHtml(amountStr)} ${escHtml(currency)}</div>
@@ -296,9 +321,10 @@ function buildCustomerReportEmail(pi) {
         <div style="font-family:monospace;font-size:11px;color:rgba(250,248,245,0.62);margin-top:4px;">ID: ${escHtml(piId)}</div>
       </div>
       <div style="text-align:center;margin:22px 0;">
-        <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#C9A84C;color:#0D0D12;font-weight:700;font-size:15px;text-decoration:none;padding:14px 28px;border-radius:999px;">Otwórz Raport i Zapisz PDF (A4) &rarr;</a>
+        <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#C9A84C;color:#0D0D12;font-weight:700;font-size:15px;text-decoration:none;padding:14px 28px;border-radius:999px;">${ctaLabel}</a>
       </div>
       <p style="font-size:12px;line-height:1.55;color:rgba(250,248,245,0.58);margin:16px 0 0;word-break:break-all;">Bezpośredni link: <a href="${safeUrl}" style="color:#C9A84C;">${safeUrl}</a></p>
+      ${moonCreditHtml}
       <hr style="border:0;border-top:1px solid rgba(255,255,255,0.08);margin:20px 0;">
       <p style="font-size:12px;color:rgba(250,248,245,0.55);margin:0;">W razie pytań odpisz na tego maila lub napisz na <a href="mailto:kontakt@neoromantyczny.pl" style="color:#C9A84C;">kontakt@neoromantyczny.pl</a>.</p>
     </div>

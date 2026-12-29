@@ -31,7 +31,7 @@ function verifyMoonCredit(credit) {
 
 const PRODUCTS = {
   'prezentownik': { amount: '4700', description: 'Zodiakalny Prezentownik (E-book PDF)' },
-  'synastria': { amount: '6700', description: 'Pełny Raport Synastrii Partnerskiej (7 Rozdziałów + PDF A4)' },
+  'synastria': { amount: '5000', description: 'Pełny Raport Synastrii Partnerskiej (7 Rozdziałów + PDF A4)' },
   'astrokartografia': { amount: '3900', description: 'Atlas Astrokartograficzny (Pełny Raport Relokacyjny)' },
   'dyspozytorzy': { amount: '2900', description: 'Architektura Podświadomości: Raport Władcy Horoskopu' },
   'saturn': { amount: '4700', description: 'Protokół Przetrwania Powrotu Saturna (The Chronos Protocol)' },
@@ -42,7 +42,7 @@ const PRODUCTS = {
 const ORDER_BUMPS = {
   'prezentownik_bump': {
     amount: 2700,
-    allowedFor: ['synastria', 'moon_phase'],
+    allowedFor: ['synastria', 'moon_phase', 'astrokartografia'],
     description: 'Zodiakalny Prezentownik (E-book PDF — Order Bump)'
   }
 };

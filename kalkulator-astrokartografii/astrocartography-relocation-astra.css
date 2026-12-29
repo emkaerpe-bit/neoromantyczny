@@ -1,0 +1,201 @@
+/* Widok Horoskopu Relokacyjnego — Radix Synastria v5 (Midnight Luxe) */
+.acg-astra-shell {
+  margin-top: 1.5rem;
+  background: linear-gradient(180deg, rgba(18, 19, 28, 0.96) 0%, rgba(11, 12, 18, 0.98) 100%);
+  border: 1px solid rgba(201, 169, 110, 0.36);
+  border-radius: 1.25rem;
+  padding: 1.45rem 1.4rem 1.6rem;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+  color: #FAF8F5;
+  font-family: 'Inter', sans-serif;
+}
+.acg-astra-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+}
+.acg-astra-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #E5C384;
+}
+.acg-astra-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #C9A96E;
+  box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.2);
+  flex-shrink: 0;
+}
+.acg-astra-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 169, 110, 0.28);
+}
+.acg-astra-tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: rgba(250, 248, 245, 0.72);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.acg-astra-tab:hover { color: #FAF8F5; }
+.acg-astra-tab.active {
+  background: linear-gradient(135deg, #E8D399, #C9A96E);
+  color: #0D0D12;
+}
+.acg-astra-layout {
+  display: grid;
+  grid-template-columns: minmax(250px, 310px) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+}
+.acg-astra-dual {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.acg-astra-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.acg-astra-meta-pill {
+  display: inline-block;
+  background: rgba(201, 169, 110, 0.14);
+  border: 1px solid rgba(201, 169, 110, 0.42);
+  color: #E8D399;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.24rem 0.6rem;
+  border-radius: 999px;
+}
+.acg-astra-city {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: rgba(250, 248, 245, 0.68);
+  margin-top: 0.3rem;
+}
+.acg-astra-card {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(201, 169, 110, 0.24);
+  border-radius: 0.85rem;
+  overflow: hidden;
+}
+.acg-astra-card-head {
+  background: rgba(201, 169, 110, 0.08);
+  padding: 0.42rem 0.75rem;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #E5C384;
+}
+.acg-astra-eph-list {
+  padding: 0.5rem 0.65rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.69rem;
+}
+.acg-astra-eph-row {
+  display: grid;
+  grid-template-columns: 18px 1fr auto;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.2rem 0.25rem;
+  border-radius: 4px;
+}
+.acg-astra-eph-row:hover { background: rgba(201, 169, 110, 0.09); }
+.acg-astra-eph-name { font-weight: 600; color: #FAF8F5; }
+.acg-astra-eph-pos {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-weight: 600;
+  color: #FAF8F5;
+}
+.acg-astra-eph-sign { color: rgba(229, 195, 132, 0.78); min-width: 24px; text-align: center; }
+.acg-astra-eph-r { color: #FB7185; font-weight: 800; font-size: 0.64rem; }
+.acg-astra-eq-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'JetBrains Mono', monospace;
+}
+.acg-astra-eq-table th {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.36rem 0.25rem;
+  font-size: 0.57rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: rgba(229, 195, 132, 0.85);
+  border-bottom: 1px solid rgba(201, 169, 110, 0.18);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+.acg-astra-eq-table th:last-child { border-right: 0; }
+.acg-astra-eq-table td {
+  padding: 0.36rem 0.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  text-align: center;
+  vertical-align: middle;
+}
+.acg-astra-eq-table tr:last-child td { border-bottom: 0; }
+.acg-astra-eq-table td:last-child { border-right: 0; }
+.acg-astra-eq-el {
+  background: rgba(201, 169, 110, 0.06);
+  font-size: 0.57rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #E5C384;
+  width: 68px;
+}
+.acg-astra-eq-glyphs { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+.acg-astra-wheel-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.acg-astra-wheel-cap {
+  margin-top: 0.55rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: rgba(229, 195, 132, 0.88);
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+@media (max-width: 960px) {
+  .acg-astra-layout { grid-template-columns: 1fr; }
+  .acg-astra-dual { grid-template-columns: 1fr; }
+}

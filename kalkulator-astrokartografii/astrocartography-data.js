@@ -182,6 +182,34 @@ window.ACG_DATA = {
       },
       remoteKey: 'Traktuj ten kierunek z respektem: jedź tam w celach konkretnej pracy lub nauki dyscypliny, ale nie wybieraj go na miesiąc miodowy.'
     },
+    Uranus: {
+      plName: 'Uran',
+      glyph: '♅',
+      color: '#22D3EE',
+      category: 'shadow',
+      headline: 'Linia Przełomu, Wolności i Nagłych Zwrotów Akcji',
+      angles: {
+        AC: 'Zastrzyk nieprzewidywalnej energii. Wyzwalasz się tu ze starych schematów, zmieniasz wizerunek i poznajesz ekscytujących, nietypowych ludzi — ale nuda nie wchodzi w grę.',
+        DC: 'Oś nagłych, elektryzujących spotkań i niekonwencjonalnych relacji. Świetna na świeży start i wyjście z rutyny, trudna jeśli szukasz przewidywalnej stabilizacji.',
+        MC: 'Kierunek przełomów zawodowych, technologii, startupów i nagłych zmian branży. Daje sławę za oryginalność, ale burzy skostniałe struktury.',
+        IC: 'Trudno tu zapuścić spokojne korzenie — życie domowe przyspiesza i często wiąże się z przeprowadzkami lub niespodziewanymi zmianami.'
+      },
+      remoteKey: 'Szukaj tutaj inspiracji technologicznych, nowoczesnych społeczności i odważnych pomysłów, które łamią dotychczasowe reguły.'
+    },
+    Neptune: {
+      plName: 'Neptun',
+      glyph: '♆',
+      color: '#818CF8',
+      category: 'love',
+      headline: 'Linia Intuicji, Sztuki, Magii i Iluzji',
+      angles: {
+        AC: 'Stajesz się tu bardziej wrażliwy, chłonny i magnetyczny w subtelny, filmowy sposób. Łatwiej tu o natchnienie, ale też o rozproszenie i ucieczkę w marzenia.',
+        DC: 'Oś romantycznej fascynacji i „miłości jak z filmu”. Uważaj jednak na projekcje i idealizowanie partnera — zanim podejmiesz życiową decyzję, sprawdź fakty.',
+        MC: 'Doskonała linia dla sztuki, muzyki, fotografii, filmu, uzdrawiania i pracy z wyobraźnią. W twardych negocjacjach finansowych wymaga podwójnej czujności.',
+        IC: 'Wyjątkowo wyciszające miejsce nad wodą lub w oddaleniu od zgiełku — idealne na artystyczny reset, medytację i sen.'
+      },
+      remoteKey: 'Wykorzystaj tę strefę dla twórczości, odpoczynku nad wodą i intuicji, ale ważne umowy podpisuj z chłodną głową.'
+    },
     Pluto: {
       plName: 'Pluton',
       glyph: '♇',
@@ -241,12 +269,34 @@ window.ACG_DATA = {
   const pMeta = {
     sun: { name: 'Słońce', symbol: '☉', color: '#FBBF24' },
     moon: { name: 'Księżyc', symbol: '☽', color: '#A78BFA' },
-    venus: { name: 'Wenus', symbol: '♀', color: '#F472B6' },
-    jupiter: { name: 'Jowisz', symbol: '♃', color: '#34D399' },
     mercury: { name: 'Merkury', symbol: '☿', color: '#38BDF8' },
+    venus: { name: 'Wenus', symbol: '♀', color: '#F472B6' },
     mars: { name: 'Mars', symbol: '♂', color: '#F97316' },
+    jupiter: { name: 'Jowisz', symbol: '♃', color: '#34D399' },
     saturn: { name: 'Saturn', symbol: '♄', color: '#FB7185' },
+    uranus: { name: 'Uran', symbol: '♅', color: '#22D3EE' },
+    neptune: { name: 'Neptun', symbol: '♆', color: '#818CF8' },
     pluto: { name: 'Pluton', symbol: '♇', color: '#E11D48' }
+  };
+
+  // Precyzyjne glify wektorowe 20x20 (m.in. wyprostowany Jowisz — zero błędów fontów na Windows)
+  window.ACG_PLANET_SVG = function (key, size, color) {
+    const sz = size || 13;
+    const col = color || 'currentColor';
+    const paths = {
+      sun: '<circle cx="10" cy="10" r="6" stroke-width="1.65"/><circle cx="10" cy="10" r="1.4" fill="currentColor" stroke="none"/>',
+      moon: '<path d="M12.6 4.1a6.2 6.2 0 1 0 0 11.8 4.8 4.8 0 0 1 0-11.8Z" stroke-width="1.65"/>',
+      mercury: '<circle cx="10" cy="9.5" r="3.4" stroke-width="1.6"/><path d="M10 12.9v4.6M7.6 15.4h4.8M6.9 4.5a3.5 3.5 0 0 0 6.2 0" stroke-width="1.55"/>',
+      venus: '<circle cx="10" cy="7.7" r="4.1" stroke-width="1.65"/><path d="M10 11.8v5.8M7.2 15.1h5.6" stroke-width="1.65"/>',
+      mars: '<circle cx="8.6" cy="11.4" r="4.1" stroke-width="1.65"/><path d="M11.6 8.4l4.4-4.4M12.4 4H16v3.6" stroke-width="1.65"/>',
+      jupiter: '<g transform="translate(10,10) scale(0.78)"><path d="M-5,-4 C-5,-8 1,-8 1,-4 C1,1 -5,1 -5,4 L7,4 M3,-4 L3,10" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>',
+      saturn: '<path d="M6.4 3.4v12.8M4.3 5.9h4.6M6.4 10.6c1.2-2.2 4.6-2.7 5.6-.3.9 2.2-.8 5.2 1.2 6.2.8.4 1.6.2 2.2-.3" stroke-width="1.65"/>',
+      uranus: '<circle cx="10" cy="14.2" r="2.6" stroke-width="1.6"/><path d="M10 11.6V4M6.2 4.5v6.8h7.6V4.5M4.5 7.9h11" stroke-width="1.5"/>',
+      neptune: '<path d="M10 17.2V4.5M6.2 6.2c0 3 1.7 4.7 3.8 4.7s3.8-1.7 3.8-4.7M7.2 14.2h5.6" stroke-width="1.6"/>',
+      pluto: '<circle cx="10" cy="6.6" r="2.8" stroke-width="1.6"/><path d="M5.8 7.5a4.2 4.2 0 0 0 8.4 0M10 11.7v5.7M7.4 15.2h5.2" stroke-width="1.6"/>'
+    };
+    const inner = paths[key] || '';
+    return `<svg width="${sz}" height="${sz}" viewBox="0 0 20 20" fill="none" stroke="${col}" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.16em;flex-shrink:0;color:${col};" aria-hidden="true">${inner}</svg>`;
   };
   const lineInterps = {};
   if (window.ACG_DATA && window.ACG_DATA.planetProfiles) {
