@@ -322,7 +322,8 @@
       btn: 'Zapłać 39,00 PLN i Odblokuj Atlas &rarr;',
       successHeading: 'Atlas został odblokowany!',
       successSub: 'Wszystkie strefy relokacji są aktywne na mapie.',
-      unlockKey: 'neo_acg_unlocked'
+      unlockKey: 'neo_acg_unlocked',
+      directUrl: 'https://buy.stripe.com/cNi8wI2YxaQ7a4meP0cwg0b'
     },
     'dyspozytorzy': {
       tag: 'ARCHITEKTURA PODŚWIADOMOŚCI',
